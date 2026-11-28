@@ -120,11 +120,11 @@ LLM-01 被选为唯一主任务时，恢复实际方案、已有进展与资源�
 - 工件：[AH99 选择器审查](research/ns01/cross-record-xi/ah99-selector-audit-20261128.md)；总入口更新为 [Ξ v0.3](research/ns01/cross-record-xi/README.md)。
 - 来源恢复：AH97、AH98 各恢复 12,000 字符精确片段，AH99 恢复 12,430 字符完整回复；线程 ID、SHA-256 和截断边界已登记。完整私有聊天未上传公开仓库。
 - 保留结论：AH97 的 dense temporal fan-in、AH98 的 localized payment tube 与 AH99 的 common-tip Gaussian–Galilean Gram no-go 继续有效；coherent records 应按同一 carrier 先合并。
-- 新纠正：AH95 residual 对 transport selector 是仿射映射，因此 AH99 的 \(T_n^*T_n\) 按原写法没有定义；AH95 selector fiber 只有三维，“growing efficient rank”不能在该 fiber 内发生。最大谱隙对 admissible residual minimizer 的唯一性／稳定性既非必要也非充分。
+- 新纠正：AH95 residual 对 transport selector 是仿射映射，因此 AH99 的 \(T_n^*T_n\) 按原写法没有定义。点态 transport fiber 为三维，但若 selector 是整个 collision window 上的函数，定义域可以无限维；AH99 未固定 domain、metric 与 operator class，所以 growing-rank 分支是未类型化而非已否定。无论哪种解释，最大谱隙对 admissible residual minimizer 的唯一性／稳定性都不是正确的一般判据。
 - 新正结果：对共同闭凸可行集，若 \(G_1=\mathcal L_1^*\mathcal L_1\) 在可行差方向有底谱下界 \(m>0\)，则 minimizer 满足显式变分稳定性估计。该结果为手工解析、条件性、未 Lean／未 core binding。
 - BRK：state／contract／frontier 仍在 head 945c042...，无 verified result；三组 related-debt 文本搜索均无匹配，不据此推断数学无关。
 - 边界：尚未支付实际 source-data cocycle、AH90 admissible-ball transport、底谱 coercivity、selector 与 AH95 query 绑定，也未推出 \(\Xi\) 层析积分发散或 NS 结论。
-- 下一项：XI-SELECTOR-TRANSPORT-01；在真实 recurrent carrier 上证明上述三项并推出 selector recurrence，或构造真实 same-parent NS 底谱退化／selector chattering。
+- 下一项：XI-SELECTOR-TRANSPORT-01；先固定 selector domain／metric／operator class，再在真实 recurrent carrier 上证明数据连续性、可行集运输与 coercivity 并推出 selector recurrence，或构造真实 same-parent NS 底谱退化／selector chattering。
 
 ### 2026-11-28：Ξ 层析判据与超稀疏账本反例
 
