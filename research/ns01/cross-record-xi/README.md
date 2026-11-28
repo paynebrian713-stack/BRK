@@ -467,7 +467,7 @@ AH25 已取得单记录 signed pair query 与同父回拉；AH131 已区分 best
 \mu_u(I_n)\ge c_{\lambda,\kappa}\Xi_n^{-1}
 \]
 
-与 AH96 的余终两两不交 physical-window extraction。对抽取后的任意有限族及任意非负权重，disjointness 立即给 weighted max-support inequality。因此在 physical collision record 层，COMMON BASE、PAYMENT REGION、DEMAND BINDING 与 NONDUPLICATION 已经支付；尚缺的是同一抽取上的 divergent demand，而 AH96 当前实际给出的正是 reciprocal-\(\Xi\) summability。
+与 AH96 的余终两两不交 physical-window extraction。AH96 只支付这种抽取的存在性，不指定 canonical／source-owned 选择规则；一旦选定一条抽取，对其任意有限族及任意非负权重，disjointness 立即给 weighted max-support inequality。因此在 physical collision record 层，COMMON BASE、PAYMENT REGION、DEMAND BINDING 与 NONDUPLICATION 已经支付；尚缺的是同一抽取上的 divergent demand，而 AH96 当前实际给出的正是 reciprocal-\(\Xi\) summability。
 
 若 actual source payment regions 满足
 
