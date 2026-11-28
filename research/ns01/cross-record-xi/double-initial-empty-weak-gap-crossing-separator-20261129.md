@@ -467,6 +467,12 @@ T_\delta=t_\delta+h_\delta.
 \tag{5.4}
 \]
 
+同一统一短时估计还给
+\(\partial_t\mathcal F^\delta\ge\alpha\) 于
+\([0,t_\delta+h_\delta]\times\operatorname{supp}p\)；
+所以 source core 不会在更早的 order-\(\delta\) 时段越过后再返回。
+其实际首次 crossing 与 \(t_\delta\) 的差只有 \(O(\delta^2)\)。
+
 令
 
 \[
