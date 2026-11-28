@@ -331,9 +331,9 @@ c\,\mathcal D_j
 
 1. actual high-source density \(H_\ell(\mathcal F)\) 在出生区间 \(J=[0,b]\) 只位于 \(A\)；
 2. matched receiver \(H_k(\mathcal F)\) 在观察区间 \(O=[c,T]\) 只位于 \(B\)，并在 \(B\) 的一个子球严格为正；
-3. 由 \(J\) 中 actual source \(\partial_zH_\ell\) 产生的同一 label \(\Omega_A\) 在 \(t=b\) 有局部到达：
+3. 由 \(J\) 中 actual source \(\partial_zH_\ell\) 产生的同一 label \(\Omega_A\) 在整个短历史终端 \(t=T\) 仍有局部到达：
    \[
-   \int_A|\Omega_A(b)|\,dA>0;
+   \int_A|\Omega_A(T)|\,dA>0;
    \tag{4.3}
    \]
 4. 同一 label 的 matched work 全部是 off-diagonal 且严格为正：
@@ -375,17 +375,20 @@ G_0:=\partial_zH_\ell(\mathcal F(0))
 \tag{4.6}
 \]
 
-由于 \(\Omega_A(0)=0\)、真实漂移光滑且初始子午场为零，强解的 Duhamel 展开在 \(L^1(A)\) 给
+由于 \(\Omega_A(0)=0\)、真实漂移光滑且初始子午场为零，固定 \(0<\vartheta<\sigma<1\)，取 \(b=\vartheta T\)、\(c=\sigma T\)。强解传播子的短时强连续性和实际 source 的时间连续性在 \(L^1(A)\) 给
 
 \[
-\Omega_A(t)
+\Omega_A(T)
 =
-tG_0+o_{L^1(A)}(t)
-\qquad(t\downarrow0).
+\int_0^{\vartheta T}S_b(T,s)
+\partial_zH_\ell(\mathcal F(s))\,ds
+=
+\vartheta T\,G_0+o_{L^1(A)}(T)
+\qquad(T\downarrow0).
 \tag{4.7}
 \]
 
-缩小 \(b\) 即得 (4.3)。NS-155C 的 Hodge kernel 在 \(B\times A\) 的严格负号对足够小 \(T\) 保持；接收剖面也由时间连续性保持阈值余量，所以 \(T\) 可进一步缩小而 (4.4) 仍严格为正。于是对给定 \(C_0\)，取 \(T\) 使 \(4C_0\sqrt{\nu T}<\operatorname{dist}(A,B)\)，得到 (4.5)。证毕。
+缩小 \(T\) 即得终端到达 (4.3)。NS-155C 的 Hodge kernel 在 \(B\times A\) 的严格负号对足够小 \(T\) 保持；接收剖面也由时间连续性保持阈值余量，所以 \(T\) 可进一步缩小而 (4.4) 仍严格为正。于是对给定 \(C_0\)，取 \(T\) 使 \(4C_0\sqrt{\nu T}<\operatorname{dist}(A,B)\)，得到 (4.5)。证毕。
 
 ### 4.3 这个 separator 排除什么、没有排除什么
 
