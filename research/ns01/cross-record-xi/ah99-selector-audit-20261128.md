@@ -10,7 +10,7 @@
 \boxed{
 \begin{array}{c}
 \text{AH99 中 }\beta\mapsto\chi R_n^\beta\text{ 是仿射映射，不是线性算子};\\
-K_n=T_n^*T_n\text{ 囬而按原写法没有定义};\\
+K_n=T_n^*T_n\text{ 因而按原写法没有定义};\\
 \text{若 selector 延续 AH90 的 admissible residual minimization，}\\
 \text{正确对象是 constrained least squares 的 }G_n=\mathcal L_n^*\mathcal L_n;\\
 \text{稳定性由底谱 coercivity 与数据／可行集连续性控制，}\\
@@ -262,7 +262,7 @@ J_i(\beta)
 \langle G_1v,v\rangle\ge m\|v\|^2
 \]
 
-其中 \(m>0\)。则 minimizer 唯一，且
+其中 \(m>0\)。则 \(\beta_1\) 唯一，且
 
 \[
 \boxed{
@@ -308,7 +308,7 @@ m\|d\|^2
 \right)\|d\|.
 \]
 
-若 \(d=0\) 已证；否则约去 \(\|d\|\) 即得。强凸性也给唯一性。证毕。
+若 \(d=0\) 已证；否则约去 \(\|d\|\) 即得。\(G_1\) 在可行差方向上的强凸性给出 \(\beta_1\) 的唯一性；若 \(G_0\) 也满足相同类型的 coercivity，则 \(\beta_0\) 也唯一。证毕。
 
 ### 6.1 跨记录运输形式
 
