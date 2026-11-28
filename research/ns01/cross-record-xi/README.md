@@ -1329,99 +1329,90 @@ U_p(t_\delta+s)
 
 ### 11.21 fixed-ratio affine strain：大核尺度不削弱 pressure Hessian
 
-[固定阈值比 affine 大核局部化审计](fixed-ratio-affine-large-core-pressure-hessian-audit-20261129.md) 固定 (m>1)（先取 (m=2)），检查 v0.21 之后最直接的有限应变候选。理想轴对称压缩矩阵为
+[固定阈值比 affine 大核局部化审计](fixed-ratio-affine-large-core-pressure-hessian-audit-20261129.md) 固定 \(m>1\)（先取 \(m=2\)），检查 v0.21 之后最直接的有限应变候选。理想轴对称压缩矩阵为
 
-[
-A=operatorname{diag}(-alpha,-alpha,2alpha),
-qquad
-p_{m aff}(x)=-rac12xcdot A^2x.
-]
+\[
+A=\operatorname{diag}(-\alpha,-\alpha,2\alpha),
+\qquad
+p_{\rm aff}(x)=-\frac12x\cdot A^2x.
+\]
 
-它使 (U=-alpha)，从而需要
+它使 \(U=-\alpha\)，从而需要
 
-[
-T_m=rac{log m}{2alpha}
-]
+\[
+T_m=\frac{\log m}{2\alpha}
+\]
 
-把 (mathcal F) 放大 (m) 倍。
+把 \(\mathcal F\) 放大 \(m\) 倍。
 
-固定任意光滑紧支撑 divergence-free profile (V)，使 (V(y)=Ay) 于核心，并定义
+固定任意光滑紧支撑 divergence-free profile \(V\)，使 \(V(y)=Ay\) 于核心，并定义
 
-[
-b_R(x)=R,V(x/R).
-]
+\[
+b_R(x)=R\,V(x/R).
+\]
 
-每个 (b_R) 都是有限能量且在 (B_{ho R}) 内精确等于 affine 场。若 (p_V) 满足
+每个 \(b_R\) 都是有限能量且在 \(B_{\rho R}\) 内精确等于 affine 场。若 \(p_V\) 满足
 
-[
--Delta p_V=partial_iV_jpartial_jV_i,
-]
+\[
+-\Delta p_V=\partial_iV_j\partial_jV_i,
+\]
 
 则 NS 初始导数给出
 
-[
-
-abla_xpartial_tb_R(0,0)
+\[
+\nabla_x\partial_tb_R(0,0)
 =
--A^2-
-abla^2p_V(0)
+-A^2-\nabla^2p_V(0)
 =:E_V,
-]
+\]
 
-因为核心中 (Delta V=0)。这个 pressure-Hessian 缺陷与 (R) 完全无关。奇对称只保证 (G_V(0)=0)，不能强迫 (E_V=0)。
+因为核心中 \(\Delta V=0\)。这个 pressure-Hessian 缺陷与 \(R\) 完全无关。奇对称只保证 \(G_V(0)=0\)，不能强迫 \(E_V=0\)。
 
 更强地，重标度
 
-[
+\[
 v_R(t,y)=R^{-1}b_R(t,Ry)
-]
+\]
 
 满足
 
-[
-partial_tv_R+mathbb P(v_Rcdot
-abla v_R)
+\[
+\partial_tv_R+\mathbb P(v_R\cdot\nabla v_R)
 =
-rac{
-u}{R^2}Delta v_R,
-qquad
+\frac{\nu}{R^2}\Delta v_R,
+\qquad
 v_R(0)=V.
-]
+\]
 
-故 (R	oinfty) 在光滑时段内趋向的是 (V) 的 Euler 演化；对固定物理 cell，
+故 \(R\to\infty\) 在光滑时段内趋向的是 \(V\) 的 Euler 演化；对固定物理 cell，
 
-[
+\[
+\nabla b_R(t,x)\to\nabla v(t,0),
+\]
 
-abla b_R(t,x)	o
-abla v(t,0),
-]
-
-而不是自动趋向常矩阵 (A)。若 (V=alpha W)，则 (E_V=alpha^2E_W)，而 (T_msimalpha^{-1})，所以相对于 (|A|) 的累计缺陷仍为 order-(log m)，增大 strain 也不提供小参数。
+而不是自动趋向常矩阵 \(A\)。若 \(V=\alpha W\)，则 \(E_V=\alpha^2E_W\)，而 \(T_m\sim\alpha^{-1}\)，所以相对于 \(\|A\|\) 的累计缺陷仍为 order-\(\log m\)，增大 strain 也不提供小参数。
 
 v0.20 的严格 margin
 
-[
-Delta=	heta N_B-S_A>0
-]
+\[
+\Delta=\theta N_B-S_A>0
+\]
 
-确实给出一个稳定容差，但大核参数只控制 (
-u/R^2)，不控制
+确实给出一个稳定容差，但大核参数只控制 \(\nu/R^2\)，不控制
 
-[
-sup_{0le tle T_m}|
-abla v(t,0)-A|.
-]
+\[
+\sup_{0\le t\le T_m}\|\nabla v(t,0)-A\|.
+\]
 
-因此 scoped 支付 **XI-SELF-SIMILAR-LARGE-CORE-AFFINE-LOCALIZATION-NOGO-01**：固定 profile 的自相似大核放大不能仅凭 (R	oinfty) 推出 fixed-ratio affine core 或三区 work signs。它不排除特别设计的 (V)、随 (R) 变化的远场 corrector 或真正 persistent 的 Euler 核心，也没有构造 (ell/kge2) 的 separator。
+因此 scoped 支付 **XI-SELF-SIMILAR-LARGE-CORE-AFFINE-LOCALIZATION-NOGO-01**：固定 profile 的自相似大核放大不能仅凭 \(R\to\infty\) 推出 fixed-ratio affine core 或三区 work signs。它不排除特别设计的 \(V\)、随 \(R\) 变化的远场 corrector 或真正 persistent 的 Euler 核心，也没有构造 \(\ell/k\ge2\) 的 separator。
 
 父目标 **XI-UNIFORM-RATIO-DOUBLE-EMPTY-COMPETITION-01** 保持开放。下一项为 **XI-PRESSURE-HESSIAN-COMPENSATED-EULER-CORE-01**：先测试远场 divergence-free correctors 能否在不改变两个 cell 内 affine jet 的前提下实现
 
-[
--A^2-
-abla^2p_V(0)=0.
-]
+\[
+-A^2-\nabla^2p_V(0)=0.
+\]
 
-即使一阶 compensation 成功，仍须单独证明 **XI-FINITE-STRAIN-EULER-CORE-PERSISTENCE-01**；只消去 (t=0) 缺陷、只给短时 Taylor 或数值近似都不算 fixed-ratio 推进。
+即使一阶 compensation 成功，仍须单独证明 **XI-FINITE-STRAIN-EULER-CORE-PERSISTENCE-01**；只消去 \(t=0\) 缺陷、只给短时 Taylor 或数值近似都不算 fixed-ratio 推进。
 
 
 ## 12. 本轮结论
