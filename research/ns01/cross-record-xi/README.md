@@ -34,7 +34,7 @@ AH96 留下的消费者不是“找到很多记录”，而是：
 - AH100–109 历史恢复及与当前 Ξ 消费者的兼容审查：[AH100–109 恢复审查](ah100-109-recovery-audit-20261128.md)。AH100–108 为完整恢复回复，AH109 为 20,000 字符上限处的片段；同一工件还登记 AH110–147 定向检索及 AH116 对 fresh-carrier 缺口的明确再确认。
 - AH131–133 的新来源复核：[work ownership 审查](ah131-133-work-ownership-audit.md) 与 [来源索引](ah131-133-source-index-20261128.json)。该审查恢复 finite-energy owner、pair-work/address-flux 类型及四条跨记录桥，但没有给出 record quotient、统一 Ξ 权重或 joint payment。
 - 新的容量刻画与 AH147 兼容审查：[有限 Hall 容量](finite-hall-capacity-20261128.md)。它证明 finite-union Hall cuts 与有限 disjoint carrier allocation 等价，并把 dense fan-in 精确识别为 Hall margin collapse；AH147 的 dwell／subgrid emission 仍只支付 singleton provenance，不能替代 joint payment。
-- AH95–96 物理窗口与 source 展开接口：[物理窗口 Hall 与纤维负载公式](ah95-96-physical-window-fiber-load-20261128.md)。它证明 AH96 任意余终两两不交窗口抽取已经满足 weighted Hall；若多个 source records 映到同一窗口，global Hall 精确分解为逐窗口 fibre Hall；只有当每条记录获准使用整个 coarse window 时，才退化为“窗口质量／纤维总需求”的最差比。AH55／AH70 尚未定义该映射或 carrier authorization。
+- AH95–96 物理窗口与 source 展开接口：[物理窗口 Hall 与纤维负载公式](ah95-96-physical-window-fiber-load-20261128.md)。它证明 AH96 任意余终两两不交窗口抽取已经满足 weighted Hall；若多个 source records 映到同一窗口，global Hall 精确分解为逐窗口 fibre Hall；只有当每条记录获准使用整个 coarse window 时，才退化为“窗口质量／纤维总需求”的最差比。AH55／AH70 尚未定义该映射或 carrier authorization；AH74 还明确区分 provenance ledger 与 quotient-source activation，禁止免费升级。
 - 固定记录换图附属桥：[replay 协变](growth-replay-descent-20261128.md)。它在同一物理记录、同一窗口及次主阶相对换图前件下保持耗散并给出 `Ξ′/Ξ→1`，不生成记录或 Hall margin。
 - 径向支线：[`radial-stretch/FREEZE.md`](../radial-stretch/FREEZE.md) Freeze 1.0。
 - BRK 现态：
@@ -499,7 +499,7 @@ D_k=\sum_{\pi(r)=k}d_r,
 \eta_k=\frac{\mu_u(I_{n_k})}{D_k}.
 \]
 
-所以 source-expanded Hall 不再是无结构的 global overlap 问题，而是三个明确接口：定义 replay-compatible 的 \(\pi\)，证明 actual payment regions 的 fibre typing，并支付逐窗口 fibre Hall；coarse-window 分支才进一步缩成总 reciprocal-\(\Xi\) fibre load。AH55 的 replay-orbit quotient 与 AH70 的 pair provenance 都没有提供这些接口。
+所以 source-expanded Hall 不再是无结构的 global overlap 问题，而是三个明确接口：定义 replay-compatible 的 \(\pi\)，证明 actual payment regions 的 fibre typing，并支付逐窗口 fibre Hall；coarse-window 分支才进一步缩成总 reciprocal-\(\Xi\) fibre load。AH55 的 replay-orbit quotient 与 AH70 的 pair provenance 都没有提供这些接口；AH74 还明确说明 AH42 provenance ledger 不蕴含 quotient-source activation。
 
 当前桥接子目标为 **XI-FIRST-SINGULAR-FIBER-LOAD-01**：先检验 whole-window carrier 是否获实际定义授权；若没有，则义务保持为一般 fibre Hall。主任务仍是 **XI-NS-GROWTH-01**。NONDUPLICATION 与 GROWTH 必须在同一 source-owned family 上结合才可能与有限父耗散冲突。
 
