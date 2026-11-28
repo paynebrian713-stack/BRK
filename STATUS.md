@@ -13,7 +13,7 @@
 - 审核期间已用有理数运算核对一个说明性标量算例；它的结果已经公开，不是预注册发现。
 - 未来 CPU 扩展实验、Bridge 盲测、流程经济性比较和真实 LoRA 主实验均未由本次工作执行。
 - 三个历史案例尚未选定；不得为填满成功／失败／未完成三格编造结果。
-- 本轮已激活 NS-01 的 Ξ 跨记录表示不变性子任务；第三个有界结构性结果见 [cross-record-xi v0.3](research/ns01/cross-record-xi/README.md)、[AH99 选择器审查](research/ns01/cross-record-xi/ah99-selector-audit-20261128.md) 与 [AH100–109 恢复审查](research/ns01/cross-record-xi/ah100-109-recovery-audit-20261128.md)。v0.2 的层析恒等式与同父超稀疏 scalar/measure 账本反例保持；恢复后确认 AH105–107 已把 generic record／Carleson／quadratic D-packing 推进到 scoped method-exhausted stop。当前窄化目标是 genuinely first-singular fresh-carrier rigidity 或真实 same-parent NS dense-fan-in realization；选择器稳定性定理仍只是条件性手工解析结果。
+- 本轮已激活 NS-01 的 Ξ 跨记录表示不变性子任务；第三个有界结构性结果见 [cross-record-xi v0.3](research/ns01/cross-record-xi/README.md)、[AH99 选择器审查](research/ns01/cross-record-xi/ah99-selector-audit-20261128.md) 与 [AH100–109 恢复审查](research/ns01/cross-record-xi/ah100-109-recovery-audit-20261128.md)。v0.2 的层析恒等式与同父超稀疏 scalar/measure 账本反例保持；恢复后确认 AH105–107 已把 generic record／Carleson／quadratic D-packing 推进到 scoped method-exhausted stop，AH116 又明确重申 fresh-carrier theorem 仍缺。当前窄化目标是 genuinely first-singular fresh-carrier rigidity 或真实 same-parent NS dense-fan-in realization；选择器稳定性定理仍只是条件性手工解析结果。
 - 在线 BRK 账本已刷新核对：`NS_INTERACTION_DEV_V01` 的 head 仍为 `945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9`；consumers、payments、verified results 仍为空，五项根义务仍未单独认证。M5 reviewed package 可用性不等于本命题已取得 formal acceptance。
 - FLOW-02 已对径向 Freeze 完成仓库恢复并对照 BRK 现态；AH95–96 私有包及 AH97–109 历史聊天已在项目本地核对并登记指纹，其中 AH100–108 为完整恢复回复、AH109 为 20,000 字符截断片段，但完整原文仍未公开入库。M5 工程验收虽已归档，本会话的工具目录仍未暴露 NS task discovery/workspace 操作。因此“仅凭仓库与当前工具恢复整个主轨”仍未通过。
 
@@ -124,7 +124,7 @@ LLM-01 被选为唯一主任务时，恢复实际方案、已有进展与资源�
 - 新正结果：对共同闭凸可行集，若 \(G_1=\mathcal L_1^*\mathcal L_1\) 在可行差方向有底谱下界 \(m>0\)，则 minimizer 满足显式变分稳定性估计。该结果为手工解析、条件性、未 Lean／未 core binding。
 - BRK：state／contract／frontier 仍在 head 945c042...，无 verified result；三组 related-debt 文本搜索均无匹配，不据此推断数学无关。
 - 边界：尚未支付实际 source-data cocycle、AH90 admissible-ball transport、底谱 coercivity、selector 与 AH95 query 绑定，也未推出 \(\Xi\) 层析积分发散或 NS 结论。
-- 下一项：XI-FIRST-SINGULAR-FRESH-CARRIER-01；从 genuine first-singular genealogy 推出 fresh source-owned disjoint carriers 与层析发散，或构造满足完整 AH 条件的真实 same-parent NS dense-fan-in realization。新证明前先检索 AH110 以后是否修改 AH107 stop。
+- 下一项：XI-FIRST-SINGULAR-FRESH-CARRIER-01；从 genuine first-singular genealogy 推出 fresh source-owned disjoint carriers 与层析发散，或构造满足完整 AH 条件的真实 same-parent NS dense-fan-in realization。AH110–147 定向检索已完成，AH116 明确确认该缺口仍在。
 
 ### 2026-11-28：Ξ 层析判据与超稀疏账本反例
 
