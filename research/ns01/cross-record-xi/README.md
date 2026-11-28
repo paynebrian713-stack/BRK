@@ -1,8 +1,8 @@
-# Ξ 跨记录表示不变性：source provenance、NS-151 scale/Hall adapter 与 Hall-growth coupling v0.12
+# Ξ 跨记录表示不变性：source provenance、NS-151/AH currency no-go 与 Hall-growth coupling v0.13
 
 日期：2026-11-29（Asia/Shanghai）  
 任务：NS-01 / XI-NS-GROWTH-01；主桥目标 XI-FIRST-SINGULAR-OCCURRENCE-HALL-GROWTH-01；当前立即子目标 XI-FIRST-SINGULAR-DISJOINT-GROWTH-01（source-owned form）
-状态：第十二个有界结构性推进。v0.2 得到精确层析判据及同一有限父测度上的超稀疏账本反例；v0.3 恢复 AH97–116、纠正 AH99–100 的选择器绑定，并确认 generic D-packing 已到 scoped method-exhausted stop；v0.4 用有限无原子 Hall allocation 精确刻画 fresh-carrier，把当前墙分解为 divergent demand 与 uniform finite Hall margin；v0.5 将所有 finite Hall cuts 等价改写为 weighted max-support inequality，并核定 AH25／AH131–133 仍缺 common parent carrier 与 joint nonduplication；v0.6 直接核对 AH95–96，证明余终两两不交 physical windows 已自动支付 Hall／weighted NONDUPLICATION，并把 source 展开后的剩余接口精确分解为逐窗口 fibre Hall；只有 whole-window carrier 获授权时才退化为 fibre-load bound；v0.7 直接核对 AH74／82／89／92／95–96，确认现有 threshold、truncation、window、F/P/E 与 provenance 标签都是同一 physical occurrence 的内部坐标，且 projective qsrc P/AFK 已被 AH95 从 actual mainline 撤下，因此 fibre-load 降为未来 source expansion 的条件适配器，当前主线改为同一 occurrence family 上的 Hall 与 growth 联合消费者；v0.8 直接核对 AH55／70／78–83／92，证明 consumer-null quotient 与 payment identity 不同：未来等价的物理 occurrences 必须加法聚合 demand、并集聚合 carrier，而 quotient Hall 只保留 saturated cuts；AH78–79 已给 occurrence-genuine 但 parent-consumer-null 的源内分离；v0.9 组合 AH55／79／81–83／95–96，在任意固定 AH96 不交抽取上定义 attachment-dependent 的物理窗锚，证明内部 labels 幂等、不同窗口 additive，并证明任意 additive future quotient 保留 AH95 的统一 Hall 证书；但 raw replay 后重新 first-hit 的窗口／Ξ descent 与 source-owned divergent family 仍未支付；v0.10 利用 AH55 非零均匀速度项离开全空间 L² 的事实，证明 full authorized replay orbit 有唯一到静态平移的 finite-energy owner 截面；在 full history + transported record anchor 上，owner 规范化使 record scale、first-hit landscape、B、L、Ξ、physical interval 与父耗散精确下降，无需小换图速度；v0.11 直接核对 AH70／81–83／95–96，把 actual source-generation witness 定义为 payment-only dependent-sum lift：ordinary backend 先遗忘 provenance，payment ledger 则保留 parent／threshold／physical interval／anchor／Ξ。结合 v0.9–0.10，transported replay 在这一来源保留、固定抽取域上精确支付 occurrence identity、Hall 与 replay-anchor descent；不声称 erased reduced record 可逆恢复，也不把 independent re-extraction 当作同一 occurrence。当前瓶颈回到 genuine source-owned first-singular growth。v0.12 进一步审查 NS-151D：条件 first-singular 同父事件确有严格时间不交的 weighted-query growth 与有限物理载体，但其相对原物理测度的尺度化 Hall 裕量趋零；按末端尺度归一化可支付保证阈值，却使共同父总预算发散。该结果是实际 same-parent weighted-query Hall-collapse mechanism，不是 AH95–96 的 reciprocal-Ξ growth 或完整 AH realization。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根义务。
+状态：第十三个有界结构性推进。v0.2 得到精确层析判据及同一有限父测度上的超稀疏账本反例；v0.3 恢复 AH97–116、纠正 AH99–100 的选择器绑定，并确认 generic D-packing 已到 scoped method-exhausted stop；v0.4 用有限无原子 Hall allocation 精确刻画 fresh-carrier，把当前墙分解为 divergent demand 与 uniform finite Hall margin；v0.5 将所有 finite Hall cuts 等价改写为 weighted max-support inequality，并核定 AH25／AH131–133 仍缺 common parent carrier 与 joint nonduplication；v0.6 直接核对 AH95–96，证明余终两两不交 physical windows 已自动支付 Hall／weighted NONDUPLICATION，并把 source 展开后的剩余接口精确分解为逐窗口 fibre Hall；只有 whole-window carrier 获授权时才退化为 fibre-load bound；v0.7 直接核对 AH74／82／89／92／95–96，确认现有 threshold、truncation、window、F/P/E 与 provenance 标签都是同一 physical occurrence 的内部坐标，且 projective qsrc P/AFK 已被 AH95 从 actual mainline 撤下，因此 fibre-load 降为未来 source expansion 的条件适配器，当前主线改为同一 occurrence family 上的 Hall 与 growth 联合消费者；v0.8 直接核对 AH55／70／78–83／92，证明 consumer-null quotient 与 payment identity 不同：未来等价的物理 occurrences 必须加法聚合 demand、并集聚合 carrier，而 quotient Hall 只保留 saturated cuts；AH78–79 已给 occurrence-genuine 但 parent-consumer-null 的源内分离；v0.9 组合 AH55／79／81–83／95–96，在任意固定 AH96 不交抽取上定义 attachment-dependent 的物理窗锚，证明内部 labels 幂等、不同窗口 additive，并证明任意 additive future quotient 保留 AH95 的统一 Hall 证书；但 raw replay 后重新 first-hit 的窗口／Ξ descent 与 source-owned divergent family 仍未支付；v0.10 利用 AH55 非零均匀速度项离开全空间 L² 的事实，证明 full authorized replay orbit 有唯一到静态平移的 finite-energy owner 截面；在 full history + transported record anchor 上，owner 规范化使 record scale、first-hit landscape、B、L、Ξ、physical interval 与父耗散精确下降，无需小换图速度；v0.11 直接核对 AH70／81–83／95–96，把 actual source-generation witness 定义为 payment-only dependent-sum lift：ordinary backend 先遗忘 provenance，payment ledger 则保留 parent／threshold／physical interval／anchor／Ξ。结合 v0.9–0.10，transported replay 在这一来源保留、固定抽取域上精确支付 occurrence identity、Hall 与 replay-anchor descent；不声称 erased reduced record 可逆恢复，也不把 independent re-extraction 当作同一 occurrence。当前瓶颈回到 genuine source-owned first-singular growth。v0.12 进一步审查 NS-151D：条件 first-singular 同父事件确有严格时间不交的 weighted-query growth 与有限物理载体，但其相对原物理测度的尺度化 Hall 裕量趋零；按末端尺度归一化可支付保证阈值，却使共同父总预算发散。该结果是实际 same-parent weighted-query Hall-collapse mechanism，不是 AH95–96 的 reciprocal-Ξ growth 或完整 AH realization。v0.13 直接恢复 AH95–96 的 first-hit／payment currency，并证明：在同一不交 AH occurrence family 上，reciprocal-Ξ 必可求和，故它与 NS-151 势需求的比较系数属于 ℓ¹ 并趋零；坚持 NS-151 局部载体时，反向支付至少需要 (2/\rho_j) 的无界权。于是中性尺度适配器路线停止，剩余内容必须是真正的 source-arrival→first-hit coercivity theorem。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根义务。
 
 ## 1. 本轮消费者
 
@@ -42,6 +42,7 @@ AH96 留下的消费者不是“找到很多记录”，而是：
 - full-history replay 的规范截面：[有限能量 owner 规范化与精确 replay-anchor descent](finite-energy-owner-replay-descent-20261129.md)。它证明 full AH55 orbit 的 constant owner 唯一、积分后恢复原 parent 到静态平移；transported decorated records 的 M／first-hit／B／L／Ξ／窗口／父耗散精确不变。该定理不适用于只含 local data 的 ordinary/reduced record，后者仍缺 owner cocycle 与 selector lift。
 - 径向支线：[`radial-stretch/FREEZE.md`](../radial-stretch/FREEZE.md) Freeze 1.0。
 - NS-151 到 Hall 的主轨适配：[物理势到 Hall 的桥接审查](ns151-physical-potential-hall-adapter-20261129.md)。它证明 151D 的同父不交事件具有发散 weighted-query demand，但原有限物理测度上的 Hall 比趋零；末端尺度归一化只以总归一化预算发散为代价恢复保证阈值支付。该适配不定义 AH occurrence 或比较 \(q_j/\nu^2\) 与 \(\Xi_j^{-1}\)。
+- NS-151／AH95–96 的需求比较 no-go：[同族支付迫使比较系数消失](ns151-ah95-96-demand-comparison-no-go-20261129.md)。它证明任意 same-parent、固定阈值、AH96 不交窗口绑定都满足 (sum_j\Xi(o_j)^{-1}/(q_j/\nu^2)<\infty)，所以 uniform lower comparison 不能是账本适配；直接局部载体换算至少付 (2/\rho_j)。该结论不排除用真正 PDE coercivity theorem 直接反证首次奇异 survivor。
 - BRK 现态：
   - research id：`NS_INTERACTION_DEV_V01`；
   - head：`945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9`；
@@ -726,6 +727,69 @@ q_j=\int_{E_j}K_j\,d\mu_\sharp
 
 这项结果不把 \(q_j/\nu^2\) 重命名为 \(\Xi_j^{-1}\)。尚缺 **XI-NS151-TO-AH-SCALE-RECORD-BRIDGE-01**：对象绑定、需求比较、\(\rho_j/R_j/h_j\) 到 AH \(\Lambda,L,B\) 的尺度识别、同族 AH95 payment、跨合法抽取的保守选择以及 actual consumer binding。没有这些桥，NS-151 只能作为真实同父 Hall-collapse mechanism，不能记作完整 AH 条件下的 Hall-collapse realization。
 
+
+### 11.12 NS-151 → AH95–96 的同族需求比较 no-go
+
+[需求比较审查](ns151-ah95-96-demand-comparison-no-go-20261129.md) 直接使用 AH60 的 first-hit landscape
+
+\[
+F_n(A)=A(e^{A\Delta}|W_n(-A)|^2)(0),
+\qquad
+B_n(\eta)=\inf\{A:F_n(A)\ge\eta\},
+\]
+
+以及 AH95–96 的
+
+\[
+L_n=B_n(\kappa)-B_n(\lambda),\qquad
+\Lambda_n=M_n/\sqrt{B_n},\qquad
+\Xi_n=\Lambda_nL_n,
+\]
+
+\[
+\mu_u(I_n^{\lambda\mid\kappa})
+\ge c_{\lambda,\kappa}\Xi_n^{-1}.
+\]
+
+在同一 finite-dissipation 父历史的 AH96 两两不交 physical windows 上，
+
+\[
+\sum_j\Xi(o_j)^{-1}<\infty.
+\]
+
+另一方面，NS-151 有
+
+\[
+d_j=q_j/\nu^2\ge c_\star.
+\]
+
+因此任何把 NS-151 无限事件绑定到该同一 AH occurrence family 的映射都满足
+
+\[
+\sum_j
+\frac{\Xi(o_j)^{-1}}{d_j}
+<\infty,
+\qquad
+\frac{\Xi(o_j)^{-1}}{d_j}\to0.
+\]
+
+所以 \(\Xi(o_j)^{-1}\gtrsim d_j\) 不可能由对象重命名或统一尺度字典得到；若能由真实 PDE 证明，它已经与 finite parent dissipation 矛盾，因而本身就是 first-singular exclusion theorem。
+
+对 NS-151 原局部载体，
+
+\[
+\rho_j=\frac{2m_j}{c_\star\nu^2},
+\qquad
+q_j/m_j\ge2/\rho_j.
+\]
+
+故 direct carrier-preserving conversion 至少需要 \(2/\rho_j\) 的无界权。使用更大的 AH whole-window carrier 只能把问题改写成新的 source-arrival → first-hit coercivity theorem，不能消除同族可和性。
+
+据此，XI-NS151-TO-AH-SCALE-RECORD-BRIDGE-01 的**中性账本／尺度适配器**含义停止；真正开放的版本改记为 **XI-SOURCE-ARRIVAL-TO-FIRST-HIT-COERCIVITY-01**。它必须直接构造 actual \(F_n\)-crossing、固定阈值 \(B_n(\lambda),B_n(\kappa)\)、同一 physical interval、record scale \(M_n\) 与 reciprocal-Ξ lower bound。只再得到 \(q_j\)、\(A_j^{hi}\)、\(1/\rho_j\) 权重或新的绝对代理范数，不构成主桥推进。
+
+最新并发 NS-152 改善了实际高振幅 source ownership 与终端符号见证，但仍明确未产生 AH occurrence／first-hit／Ξ binding，因此不改变本 no-go。
+
+
 ## 12. 本轮结论
 
 \[
@@ -759,8 +823,11 @@ q_j=\int_{E_j}K_j\,d\mu_\sharp
 \text{NS-151 gives same-parent disjoint physical-potential growth},\\
 \text{but its raw physical Hall margin collapses at the terminal scale},\\
 \text{scale normalization restores only a threshold payment and makes the budget divergent},\\
-\text{so no AH reciprocal-}\Xi\text{ growth or bound carrier follows},\\
-\text{and the fixed extraction is summable, so source-owned growth remains open}. 
+\text{same-family AH payment makes reciprocal-}\Xi\text{ summable},\\
+\text{so its ratio to NS-151 demand is }\ell^1\text{ and vanishes},\\
+\text{direct local conversion costs at least }2/\rho_j,\\
+\text{hence scale bookkeeping cannot close the bridge},\\
+\text{and only a genuine source-arrival-to-first-hit coercivity theorem remains open}. 
 \end{array}}
 \]
 
