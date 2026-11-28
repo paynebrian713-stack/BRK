@@ -1,7 +1,7 @@
 # Ξ 跨记录表示不变性：层析判据、超稀疏账本与选择器纠正 v0.3
 
 日期：2026-11-28（Asia/Shanghai）  
-任务：NS-01 / A1AH97 cross-record representation-invariant anti-lacunarity  
+任务：NS-01 / XI-NS-GROWTH-01；当前子门卡 XI-SELECTOR-TRANSPORT-01  
 状态：第三个有界结构性推进。v0.2 已得到精确层析判据及同一有限父测度上的超稀疏账本反例；本轮又恢复 AH97–99，并纠正 AH99 末尾选择器谱隙路线的类型。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根债务。
 
 ## 1. 本轮消费者
@@ -31,7 +31,7 @@ AH96 留下的消费者不是“找到很多记录”，而是：
   - `REC-AH-07B_AH182-187.md`，SHA-256 `f404e268024a3123dfec9a253536da22f4d9e3d76fbf8fbba1601e50806f22a3`；
   - `REC-AH-07C_AH188-189.md`，SHA-256 `d84540fe935287e2097079adabba95271dcfa9fafff9da16b6ec45cf9220e225`。
 - AH97–99 历史恢复与本轮审查： [AH99 选择器谱几何纠正](ah99-selector-audit-20261128.md)。AH97、AH98 为各 12,000 字符的精确恢复片段；AH99 为 12,430 字符的完整恢复回复。文本指纹、线程 ID 与截断边界登记在该工件内，完整私有聊天未上传公开仓库。
-- 径向支线：[\`radial-stretch/FREEZE.md\`](../radial-stretch/FREEZE.md) Freeze 1.0。
+- 径向支线：[`radial-stretch/FREEZE.md`](../radial-stretch/FREEZE.md) Freeze 1.0。
 - BRK 现态：
   - research id：`NS_INTERACTION_DEV_V01`；
   - head：`945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9`；
