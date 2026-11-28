@@ -13,7 +13,7 @@
 - 审核期间已用有理数运算核对一个说明性标量算例；它的结果已经公开，不是预注册发现。
 - 未来 CPU 扩展实验、Bridge 盲测、流程经济性比较和真实 LoRA 主实验均未由本次工作执行。
 - 三个历史案例尚未选定；不得为填满成功／失败／未完成三格编造结果。
-- 本轮已激活 NS-01 的 Ξ 跨记录表示不变性子任务；第三个有界结构性结果见 [cross-record-xi v0.3](research/ns01/cross-record-xi/README.md)、[AH99 选择器审查](research/ns01/cross-record-xi/ah99-selector-audit-20261128.md) 与 [AH100–109 恢复审查](research/ns01/cross-record-xi/ah100-109-recovery-audit-20261128.md)。v0.2 的层析恒等式与同父超稀疏 scalar/measure 账本反例保持；恢复后确认 AH105–107 已把 generic record／Carleson／quadratic D-packing 推进到 scoped method-exhausted stop，AH116 又明确重申 fresh-carrier theorem 仍缺。当前窄化目标是 genuinely first-singular fresh-carrier rigidity 或真实 same-parent NS dense-fan-in realization；选择器稳定性定理仍只是条件性手工解析结果。
+- 本轮已激活 NS-01 的 Ξ 跨记录表示不变性子任务；第四个有界结构性结果见 [cross-record-xi v0.4](research/ns01/cross-record-xi/README.md) 与 [有限 Hall 容量](research/ns01/cross-record-xi/finite-hall-capacity-20261128.md)。v0.2 的层析恒等式与同父超稀疏账本、v0.3 的 AH97–116／选择器审查均保留；v0.4 证明有限 Hall cuts 与有限 disjoint carrier allocation 等价，把 fresh-carrier 精确分解为 divergent demand 与 uniform finite Hall margin。当前窄化目标为 XI-FIRST-SINGULAR-HALL-MARGIN-01 或真实 same-parent NS Hall-margin-collapse realization；这是手工解析刻画，不是首次奇异 PDE 输入或债务结清。
 - 在线 BRK 账本已刷新核对：`NS_INTERACTION_DEV_V01` 的 head 仍为 `945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9`；consumers、payments、verified results 仍为空，五项根义务仍未单独认证。M5 reviewed package 可用性不等于本命题已取得 formal acceptance。
 - FLOW-02 已对径向 Freeze 完成仓库恢复并对照 BRK 现态；AH95–96 私有包及 AH97–109 历史聊天已在项目本地核对并登记指纹，其中 AH100–108 为完整恢复回复、AH109 为 20,000 字符截断片段，但完整原文仍未公开入库。M5 工程验收虽已归档，本会话的工具目录仍未暴露 NS task discovery/workspace 操作。因此“仅凭仓库与当前工具恢复整个主轨”仍未通过。
 
@@ -37,7 +37,7 @@
 
 | 位置 | 本轮建议 | 选择理由 |
 | --- | --- | --- |
-| 主要成果任务 | NS-01 / Ξ 跨记录表示不变性；当前窄化目标 XI-FIRST-SINGULAR-FRESH-CARRIER-01 | AH97–107 已排除 generic temporal／tube／Bessel／record-count／Carleson／quadratic-branching 闭合；下一步只查 first-singular fresh-carrier rigidity 或真实 NS dense-fan-in，不并行推进 BL-01 |
+| 主要成果任务 | NS-01 / Ξ 跨记录表示不变性；当前窄化目标 XI-FIRST-SINGULAR-HALL-MARGIN-01 | 在 actual source-quotient/payment regions 上证明 divergent demand + uniform finite Hall margin，或给出真实 first-singular Hall-margin-collapse；不并行推进 BL-01 |
 | 可选保温探针 | LLM-01 的一个具体小探针或 CPU-01，需另有明确预算和停止条件 | 保持研究连续性，但不能以辅助名义展开第二个主实验 |
 | 支持工作 | 仅处理上述任务实际暴露的 BRK／Git 阻塞 | 工具改进要对应具体使用需要 |
 | 暂缓扩展 | 自动调度、统一运行时、更多字段、独立资产评分系统 | 当前优先得到实际研究增量 |
@@ -66,7 +66,7 @@
 | SETUP-01 | 审核用户建议并建立共享文档 | 本次会话 | 已完成文档 | 见 docs/REVIEW_AND_PLAN.md |
 | FLOW-01 | 明确研究独立目标和 ChatGPT／Git 接续方法 | 本次会话 | 已完成文档 | 见 docs/RESEARCH_WORKFLOW.md；不等于恢复验收通过 |
 | MATH-01 | 旧数学总入口 | 历史引用 | 已拆分，不再领取 | 由 NS-01／BL-01 承接；保留旧引用，不表示原候选已经完成或被否定 |
-| NS-01 | 恢复并推进一个精确 NS 局部命题 | NS 研究职责 | 已激活／第三个有界推进完成 | [Ξ v0.3](research/ns01/cross-record-xi/README.md) 保留层析公式与账本 no-go；[AH99 选择器审查](research/ns01/cross-record-xi/ah99-selector-audit-20261128.md) 纠正 affine／abstract-operator binding；[AH100–109 恢复审查](research/ns01/cross-record-xi/ah100-109-recovery-audit-20261128.md) 确认 generic D-packing 在 AH107 scoped method-exhausted。主目标 XI-NS-GROWTH-01 未完成；当前窄化目标 XI-FIRST-SINGULAR-FRESH-CARRIER-01，或真实 same-parent first-singular dense-fan-in realization；[固定记录的换图附属引理](research/ns01/cross-record-xi/growth-replay-descent-20261128.md) 证明相对换图速度趋零时 Ξ 比值趋1，仅为条件桥，不支付 fresh-carrier，也不解除 AH107 stop |
+| NS-01 | 恢复并推进一个精确 NS 局部命题 | NS 研究职责 | 已激活／第四个有界推进完成 | [Ξ v0.4](research/ns01/cross-record-xi/README.md) 保留层析公式、账本 no-go 与历史审查；[有限 Hall 容量](research/ns01/cross-record-xi/finite-hall-capacity-20261128.md) 证明 finite-union Hall cuts 等价于有限 disjoint subcarrier allocation，并把 dense fan-in 定义为 Hall margin collapse。主目标 XI-NS-GROWTH-01 未完成；当前子目标 XI-FIRST-SINGULAR-HALL-MARGIN-01。AH147 的 dwell／subgrid emission 只支付 singleton provenance；固定记录 replay 只转移已有正 margin，均不生成 joint payment |
 | BL-01 | §5.4 命题 4 的独立陈述、证明核对与经典来源边界 | 持有同版原稿的本地研究会话（建议，待认领） | 排队／未激活 | 交接材料保留；当前唯一主任务为 NS-01，不并行启动 BL-01 |
 | LLM-01 | 恢复在线 LoRA 主方案并选一个资源可负担的实验 | 模型研究职责 | 排队／未激活 | 可被选为唯一主任务；仅作保温探针时需具体预算、停止条件和交付，目前未登记，不启动 |
 | FLOW-02 | 对照原文验收一次真实任务的语义恢复与接续 | 随唯一主任务执行的会话 | 部分执行／仓库-only 与独立验收未通过 | [原文与计数边界复核](research/ns01/cross-record-xi/source-count-boundary-20261128.md) 已核 AH95–96；[AH99 选择器审查](research/ns01/cross-record-xi/ah99-selector-audit-20261128.md) 登记 AH97–99；[AH100–109 恢复审查](research/ns01/cross-record-xi/ah100-109-recovery-audit-20261128.md) 登记完整／截断边界并去重历史主线。完整私有源未入库、无盲恢复，完整人工成本未知；下一步以 NS-01 当前任务行为准 |
@@ -113,6 +113,18 @@ LLM-01 被选为唯一主任务时，恢复实际方案、已有进展与资源�
 在线 LoRA 有独立验收标准，不表示与数学主任务默认同时活跃。本文的案例数量门槛限制的是新基础设施扩张，不是要求等待 90 天才能进行必要的真实模型实验。
 
 ## 最近交接记录
+
+### 2026-11-28：fresh-carrier 的有限 Hall 容量化
+
+- 基准提交：1553ea739ebe3799f54d89f46f5a3ef8336ff5a6；研究分支：math/ns-xi-hall-capacity-20261128。
+- 工件：[有限 Hall 容量](research/ns01/cross-record-xi/finite-hall-capacity-20261128.md)；总入口更新为 [Ξ v0.4](research/ns01/cross-record-xi/README.md)。
+- 新解析结果：在有限无原子测度空间中，所有 finite-union Hall cuts 具有统一 margin \(\eta\)，当且仅当该有限记录族可从各自支付区域切出两两不交、测度为 \(\eta d_r\) 的 subcarriers。证明使用有限 max-flow/min-cut 与 Boolean cells 的无原子切分。
+- 消费者收缩：最终矛盾精确分成 divergent demand 与 uniform finite Hall margin；对可数族只需所有有限 cuts，不必先构造一个全局 canonical allocation。若父测度有限而需求发散，则任何穷竭上的 Hall margin 必趋零。
+- 来源兼容：完整恢复的 AH147 回复登记字符／字节数与 SHA-256；其 dwell／smaller-scale subgrid emission 不推出 multi-record union-capacity，cross-scale native reflection 与 non-Zeno 仍缺。固定记录 replay 在测度保持、记录对应和 \(\Xi\) 统一可比前件下只转移已有 margin。
+- BRK：state／contract／frontier 仍在 head 945c042...；两次相关债务文本检索无匹配，joint-budget 关系为 unknown singleton、无证书边。概念对齐不构成 transport 或 settlement。
+- 边界：没有定义 actual source quotient/payment sets，没有证明首次奇异 Hall margin 或 divergent demand，也没有真实 NS Hall-margin-collapse realization；本轮为手工解析证明，未 Lean/core-bound。
+- 下一项：XI-FIRST-SINGULAR-HALL-MARGIN-01。只接受实际 finite-union lower bound、完整约束下的 Hall-margin-collapse realization，或能绑定这些对象的新 first-singular source theorem；不再改良普通 overlap／Carleson／record-count packing。
+
 
 ### 2026-11-28：AH97–109 恢复、选择器绑定审查与 Ξ 主轨窄化
 
