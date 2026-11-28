@@ -1,19 +1,19 @@
 # AH95–96 物理窗口 Hall 证书与 source-quotient 纤维负载公式
 
-日期：2026-11-28（Asia/Shanghai）。Git 基准：\`92888f23017f4c9fc52f4b2c39aa21b0c7ec5b4b\`。  
-任务：NS-01 / XI-NS-GROWTH-01；桥接子目标：\`XI-FIRST-SINGULAR-FIBER-LOAD-01\`。  
+日期：2026-11-28（Asia/Shanghai）。Git 基准：`92888f23017f4c9fc52f4b2c39aa21b0c7ec5b4b`。  
+任务：NS-01 / XI-NS-GROWTH-01；桥接子目标：`XI-FIRST-SINGULAR-FIBER-LOAD-01`。  
 状态：手工解析定理与历史对象审查；未 Lean、未 core binding、未结清 NS、Gate P、Ξ 或 BRK 根债务。
 
 ## 1. 范围与来源边界
 
 本篇直接核对三份私有恢复包，只公开必要的来源指纹、行段与数学结论，不上传完整原文：
 
-- \`REC-AH-08H_AH93-96.md\`：26,001 bytes，851 LF，SHA-256  
-  \`3fa6fd18d9fd888d566511ee84ed55bacec6b0077d315f99801fe5d83485b934\`。本篇使用 AH95 第 535–548 行与 AH96 第 702–746 行。
-- \`REC-AH-08A_AH51-56.md\`：30,261 bytes，1,056 LF，SHA-256  
-  \`0dc76075eb6ee19c26e103e01b63082d8759be2705f0c1dc039490d84280fc8c\`。本篇使用 AH55 的 history-fibre / replay-orbit 语义，第 660–805 行。
-- \`REC-AH-08D_AH69-74.md\`：30,834 bytes，634 LF，SHA-256  
-  \`91906f712fd2ba29d79e0e9e9cdf423c17ed27829033698b71d48c0b455376b0\`。本篇使用 AH70 的 root residual / pair provenance 语义，第 158–224 行。
+- `REC-AH-08H_AH93-96.md`：26,001 bytes，851 LF，SHA-256  
+  `3fa6fd18d9fd888d566511ee84ed55bacec6b0077d315f99801fe5d83485b934`。本篇使用 AH95 第 535–548 行与 AH96 第 702–746 行。
+- `REC-AH-08A_AH51-56.md`：30,261 bytes，1,056 LF，SHA-256  
+  `0dc76075eb6ee19c26e103e01b63082d8759be2705f0c1dc039490d84280fc8c`。本篇使用 AH55 的 history-fibre / replay-orbit 语义，第 660–805 行。
+- `REC-AH-08D_AH69-74.md`：30,834 bytes，634 LF，SHA-256  
+  `91906f712fd2ba29d79e0e9e9cdf423c17ed27829033698b71d48c0b455376b0`。本篇使用 AH70 的 root residual / pair provenance 语义，第 158–224 行。
 
 本篇不使用网页摘要替代这些原文，也不把瞬时场、抽象测度账本或径向候选升级成同父首次奇异 NS 历史。
 
@@ -252,7 +252,39 @@ D_k
 
 反过来，在单一纤维内取有限子集并令全部权重为 1，即恢复 \(m_k\ge\eta D_k\)。
 
-**精确含义。** 一旦物理基窗已经两两不交，source 展开后的 global Hall 问题不再需要另一个抽象 overlap theorem；它完全等价于逐窗口的 uniform fibre-load bound。
+**精确含义与适用条件。** 公式 (8)–(10) 使用了明确前件
+
+\[
+E_r=I_{\pi(r)}:
+\]
+
+同一纤维中的每个 record 都被授权使用整个 coarse physical window。只有在这个前件已由实际 source/payment 定义支付时，global Hall 才完全等价于逐窗口 uniform fibre-load bound。
+
+更一般地，若实际 payment regions 仅满足
+
+\[
+E_r\subseteq I_{\pi(r)},
+\]
+
+定义第 \(k\) 个纤维自身的最优 Hall 常数
+
+\[
+\eta_k=
+\inf_{\substack{\varnothing\ne F\subset\pi^{-1}(k)\\F\ {\rm finite}\\
+\sum_{r\in F}d_r>0}}
+\frac{\mu(\bigcup_{r\in F}E_r)}
+{\sum_{r\in F}d_r}.
+\tag{10a}
+\]
+
+由于不同 \(I_k\) 两两不交，整个记录族的最优常数精确为
+
+\[
+\boxed{\eta_*=\inf_k\eta_k.}
+\tag{10b}
+\]
+
+证明只需把任意 finite cut 按纤维分组；其比值是各非空纤维 cut 比值的、以需求为权的平均，反向则取单个纤维。此时单独控制 \(D_k\) 只是必要的 coarse capacity bound，不足以排除同一窗口内部的重叠。公式 (8) 正是 (10b) 在 \(E_r=I_{\pi(r)}\) 时的特例。
 
 ## 5. AH55 与 AH70 没有提供映射 \(\pi\)
 
@@ -296,7 +328,7 @@ AH70 把 full marked root field 识别为 same-parent PDE future-sufficient stat
 
 1. 对 **AH95–96 physical collision records**，共同父空间、payment windows 与 Hall NONDUPLICATION 已由原历史给出；
 2. 对 **source-quotient / pair-provenance records**，仍缺从这些 atoms 到物理窗口的合法映射 \(\pi\)；
-3. 一旦 \(\pi\) 定义，剩余 Hall adapter 精确缩成 (8) 的 uniform fibre-load bound，而不是重新证明一个无结构的全局 overlap estimate。
+3. 一旦 \(\pi\) 定义，global Hall 精确分解为逐窗口 fibre Hall；若实际记录获准使用整个 coarse window，才进一步缩成 (8) 的 uniform fibre-load bound。
 
 这两条记录域不可互相替代，也不矛盾。
 
@@ -315,7 +347,10 @@ AH70 把 full marked root field 识别为 same-parent PDE future-sufficient stat
    \[
    \pi:\mathcal R_{\rm src}\to\{I_{n_k}\};
    \]
-3. 以 \(d_r=\alpha_0\Xi(r)^{-1}\) 证明统一单窗口负载界
+3. 证明 actual payment regions 的 fibre typing \(E_r\subseteq I_{\pi(r)}\)，并支付下列二者之一：
+   - 一般分支：\(\inf_k\eta_k>0\)；
+   - coarse-window 分支：授权 \(E_r=I_{\pi(r)}\)，再证明 uniform fibre load；
+4. 在 coarse-window 分支中，以 \(d_r=\alpha_0\Xi(r)^{-1}\) 证明统一单窗口负载界
    \[
    \boxed{
    \sum_{\pi(r)=k}\alpha_0\Xi(r)^{-1}
@@ -327,7 +362,7 @@ AH70 把 full marked root field 识别为 same-parent PDE future-sufficient stat
    \]
    其中 \(C\) 与 \(k\) 无关。
 
-由定理 2，(11) 立即给 source-expanded family 的 uniform Hall margin 至少 \(C^{-1}\)。
+在 coarse-window carrier 已获授权的前件下，由定理 2，(11) 立即给 source-expanded family 的 uniform Hall margin至少 \(C^{-1}\)。若只有 \(E_r\subseteq I_{n_k}\)，还必须支付 (10a) 的 intra-window Hall margin。
 
 若 replay quotient 最终证明每个物理 occurrence 只保留一个 record，则纤维负载退化为 AH95 的 singleton bound；若一个窗口保留多个 atoms，则必须支付其总 reciprocal-\(\Xi\) 负载，不能靠“每个 atom 单独有 provenance”替代。
 
@@ -335,13 +370,13 @@ AH70 把 full marked root field 识别为 same-parent PDE future-sufficient stat
 
 ## 8. BRK 账本核对
 
-本轮回读 \`NS_INTERACTION_DEV_V01\`：
+本轮回读 `NS_INTERACTION_DEV_V01`：
 
-- contract：\`4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5\`；
-- head：\`945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9\`；
+- contract：`4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5`；
+- head：`945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9`；
 - scope 仍仅为 normalized periodic smooth instantaneous fields；
 - consumers、payments、verified results 仍为空；
-- \`joint-budget\` 仍是 unknown singleton，无 relation、无 active certificate、无 settlement；
+- `joint-budget` 仍是 unknown singleton，无 relation、无 active certificate、无 settlement；
 - fixed-additive budget 没有 mathematical bound mapping，也不支持 general sharing / measure overlap；
 - real dynamics、infinite scale 与 cross-component object binding 均未建立；
 - 对“source quotient / physical window / fibre load / reciprocal Xi”的 textual debt search 没有命中。
@@ -358,10 +393,11 @@ AH70 把 full marked root field 识别为 same-parent PDE future-sufficient stat
 \\[1mm]\Longrightarrow\\[-1mm]
 \text{physical-window Hall / weighted NONDUPLICATION};
 \\[3mm]
-\text{source-expanded Hall margin}
-=
-\displaystyle\inf_k
-\frac{\mu_u(I_k)}
+\text{source-expanded Hall margin}=\inf_k\eta_k;
+\\[2mm]
+E_r=I_{\pi(r)}\ \text{时}\quad
+\eta_k=
+\displaystyle\frac{\mu_u(I_k)}
 {\sum_{\pi(r)=k}d_r};
 \\[3mm]
 \text{remaining bridges: }\pi,\ \text{uniform fibre load, and divergent demand}.
@@ -369,4 +405,4 @@ AH70 把 full marked root field 识别为 same-parent PDE future-sufficient stat
 }
 \]
 
-这一步把 Hall 墙切成了两个不同层级：物理窗口层已经通过；source quotient 层只剩可明确否证的纤维映射与负载控制。Ξ 的真正主墙仍是同一 source-owned 抽取上的 cross-record growth／anti-lacunarity。
+这一步把 Hall 墙切成了两个不同层级：物理窗口层已经通过；source quotient 层仍需可明确否证的纤维映射与 fibre Hall。若 whole-window carrier 获得授权，后者精确退化为纤维负载控制；若未获授权，还保留窗口内部 Hall 义务。Ξ 的真正主墙仍是同一 source-owned 抽取上的 cross-record growth／anti-lacunarity。
