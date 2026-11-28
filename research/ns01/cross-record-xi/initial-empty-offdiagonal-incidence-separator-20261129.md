@@ -1,14 +1,14 @@
 # Ξ v0.16：initial-empty 同阈值非对角分离与 first-singular 余终义务
 
 日期：2026-11-29（Asia/Shanghai）。  
-仓库基准：main \`53971a77cc93a5ab7e1ab7b2a45b5953ed204a73\`。  
+仓库基准：main `53971a77cc93a5ab7e1ab7b2a45b5953ed204a73`。  
 直接来源：
 
-- [Ξ v0.15 局部 matched balance 与 carrier matrix](radial-local-matched-balance-offdiagonal-separator-20261129.md)，blob \`18b2a9558e6979cd5ca87bf8261950872f6959df\`；
-- [NS-148 分离源正功](../radial-stretch/NS-148-separated-source-positive-work-20261129.md)，blob \`8d8b54b6c55e9427d0c7301d035fedf15ff46df6\`；
-- [NS-153 阈值 signed compression](../radial-stretch/NS-153-threshold-signed-compression-20261129.md)，blob \`247e22f58e6ff9deb60ddd20fbd71dd32121a385\`；
-- [NS-154 matched threshold memory](../radial-stretch/NS-154-matched-threshold-memory-20261129.md)，blob \`90405af8e071566bfc9b5a1077b7c1795fb36a34\`；
-- [NS-155 two-clock memory](../radial-stretch/NS-155-two-clock-memory-20261129.md)，blob \`02a988c09bf80a4d7532e609024b84b9f33b3b72\`。
+- [Ξ v0.15 局部 matched balance 与 carrier matrix](radial-local-matched-balance-offdiagonal-separator-20261129.md)，blob `18b2a9558e6979cd5ca87bf8261950872f6959df`；
+- [NS-148 分离源正功](../radial-stretch/NS-148-separated-source-positive-work-20261129.md)，blob `8d8b54b6c55e9427d0c7301d035fedf15ff46df6`；
+- [NS-153 阈值 signed compression](../radial-stretch/NS-153-threshold-signed-compression-20261129.md)，blob `247e22f58e6ff9deb60ddd20fbd71dd32121a385`；
+- [NS-154 matched threshold memory](../radial-stretch/NS-154-matched-threshold-memory-20261129.md)，blob `90405af8e071566bfc9b5a1077b7c1795fb36a34`；
+- [NS-155 two-clock memory](../radial-stretch/NS-155-two-clock-memory-20261129.md)，blob `02a988c09bf80a4d7532e609024b84b9f33b3b72`。
 
 证据状态：手工解析构造；未 Lean、未独立同行复核、未做本命题的穷尽新颖性检索。本文只给真实有限正规 NS 历史，不构造奇异解，不把瞬时／有限父解升级为同父 cofinal first-singular family。
 
@@ -239,14 +239,14 @@ c_A=2g_A^0=4a_A,
 
 \[
 \int_0^{h_\delta}
-\|R_\delta(s)\|_{C^1}\,ds
+\|R_\delta(s)\|_{W^{1,\infty}}\,ds
 =o(h_\delta^2).
 \tag{4.4}
 \]
 
 \(t_\delta\) 以前在 \(p_A\) 内可能出现的 \(O(\delta^2)\) 越阈薄层，其累计 source 也是 \(o(h_\delta^2)\)。这一步没有重置真实旧流；它只是利用实际 first crossing 的两尺度展开。
 
-令 \(S_b(t,s)\) 为 (2.2) 的真实光滑传播子。Duhamel 公式、传播子的短时强连续性和 (4.3)–(4.4) 给
+令 \(S_b(t,s)\) 为 (2.2) 的真实光滑传播子。Duhamel 公式、传播子在平滑紧支撑数据上的短时强连续性、Lipschitz 阈值链式法则和 (4.3)–(4.4) 给
 
 \[
 \Omega_A(T)
@@ -482,10 +482,10 @@ c>0\text{ 与 }j\text{ 无关}.
 
 ## 9. BRK 与证据边界
 
-本轮实际刷新 \`NS_INTERACTION_DEV_V01\`：
+本轮实际刷新 `NS_INTERACTION_DEV_V01`：
 
-- head：\`945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9\`；
-- contract：\`4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5\`；
+- head：`945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9`；
+- contract：`4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5`；
 - scope：normalized periodic smooth instantaneous fields；
 - consumers、payments、verified results 为空；
 - consumer-control、commutator、joint-budget、scale-uniformity、formal-binding 五债未单独认证；
