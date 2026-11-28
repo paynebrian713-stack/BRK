@@ -385,7 +385,7 @@ b_n=\mathcal L_n^*a_n,
 
 ### 下一项唯一可执行动作：XI-SELECTOR-TRANSPORT-01
 
-在 AH99 recurrent-carrier 几何上固定明确的 localized cutoff/query，二选一：
+在 AH99 recurrent-carrier 几何上先固定 selector domain／Hilbert metric／operator class 及明确的 localized cutoff/query，再二选一：
 
 1. 证明拉回后的 \((a_n,\mathcal L_n,C_n)\) 连续，并在可行差方向得到尺度正确的底谱 coercivity，由此推出 selector recurrence；或
 2. 构造真实 divergence-free same-parent NS recurrent carrier，使
@@ -395,14 +395,15 @@ b_n=\mathcal L_n^*a_n,
 
 - source atom 与合法表示等价关系；
 - carrier、cutoff、query 与 AH95 payment tube 的同一对象绑定；
-- AH90 admissible balls 的跨记录运输；
+- selector 是点态三维 transport 还是 windowed／projective function space；
+- AH90 admissible sets 的跨记录运输；
 - selector minimizer 与实际 AH95 query 的绑定；
 - recurrent carrier quotient 后的跨记录 multiplicity；
 - \(\Xi\) 与 AH 原定义以及父耗散支付的同一对象绑定。
 
 **成功标准。** 得到真实 recurrent carrier 上的 selector recurrence，或得到真实 NS 的底谱退化／chattering realization；随后才能进入 source-atom predecessor law 和层析计数。仅给固定线性谱隙、trace 大、tube 半径趋零或瞬时径向见证不算成功。
 
-**停止／重开条件。** 若 cutoff/query 依赖 \(\beta\)，先写出其非线性依赖；若无法把 AH99 carrier inclusion 与 AH95 selector 绑定，停在该缺口并登记所需原定义。取得实际 cocycle、M5 task discovery 或真实同父构造后重开。
+**停止／重开条件。** 若 selector domain 仍未类型化，先固定它及所用谱／trace 的存在条件；若 cutoff/query 依赖 \(\beta\)，先写出其非线性依赖；若无法把 AH99 carrier inclusion 与 AH95 selector 绑定，停在该缺口并登记所需原定义。取得实际 cocycle、M5 task discovery 或真实同父构造后重开。
 
 ## 12. 本轮结论
 
