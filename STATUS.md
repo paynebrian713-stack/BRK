@@ -13,7 +13,8 @@
 - 审核期间已用有理数运算核对一个说明性标量算例；它的结果已经公开，不是预注册发现。
 - 未来 CPU 扩展实验、Bridge 盲测、流程经济性比较和真实 LoRA 主实验均未由本次工作执行。
 - 三个历史案例尚未选定；不得为填满成功／失败／未完成三格编造结果。
-- 本轮已激活 NS-01 的 Ξ 跨记录表示不变性子任务；首个有界结构性结果见 [cross-record-xi v0.1](research/ns01/cross-record-xi/README.md)。该结果是解析 reformulation／reduction，不是 NS、Gate P、Ξ 或 BRK 根债务结算。
+- 本轮已激活 NS-01 的 Ξ 跨记录表示不变性子任务；第二个有界结构性结果见 [cross-record-xi v0.2](research/ns01/cross-record-xi/README.md)。现已得到倒数和的精确 source-count 层析恒等式，并构造同一有限父测度、source-owned、参与度 \(D=1\) 的超稀疏 scalar/measure 账本反例。该结果排除的是纯账本条件，不是同父 NS 轨迹，也不结算 NS、Gate P、Ξ 或 BRK 根债务。
+- 在线 BRK 账本已刷新核对：`NS_INTERACTION_DEV_V01` 的 head 仍为 `945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9`；consumers、payments、verified results 仍为空，五项根义务仍未单独认证。M5 reviewed package 可用性不等于本命题已取得 formal acceptance。
 - FLOW-02 已对径向 Freeze 完成仓库恢复并对照 BRK 现态，但 AH95–96 精确源仍只存在于项目本地；M5 工程验收虽已归档，本会话的工具目录仍未暴露 NS task discovery/workspace 操作。因此“仅凭仓库与当前工具恢复整个主轨”本轮未通过。
 
 - M5 云端工作区链路已验收并归档，见 [工程证据](research/brk/m5-cloud-workspace-20261128/README.md) 与 [项目衔接方案](docs/BRK_PROJECT_INTEGRATION.md)。这是 BRK_DEMO 的小命题与工具链验收，不完成 FLOW-02、不改变 NS-01／BL-01 的选择及状态。
@@ -36,7 +37,7 @@
 
 | 位置 | 本轮建议 | 选择理由 |
 | --- | --- | --- |
-| 主要成果任务 | NS-01 / Ξ 跨记录表示不变性；当前有界目标为 XI-SOURCE-COUNT-01 | AH96 的单一剩余墙已可精确化；本轮先排除不足条件并固定 source-owned counting consumer，不并行推进 BL-01 |
+| 主要成果任务 | NS-01 / Ξ 跨记录表示不变性；当前有界目标为 XI-NS-GROWTH-01 | source-count 消费者已精确化为层析积分，且 canonical source ownership、同父有限测度与 \(D=1\) 仍不足；下一步只查真实 NS record-generation rigidity，不并行推进 BL-01 |
 | 可选保温探针 | LLM-01 的一个具体小探针或 CPU-01，需另有明确预算和停止条件 | 保持研究连续性，但不能以辅助名义展开第二个主实验 |
 | 支持工作 | 仅处理上述任务实际暴露的 BRK／Git 阻塞 | 工具改进要对应具体使用需要 |
 | 暂缓扩展 | 自动调度、统一运行时、更多字段、独立资产评分系统 | 当前优先得到实际研究增量 |
@@ -65,7 +66,7 @@
 | SETUP-01 | 审核用户建议并建立共享文档 | 本次会话 | 已完成文档 | 见 docs/REVIEW_AND_PLAN.md |
 | FLOW-01 | 明确研究独立目标和 ChatGPT／Git 接续方法 | 本次会话 | 已完成文档 | 见 docs/RESEARCH_WORKFLOW.md；不等于恢复验收通过 |
 | MATH-01 | 旧数学总入口 | 历史引用 | 已拆分，不再领取 | 由 NS-01／BL-01 承接；保留旧引用，不表示原候选已经完成或被否定 |
-| NS-01 | 恢复并推进一个精确 NS 局部命题 | NS 研究职责 | 已激活／首个有界推进完成 | [Ξ 跨记录表示不变性 v0.1](research/ns01/cross-record-xi/README.md) 已证明余终稀疏化障碍、固定倍数递推不足、无界重复破坏不变性，并把下一消费者固定为 source-owned counting law；下一步 XI-SOURCE-COUNT-01。径向 NS-127—129 不因本任务自动激活 |
+| NS-01 | 恢复并推进一个精确 NS 局部命题 | NS 研究职责 | 已激活／第二个有界推进完成 | [Ξ 跨记录表示不变性 v0.2](research/ns01/cross-record-xi/README.md) 给出 \(\sum_r\Xi(r)^{-1}=\int_0^\infty N_\star(R)R^{-2}\,dR\)，并构造 source-owned、同父、两两不交、余终且 \(D=1\) 仍可和的超稀疏 scalar/measure 账本；下一步 XI-NS-GROWTH-01，在真实 pair-provenance source atoms 上证明层析积分发散，或构造真实 divergence-free same-parent NS 超稀疏实现。径向 NS-127—129 不因本任务自动激活 |
 | BL-01 | §5.4 命题 4 的独立陈述、证明核对与经典来源边界 | 持有同版原稿的本地研究会话（建议，待认领） | 排队／未激活 | 交接材料保留；当前唯一主任务为 NS-01，不并行启动 BL-01 |
 | LLM-01 | 恢复在线 LoRA 主方案并选一个资源可负担的实验 | 模型研究职责 | 排队／未激活 | 可被选为唯一主任务；仅作保温探针时需具体预算、停止条件和交付，目前未登记，不启动 |
 | FLOW-02 | 对照原文验收一次真实任务的语义恢复与接续 | 随唯一主任务执行的会话 | 部分执行／仓库-only 未通过 | 径向 Freeze 与 M5 工程归档可由 Git 恢复并与 BRK state／contract／frontier 对照；AH95–96 精确源仍未入库，当前会话也不能发现 NS M5 tasks，故整个主轨不能仅凭仓库与当前工具复原。人工补充量与耗时尚未完整测量 |
@@ -112,6 +113,20 @@ LLM-01 被选为唯一主任务时，恢复实际方案、已有进展与资源�
 在线 LoRA 有独立验收标准，不表示与数学主任务默认同时活跃。本文的案例数量门槛限制的是新基础设施扩张，不是要求等待 90 天才能进行必要的真实模型实验。
 
 ## 最近交接记录
+
+### 2026-11-28：Ξ 层析判据与超稀疏账本反例
+
+- 基准提交：7b876728fe71f863604820e2349fb643215d11ff；研究分支：`math/ns-xi-layer-cake-countermodel-20261128`。
+- 工件：[Ξ 跨记录表示不变性 v0.2](research/ns01/cross-record-xi/README.md)。
+- 完成：证明精确层析恒等式
+  \[
+  \sum_r\Xi(r)^{-1}=\int_0^\infty N_\star(R)R^{-2}\,dR,
+  \]
+  并给出同一有限父测度上 source-owned、两两不交、余终且 participation \(D=1\) 的超稀疏 scalar/measure countermodel。
+- 结论边界：canonical source ownership、有限父支付、good-D、fixed-gap coercivity 与 \(1\ll L\ll B\) 合在一起仍不强迫 anti-lacunarity；该反例不是 divergence-free same-parent NS trajectory，不能升级为 NS 反例。
+- 来源恢复：AH96 给出 \(\Xi=\Lambda L\) 与支付消费者；AH70 指向 same-parent pair provenance 作为表示不变的动态完成；AH62 明确弱准备不产生稳定前驱递推。精确 AH 源仍仅在项目本地，以文件名与 SHA-256 登记。
+- BRK：在线 state／contract／frontier 已刷新，根状态无变化；M5 package availability 和 BRK_DEMO 工程回执均未被当作本命题证书。
+- 下一步：XI-NS-GROWTH-01。以 pair provenance modulo authorized replay 为 source atom 候选，从真实 NS record-generation 推出层析积分发散，或构造真实 divergence-free same-parent NS 超稀疏实现。
 
 ### 2026-11-28：激活 Ξ 跨记录表示不变性子任务
 
