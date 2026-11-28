@@ -1,8 +1,8 @@
 # Ξ 跨记录表示不变性：层析判据、超稀疏账本与选择器纠正 v0.3
 
 日期：2026-11-28（Asia/Shanghai）  
-任务：NS-01 / XI-NS-GROWTH-01；当前子门卡 XI-SELECTOR-TRANSPORT-01  
-状态：第三个有界结构性推进。v0.2 已得到精确层析判据及同一有限父测度上的超稀疏账本反例；本轮又恢复 AH97–99，并纠正 AH99 末尾选择器谱隙路线的类型。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根债务。
+任务：NS-01 / XI-NS-GROWTH-01；当前窄化目标 XI-FIRST-SINGULAR-FRESH-CARRIER-01  
+状态：第三个有界结构性推进。v0.2 已得到精确层析判据及同一有限父测度上的超稀疏账本反例；本轮恢复 AH97–109，纠正 AH99–100 选择器／抽象算子的绑定类型，并确认 AH105–107 已把 generic D-packing 路线推进到 method-exhausted stop。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根债务。
 
 ## 1. 本轮消费者
 
@@ -31,6 +31,7 @@ AH96 留下的消费者不是“找到很多记录”，而是：
   - `REC-AH-07B_AH182-187.md`，SHA-256 `f404e268024a3123dfec9a253536da22f4d9e3d76fbf8fbba1601e50806f22a3`；
   - `REC-AH-07C_AH188-189.md`，SHA-256 `d84540fe935287e2097079adabba95271dcfa9fafff9da16b6ec45cf9220e225`。
 - AH97–99 历史恢复与本轮审查： [AH99 选择器谱几何纠正](ah99-selector-audit-20261128.md)。AH97、AH98 为各 12,000 字符的精确恢复片段；AH99 为 12,430 字符的完整恢复回复。文本指纹、线程 ID 与截断边界登记在该工件内，完整私有聊天未上传公开仓库。
+- AH100–109 历史恢复及与当前 Ξ 消费者的兼容审查：[AH100–109 恢复审查](ah100-109-recovery-audit-20261128.md)。AH100–108 为完整恢复回复，AH109 为 20,000 字符上限处的片段；每条指纹与边界见工件。
 - 径向支线：[`radial-stretch/FREEZE.md`](../radial-stretch/FREEZE.md) Freeze 1.0。
 - BRK 现态：
   - research id：`NS_INTERACTION_DEV_V01`；
@@ -353,7 +354,7 @@ Git 已另行归档 [M5 的 BRK_DEMO 工程验收](../../brk/m5-cloud-workspace-
 
 本会话当前可见工具目录尚未暴露 `find_lean_tasks`、workspace、revision 与 formal-run 操作，因而未能读取 NS-127 的实际 M5 task id、checked statement、source/log hashes 与 axioms。本文件不把能力清单或工作流文字升级成证书。旧远程回执在 M5 active policy 下只可作为 historical 读取，除非有新的当前任务重新验收。
 
-## 11. 当前主任务与下一子门卡
+## 11. 恢复后的当前主任务
 
 主任务仍是 **XI-NS-GROWTH-01**：在真实 pair-provenance source atoms 上证明
 
@@ -363,47 +364,47 @@ Git 已另行归档 [M5 的 BRK_DEMO 工程验收](../../brk/m5-cloud-workspace-
 
 或构造真实 divergence-free same-parent NS 超稀疏实现。v0.2 的 scalar/measure countermodel 已经完成，不能再把 source-owned、canonical、disjoint、bounded participation、标量 enstrophy ODE 或正确的 \(\Xi=\Lambda L\) 本身当作缺失条件。
 
-AH97–99 的恢复进一步给出：
+### 11.1 AH97–109 已经排除的 generic 捷径
 
-1. \(\Xi_k\asymp k\) 的 dense records 仍可通过时间 fan-in 重复使用有限支付；
-2. AH95 支付可局部化到半径趋零的 Galilean tubes，但 tube multiplicity 仍可无界；
-3. common-tip Gaussian–Galilean Gram 只有 \(1/|v-w|\) 尾部，固定 target-blind Bessel packing 失败；
-4. coherent records 应先按同一 carrier 合并，再处理 selector 是否递推。
+[AH100–109 恢复审查](ah100-109-recovery-audit-20261128.md) 连同 AH97–99 给出：
 
-本轮 [AH99 选择器审查](ah99-selector-audit-20261128.md) 又证明：AH99 所写
-\(\beta\mapsto\chi R_n^\beta\) 是仿射映射，\(T_n^*T_n\) 按原写法没有定义；即使齐次化，最大谱方向也不解决 AH90 的 admissible residual minimization。正确对象是
+1. \(\Xi_k\asymp k\) 的 dense records 仍可通过 temporal fan-in 重复使用有限支付；
+2. payment tubes 半径趋零不推出跨记录 bounded overlap；
+3. fixed target-blind Gaussian/Hodge Bessel packing 失败；
+4. coherent records 必须先按 physical carrier quotient；
+5. AH100 的 spectral-projector lemmas 只在给定真正线性 Hilbert operator 后条件成立；实际 AH95 residual 到该 operator 的绑定未支付；
+6. anti-lacunarity、HF tails、普通 Carleson、threshold refinement 与 quadratic arity 都不推出 fresh physical ancestry；
+7. AH107 已把 generic D-packing by record multiplicity／Carleson／quadratic branching 标为 method-exhausted，但没有否定 first-singular PDE rigidity。
 
-\[
-J_n(\beta)=\frac12\|a_n-\mathcal L_n\beta\|^2,
-\qquad
-G_n=\mathcal L_n^*\mathcal L_n,
-\qquad
-b_n=\mathcal L_n^*a_n,
-\]
+AH105 的 dense-fan-in separator 使用 nested windows 与 \(\Lambda^{-1}\) payment，不是 v0.2 的 pairwise-disjoint \(\Xi^{-1}\) 消费者反例；它证明的是 carrier multiplicity 不能由 anti-lacunarity 或高频自动消除。
 
-而 selector 稳定性由底谱 coercivity、source-data continuity 与 admissible-set transport 控制。工件内已给出共同闭凸可行集上的精确变分稳定性定理。
+### 11.2 AH99–100 类型桥仍是附属义务
 
-### 下一项唯一可执行动作：XI-SELECTOR-TRANSPORT-01
+[AH99 选择器审查](ah99-selector-audit-20261128.md) 证明：若把
+\(T_n\) 逐字解释为 \(\beta\mapsto\chi R_n^\beta\)，它是仿射而不是线性。AH100 随后改用 abstract Hilbert operator，抽象谱论可保留，但缺少与实际 AH95 selector/payment 的 binding。
 
-在 AH99 recurrent-carrier 几何上先固定 selector domain／Hilbert metric／operator class 及明确的 localized cutoff/query，再二选一：
+若 selector 指 AH90 admissible residual minimizer，一个合法修复是 constrained affine least squares，并由底谱 coercivity、source-data continuity 与 admissible-set transport 控制稳定性。若 selector 是另一个 maximizing source direction，则必须先定义 domain、metric、operator class 与 selector authority。该桥需要保存，但历史主线到 AH104 已经把其未闭合结果重新压回 D／\(O_\infty\)，不再把它列为当前唯一主攻方向。
 
-1. 证明拉回后的 \((a_n,\mathcal L_n,C_n)\) 连续，并在可行差方向得到尺度正确的底谱 coercivity，由此推出 selector recurrence；或
-2. 构造真实 divergence-free same-parent NS recurrent carrier，使
-   \(\lambda_{\min}(G_n)\to0\) 且 admissible selectors chattering。
+### 11.3 当前窄化目标：XI-FIRST-SINGULAR-FRESH-CARRIER-01
+
+二选一：
+
+1. 从 first-singular KNSS／first-hit genealogy 证明 pairwise-disjoint、source-owned fresh carriers 的真实生成定理，并得到足以使层析积分发散的权重；或
+2. 构造真实 divergence-free same-parent first-singular dense-fan-in realization，满足 AH payment、record-max、admissible selector 与 genealogy 约束，而层析积分仍有限。
 
 **必须保留的桥接义务：**
 
-- source atom 与合法表示等价关系；
-- carrier、cutoff、query 与 AH95 payment tube 的同一对象绑定；
-- selector 是点态三维 transport 还是 windowed／projective function space；
-- AH90 admissible sets 的跨记录运输；
-- selector minimizer 与实际 AH95 query 的绑定；
-- recurrent carrier quotient 后的跨记录 multiplicity；
-- \(\Xi\) 与 AH 原定义以及父耗散支付的同一对象绑定。
+- source atom 与 authorized replay 的等价关系；
+- fresh physical carrier 与 raw record／threshold label 的区别；
+- pairwise-disjoint、cofinal 与 parent ownership；
+- AH95 的 \(\Xi=\Lambda L\) payment，不能用后期 \(\Lambda^{-1}\) D-rate 静默替代；
+- selector/query 与实际 payment tube 的绑定；
+- first-singular genealogy，而非 ordinary smooth shared-pump ladder；
+- 跨记录 multiplicity 与父耗散的同一对象绑定。
 
-**成功标准。** 得到真实 recurrent carrier 上的 selector recurrence，或得到真实 NS 的底谱退化／chattering realization；随后才能进入 source-atom predecessor law 和层析计数。仅给固定线性谱隙、trace 大、tube 半径趋零或瞬时径向见证不算成功。
+**成功标准。** 得到 genuinely first-singular fresh-carrier theorem，足以推出 v0.2 层析积分发散；或得到满足全部声明约束的真实 same-parent NS dense-fan-in realization。普通记录计数、Carleson 改良、HF annularization、quadratic branching 口号或 scalar nested measure 均不算成功。
 
-**停止／重开条件。** 若 selector domain 仍未类型化，先固定它及所用谱／trace 的存在条件；若 cutoff/query 依赖 \(\beta\)，先写出其非线性依赖；若无法把 AH99 carrier inclusion 与 AH95 selector 绑定，停在该缺口并登记所需原定义。取得实际 cocycle、M5 task discovery 或真实同父构造后重开。
+**停止／重开条件。** AH107 已给 generic method stop。没有新的 first-singular PDE 输入时，不继续微调 ordinary packing。新证明前先检索 AH110 以后是否曾回到 D／\(\Xi\) 并修改该 stop；只恢复相关 Gate 与结论，不公开复制完整私有聊天。
 
 ## 12. 本轮结论
 
@@ -417,7 +418,8 @@ b_n=\mathcal L_n^*a_n,
 \text{constant-factor predecessor control is insufficient},\\
 \text{source ownership and }D=1\text{ still allow a superlacunary finite ledger},\\
 \text{the missing input must be genuine NS record-generation rigidity},\\
-\text{and AH99 selector stability is a constrained affine bottom-spectrum problem}.
+\text{AH99 literal selector map needs affine binding},\\
+\text{and generic record/Carleson/quadratic D-packing is method-exhausted}. 
 \end{array}}
 \]
 
