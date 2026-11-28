@@ -64,7 +64,7 @@ k=\ell=1,
    \[
    \mathcal W_{AB}
    =
-   -\int_{t_A}^{T}\int q_BU_AH_1(\mathcal F)r^2\,dA\,dt
+   -\int_{0}^{T}\int q_BU_AH_1(\mathcal F)r^2\,dA\,dt
    >0.
    \tag{2.4}
    \]
@@ -326,7 +326,7 @@ H_1(\mathcal F^\delta)\ge c_B\delta.
 \tag{5.4}
 \]
 
-取 \(q_B=1\) 于该子区。将 (4.7) 代入 matched work，
+取 \(q_B=1\) 于该子区。将 (4.7) 代入 matched work；\(t_\delta\) 以前 source row 只在长度与振幅均为 \(O(\delta^2)\) 的薄层出现，其对完整 \([0,T]\) work 的贡献为 \(o(\delta h_\delta^3)\)。于是
 
 \[
 \mathcal W_{AB}
@@ -347,7 +347,7 @@ c_1\delta h_\delta^3>0.
 \tag{5.6}
 \]
 
-由 (4.8)、固定邻域的有限测度以及 \(\|H_1\|_{L^2(A,r^2dA)}\le Ch_\delta\)，Cauchy–Schwarz 给
+由 (4.8)、固定邻域的有限测度以及 \(\|H_1\|_{L^2(A,r^2dA)}\le Ch_\delta\)，Cauchy–Schwarz 给；同一 prehistory 薄层为 \(o(h_\delta^4)\)
 
 \[
 |\mathcal W_{A,{\rm near}}|
