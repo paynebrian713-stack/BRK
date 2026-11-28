@@ -15,7 +15,7 @@
 
 ## 1. 问题与精确结论
 
-v0.19 已证明：若 newborn source row 的空间剖面为 \(p\ge0\)，冻结 Hodge 箐子
+v0.19 已证明：若 newborn source row 的空间剖面为 \(p\ge0\)，冻结 Hodge 算子
 
 \[
 K=-\partial_{zz}A_5^{-1},
