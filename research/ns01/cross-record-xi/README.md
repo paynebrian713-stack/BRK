@@ -23,7 +23,7 @@ AH96 留下的消费者不是“找到很多记录”，而是：
 
 ## 2. 来源与版本
 
-- Git 基线：`e153eb17698c4e798fbfbc5186ab7703ba6f6f63`。
+- Git 基线：`7b876728fe71f863604820e2349fb643215d11ff`。
 - AH95–96 精确恢复源：`REC-AH-08H_AH93-96.md`，851 行，SHA-256  
   `3fa6fd18d9fd888d566511ee84ed55bacec6b0077d315f99801fe5d83485b934`。该源目前未提交到公开仓库，本文件不替代原文。
 - Gate P 源仅用于边界核对，未进入本轮证明：
@@ -288,8 +288,8 @@ J_n=(1-2^{-n},\,1-2^{-(n+1)}).
 - \(I_n\) 两两不交并余终趋于 \(T_\star=1\)；
 - \(\mu_u(I_n)=\Xi_n^{-1}\)；
 - 总 parent payment 有限；
-- source atom 直接定义为 \(n\)，每个 atom 只出现一次，故 participation 常数为 \(D=1\)；
-- 记录集合本身就是 canonical source-owned 全集，没有重标号或重复制造的发散。
+- 取一族不可变的抽象 source atoms \(\{\sigma_n\}\)，并令 \(\Xi(\sigma_n)=\Xi_n\)；\(n\) 只是这些原子的固定名称，不是由记录表示临时生成的重标号。每个 source atom 在账本中恰出现一次，故 participation 常数为 \(D=1\)；
+- 所选记录集合是整个已固定 source set 的一一实现，没有靠重标号或重复制造发散。
 
 但
 \[
@@ -309,7 +309,7 @@ N_\star(R)=O(\log\log R),
 
 1. canonical source ownership；
 2. 同一 parent measure；
-3. pairwise-disjoint cofinal physical windows；
+3. pairwise-disjoint cofinal record/payment windows；
 4. bounded participation，甚至 \(D=1\)；
 5. good-D：\(\mathfrak d_n\to0\)；
 6. fixed-gap coercivity：\(L_n\mathfrak d_n\ge c>0\)；
@@ -363,7 +363,7 @@ Git 已另行归档 [M5 的 BRK_DEMO 工程验收](../../brk/m5-cloud-workspace-
    或
 2. 构造真实 divergence-free same-parent NS 超稀疏实现，表明该层析积分可以有限。
 
-v0.2 的 scalar/measure countermodel已经完成，不能再把“source-owned、canonical、disjoint 或 bounded participation”本身当作缺失条件。下一步必须识别一个 scalar ledger 中不存在、而由真实 NS 父历史强迫的增长／packing 约束。
+v0.2 的 scalar/measure countermodel 已经完成，不能再把“source-owned、canonical、disjoint 或 bounded participation”本身当作缺失条件。下一步必须识别一个 scalar ledger 中不存在、而由真实 NS 父历史强迫的增长／packing 约束。
 
 **必须同时登记的桥接义务：**
 
