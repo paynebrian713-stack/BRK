@@ -3,7 +3,7 @@
 日期：2026-11-29（Asia/Shanghai）。  
 任务：NS-01 / XI-FIRST-SINGULAR-DISJOINT-GROWTH-01（source-owned form）。  
 父义务：XI-SOURCE-ARRIVAL-TO-FIRST-HIT-COERCIVITY-01。  
-基准：BRK main \`9219a865fe87d507e1eb784309f99138c1c03e93\`。  
+基准：BRK main `9219a865fe87d507e1eb784309f99138c1c03e93`。  
 证据等级：私有 AH 恢复源定向核对 + 公开工件逐式比较 + 手工解析证明；未 Lean、未独立同行复核、未 core/BRK binding，不结清 NS、Gate P、Ξ 或 BRK 根义务。
 
 本轮只做一个有界对象级审计：把 AH60／95 的 first-hit functional 拉回物理变量，逐项比较 NS-153—155 的高源到达、matched signed work 与双时钟记忆。结果不是完整桥，也不是完整桥的反例，而是两个精确推进：
@@ -17,23 +17,23 @@
 
 私有源没有公开迁入仓库，本稿只登记指纹和使用位置：
 
-- \`REC-AH-08B_AH57-62.md\`，29,244 字节，SHA-256  
-  \`9c561589315fd6c1db5541c4b8624fd99505ecac5abc7dd12e406ba3322dcbdb\`：AH60 的
+- `REC-AH-08B_AH57-62.md`，29,244 字节，SHA-256  
+  `9c561589315fd6c1db5541c4b8624fd99505ecac5abc7dd12e406ba3322dcbdb`：AH60 的
   \[
   F_n(A)=A(e^{A\Delta}|W_n(-A)|^2)(0),\qquad
   B_n(\eta)=\inf\{A:F_n(A)\ge\eta\}.
   \]
-- \`REC-AH-08H_AH93-96.md\`，26,001 字节，SHA-256  
-  \`3fa6fd18d9fd888d566511ee84ed55bacec6b0077d315f99801fe5d83485b934\`：AH95–96 的 fixed-gap identity、\(L_n\mathfrak d_n\ge c\)、physical payment 与 reciprocal-\(\Xi\) summability。
+- `REC-AH-08H_AH93-96.md`，26,001 字节，SHA-256  
+  `3fa6fd18d9fd888d566511ee84ed55bacec6b0077d315f99801fe5d83485b934`：AH95–96 的 fixed-gap identity、\(L_n\mathfrak d_n\ge c\)、physical payment 与 reciprocal-\(\Xi\) summability。
 - [固定记录 replay 协变桥](growth-replay-descent-20261128.md)：物理记录尺度
   \[
   M_n=\sup_{K_n\times\mathbb R^3}|u|,\qquad
   B_n=M_n^2\tau_n,\qquad L_n=M_n^2\ell_n.
   \]
 - [有限能量 owner replay descent](finite-energy-owner-replay-descent-20261129.md)：在 full history + transported anchor 上，owner-normalized \(M,F,B,L,\Xi,I,\mu\) 精确下降。
-- [NS-153](../radial-stretch/NS-153-threshold-signed-compression-20261129.md)，blob \`247e22f58e6ff9deb60ddd20fbd71dd32121a385\`。
-- [NS-154](../radial-stretch/NS-154-matched-threshold-memory-20261129.md)，blob \`90405af8e071566bfc9b5a1077b7c1795fb36a34\`。
-- [NS-155](../radial-stretch/NS-155-two-clock-memory-20261129.md)，blob \`02a988c09bf80a4d7532e609024b84b9f33b3b72\`。
+- [NS-153](../radial-stretch/NS-153-threshold-signed-compression-20261129.md)，blob `247e22f58e6ff9deb60ddd20fbd71dd32121a385`。
+- [NS-154](../radial-stretch/NS-154-matched-threshold-memory-20261129.md)，blob `90405af8e071566bfc9b5a1077b7c1795fb36a34`。
+- [NS-155](../radial-stretch/NS-155-two-clock-memory-20261129.md)，blob `02a988c09bf80a4d7532e609024b84b9f33b3b72`。
 
 为避免符号冲突，本稿把 AH functional 记作 \(\Phi_r\)，把径向旋流比 \(f/r\) 记作 \(\mathcal F\)。AH 恢复源采用 viscosity-one 归一化；与保留任意 \(\nu>0\) 的径向稿比较时，先显式无量纲化。若保留 \(\nu\)，物理热半群写作 \(e^{\nu\tau\Delta}\)。
 
@@ -391,10 +391,10 @@ B_{C\sqrt{\nu\tau_j}}(x_j),
 
 ## 8. BRK 与形式证据边界
 
-本轮刷新在线研究 \`NS_INTERACTION_DEV_V01\`：
+本轮刷新在线研究 `NS_INTERACTION_DEV_V01`：
 
-- head：\`945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9\`；
-- contract：\`4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5\`；
+- head：`945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9`；
+- contract：`4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5`；
 - scope：normalized periodic smooth instantaneous fields；
 - consumers、payments、verified results 为空；
 - consumer-control、commutator、joint-budget、scale-uniformity、formal-binding 五债未单独认证；
