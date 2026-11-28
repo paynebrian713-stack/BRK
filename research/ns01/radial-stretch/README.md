@@ -18,3 +18,5 @@
 - [NS-134：真实纯旋流初值的累计临界压缩符号反转](NS-134-pure-swirl-compression-reversal-20261128.md) — 热约束高频记忆正例及小幅度真实 NS 恢复，解析、未 Lean；不证明净能量增长。下一候选 NS-135 为独立净收益支付。
 
 - [NS-135：临界源记忆的耗散预算及全部未来响应](NS-135-heat-memory-dissipation-budget-20261128.md) — 统一热-Hodge (L^1_t L^\infty_x) 响应由同源临界耗散控制；按互斥源集合计入未来记忆；真实热分解的条件吸收。NS-136 只查 transport-Hodge 剩余项；解析、未 Lean，不是无条件正则性。
+
+- [NS-136：真实输运-Hodge 多尺度支付障碍](NS-136-transport-hodge-multiscale-obstruction-20261128.md) — 固定动能、真实有限多尺度无旋流父解及小非零旋流扰动否定全空间累计负部统一预算；不否定实际接收者。NS-137 保留带符号接收者；解析、未 Lean。

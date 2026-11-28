@@ -1,6 +1,6 @@
 # AH25／AH131–133 到 Hall 的精确接口：加权对偶与联合非重复义务
 
-日期：2026-11-28（Asia/Shanghai）。Git 基准：`48ad2bdce3cf7c3834b2283cb7349778edebbfc0`。接续 [有限 Hall 容量](finite-hall-capacity-20261128.md)、[AH131–133 work 接口复核](ah131-133-work-ownership-audit.md)、[AH25 work 回拉](ah25-pair-work-binding-20261128.md) 与 [真实二次查询的自伴距离](native-quadratic-distance-20261128.md)。
+日期：2026-11-28（Asia/Shanghai）。初始 Git 基准：`48ad2bdce3cf7c3834b2283cb7349778edebbfc0`；整合基准：`00733cfeeb7c504326a3a29093bd8521d534f686`。接续 [有限 Hall 容量](finite-hall-capacity-20261128.md)、[AH131–133 work 接口复核](ah131-133-work-ownership-audit.md)、[AH25 work 回拉](ah25-pair-work-binding-20261128.md) 与 [真实二次查询的自伴距离](native-quadratic-distance-20261128.md)。
 
 本篇只做两件事：
 
