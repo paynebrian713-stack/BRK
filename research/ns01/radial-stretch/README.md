@@ -32,3 +32,5 @@
 - [NS-141：局部自源热响应与分离窗口联合预算](NS-141-local-source-receiver-budget-20261128.md) — 精确局部质量/边界余额、实际同源输运修正、首次跨阈值必要输入、距离三次方交叉热预算及截断核算；NS-142 只查实际同源输运修正。解析未 Lean，不支付 AH source-fibre 或全局 NS。
 
 - [NS-142：实际同源变形形式吸收及自作用闭合](NS-142-actual-source-deformation-absorption-20261128.md) — 真实生成速度的两端点插值、完整同源吸收、仅外部形式前件的联合小阈值；全空间形式预算的基本能量 no-go。NS-143 查源相关外场/局域化。解析未 Lean，不支付全局 NS 或 AH source-fibre。
+
+- [NS-143：外部变形的源相关局域化](NS-143-source-exterior-localization-20261128.md) — 固定轴心球内的无散度外场延拓、实际过渡带与距离加权 Stokes 远场反馈、速度/旋度双端点及条件同源吸收；局部形式、真实 exterior error 的独立支付仍开放。NS-144 查生成涡量尾部与返流支付。手工解析、未 Lean；不改变 Ξ 主目标。
