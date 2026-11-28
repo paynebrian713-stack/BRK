@@ -34,3 +34,5 @@
 - [NS-142：实际同源变形形式吸收及自作用闭合](NS-142-actual-source-deformation-absorption-20261128.md) — 真实生成速度的两端点插值、完整同源吸收、仅外部形式前件的联合小阈值；全空间形式预算的基本能量 no-go。NS-143 查源相关外场/局域化。解析未 Lean，不支付全局 NS 或 AH source-fibre。
 
 - [NS-143：外部变形的源相关局域化](NS-143-source-exterior-localization-20261128.md) — 固定轴心球内的无散度外场延拓、实际过渡带与距离加权 Stokes 远场反馈、速度/旋度双端点及条件同源吸收；局部形式、真实 exterior error 的独立支付仍开放。NS-144 查生成涡量尾部与返流支付。手工解析、未 Lean；不改变 Ξ 主目标。
+
+- [NS-144：实际生成涡量截面总变差与 Hardy 径向形式](NS-144-conservative-vorticity-hardy-20261128.md) — 实际守恒型 L¹(dr dz) 源预算、显式三维 Hardy 形式、完整同源绝对功 ≤6√3 Pχ²/ν² 及首次阈值；对原二次消费者去掉外部变形与 E_R 前件（不恢复全速度），附实际外泄/瞬时 Hodge 返流界。NS-145 查旧/外源与 cutoff 直接输入。手工解析、未 Lean；不改变 Ξ 主目标。
