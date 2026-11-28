@@ -2,7 +2,7 @@
 
 日期：2026-11-28（Asia/Shanghai）  
 任务：NS-01 / XI-NS-GROWTH-01；当前桥接子目标 XI-FIRST-SINGULAR-FIBER-LOAD-01（隶属 Hall-margin 主目标）  
-状态：第五个有界结构性推进。v0.2 得到精确层析判据及同一有限父测度上的超稀疏账本反例；v0.3 恢复 AH97–116、纠正 AH99–100 的选择器绑定，并确认 generic D-packing 已到 scoped method-exhausted stop；v0.4 用有限无原子 Hall allocation 精确刻画 fresh-carrier，把当前墙分解为 divergent demand 与 uniform finite Hall margin；v0.5 将所有 finite Hall cuts 等价改写为 weighted max-support inequality，并核定 AH25／AH131–133 仍缺 common parent carrier 与 joint nonduplication；v0.6 直接核对 AH95–96，证明余终两两不交 physical windows 已自动支付 Hall／weighted NONDUPLICATION，并把 source 展开后的剩余接口精确化为逐窗口 fibre-load bound。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根债务。
+状态：第六个有界结构性推进。v0.2 得到精确层析判据及同一有限父测度上的超稀疏账本反例；v0.3 恢复 AH97–116、纠正 AH99–100 的选择器绑定，并确认 generic D-packing 已到 scoped method-exhausted stop；v0.4 用有限无原子 Hall allocation 精确刻画 fresh-carrier，把当前墙分解为 divergent demand 与 uniform finite Hall margin；v0.5 将所有 finite Hall cuts 等价改写为 weighted max-support inequality，并核定 AH25／AH131–133 仍缺 common parent carrier 与 joint nonduplication；v0.6 直接核对 AH95–96，证明余终两两不交 physical windows 已自动支付 Hall／weighted NONDUPLICATION，并把 source 展开后的剩余接口精确化为逐窗口 fibre-load bound。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根债务。
 
 ## 1. 本轮消费者
 
@@ -23,7 +23,7 @@ AH96 留下的消费者不是“找到很多记录”，而是：
 
 ## 2. 来源与版本
 
-- Git 基线：`7b876728fe71f863604820e2349fb643215d11ff`。
+- v0.6 集成基线：`92888f23017f4c9fc52f4b2c39aa21b0c7ec5b4b`；早期版本基线保留在各独立工件中。
 - AH95–96 精确恢复源：`REC-AH-08H_AH93-96.md`，851 行，SHA-256  
   `3fa6fd18d9fd888d566511ee84ed55bacec6b0077d315f99801fe5d83485b934`。该源目前未提交到公开仓库，本文件不替代原文。
 - Gate P 源仅用于边界核对，未进入本轮证明：
@@ -34,7 +34,7 @@ AH96 留下的消费者不是“找到很多记录”，而是：
 - AH100–109 历史恢复及与当前 Ξ 消费者的兼容审查：[AH100–109 恢复审查](ah100-109-recovery-audit-20261128.md)。AH100–108 为完整恢复回复，AH109 为 20,000 字符上限处的片段；同一工件还登记 AH110–147 定向检索及 AH116 对 fresh-carrier 缺口的明确再确认。
 - AH131–133 的新来源复核：[work ownership 审查](ah131-133-work-ownership-audit.md) 与 [来源索引](ah131-133-source-index-20261128.json)。该审查恢复 finite-energy owner、pair-work/address-flux 类型及四条跨记录桥，但没有给出 record quotient、统一 Ξ 权重或 joint payment。
 - 新的容量刻画与 AH147 兼容审查：[有限 Hall 容量](finite-hall-capacity-20261128.md)。它证明 finite-union Hall cuts 与有限 disjoint carrier allocation 等价，并把 dense fan-in 精确识别为 Hall margin collapse；AH147 的 dwell／subgrid emission 仍只支付 singleton provenance，不能替代 joint payment。
-- AH95–96 物理窗口与 source 展开接口：[物理窗口 Hall 与纤维负载公式](ah95-96-physical-window-fiber-load-20261128.md)。它证明 AH96 任意余终两两不交窗口抽取已经满足 weighted Hall；若多个 source records 映到同一窗口，最优统一 Hall margin 精确等于窗口质量除以该纤维总需求的最差比。AH55／AH70 尚未定义该映射。
+- AH95–96 物理窗口与 source 展开接口：[物理窗口 Hall 与纤维负载公式](ah95-96-physical-window-fiber-load-20261128.md)。它证明 AH96 任意余终两两不交窗口抽取已经满足 weighted Hall；若多个 source records 映到同一窗口，global Hall 精确分解为逐窗口 fibre Hall；只有当每条记录获准使用整个 coarse window 时，才退化为“窗口质量／纤维总需求”的最差比。AH55／AH70 尚未定义该映射或 carrier authorization。
 - 固定记录换图附属桥：[replay 协变](growth-replay-descent-20261128.md)。它在同一物理记录、同一窗口及次主阶相对换图前件下保持耗散并给出 `Ξ′/Ξ→1`，不生成记录或 Hall margin。
 - 径向支线：[`radial-stretch/FREEZE.md`](../radial-stretch/FREEZE.md) Freeze 1.0。
 - BRK 现态：
@@ -463,27 +463,45 @@ AH25 已取得单记录 signed pair query 与同父回拉；AH131 已区分 best
 
 [物理窗口 Hall 与纤维负载公式](ah95-96-physical-window-fiber-load-20261128.md) 直接使用 AH95 的
 
-[
-mu_u(I_n)ge c_{lambda,kappa}Xi_n^{-1}
-]
+\[
+\mu_u(I_n)\ge c_{\lambda,\kappa}\Xi_n^{-1}
+\]
 
-与 AH96 的余终两两不交 physical-window extraction。对抽取后的任意有限族及任意非负权重，disjointness 立即给 weighted max-support inequality。因此在 physical collision record 层，COMMON BASE、PAYMENT REGION、DEMAND BINDING 与 NONDUPLICATION 已经支付；尚缺的是同一抽取上的 divergent demand，而 AH96 当前实际给出的正是 reciprocal-(Xi) summability。
+与 AH96 的余终两两不交 physical-window extraction。对抽取后的任意有限族及任意非负权重，disjointness 立即给 weighted max-support inequality。因此在 physical collision record 层，COMMON BASE、PAYMENT REGION、DEMAND BINDING 与 NONDUPLICATION 已经支付；尚缺的是同一抽取上的 divergent demand，而 AH96 当前实际给出的正是 reciprocal-\(\Xi\) summability。
 
-若 source-quotient records 通过 (pi) 映到这些窗口，令
+若 actual source payment regions 满足
 
-[
-D_k=sum_{pi(r)=k}d_r.
-]
+\[
+E_r\subseteq I_{\pi(r)},
+\]
 
-则所有 finite Hall cuts 与 weighted dual 的最优统一常数精确为
+令 \(\eta_k\) 为第 \(k\) 个纤维内部的最优 finite Hall 常数，则整个 source-expanded family 的最优常数精确为
 
-[
-eta_*=inf_{k:D_k>0}rac{mu_u(I_{n_k})}{D_k}.
-]
+\[
+\eta_*=\inf_k\eta_k.
+\]
 
-所以 source-expanded Hall 不再是无结构的 global overlap 问题，而是两个明确接口：定义 replay-compatible 的 (pi)，并统一控制每个物理窗口的总 reciprocal-(Xi) fibre load。AH55 的 replay-orbit quotient 与 AH70 的 pair provenance 都没有提供这两个接口。
+只有在 whole-window carrier
 
-当前桥接子目标为 **XI-FIRST-SINGULAR-FIBER-LOAD-01**；主任务仍是 **XI-NS-GROWTH-01**。二者必须在同一 source-owned family 上结合才可能与有限父耗散冲突。
+\[
+E_r=I_{\pi(r)}
+\]
+
+获得实际定义授权时，令
+
+\[
+D_k=\sum_{\pi(r)=k}d_r,
+\]
+
+才进一步有
+
+\[
+\eta_k=\frac{\mu_u(I_{n_k})}{D_k}.
+\]
+
+所以 source-expanded Hall 不再是无结构的 global overlap 问题，而是三个明确接口：定义 replay-compatible 的 \(\pi\)，证明 actual payment regions 的 fibre typing，并支付逐窗口 fibre Hall；coarse-window 分支才进一步缩成总 reciprocal-\(\Xi\) fibre load。AH55 的 replay-orbit quotient 与 AH70 的 pair provenance 都没有提供这些接口。
+
+当前桥接子目标为 **XI-FIRST-SINGULAR-FIBER-LOAD-01**：先检验 whole-window carrier 是否获实际定义授权；若没有，则义务保持为一般 fibre Hall。主任务仍是 **XI-NS-GROWTH-01**。NONDUPLICATION 与 GROWTH 必须在同一 source-owned family 上结合才可能与有限父耗散冲突。
 
 ## 12. 本轮结论
 
@@ -502,7 +520,8 @@ eta_*=inf_{k:D_k>0}rac{mu_u(I_{n_k})}{D_k}.
 \text{fresh carriers are exactly a uniform finite Hall-margin problem},\\
 \text{its exact joint form is the weighted max-support inequality},\\
 \text{AH95--96 physical disjoint windows already pay that inequality},\\
-\text{and source expansion reduces exactly to a per-window fibre-load bound}. 
+\text{source expansion decomposes exactly into per-window fibre Hall},\\
+\text{and the authorized whole-window case reduces to fibre load}. 
 \end{array}}
 \]
 
