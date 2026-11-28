@@ -8,6 +8,7 @@
 
 原 ZIP 的 MANIFEST.sha256 和 verify_evidence.py 未直接迁入；可使用 [核验脚本](verify_evidence.py) 对七份现代证据及63份历史提取文件做摘要检查，不运行 Lean。
 
-## 后续径向动力学工件
+## 径向动力学接续
 
-- [NS-130：实际伸展对齐动力学与低耗散持续性障碍](NS-130-dynamic-alignment-20261128.md) — 解析证明，实际 NS-127 已回读 current；NS-130 未 Lean，非 NS 根债务结清。全局任务选择仍以 STATUS 和用户指令为准。
+- [NS-130：真实伸展对齐动力学](NS-130-dynamic-alignment-20261128.md) — 手工解析，保留修订式130.3R。
+- [NS-1—132 复盘与临界预算桥](NS-132-route-audit-20261128.md) — NS-127 当前回读通过；132 是已知加权框架特例；新增条件性 B² 桥和瞬时压缩 no-go。下一径向候选为 NS-133 时间反馈（以 STATUS 与用户选择为准）。
