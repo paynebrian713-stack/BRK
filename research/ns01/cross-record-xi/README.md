@@ -23,7 +23,7 @@ AH96 留下的消费者不是“找到很多记录”，而是：
 
 ## 2. 来源与版本
 
-- Git 基线：`be4d4c95670304fb20be192b406285dd785b1068`。
+- Git 基线：`e153eb17698c4e798fbfbc5186ab7703ba6f6f63`。
 - AH95–96 精确恢复源：`REC-AH-08H_AH93-96.md`，851 行，SHA-256  
   `3fa6fd18d9fd888d566511ee84ed55bacec6b0077d315f99801fe5d83485b934`。该源目前未提交到公开仓库，本文件不替代原文。
 - Gate P 源仅用于边界核对，未进入本轮证明：
@@ -188,6 +188,8 @@ N_\star(R)\ge cR,
 
 在线 BRK 能力目录已经升级为 M5 持久工作区策略，并列出 reviewed package `brk.radial-budgets`，digest  
 `abbfecc96ca1c6bb7784094eeeb3fedc73fb47abc60247ef60dcbcd1fe63aa3d`。但“package available”不等于某个命题已经通过 formal acceptance。
+
+Git 已另行归档 [M5 的 BRK_DEMO 工程验收](../../brk/m5-cloud-workspace-20261128/README.md) 与 [项目衔接边界](../../../docs/BRK_PROJECT_INTEGRATION.md)；该归档证明受控工作区链路可用，不是 NS-127、XI-SOURCE-COUNT-01 或任何 NS 消费者的证书。
 
 本会话当前可见工具目录尚未暴露 `find_lean_tasks`、workspace、revision 与 formal-run 操作，因而未能读取 NS-127 的实际 M5 task id、checked statement、source/log hashes 与 axioms。本文件不把能力清单或工作流文字升级成证书。旧远程回执在 M5 active policy 下只可作为 historical 读取，除非有新的当前任务重新验收。
 
