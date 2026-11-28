@@ -1,8 +1,8 @@
-# Ξ 跨记录表示不变性：层析判据、超稀疏账本与选择器纠正 v0.3
+# Ξ 跨记录表示不变性：层析判据、超稀疏账本、选择器纠正与有限 Hall 容量 v0.4
 
 日期：2026-11-28（Asia/Shanghai）  
-任务：NS-01 / XI-NS-GROWTH-01；当前窄化目标 XI-FIRST-SINGULAR-FRESH-CARRIER-01  
-状态：第三个有界结构性推进。v0.2 已得到精确层析判据及同一有限父测度上的超稀疏账本反例；本轮恢复 AH97–109，纠正 AH99–100 选择器／抽象算子的绑定类型，并确认 AH105–107 已把 generic D-packing 路线推进到 method-exhausted stop。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根债务。
+任务：NS-01 / XI-NS-GROWTH-01；当前窄化目标 XI-FIRST-SINGULAR-HALL-MARGIN-01  
+状态：第四个有界结构性推进。v0.2 得到精确层析判据及同一有限父测度上的超稀疏账本反例；v0.3 恢复 AH97–116、纠正 AH99–100 的选择器绑定，并确认 generic D-packing 已到 scoped method-exhausted stop；v0.4 用有限无原子 Hall allocation 精确刻画 fresh-carrier，把当前墙分解为 divergent demand 与 uniform finite Hall margin。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根债务。
 
 ## 1. 本轮消费者
 
@@ -32,6 +32,9 @@ AH96 留下的消费者不是“找到很多记录”，而是：
   - `REC-AH-07C_AH188-189.md`，SHA-256 `d84540fe935287e2097079adabba95271dcfa9fafff9da16b6ec45cf9220e225`。
 - AH97–99 历史恢复与本轮审查： [AH99 选择器谱几何纠正](ah99-selector-audit-20261128.md)。AH97、AH98 为各 12,000 字符的精确恢复片段；AH99 为 12,430 字符的完整恢复回复。文本指纹、线程 ID 与截断边界登记在该工件内，完整私有聊天未上传公开仓库。
 - AH100–109 历史恢复及与当前 Ξ 消费者的兼容审查：[AH100–109 恢复审查](ah100-109-recovery-audit-20261128.md)。AH100–108 为完整恢复回复，AH109 为 20,000 字符上限处的片段；同一工件还登记 AH110–147 定向检索及 AH116 对 fresh-carrier 缺口的明确再确认。
+- AH131–133 的新来源复核：[work ownership 审查](ah131-133-work-ownership-audit.md) 与 [来源索引](ah131-133-source-index-20261128.json)。该审查恢复 finite-energy owner、pair-work/address-flux 类型及四条跨记录桥，但没有给出 record quotient、统一 Ξ 权重或 joint payment。
+- 新的容量刻画与 AH147 兼容审查：[有限 Hall 容量](finite-hall-capacity-20261128.md)。它证明 finite-union Hall cuts 与有限 disjoint carrier allocation 等价，并把 dense fan-in 精确识别为 Hall margin collapse；AH147 的 dwell／subgrid emission 仍只支付 singleton provenance，不能替代 joint payment。
+- 固定记录换图附属桥：[replay 协变](growth-replay-descent-20261128.md)。它在同一物理记录、同一窗口及次主阶相对换图前件下保持耗散并给出 `Ξ′/Ξ→1`，不生成记录或 Hall margin。
 - 径向支线：[`radial-stretch/FREEZE.md`](../radial-stretch/FREEZE.md) Freeze 1.0。
 - BRK 现态：
   - research id：`NS_INTERACTION_DEV_V01`；
@@ -385,26 +388,54 @@ AH105 的 dense-fan-in separator 使用 nested windows 与 \(\Lambda^{-1}\) paym
 
 若 selector 指 AH90 admissible residual minimizer，一个合法修复是 constrained affine least squares，并由底谱 coercivity、source-data continuity 与 admissible-set transport 控制稳定性。若 selector 是另一个 maximizing source direction，则必须先定义 domain、metric、operator class 与 selector authority。该桥需要保存，但历史主线到 AH104 已经把其未闭合结果重新压回 D／\(O_\infty\)，不再把它列为当前唯一主攻方向。
 
-### 11.3 当前窄化目标：XI-FIRST-SINGULAR-FRESH-CARRIER-01
+### 11.3 当前窄化目标：XI-FIRST-SINGULAR-HALL-MARGIN-01
 
-二选一：
+[有限 Hall 容量](finite-hall-capacity-20261128.md) 把原来的 fresh-carrier 语言精确化。对 source-quotient 记录 \(r\)、实际支付区域 \(E_r\) 与需求
+\[
+d_r=c_0\Xi(r)^{-1},
+\]
+定义有限子族 \(\mathcal F\) 的 Hall margin
+\[
+\eta_H(\mathcal F)
+=
+\min_{\varnothing\ne\mathcal J\subset\mathcal F}
+\frac{\mu_u(\bigcup_{r\in\mathcal J}E_r)}
+{\sum_{r\in\mathcal J}d_r}.
+\]
 
-1. 从 first-singular KNSS／first-hit genealogy 证明 pairwise-disjoint、source-owned fresh carriers 的真实生成定理，并得到足以使层析积分发散的权重；或
-2. 构造真实 divergence-free same-parent first-singular dense-fan-in realization，满足 AH payment、record-max、admissible selector 与 genealogy 约束，而层析积分仍有限。
+在无原子父耗散测度上，\(\eta_H(\mathcal F)\ge\eta\) 当且仅当该有限族能从各自 \(E_r\) 中切出两两不交、测度为 \(\eta d_r\) 的 subcarriers。证明由有限最大流—最小割及 Boolean cells 的无原子切分给出。
 
-**必须保留的桥接义务：**
+因此当前消费者精确分成两项：
 
-- source atom 与 authorized replay 的等价关系；
-- fresh physical carrier 与 raw record／threshold label 的区别；
-- pairwise-disjoint、cofinal 与 parent ownership；
-- AH95 的 \(\Xi=\Lambda L\) payment，不能用后期 \(\Lambda^{-1}\) D-rate 静默替代；
-- selector/query 与实际 payment tube 的绑定；
-- first-singular genealogy，而非 ordinary smooth shared-pump ladder；
-- 跨记录 multiplicity 与父耗散的同一对象绑定。
+1. **GROWTH：**存在有限子族 \(\mathcal F_N\)，使
+   \[
+   \sum_{r\in\mathcal F_N}\Xi(r)^{-1}\to\infty;
+   \]
+2. **NONDUPLICATION：**存在统一 \(\eta_0>0\)，使每个有限 source-quotient 子族满足
+   \[
+   \mu_u\!\left(\bigcup_{r\in\mathcal F}E_r\right)
+   \ge
+   \eta_0c_0\sum_{r\in\mathcal F}\Xi(r)^{-1}.
+   \]
 
-**成功标准。** 得到 genuinely first-singular fresh-carrier theorem，足以推出 v0.2 层析积分发散；或得到满足全部声明约束的真实 same-parent NS dense-fan-in realization。普通记录计数、Carleson 改良、HF annularization、quadratic branching 口号或 scalar nested measure 均不算成功。
+二者结合立即违反有限父耗散。反之，若需求发散而父耗散有限，则任意穷竭上的 Hall margin 必趋零；这就是 dense fan-in 的精确容量签名。
 
-**停止／重开条件。** AH107 已给 generic method stop，AH116 又明确确认 record multiplicity 不等于 fresh physical multiplicity，fresh-carrier theorem 仍缺。没有新的 first-singular PDE 输入时，不继续微调 ordinary packing。若新证据涉及后续 holonomy、pair-response 或 \(O_\infty\)，再恢复对应 Gate；不公开复制完整私有聊天。
+**相比旧目标的改进。** 不再要求先构造一个跨全部记录同时存在的 canonical global allocation；统一有限 Hall cuts 已足够。bounded overlap、逐记录 fresh fraction 或全局 disjoint selection 都只是其充分路线，不是消费者本身。
+
+**仍未支付：**
+
+- physical occurrence 的 source quotient 与实际 AH95 payment regions；
+- first-singular genealogy 给出的 uniform Hall margin；
+- divergent demand／层析增长；
+- selector/query 与 payment region 的绑定；
+- 合法 replay 下的记录对应；固定记录 replay 只在显式前件下转移正 Hall margin；
+- 一个真实 same-parent first-singular Hall-margin-collapse realization。
+
+AH147 的 parabolic dwell／smaller-scale subgrid emission 只给单 token 的 owner/provenance；它还缺 cross-scale native reflection，且几何 descent 仍可 Zeno，因此不能推出 finite-union Hall lower bound。
+
+**成功标准。** 在冻结的真实同父首次奇异分支上证明上述 GROWTH 与 NONDUPLICATION；或构造满足完整 AH 条件、需求发散且 \(\eta_H(\mathcal F_N)\to0\) 的真实 divergence-free same-parent NS realization。
+
+**停止／重开条件。** 没有新的 first-singular PDE 输入时，不继续微调 ordinary overlap、Carleson、record-count 或几何 recursive descent。只有实际 finite-union lower bound、实际 Hall-margin-collapse 构造，或能绑定这些对象的新 first-singular source theorem 才重开。
 
 ## 12. 本轮结论
 
@@ -419,7 +450,8 @@ AH105 的 dense-fan-in separator 使用 nested windows 与 \(\Lambda^{-1}\) paym
 \text{source ownership and }D=1\text{ still allow a superlacunary finite ledger},\\
 \text{the missing input must be genuine NS record-generation rigidity},\\
 \text{AH99 literal selector map needs affine binding},\\
-\text{and generic record/Carleson/quadratic D-packing is method-exhausted}. 
+\text{generic record/Carleson/quadratic D-packing is method-exhausted},\\
+\text{and fresh carriers are exactly a uniform finite Hall-margin problem}. 
 \end{array}}
 \]
 
