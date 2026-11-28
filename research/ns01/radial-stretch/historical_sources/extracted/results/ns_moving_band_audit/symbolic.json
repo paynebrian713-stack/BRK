@@ -1,0 +1,78 @@
+{
+  "sympy_version": "1.14.0",
+  "R": 1,
+  "N_domain": "integers N>=2",
+  "d_domain": "d>0",
+  "W_squared": "4*d*indicator_[1/N,2/N](r)*indicator_(0,1/N)(t)",
+  "Omega_hat": "2*exp(-r^2)*indicator_(N<=abs(k)<=2N)/sqrt(2*N), active only on (0,1/N)",
+  "radial_norm_squared": "1",
+  "B": "2*N*d",
+  "m_on_band": "2*N*d/k",
+  "Omega_norm_squared": "1",
+  "Omega_z_norm_squared": "7*N**2/3",
+  "first_frequency_moment": "3*N/2",
+  "M": "3*N**2*d",
+  "residual_rate": "2*N**2*d/3",
+  "time_integrals": {
+    "B_integral": "2*d",
+    "B_squared_integral": "4*N*d**2",
+    "M_integral": "3*N*d",
+    "Omega_z_squared_integral": "7*N/3",
+    "residual_integral": "2*N*d/3"
+  },
+  "residual_integral_limit": "infinity",
+  "cs_gap": "N**4*d**2/3",
+  "young_gap": "N**2*d/3",
+  "young_square_identity_residual": "0",
+  "B_squared_Omega_squared_coefficient": "9/(eta_J**2*eta_Omega*lambda*nu**3)",
+  "B_squared_A_lambda_coefficient": "9/(eta_J**2*eta_Omega*lambda**2*nu**3)",
+  "automatic_cutoff": "2*N (K0=1)",
+  "automatic_cutoff_time_cost": "4*N*d",
+  "automatic_vs_fixed_cutoff_cost_ratio": "2*N",
+  "exact_sample_rows": [
+    {
+      "N": 2,
+      "B_integral": "2",
+      "B_squared_integral": "8",
+      "M_integral": "6",
+      "Omega_z_squared_integral": "14/3",
+      "residual_integral": "4/3",
+      "adaptive_cutoff_cost": "8",
+      "fixed_cutoff_cost": "2"
+    },
+    {
+      "N": 8,
+      "B_integral": "2",
+      "B_squared_integral": "32",
+      "M_integral": "24",
+      "Omega_z_squared_integral": "56/3",
+      "residual_integral": "16/3",
+      "adaptive_cutoff_cost": "32",
+      "fixed_cutoff_cost": "2"
+    },
+    {
+      "N": 32,
+      "B_integral": "2",
+      "B_squared_integral": "128",
+      "M_integral": "96",
+      "Omega_z_squared_integral": "224/3",
+      "residual_integral": "64/3",
+      "adaptive_cutoff_cost": "128",
+      "fixed_cutoff_cost": "2"
+    },
+    {
+      "N": 128,
+      "B_integral": "2",
+      "B_squared_integral": "512",
+      "M_integral": "384",
+      "Omega_z_squared_integral": "896/3",
+      "residual_integral": "256/3",
+      "adaptive_cutoff_cost": "512",
+      "fixed_cutoff_cost": "2"
+    }
+  ],
+  "is_ns_trajectory": false,
+  "W_and_Omega_are_from_same_velocity": false,
+  "ns_regularity_counterexample": false,
+  "scope": "exact measurable envelope data and scalar implications only; not a true PDE counterexample"
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "brk.research_handoff.frontier.v1",
+  "provenance": "Reconstructed from FREEZE.md section 7 for Git; not original ZIP JSON bytes",
+  "freeze": "2026-11-28",
+  "research_id": "NS_INTERACTION_DEV_V01",
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "settlement": false,
+  "active_task": null,
+  "scope": "Axisymmetric Schwartz instantaneous witness; proposed separate contract not registered",
+  "tasks": [
+    {
+      "id": "NS-127",
+      "status": "open",
+      "target": [
+        "MemLp deriv f; delta^4 norm^2 <= 2 C0^2 + 3 C1^2/16",
+        "MemLp e; norm^2 <= 3 C1^2/8 (existing)",
+        "MemLp r^3 f; norm^2 <= C0^2/64",
+        "MemLp r f; delta^16 norm^2 <= C0^2/64",
+        "MemLp r g; norm^2 <= C0^2/8"
+      ],
+      "acceptance": "Actual weighted norms, derivatives and support; no assumed output membership or bounds."
+    },
+    {
+      "id": "NS-128",
+      "status": "open",
+      "target": [
+        "B'=-H, m=3 sqrt(pi/2)",
+        "A_ell derivative scaling j=0,1,2",
+        "Actual axial MemLp, D*, V* envelopes",
+        "Actual Gaussian harmonic field, U_r bound, parity, nonzero Omega_z"
+      ],
+      "acceptance": "Actual Gaussian/field instantiation; conditional V,H estimates not full witness."
+    },
+    {
+      "id": "NS-129",
+      "status": "open",
+      "target": [
+        "Actual five-term residual and AE envelope",
+        "MemLp and norm^2 <= gamma^2 C_R",
+        "Independent j,h square-norm asymptotics",
+        "Polarization and nonzero denominator"
+      ],
+      "acceptance": "Concrete derivative and L2 binding; no automatic NS or Gate P settlement."
+    }
+  ],
+  "ah_status": "待另一主轨冻结",
+  "authoritative_spec": "FREEZE.md section 7"
+}

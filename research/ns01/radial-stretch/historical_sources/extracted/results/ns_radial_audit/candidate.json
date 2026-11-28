@@ -1,0 +1,82 @@
+{
+  "record_type": "ns-radial-resolvent-analytic-audit",
+  "parent_candidates": [
+    13,
+    14
+  ],
+  "historical_source_sha256": "64ce84a7966cd3d81dc61bd53818fc633a99404a8f118da6948ebb6f2aed52b3",
+  "source_provenance": "new local derivation from standard Bessel identities, not recovered original full proof",
+  "analytic_statement": "|k^2*(k^2-A_r)^(-1)h(r)|^2 <= 24*k^2*min(1,1/(abs(k)*r))*||h||_L2(rdr)^2",
+  "derived_sufficient_relation": "Q_R <= 24*M_R under disclosed Fourier/elliptic/regularity hypotheses",
+  "bound_status": "analytic derivation with conditional scalar sublemmas Lean checked; full operator theorem not Lean verified",
+  "constant": 24,
+  "constant_optimality_claim": false,
+  "domain": "R3 axisymmetric; whole axial line; r>0, k!=0; regular-axis and decaying-infinity Green inverse",
+  "source_space": "L2((0,infinity),r dr), not L2(r^3 dr)",
+  "initial_proof_class": "smooth compactly supported radial source away from axis; point evaluations extend by L2(rdr) density",
+  "consumer_activation": "not_authorized",
+  "binding_status": "unresolved",
+  "domain_compatible_with_active_study": false,
+  "formal_settlement": false,
+  "full_operator_statement_lean_verified": false,
+  "creates_transport_certificate": false,
+  "reverse_implication": "not-established",
+  "scc": "not-established",
+  "formal_scope": "conditional near/far arithmetic, min envelope, and scalar Cauchy-Schwarz composition only",
+  "formalization_gaps": [
+    "Bessel function definitions and integral representation bounds",
+    "Green inverse formula, axis and infinity boundary conditions",
+    "weighted L2 Cauchy-Schwarz and source-space density extension",
+    "Fourier-Plancherel, measurability and Tonelli for concrete PDE fields",
+    "analytic-to-frozen-core target binding"
+  ],
+  "remaining_consumer_debts": [
+    "moving-band time integrability or joint viscous absorption",
+    "original exact consumer and pointwise-vs-cumulative acceptance",
+    "joint dissipation allocations and all remaining nonlinear terms"
+  ],
+  "information_loss": "Q and M discard signed interaction cancellations; only a sufficient route, not a replacement objective",
+  "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "actual_axiom_dependencies": {
+    "near_region": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "far_region": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "combine_regions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "evaluation_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "lean_source_sha256": "4a19ed40a65434f4aacaf28bec7b9d37cf6791f14014fb8b2d4d2d22408d144a",
+  "lean_log_sha256": "d0eb1a7986ba265652a587516feb916b1d6491a361bb2ed394604ceb212867a6",
+  "analytic_proof_sha256": "80a885e50f10686344204a88ef3fdc937ca9789bb5bf89f48a487868d0eb2c02",
+  "numerical_sha256": "d97ed90a687b2b993e55b68ea0a77983307be5699b52af8f7550de78ac35e920",
+  "numerical_summary": {
+    "samples": 7,
+    "wrong_radial_measure_detected": true,
+    "universal_proof_from_samples": false
+  },
+  "operation": "local explicit AUDIT; no automatic router authorization claimed",
+  "model_tokens": null,
+  "model_cost_usd": null,
+  "wall_seconds_before_registration": 29.887594899999385,
+  "sources": [
+    "https://dlmf.nist.gov/10.32#E2",
+    "https://dlmf.nist.gov/10.32#E8",
+    "https://dlmf.nist.gov/10.32#E9",
+    "https://dlmf.nist.gov/10.28#E2"
+  ]
+}

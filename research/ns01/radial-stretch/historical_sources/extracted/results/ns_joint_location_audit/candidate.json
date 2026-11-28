@@ -1,0 +1,144 @@
+{
+  "record_type": "ns-same-velocity-axial-location-audit",
+  "parent_candidates": [
+    13,
+    14,
+    15,
+    16
+  ],
+  "evidence_level": "exact symbolic same-velocity instantaneous calculation plus real Lean conditional logical/algebraic lemmas",
+  "research_result": "axial supremum envelope loses relative axial co-location even for one smooth divergence-free velocity field",
+  "same_velocity_consistency": true,
+  "is_ns_time_trajectory": false,
+  "abstract_projection": "(W(r),Omega(r,z))",
+  "exact_Q_or_signed_T_recovery": "impossible on this explicitly specified instantaneous class",
+  "upper_bounds_or_all_envelope_routes_refuted": false,
+  "concrete_consumer_relation": "Q varies by (4L^4-4L^2+11)*exp(-L^2)/11 at fixed envelope; T_R_z can vanish or change sign",
+  "new_independent_time_budget_proved": false,
+  "new_assumptions_frozen": false,
+  "consumer_activation": "not_authorized",
+  "binding_status": "unresolved",
+  "domain_compatible_with_active_study": false,
+  "formal_settlement": false,
+  "creates_transport_certificate": false,
+  "scc_or_equivalence": false,
+  "excluded_routes": [],
+  "formal_scope": "quartic identity/positivity and generic exact-recovery obstruction and scalar signed-zero lemma",
+  "full_gaussian_field_or_pde_statement_lean_verified": false,
+  "formalization_gaps": [
+    "concrete Gaussian fields, vorticity and integrals",
+    "actual projection collision instantiated in Lean",
+    "NS time evolution and independent overlap budget",
+    "typed frozen-consumer binding"
+  ],
+  "next_obligation": "derive a noncircular spacetime estimate for actual swirl-response overlap or signed interaction; radial-only envelope refinements do not restore axial location",
+  "symbolic_summary": {
+    "sympy_version": "1.14.0",
+    "R": 1,
+    "parameters": "a,b>0, L real",
+    "u_r": "2*a*r*z*exp(-r**2 - z**2)",
+    "u_theta": "b*r*exp(-r**2 - (-L + z)**2)",
+    "u_z": "-2*a*r**2*exp(-r**2 - z**2) + 2*a*exp(-r**2 - z**2)",
+    "U": "2*a*z*exp(-r**2 - z**2)",
+    "Omega": "2*a*(-2*r**2 - 2*z**2 + 5)*exp(-r**2 - z**2)",
+    "J": "-2*b*(L - z)*exp(-r**2 - (-L + z)**2)",
+    "W_squared": "b**2*r**4*exp(-2*r**2)",
+    "cylindrical_divergence_residual": "0",
+    "cartesian_divergence_residual": "0",
+    "elliptic_residual": "0",
+    "Q_R": "sqrt(pi)*a**2*b**2*(-5 + exp(4))*(4*L**4 - 4*L**2 + 11)*exp(-4)*exp(-L**2)/256",
+    "T_R_z": "8*sqrt(3)*sqrt(pi)*L*a*b**2*(-4 + exp(3))*(2*L - 3)*(2*L + 3)*exp(-3)*exp(-2*L**2/3)/729",
+    "full_two_term_stretching_restricted_r_less_1": "16*sqrt(3)*sqrt(pi)*L*a*b**2*(-4 + exp(3))*(L**2 - 3)*exp(-3)*exp(-2*L**2/3)/243",
+    "axial_sup_bound_Qbar_R": "3*sqrt(2)*sqrt(pi)*a**2*b**2*(-5 + exp(4))*exp(-4)/64",
+    "Q_over_Q_at_zero": "(4*L**4 - 4*L**2 + 11)*exp(-L**2)/11",
+    "Q_limit_at_infinite_shift": "0",
+    "T_limit_at_infinite_shift": "0",
+    "fixed_across_L": [
+      "W(r)",
+      "Omega(r,z)",
+      "B_R",
+      "m_R",
+      "M_R",
+      "||u||_2",
+      "||grad u||_2",
+      "||J||_2",
+      "||grad J||_2",
+      "||Omega||_2",
+      "||grad Omega||_2",
+      "A_lambda"
+    ],
+    "reason_M_is_fixed": "both W and Omega are identical pointwise across L; no numerical quadrature needed",
+    "same_velocity_consistency": true,
+    "smooth_cartesian_axis_extension": true,
+    "is_ns_time_trajectory": false,
+    "all_time_estimate_or_regularity_result": false,
+    "samples_a_b_equal_1": [
+      {
+        "L": 0,
+        "Q_R": "0.0691855195412243417",
+        "Q_over_Q_at_zero": "1.00000000000000000",
+        "Q_over_axial_sup_bound": "0.648181216087668564",
+        "T_R_z": "0"
+      },
+      {
+        "L": 1,
+        "Q_R": "0.0254519302659815134",
+        "Q_over_Q_at_zero": "0.367879441171442322",
+        "Q_over_axial_sup_bound": "0.238452543552157411",
+        "T_R_z": "-0.0692612760029419849"
+      },
+      {
+        "L": 2,
+        "Q_R": "0.00679667659477682726",
+        "Q_over_Q_at_zero": "0.0982384267668469670",
+        "Q_over_axial_sup_bound": "0.0636763029282742374",
+        "T_R_z": "0.0262457843345246061"
+      },
+      {
+        "L": 4,
+        "Q_R": "6.87274199841416316e-7",
+        "Q_over_Q_at_zero": "9.93378678658187274e-6",
+        "Q_over_axial_sup_bound": "6.43889399968225158e-6",
+        "T_R_z": "0.000138356110894920321"
+      },
+      {
+        "L": 8,
+        "Q_R": "1.62799213036834369e-26",
+        "Q_over_Q_at_zero": "2.35308217841495148e-25",
+        "Q_over_axial_sup_bound": "1.52522366795922354e-25",
+        "T_R_z": "1.57376246980443458e-17"
+      }
+    ],
+    "exact_recovery_failure": "L=0,1 have the same (W,Omega) and different Q_R; L=+1,-1 have opposite T_R_z",
+    "upper_bound_invalidated": false,
+    "novelty_claim": false
+  },
+  "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "actual_axiom_dependencies": {
+    "overlap_polynomial_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "overlap_polynomial_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "no_exact_recovery": [],
+    "signed_zero_precludes_positive_lower_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "lean_source_sha256": "b8f15a0866364c112d9e74c4e10725d0077574cbc5e012ed6e08438d1c508b99",
+  "lean_log_sha256": "2d4ac7dedef8b5d8dd9448451af57ad83bb3df7a4dbae0f3dd4f7cbcccb2679a",
+  "analytic_proof_sha256": "b1e91c7bf5379abc3305d6070207b27e268e079466acd9364a9ff8cc15bedc2c",
+  "symbolic_sha256": "0dc7168e22a060ff36d543a1c5f3ba307d7479d8b6445e3b004c396a2fdb71a0",
+  "operation": "local explicit AUDIT; no automatic router execution claimed",
+  "model_tokens": null,
+  "model_cost_usd": null,
+  "local_wall_seconds_before_registration": 18.028461800000514
+}

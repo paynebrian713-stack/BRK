@@ -1,0 +1,214 @@
+{
+  "id": "lean_3567f1e01bd544d6a440148052b06ab7",
+  "research": "NS_INTERACTION_DEV_V01",
+  "request": "NS-125-P04A-CUTOFF-REMOTE-v1",
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "binding": {
+    "budget_version": "analytic-budget-binding-not-established",
+    "context_version": "intuition-dev-01",
+    "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+  },
+  "candidate": {
+    "parameters": {},
+    "template": "ns-124-p04a-cutoff-v1"
+  },
+  "source": "import Mathlib.Analysis.Calculus.ContDiff.Deriv\nimport Mathlib.Analysis.Calculus.TangentCone.Real\nimport Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus\nimport Mathlib.Analysis.SpecialFunctions.Log.Deriv\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\n\nset_option maxHeartbeats 1000000\nnoncomputable section\nopen MeasureTheory\nnamespace BRKRemote\n\ndef radialIntegral (a d : ℝ) : ℝ :=\n  ∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2\n\ndef primitive (d r : ℝ) : ℝ :=\n  (Real.log (r^2+d^2)+d^2/(r^2+d^2))/2\n\ndef remainder (x : ℝ) : ℝ :=\n  (Real.log (1+x)+x/(1+x))/2\n\ntheorem denominator_pos {d : ℝ} (hd : 0 < d) (r : ℝ) : 0 < r^2+d^2 :=\n  add_pos_of_nonneg_of_pos (sq_nonneg r) (sq_pos_of_pos hd)\n\ntheorem primitive_derivative {d : ℝ} (hd : 0 < d) (r : ℝ) :\n    HasDerivAt (primitive d) (r^3/(r^2+d^2)^2) r := by\n  have hp := denominator_pos hd r\n  have hq : HasDerivAt (fun x : ℝ => x^2+d^2) (2*r) r := by\n    convert ((hasDerivAt_id r).mul (hasDerivAt_id r)).add_const (d^2) using 1 <;>\n      simp [pow_two, id_eq, two_mul]\n  have h := ((hq.log hp.ne').add ((hasDerivAt_const r (d^2)).div hq hp.ne')).div_const 2\n  unfold primitive\n  convert h using 1\n  field_simp\n  ring\n\ntheorem integrand_continuous {d : ℝ} (hd : 0 < d) :\n    Continuous (fun r : ℝ => r^3/(r^2+d^2)^2) :=\n  (continuous_id.pow 3).div (((continuous_id.pow 2).add continuous_const).pow 2)\n    (fun r => pow_ne_zero 2 (denominator_pos hd r).ne')\n\ntheorem integral_endpoints (a d : ℝ) (hd : 0 < d) :\n    radialIntegral a d = primitive d a-primitive d 0 := by\n  exact intervalIntegral.integral_eq_sub_of_hasDerivAt\n    (fun r _ => primitive_derivative hd r) ((integrand_continuous hd).intervalIntegrable 0 a)\n\ntheorem integral_formula (a d : ℝ) (ha : 0 < a) (hd : 0 < d) :\n    radialIntegral a d = Real.log a-Real.log d-1/2+remainder (d^2/a^2) := by\n  have ha2 : a^2 ≠ 0 := pow_ne_zero 2 ha.ne'\n  have hd2 : d^2 ≠ 0 := pow_ne_zero 2 hd.ne'\n  have hx : 0 ≤ d^2/a^2 := div_nonneg (sq_nonneg d) (sq_nonneg a)\n  have hx1 : 0 < 1+d^2/a^2 := by linarith\n  have hfactor : a^2+d^2 = a^2*(1+d^2/a^2) := by field_simp\n  have hlog : Real.log (a^2+d^2) = 2*Real.log a+Real.log (1+d^2/a^2) := by\n    rw [hfactor, Real.log_mul ha2 hx1.ne', Real.log_pow]\n    norm_num\n  have hfrac : d^2/(a^2+d^2) = (d^2/a^2)/(1+d^2/a^2) := by\n    field_simp\n  have hzero : primitive d 0 = (2*Real.log d+1)/2 := by\n    simp [primitive,hd2,Real.log_pow]\n  rw [integral_endpoints a d hd,hzero]\n  simp only [primitive]\n  rw [hlog,hfrac]\n  unfold remainder\n  ring\n\ntheorem remainder_bounds {x : ℝ} (hx : 0 ≤ x) :\n    0 ≤ remainder x ∧ remainder x ≤ x := by\n  have hp : 0 < 1+x := by linarith\n  have hl0 : 0 ≤ Real.log (1+x) := Real.log_nonneg (by linarith)\n  have hl1 : Real.log (1+x) ≤ x := by\n    have h := Real.log_le_sub_one_of_pos hp\n    linarith\n  have hf0 : 0 ≤ x/(1+x) := div_nonneg hx hp.le\n  have hf1 : x/(1+x) ≤ x := (div_le_iff₀ hp).2 (by nlinarith [sq_nonneg x])\n  unfold remainder\n  constructor <;> linarith\n\ntheorem remainder_nonneg (a d : ℝ) (ha : 0 < a) (hd : 0 < d) :\n    0 ≤ radialIntegral a d+Real.log d-Real.log a+1/2 := by\n  have h := (remainder_bounds (div_nonneg (sq_nonneg d) (sq_nonneg a))).1\n  rw [integral_formula a d ha hd]\n  linarith\n\ntheorem remainder_le (a d : ℝ) (ha : 0 < a) (hd : 0 < d) :\n    radialIntegral a d+Real.log d-Real.log a+1/2 ≤ d^2/a^2 := by\n  have h := (remainder_bounds (div_nonneg (sq_nonneg d) (sq_nonneg a))).2\n  rw [integral_formula a d ha hd]\n  linarith\n\ntheorem candidate (a d : ℝ) (ha : 0 < a) (hd : 0 < d) :\n    ((∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2) =\n      Real.log a-Real.log d-1/2+(Real.log (1+d^2/a^2)+(d^2/a^2)/(1+d^2/a^2))/2) ∧\n    (0 ≤ (∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2)+Real.log d-Real.log a+1/2) ∧\n    ((∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2)+Real.log d-Real.log a+1/2 ≤ d^2/a^2) := by\n  exact ⟨integral_formula a d ha hd, remainder_nonneg a d ha hd, remainder_le a d ha hd⟩\n\n#print axioms primitive_derivative\n#print axioms integral_endpoints\n#print axioms integral_formula\n#print axioms remainder_nonneg\n#print axioms remainder_le\n#print axioms candidate\nend BRKRemote\n\n-- The registered task prepends the exact previously checked radial proof.\nnoncomputable section\nopen MeasureTheory Set\nnamespace BRKCutoff\n\ndef a : ℝ := 1/4\ndef b : ℝ := 1/2\nstructure Hyp (chi : ℝ → ℝ) (C0 C1 : ℝ) : Prop where\n  smooth : ContDiff ℝ 1 chi\n  inner : ∀ r ∈ Icc 0 a, chi r = 1\n  outer : ∀ r, b ≤ r → chi r = 0\n  C0_nonneg : 0 ≤ C0\n  C1_nonneg : 0 ≤ C1\n  bound : ∀ r, 0 ≤ r → |chi r| ≤ C0\n  deriv_bound : ∀ r, 0 ≤ r → |deriv chi r| ≤ C1\n\ndef f (chi : ℝ → ℝ) (d r : ℝ) : ℝ := chi r/(r^2+d^2)\ndef g (chi : ℝ → ℝ) (d r : ℝ) : ℝ := -(chi r*Real.log (r^2+d^2))/2\ndef e (chi : ℝ → ℝ) (d r : ℝ) : ℝ := deriv (g chi d) r+r*f chi d r\ndef I1 (chi : ℝ → ℝ) (d : ℝ) : ℝ := -(∫ r in (0:ℝ)..b, r^2*f chi d r*deriv (g chi d) r)\ndef I2 (chi : ℝ → ℝ) (d : ℝ) : ℝ := ∫ r in (0:ℝ)..b, r*(deriv (g chi d) r)^2\ndef I3 (chi : ℝ → ℝ) (d : ℝ) : ℝ := ∫ r in (0:ℝ)..b, r^3*(f chi d r)^2\ndef X (chi : ℝ → ℝ) (d : ℝ) : ℝ := ∫ r in a..b, r^2*f chi d r*e chi d r\ndef Y (chi : ℝ → ℝ) (d : ℝ) : ℝ := ∫ r in a..b, r*(e chi d r)^2\ndef Z (chi : ℝ → ℝ) (d : ℝ) : ℝ := ∫ r in a..b, r^3*(f chi d r)^2\ndef L (d : ℝ) : ℝ := -Real.log d+Real.log a-1/2\n\nvariable {chi : ℝ → ℝ} {C0 C1 d : ℝ}\n\ntheorem g_deriv (h : Hyp chi C0 C1) (hd : 0 < d) (r : ℝ) :\n    deriv (g chi d) r = -(deriv chi r*Real.log (r^2+d^2))/2-r*f chi d r := by\n  have hp := BRKRemote.denominator_pos hd r\n  have hq : HasDerivAt (fun x : ℝ => x^2+d^2) (2*r) r := by\n    convert ((hasDerivAt_id r).mul (hasDerivAt_id r)).add_const (d^2) using 1 <;>\n      simp [pow_two,id_eq,two_mul]\n  have hh := (((h.smooth.differentiable_one r).hasDerivAt.mul (hq.log hp.ne')).neg).div_const 2\n  have hh' : HasDerivAt (g chi d)\n      (-(deriv chi r*Real.log (r^2+d^2))/2-r*f chi d r) r := by\n    convert hh using 1\n    · funext x\n      dsimp [g]\n    · dsimp [f]\n      field_simp\n      ring\n  exact hh'.deriv\n\ntheorem defect_eq (h : Hyp chi C0 C1) (hd : 0 < d) (r : ℝ) :\n    e chi d r = -(deriv chi r*Real.log (r^2+d^2))/2 := by\n  rw [e,g_deriv h hd]; ring\n\ntheorem deriv_const_closed {q : ℝ → ℝ} {lo hi c r : ℝ} (hlt : lo < hi)\n    (hc : ∀ x ∈ Icc lo hi, q x = c) (hr : r ∈ Icc lo hi) : deriv q r = 0 := by\n  have hh := (hasDerivWithinAt_const r (Icc lo hi) c).congr_of_mem hc hr\n  exact hh.deriv_eq_zero (uniqueDiffOn_Icc hlt r hr)\n\ntheorem defect_inner (h : Hyp chi C0 C1) (hd : 0 < d) {r : ℝ} (hr : r ∈ Icc 0 a) :\n    e chi d r = 0 := by\n  rw [defect_eq h hd,deriv_const_closed (by norm_num [a]) h.inner hr]\n  ring\n\ntheorem defect_outer (h : Hyp chi C0 C1) (hd : 0 < d) {r : ℝ} (hr : b ≤ r) :\n    e chi d r = 0 := by\n  have hz : deriv chi r = 0 := deriv_const_closed (lo:=b) (hi:=r+1) (c:=0)\n    (by linarith) (fun x hx => h.outer x hx.1) ⟨hr,by linarith⟩\n  rw [defect_eq h hd,hz]; ring\n\ntheorem f_cont (h : Hyp chi C0 C1) (hd : 0 < d) : Continuous (f chi d) :=\n  h.smooth.continuous.div ((continuous_id.pow 2).add continuous_const)\n    (fun r => (BRKRemote.denominator_pos hd r).ne')\n\ntheorem log_cont (hd : 0 < d) : Continuous (fun r : ℝ => Real.log (r^2+d^2)) :=\n  ((continuous_id.pow 2).add continuous_const).log\n    (fun r => (BRKRemote.denominator_pos hd r).ne')\n\ntheorem e_cont (h : Hyp chi C0 C1) (hd : 0 < d) : Continuous (e chi d) := by\n  have he : e chi d = fun r => -(deriv chi r*Real.log (r^2+d^2))/2 :=\n    funext (defect_eq h hd)\n  rw [he]\n  exact ((h.smooth.continuous_deriv_one.mul (log_cont hd)).neg).div_const 2\n\ntheorem dg_cont (h : Hyp chi C0 C1) (hd : 0 < d) : Continuous (deriv (g chi d)) := by\n  have he : deriv (g chi d) = fun r => e chi d r-r*f chi d r := by\n    funext r; dsimp [e]; ring\n  rw [he]\n  exact (e_cont h hd).sub (continuous_id.mul (f_cont h hd))\n\ntheorem log_bound (hd : 0 < d) (hdmax : d ≤ a) {r : ℝ} (hr : r ∈ Icc a b) :\n    |Real.log (r^2+d^2)| ≤ 4 := by\n  have hp := BRKRemote.denominator_pos hd r\n  have hr0 : 0 ≤ r := by norm_num [a,b] at hr; linarith\n  have qlo : (1/16:ℝ) ≤ r^2+d^2 := by\n    norm_num [a,b] at hr\n    nlinarith [sq_nonneg (r-1/4),sq_nonneg d]\n  have qhi : r^2+d^2 ≤ (5/16:ℝ) := by\n    have h1 := mul_nonneg (sub_nonneg.mpr hr.2) (show 0 ≤ b+r by norm_num [b]; linarith)\n    have h2 := mul_nonneg (sub_nonneg.mpr hdmax) (show 0 ≤ a+d by norm_num [a]; linarith)\n    norm_num [a,b] at h1 h2\n    nlinarith\n  have hlow := Real.log_le_log (by norm_num : (0:ℝ)<1/16) qlo\n  have hhigh := Real.log_le_log hp (show r^2+d^2 ≤ 1 by linarith)\n  have h16 : Real.log (1/16:ℝ) = -4*Real.log 2 := by\n    rw [show (1/16:ℝ)=(2^4)⁻¹ by norm_num,Real.log_inv,Real.log_pow]\n    norm_num\n  have h2 := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<2)\n  rw [h16] at hlow\n  simp only [Real.log_one] at hhigh\n  exact abs_le.mpr ⟨by linarith,by linarith⟩\n\ntheorem e_bound (h : Hyp chi C0 C1) (hd : 0 < d) (hdmax : d ≤ a)\n    {r : ℝ} (hr : r ∈ Icc a b) : |e chi d r| ≤ 2*C1 := by\n  have hr0 : 0 ≤ r := by norm_num [a,b] at hr; linarith\n  rw [defect_eq h hd,abs_div,abs_neg,abs_mul]\n  norm_num\n  have hh := mul_le_mul (h.deriv_bound r hr0) (log_bound hd hdmax hr)\n    (abs_nonneg _) h.C1_nonneg\n  linarith\n\ntheorem f_bound (h : Hyp chi C0 C1) (hd : 0 < d) {r : ℝ} (hr : 0 ≤ r) :\n    r^2*|f chi d r| ≤ C0 := by\n  have hp := BRKRemote.denominator_pos hd r\n  rw [f,abs_div,abs_of_pos hp]\n  calc\n    r^2*(|chi r|/(r^2+d^2)) = (r^2*|chi r|)/(r^2+d^2) := by ring\n    _ ≤ (r^2*C0)/(r^2+d^2) := div_le_div_of_nonneg_right\n      (mul_le_mul_of_nonneg_left (h.bound r hr) (sq_nonneg r)) hp.le\n    _ ≤ C0 := (div_le_iff₀ hp).2 (by nlinarith [mul_nonneg h.C0_nonneg (sq_nonneg d)])\n\ntheorem x_point (h : Hyp chi C0 C1) (hd : 0 < d) (hdmax : d ≤ a)\n    {r : ℝ} (hr : r ∈ Icc a b) : |r^2*f chi d r*e chi d r| ≤ 2*C0*C1 := by\n  have hr0 : 0 ≤ r := by norm_num [a,b] at hr; linarith\n  calc\n    |r^2*f chi d r*e chi d r| = (r^2*|f chi d r|)*|e chi d r| := by\n      rw [abs_mul,abs_mul,abs_of_nonneg (sq_nonneg r)]\n    _ ≤ C0*(2*C1) := mul_le_mul (f_bound h hd hr0) (e_bound h hd hdmax hr)\n      (abs_nonneg _) h.C0_nonneg\n    _ = 2*C0*C1 := by ring\n\ntheorem y_point (h : Hyp chi C0 C1) (hd : 0 < d) (hdmax : d ≤ a)\n    {r : ℝ} (hr : r ∈ Icc a b) : 0 ≤ r*(e chi d r)^2 ∧ r*(e chi d r)^2 ≤ 4*C1^2*r := by\n  have hr0 : 0 ≤ r := by norm_num [a,b] at hr; linarith\n  have hsq := (sq_le_sq₀ (abs_nonneg (e chi d r)) (show 0 ≤ 2*C1 by linarith [h.C1_nonneg])).2\n    (e_bound h hd hdmax hr)\n  rw [sq_abs] at hsq\n  constructor\n  · positivity\n  · have hh := mul_le_mul_of_nonneg_left hsq hr0\n    nlinarith\n\ntheorem z_point (h : Hyp chi C0 C1) (hd : 0 < d)\n    {r : ℝ} (hr : r ∈ Icc a b) : 0 ≤ r^3*(f chi d r)^2 ∧ r^3*(f chi d r)^2 ≤ 4*C0^2 := by\n  have hrp : 0 < r := by norm_num [a,b] at hr; linarith\n  have hsq := (sq_le_sq₀ (show 0 ≤ r^2*|f chi d r| by positivity) h.C0_nonneg).2 (f_bound h hd hrp.le)\n  have he : r^3*(f chi d r)^2 = (r^2*|f chi d r|)^2/r := by\n    rw [mul_pow,sq_abs]; field_simp\n  constructor\n  · positivity\n  · rw [he]\n    calc\n      (r^2*|f chi d r|)^2/r ≤ C0^2/r := div_le_div_of_nonneg_right hsq hrp.le\n      _ ≤ 4*C0^2 := (div_le_iff₀ hrp).2 (by\n        have hh := mul_nonneg (sq_nonneg C0) (sub_nonneg.mpr hr.1)\n        norm_num [a] at hh\n        nlinarith)\n\ntheorem cx (h : Hyp chi C0 C1) (hd : 0 < d) :\n    Continuous (fun r => r^2*f chi d r*e chi d r) :=\n  ((continuous_id.pow 2).mul (f_cont h hd)).mul (e_cont h hd)\ntheorem cy (h : Hyp chi C0 C1) (hd : 0 < d) :\n    Continuous (fun r => r*(e chi d r)^2) := continuous_id.mul ((e_cont h hd).pow 2)\ntheorem cz (h : Hyp chi C0 C1) (hd : 0 < d) :\n    Continuous (fun r => r^3*(f chi d r)^2) := (continuous_id.pow 3).mul ((f_cont h hd).pow 2)\n\ntheorem drop_core {u : ℝ → ℝ} (hu : Continuous u) (hz : ∀ r ∈ Icc 0 a, u r=0) :\n    (∫ r in (0:ℝ)..b, u r) = ∫ r in a..b, u r := by\n  have hi : (∫ r in (0:ℝ)..a, u r)=0 := by\n    calc\n      (∫ r in (0:ℝ)..a, u r) = ∫ _ in (0:ℝ)..a, (0:ℝ) := by\n        apply intervalIntegral.integral_congr\n        intro r hr\n        exact hz r (by simpa only [uIcc_of_le (by norm_num [a] : (0:ℝ)≤a)] using hr)\n      _ = 0 := by simp\n  rw [← intervalIntegral.integral_add_adjacent_intervals (hu.intervalIntegrable 0 a)\n    (hu.intervalIntegrable a b),hi,zero_add]\n\ntheorem integral_r_ab : (∫ r in a..b, r) = (3/32:ℝ) := by\n  have hd (x : ℝ) : HasDerivAt (fun r : ℝ => r^2/2) x x := by\n    convert ((hasDerivAt_id x).mul (hasDerivAt_id x)).div_const 2 using 1 <;>\n      simp [pow_two,id_eq]\n  have hh := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hd x)\n    (continuous_id.intervalIntegrable a b)\n  norm_num [a,b] at hh\n  exact hh\n\ntheorem X_bound (h : Hyp chi C0 C1) (hd : 0 < d) (hdmax : d ≤ a) :\n    |X chi d| ≤ (1/2)*C0*C1 := by\n  have hh := intervalIntegral.norm_integral_le_of_norm_le_const (a:=a) (b:=b) (C:=2*C0*C1)\n    (f:=fun r => r^2*f chi d r*e chi d r) (by\n      intro r hr\n      rw [uIoc_of_le (by norm_num [a,b] : a≤b)] at hr\n      simpa only [Real.norm_eq_abs] using x_point h hd hdmax ⟨hr.1.le,hr.2⟩)\n  norm_num [Real.norm_eq_abs,a,b] at hh\n  unfold X\n  dsimp [a,b]\n  nlinarith\n\ntheorem Y_bound (h : Hyp chi C0 C1) (hd : 0 < d) (hdmax : d ≤ a) :\n    0 ≤ Y chi d ∧ Y chi d ≤ (3/8)*C1^2 := by\n  have hn := intervalIntegral.integral_nonneg (μ:=volume) (a:=a) (b:=b) (by norm_num [a,b])\n    (fun r hr => (y_point h hd hdmax hr).1)\n  have hm := intervalIntegral.integral_mono_on (μ:=volume) (a:=a) (b:=b)\n    (f:=fun r => r*(e chi d r)^2) (g:=fun r => (4*C1^2)*r)\n    (by norm_num [a,b]) ((cy h hd).intervalIntegrable a b)\n    ((continuous_const.mul continuous_id).intervalIntegrable a b)\n    (fun r hr => (y_point h hd hdmax hr).2)\n  rw [intervalIntegral.integral_const_mul,integral_r_ab] at hm\n  unfold Y\n  constructor <;> nlinarith\n\ntheorem Z_bound (h : Hyp chi C0 C1) (hd : 0 < d) :\n    0 ≤ Z chi d ∧ Z chi d ≤ C0^2 := by\n  have hn := intervalIntegral.integral_nonneg (μ:=volume) (a:=a) (b:=b) (by norm_num [a,b])\n    (fun r hr => (z_point h hd hr).1)\n  have hm := intervalIntegral.integral_mono_on (μ:=volume) (a:=a) (b:=b)\n    (f:=fun r => r^3*(f chi d r)^2) (g:=fun _ => (4*C0^2))\n    (by norm_num [a,b]) ((cz h hd).intervalIntegrable a b)\n    (continuous_const.intervalIntegrable a b) (fun r hr => (z_point h hd hr).2)\n  norm_num [a,b] at hm\n  unfold Z\n  change 0 ≤ (∫ r in a..b, r^3*(f chi d r)^2) at hn\n  dsimp [a,b] at hn ⊢\n  constructor <;> nlinarith\n\ntheorem X_full (h : Hyp chi C0 C1) (hd : 0 < d) :\n    (∫ r in (0:ℝ)..b, r^2*f chi d r*e chi d r) = X chi d := by\n  apply drop_core (cx h hd)\n  intro r hr\n  rw [defect_inner h hd hr,mul_zero]\n\ntheorem Y_full (h : Hyp chi C0 C1) (hd : 0 < d) :\n    (∫ r in (0:ℝ)..b, r*(e chi d r)^2) = Y chi d := by\n  apply drop_core (cy h hd)\n  intro r hr\n  rw [defect_inner h hd hr]; ring\n\ntheorem I1_binding (h : Hyp chi C0 C1) (hd : 0 < d) :\n    I1 chi d = I3 chi d-X chi d := by\n  calc\n    I1 chi d = ∫ r in (0:ℝ)..b, (r^3*(f chi d r)^2-r^2*f chi d r*e chi d r) := by\n      unfold I1\n      rw [← intervalIntegral.integral_neg]\n      apply intervalIntegral.integral_congr\n      intro r _\n      dsimp [e]\n      ring\n    _ = I3 chi d-X chi d := by\n      rw [intervalIntegral.integral_sub ((cz h hd).intervalIntegrable 0 b)\n        ((cx h hd).intervalIntegrable 0 b),X_full h hd]\n      rfl\n\ntheorem I2_binding (h : Hyp chi C0 C1) (hd : 0 < d) :\n    I2 chi d = I3 chi d-2*X chi d+Y chi d := by\n  calc\n    I2 chi d = ∫ r in (0:ℝ)..b, ((r^3*(f chi d r)^2-2*(r^2*f chi d r*e chi d r))+r*(e chi d r)^2) := by\n      unfold I2\n      apply intervalIntegral.integral_congr\n      intro r _\n      dsimp [e]\n      ring\n    _ = I3 chi d-2*X chi d+Y chi d := by\n      rw [intervalIntegral.integral_add (μ:=volume)\n        (f:=fun r => r^3*(f chi d r)^2-2*(r^2*f chi d r*e chi d r))\n        (g:=fun r => r*(e chi d r)^2)\n        (((cz h hd).sub ((cx h hd).const_mul 2)).intervalIntegrable 0 b)\n        ((cy h hd).intervalIntegrable 0 b),\n        intervalIntegral.integral_sub (μ:=volume) ((cz h hd).intervalIntegrable 0 b)\n        (((cx h hd).const_mul 2).intervalIntegrable 0 b),\n        intervalIntegral.integral_const_mul,X_full h hd,Y_full h hd]\n      rfl\n\ntheorem I3_binding (h : Hyp chi C0 C1) (hd : 0 < d) :\n    I3 chi d = BRKRemote.radialIntegral a d+Z chi d := by\n  unfold I3 Z\n  rw [← intervalIntegral.integral_add_adjacent_intervals ((cz h hd).intervalIntegrable 0 a)\n    ((cz h hd).intervalIntegrable a b)]\n  congr 1\n  unfold BRKRemote.radialIntegral\n  apply intervalIntegral.integral_congr\n  intro r hr\n  have hir : r ∈ Icc 0 a := by simpa only [uIcc_of_le (by norm_num [a] : (0:ℝ)≤a)] using hr\n  simp [f,h.inner r hir,div_eq_mul_inv]\n\ntheorem defect_integral_identity (h : Hyp chi C0 C1) (hd : 0 < d) :\n    I2 chi d+I3 chi d-2*I1 chi d=Y chi d := by\n  rw [I1_binding h hd,I2_binding h hd]; ring\n\ntheorem theorem124 (h : Hyp chi C0 C1) (hd : 0 < d) (hdmax : d ≤ a) :\n    |I1 chi d-L d| ≤ C0^2+(1/2)*C0*C1+d^2/a^2 ∧\n    |I2 chi d-L d| ≤ C0^2+C0*C1+(3/8)*C1^2+d^2/a^2 ∧\n    |I3 chi d-L d| ≤ C0^2+d^2/a^2 ∧\n    0 ≤ I2 chi d+I3 chi d-2*I1 chi d ∧\n    I2 chi d+I3 chi d-2*I1 chi d ≤ (3/8)*C1^2 := by\n  have hx := abs_le.mp (X_bound h hd hdmax)\n  have hy := Y_bound h hd hdmax\n  have hz := Z_bound h hd\n  -- These are actual references to the previously compiled integration theorems.\n  have hk0 := BRKRemote.remainder_nonneg a d (by norm_num [a]) hd\n  have hk1 := BRKRemote.remainder_le a d (by norm_num [a]) hd\n  have hi1 := I1_binding h hd\n  have hi2 := I2_binding h hd\n  have hi3 := I3_binding h hd\n  have hei := defect_integral_identity h hd\n  have hp : 0 ≤ C0*C1 := mul_nonneg h.C0_nonneg h.C1_nonneg\n  have hq : 0 ≤ d^2/a^2 := div_nonneg (sq_nonneg d) (sq_nonneg a)\n  dsimp [L]\n  refine ⟨abs_le.mpr ⟨?_,?_⟩,abs_le.mpr ⟨?_,?_⟩,abs_le.mpr ⟨?_,?_⟩,?_,?_⟩ <;>\n    nlinarith [sq_nonneg C0,sq_nonneg C1]\n\ntheorem e_bound_nonnegative (h : Hyp chi C0 C1) (hd : 0 < d) (hdmax : d ≤ a)\n    {r : ℝ} (hr : 0 ≤ r) : |e chi d r| ≤ 2*C1 := by\n  by_cases hi : r ≤ a\n  · rw [defect_inner h hd ⟨hr,hi⟩,abs_zero]\n    linarith [h.C1_nonneg]\n  by_cases ho : b ≤ r\n  · rw [defect_outer h hd ho,abs_zero]\n    linarith [h.C1_nonneg]\n  exact e_bound h hd hdmax ⟨(lt_of_not_ge hi).le,(lt_of_not_ge ho).le⟩\n\ntheorem candidate (chi : ℝ → ℝ) (C0 C1 d : ℝ) (h : Hyp chi C0 C1)\n    (hd : 0 < d) (hdmax : d ≤ a) :\n    (∀ r, deriv (g chi d) r = -(deriv chi r*Real.log (r^2+d^2))/2-r*f chi d r) ∧\n    (∀ r, e chi d r = -(deriv chi r*Real.log (r^2+d^2))/2) ∧\n    (∀ r ∈ Icc 0 a, e chi d r=0) ∧\n    (∀ r, b ≤ r → e chi d r=0) ∧\n    (∀ r, 0 ≤ r → |e chi d r| ≤ 2*C1 ∧ r^2*|f chi d r| ≤ C0) ∧\n    (I1 chi d=I3 chi d-X chi d ∧ I2 chi d=I3 chi d-2*X chi d+Y chi d ∧\n      I3 chi d=BRKRemote.radialIntegral a d+Z chi d ∧ I2 chi d+I3 chi d-2*I1 chi d=Y chi d) ∧\n    (|X chi d| ≤ (1/2)*C0*C1 ∧ 0 ≤ Y chi d ∧ Y chi d ≤ (3/8)*C1^2 ∧\n      0 ≤ Z chi d ∧ Z chi d ≤ C0^2) ∧\n    (|I1 chi d-L d| ≤ C0^2+(1/2)*C0*C1+d^2/a^2 ∧\n      |I2 chi d-L d| ≤ C0^2+C0*C1+(3/8)*C1^2+d^2/a^2 ∧\n      |I3 chi d-L d| ≤ C0^2+d^2/a^2 ∧\n      0 ≤ I2 chi d+I3 chi d-2*I1 chi d ∧ I2 chi d+I3 chi d-2*I1 chi d ≤ (3/8)*C1^2) := by\n  exact ⟨g_deriv h hd,defect_eq h hd,(fun _ hr => defect_inner h hd hr),\n    (fun _ hr => defect_outer h hd hr),\n    (fun _ hr => ⟨e_bound_nonnegative h hd hdmax hr,f_bound h hd hr⟩),\n    ⟨I1_binding h hd,I2_binding h hd,I3_binding h hd,defect_integral_identity h hd⟩,\n    ⟨X_bound h hd hdmax,(Y_bound h hd hdmax).1,(Y_bound h hd hdmax).2,\n      (Z_bound h hd).1,(Z_bound h hd).2⟩,theorem124 h hd hdmax⟩\n\n#print axioms g_deriv\n#print axioms defect_eq\n#print axioms defect_inner\n#print axioms defect_outer\n#print axioms X_bound\n#print axioms Y_bound\n#print axioms Z_bound\n#print axioms I1_binding\n#print axioms I2_binding\n#print axioms I3_binding\n#print axioms defect_integral_identity\n#print axioms theorem124\n#print axioms candidate\nend BRKCutoff\n",
+  "statement": "theorem candidate (chi : ℝ → ℝ) (C0 C1 d : ℝ) (h : Hyp chi C0 C1)\n    (hd : 0 < d) (hdmax : d ≤ a) :\n    (∀ r, deriv (g chi d) r = -(deriv chi r*Real.log (r^2+d^2))/2-r*f chi d r) ∧\n    (∀ r, e chi d r = -(deriv chi r*Real.log (r^2+d^2))/2) ∧\n    (∀ r ∈ Icc 0 a, e chi d r=0) ∧\n    (∀ r, b ≤ r → e chi d r=0) ∧\n    (∀ r, 0 ≤ r → |e chi d r| ≤ 2*C1 ∧ r^2*|f chi d r| ≤ C0) ∧\n    (I1 chi d=I3 chi d-X chi d ∧ I2 chi d=I3 chi d-2*X chi d+Y chi d ∧\n      I3 chi d=BRKRemote.radialIntegral a d+Z chi d ∧ I2 chi d+I3 chi d-2*I1 chi d=Y chi d) ∧\n    (|X chi d| ≤ (1/2)*C0*C1 ∧ 0 ≤ Y chi d ∧ Y chi d ≤ (3/8)*C1^2 ∧\n      0 ≤ Z chi d ∧ Z chi d ≤ C0^2) ∧\n    (|I1 chi d-L d| ≤ C0^2+(1/2)*C0*C1+d^2/a^2 ∧\n      |I2 chi d-L d| ≤ C0^2+C0*C1+(3/8)*C1^2+d^2/a^2 ∧\n      |I3 chi d-L d| ≤ C0^2+d^2/a^2 ∧\n      0 ≤ I2 chi d+I3 chi d-2*I1 chi d ∧ I2 chi d+I3 chi d-2*I1 chi d ≤ (3/8)*C1^2)",
+  "state": "historical-verified-lemma",
+  "result": {
+    "actual_axiom_dependencies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actual_axiom_dependencies_by_declaration": {
+      "BRKCutoff.I1_binding": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKCutoff.I2_binding": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKCutoff.I3_binding": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKCutoff.X_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKCutoff.Y_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKCutoff.Z_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKCutoff.candidate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKCutoff.defect_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKCutoff.defect_inner": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKCutoff.defect_integral_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKCutoff.defect_outer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKCutoff.g_deriv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKCutoff.theorem124": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKRemote.candidate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKRemote.integral_endpoints": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKRemote.integral_formula": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKRemote.primitive_derivative": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKRemote.remainder_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKRemote.remainder_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "checked_statement": "theorem candidate (chi : ℝ → ℝ) (C0 C1 d : ℝ) (h : Hyp chi C0 C1)\n    (hd : 0 < d) (hdmax : d ≤ a) :\n    (∀ r, deriv (g chi d) r = -(deriv chi r*Real.log (r^2+d^2))/2-r*f chi d r) ∧\n    (∀ r, e chi d r = -(deriv chi r*Real.log (r^2+d^2))/2) ∧\n    (∀ r ∈ Icc 0 a, e chi d r=0) ∧\n    (∀ r, b ≤ r → e chi d r=0) ∧\n    (∀ r, 0 ≤ r → |e chi d r| ≤ 2*C1 ∧ r^2*|f chi d r| ≤ C0) ∧\n    (I1 chi d=I3 chi d-X chi d ∧ I2 chi d=I3 chi d-2*X chi d+Y chi d ∧\n      I3 chi d=BRKRemote.radialIntegral a d+Z chi d ∧ I2 chi d+I3 chi d-2*I1 chi d=Y chi d) ∧\n    (|X chi d| ≤ (1/2)*C0*C1 ∧ 0 ≤ Y chi d ∧ Y chi d ≤ (3/8)*C1^2 ∧\n      0 ≤ Z chi d ∧ Z chi d ≤ C0^2) ∧\n    (|I1 chi d-L d| ≤ C0^2+(1/2)*C0*C1+d^2/a^2 ∧\n      |I2 chi d-L d| ≤ C0^2+C0*C1+(3/8)*C1^2+d^2/a^2 ∧\n      |I3 chi d-L d| ≤ C0^2+d^2/a^2 ∧\n      0 ≤ I2 chi d+I3 chi d-2*I1 chi d ∧ I2 chi d+I3 chi d-2*I1 chi d ≤ (3/8)*C1^2)",
+    "checked_statements": {
+      "I1_binding": "theorem I1_binding (h : Hyp chi C0 C1) (hd : 0 < d) :\n    I1 chi d = I3 chi d-X chi d",
+      "I2_binding": "theorem I2_binding (h : Hyp chi C0 C1) (hd : 0 < d) :\n    I2 chi d = I3 chi d-2*X chi d+Y chi d",
+      "I3_binding": "theorem I3_binding (h : Hyp chi C0 C1) (hd : 0 < d) :\n    I3 chi d = BRKRemote.radialIntegral a d+Z chi d",
+      "X_bound": "theorem X_bound (h : Hyp chi C0 C1) (hd : 0 < d) (hdmax : d ≤ a) :\n    |X chi d| ≤ (1/2)*C0*C1",
+      "Y_bound": "theorem Y_bound (h : Hyp chi C0 C1) (hd : 0 < d) (hdmax : d ≤ a) :\n    0 ≤ Y chi d ∧ Y chi d ≤ (3/8)*C1^2",
+      "Z_bound": "theorem Z_bound (h : Hyp chi C0 C1) (hd : 0 < d) :\n    0 ≤ Z chi d ∧ Z chi d ≤ C0^2",
+      "candidate": "theorem candidate (chi : ℝ → ℝ) (C0 C1 d : ℝ) (h : Hyp chi C0 C1)\n    (hd : 0 < d) (hdmax : d ≤ a) :\n    (∀ r, deriv (g chi d) r = -(deriv chi r*Real.log (r^2+d^2))/2-r*f chi d r) ∧\n    (∀ r, e chi d r = -(deriv chi r*Real.log (r^2+d^2))/2) ∧\n    (∀ r ∈ Icc 0 a, e chi d r=0) ∧\n    (∀ r, b ≤ r → e chi d r=0) ∧\n    (∀ r, 0 ≤ r → |e chi d r| ≤ 2*C1 ∧ r^2*|f chi d r| ≤ C0) ∧\n    (I1 chi d=I3 chi d-X chi d ∧ I2 chi d=I3 chi d-2*X chi d+Y chi d ∧\n      I3 chi d=BRKRemote.radialIntegral a d+Z chi d ∧ I2 chi d+I3 chi d-2*I1 chi d=Y chi d) ∧\n    (|X chi d| ≤ (1/2)*C0*C1 ∧ 0 ≤ Y chi d ∧ Y chi d ≤ (3/8)*C1^2 ∧\n      0 ≤ Z chi d ∧ Z chi d ≤ C0^2) ∧\n    (|I1 chi d-L d| ≤ C0^2+(1/2)*C0*C1+d^2/a^2 ∧\n      |I2 chi d-L d| ≤ C0^2+C0*C1+(3/8)*C1^2+d^2/a^2 ∧\n      |I3 chi d-L d| ≤ C0^2+d^2/a^2 ∧\n      0 ≤ I2 chi d+I3 chi d-2*I1 chi d ∧ I2 chi d+I3 chi d-2*I1 chi d ≤ (3/8)*C1^2)",
+      "defect_eq": "theorem defect_eq (h : Hyp chi C0 C1) (hd : 0 < d) (r : ℝ) :\n    e chi d r = -(deriv chi r*Real.log (r^2+d^2))/2",
+      "defect_inner": "theorem defect_inner (h : Hyp chi C0 C1) (hd : 0 < d) {r : ℝ} (hr : r ∈ Icc 0 a) :\n    e chi d r = 0",
+      "defect_integral_identity": "theorem defect_integral_identity (h : Hyp chi C0 C1) (hd : 0 < d) :\n    I2 chi d+I3 chi d-2*I1 chi d=Y chi d",
+      "defect_outer": "theorem defect_outer (h : Hyp chi C0 C1) (hd : 0 < d) {r : ℝ} (hr : b ≤ r) :\n    e chi d r = 0",
+      "g_deriv": "theorem g_deriv (h : Hyp chi C0 C1) (hd : 0 < d) (r : ℝ) :\n    deriv (g chi d) r = -(deriv chi r*Real.log (r^2+d^2))/2-r*f chi d r",
+      "theorem124": "theorem theorem124 (h : Hyp chi C0 C1) (hd : 0 < d) (hdmax : d ≤ a) :\n    |I1 chi d-L d| ≤ C0^2+(1/2)*C0*C1+d^2/a^2 ∧\n    |I2 chi d-L d| ≤ C0^2+C0*C1+(3/8)*C1^2+d^2/a^2 ∧\n    |I3 chi d-L d| ≤ C0^2+d^2/a^2 ∧\n    0 ≤ I2 chi d+I3 chi d-2*I1 chi d ∧\n    I2 chi d+I3 chi d-2*I1 chi d ≤ (3/8)*C1^2"
+    },
+    "debt_settlement": false,
+    "definitions": "def a : ℝ := 1/4\ndef b : ℝ := 1/2\nstructure Hyp (chi : ℝ → ℝ) (C0 C1 : ℝ) : Prop where\n  smooth : ContDiff ℝ 1 chi\n  inner : ∀ r ∈ Icc 0 a, chi r = 1\n  outer : ∀ r, b ≤ r → chi r = 0\n  C0_nonneg : 0 ≤ C0\n  C1_nonneg : 0 ≤ C1\n  bound : ∀ r, 0 ≤ r → |chi r| ≤ C0\n  deriv_bound : ∀ r, 0 ≤ r → |deriv chi r| ≤ C1\n\ndef f (chi : ℝ → ℝ) (d r : ℝ) : ℝ := chi r/(r^2+d^2)\ndef g (chi : ℝ → ℝ) (d r : ℝ) : ℝ := -(chi r*Real.log (r^2+d^2))/2\ndef e (chi : ℝ → ℝ) (d r : ℝ) : ℝ := deriv (g chi d) r+r*f chi d r\ndef I1 (chi : ℝ → ℝ) (d : ℝ) : ℝ := -(∫ r in (0:ℝ)..b, r^2*f chi d r*deriv (g chi d) r)\ndef I2 (chi : ℝ → ℝ) (d : ℝ) : ℝ := ∫ r in (0:ℝ)..b, r*(deriv (g chi d) r)^2\ndef I3 (chi : ℝ → ℝ) (d : ℝ) : ℝ := ∫ r in (0:ℝ)..b, r^3*(f chi d r)^2\ndef X (chi : ℝ → ℝ) (d : ℝ) : ℝ := ∫ r in a..b, r^2*f chi d r*e chi d r\ndef Y (chi : ℝ → ℝ) (d : ℝ) : ℝ := ∫ r in a..b, r*(e chi d r)^2\ndef Z (chi : ℝ → ℝ) (d : ℝ) : ℝ := ∫ r in a..b, r^3*(f chi d r)^2\ndef L (d : ℝ) : ℝ := -Real.log d+Real.log a-1/2\n\n",
+    "formal_scope": "NS-124 theorem124.1 and124.2 with actual C1 cutoff, deriv and finite interval integrals; P04-a.1-5 only, no P04-b product-space norm/PDE/NS binding",
+    "gateway_policy": "brk-controlled-lean-v3",
+    "generated_source_sha256": "8079f595ebc52ad2d0a3b3b3805d39b93d0ae77c797cec667c8307be33fac481",
+    "is_mathematical_counterexample": false,
+    "isolation": "closed AST + fixed imports/tactics; separate process, Windows memory/time/process limits; not an OS filesystem/network sandbox",
+    "lean_log_sha256": "cb2a707b4069f08c8223eab02a4e6491ab6db94838252c35241694922348a91d",
+    "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "log": "'BRKRemote.primitive_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKRemote.integral_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKRemote.integral_formula' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKRemote.remainder_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKRemote.remainder_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKRemote.candidate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKCutoff.g_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKCutoff.defect_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKCutoff.defect_inner' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKCutoff.defect_outer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKCutoff.X_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKCutoff.Y_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKCutoff.Z_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKCutoff.I1_binding' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKCutoff.I2_binding' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKCutoff.I3_binding' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKCutoff.defect_integral_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKCutoff.theorem124' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKCutoff.candidate' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "log_truncated": false,
+    "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "mathlib_manifest_sha256": "aa016d366e89243c89fa827b782e4b9996ddd51c04a1257ecf9b1c33b1b96a8b",
+    "policy": "ns-124-p04a-cutoff-v1",
+    "proof_dependencies": {
+      "basis": "exact theorem binders; imported declaration closure represented only by actual axiom audit, not a minimized dependency DAG",
+      "declared_chain": {
+        "BRKCutoff.theorem124": [
+          "BRKRemote.remainder_nonneg",
+          "BRKRemote.remainder_le",
+          "BRKCutoff.X_bound",
+          "BRKCutoff.Y_bound",
+          "BRKCutoff.Z_bound",
+          "BRKCutoff.I1_binding",
+          "BRKCutoff.I2_binding",
+          "BRKCutoff.I3_binding",
+          "BRKCutoff.defect_integral_identity"
+        ]
+      },
+      "hypotheses": [
+        "chi : Real -> Real",
+        "C0,C1 >= 0",
+        "ContDiff Real 1 chi",
+        "chi=1 on [0,1/4]",
+        "chi=0 on [1/2,infinity)",
+        "abs chi <= C0 and abs deriv chi <= C1 for nonnegative r",
+        "0 < delta <= 1/4"
+      ]
+    },
+    "reused_evidence": {
+      "actual_Lean_references": [
+        "BRKRemote.remainder_nonneg",
+        "BRKRemote.remainder_le"
+      ],
+      "mode": "exact prior proof source recompiled in the same trusted Lean chain",
+      "source_sha256": "4e580723b133f2235dfea2547ad4853692f247a624faadca0c92e6a364de51dc",
+      "task_id": "lean_5226a5919d944a30850483deac98a84e"
+    },
+    "run": {
+      "cpu_seconds_limit": 45,
+      "exit_code": 0,
+      "job_limits_enforced": true,
+      "kernel_cpu_seconds": 5.015625,
+      "memory_limit_mb": 6144,
+      "peak_private_commit_bytes": 4080316416,
+      "peak_working_set_bytes": 1840427008,
+      "process_limit": 1,
+      "resource_limited": false,
+      "timed_out": false,
+      "user_cpu_seconds": 28.375,
+      "wall_seconds": 22.986059299997578
+    },
+    "source_hash_basis": "exact UTF-8 LF bytes of executed Candidate.lean",
+    "verifier_fingerprint": "24f98432bb752627bcf91084a7872b8ee26b44123d37fc0c97813e1697cb1dcd"
+  },
+  "created": 1795817637.218133,
+  "started": 1795817637.2265918,
+  "current": false,
+  "debt_settlement": false,
+  "compatibility": {
+    "receipt_preserved": true,
+    "recorded_verifier_fingerprint": "24f98432bb752627bcf91084a7872b8ee26b44123d37fc0c97813e1697cb1dcd",
+    "current_verifier_fingerprint": "3dcfb4dfcee9a492bd44cfcabace818a04d4b056f91fef819d61098c7c716d71",
+    "same_verifier": false,
+    "note": "historical proof is preserved; current requires exact verifier fingerprint and head"
+  }
+}

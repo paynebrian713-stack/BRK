@@ -1,0 +1,90 @@
+{
+  "mpmath_version": "1.3.0",
+  "precision_decimal_digits": 20,
+  "quadrature": "Gauss-Legendre, maxdegree 4; one maxdegree 5 cross-check",
+  "point_count": 7,
+  "samples": [
+    {
+      "x": "0.0001",
+      "F_truncated": "0.16666666625000002008",
+      "F_over_min": "0.16666666625000002008",
+      "analytic_upper_bound_on_omitted_tail": "3.3303163646527880881e-32"
+    },
+    {
+      "x": "0.01",
+      "F_truncated": "0.16666250105303180479",
+      "F_over_min": "0.16666250105303180479",
+      "analytic_upper_bound_on_omitted_tail": "3.2667024622872112268e-32"
+    },
+    {
+      "x": "0.1",
+      "F_truncated": "0.16625574754646995253",
+      "F_over_min": "0.16625574754646995253",
+      "analytic_upper_bound_on_omitted_tail": "2.7475051410368801593e-32"
+    },
+    {
+      "x": "1",
+      "F_truncated": "0.13943083202826436965",
+      "F_over_min": "0.13943083202826436965",
+      "analytic_upper_bound_on_omitted_tail": "6.047358066743153787e-33"
+    },
+    {
+      "x": "3",
+      "F_truncated": "0.076506947914298329675",
+      "F_over_min": "0.22952084374289498903",
+      "analytic_upper_bound_on_omitted_tail": "6.6163035376316987205e-34"
+    },
+    {
+      "x": "10",
+      "F_truncated": "0.024841565467572514924",
+      "F_over_min": "0.24841565467572514924",
+      "analytic_upper_bound_on_omitted_tail": "3.0460261246738815298e-35"
+    },
+    {
+      "x": "100",
+      "F_truncated": "0.0024996849695035477159",
+      "F_over_min": "0.24996849695035477159",
+      "analytic_upper_bound_on_omitted_tail": "2.5325533491162090242e-37"
+    }
+  ],
+  "wronskians": [
+    {
+      "x": "0.1",
+      "I_Kprime_minus_Iprime_K_plus_1_over_x": "0.0"
+    },
+    {
+      "x": "1",
+      "I_Kprime_minus_Iprime_K_plus_1_over_x": "0.0"
+    },
+    {
+      "x": "3",
+      "I_Kprime_minus_Iprime_K_plus_1_over_x": "0.0"
+    }
+  ],
+  "manufactured_solution": "v=exp(-r^2), h=(9-4*r^2)*exp(-r^2), kappa=1",
+  "manufactured_checks": [
+    {
+      "r": "0.1",
+      "computed": "0.99004983371632139517",
+      "expected_exp_minus_r_squared": "0.99004983374916805357",
+      "absolute_error": "3.284665840795603477e-11"
+    },
+    {
+      "r": "1",
+      "computed": "0.36787944117144232161",
+      "expected_exp_minus_r_squared": "0.3678794411714423216",
+      "absolute_error": "1.9058241313221757629e-20",
+      "wrong_extra_radial_weight_value": "0.19035762126945115136",
+      "wrong_measure_detected": true
+    },
+    {
+      "r": "3",
+      "computed": "0.0001234098040866795495",
+      "expected_exp_minus_r_squared": "0.0001234098040866795495",
+      "absolute_error": "0.0"
+    }
+  ],
+  "refined_F_at_1": "0.13943083202826436965",
+  "rigorous_numerical_interval": false,
+  "universal_proof_from_samples": false
+}

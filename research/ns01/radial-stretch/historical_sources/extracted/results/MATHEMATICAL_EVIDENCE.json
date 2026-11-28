@@ -1,0 +1,418 @@
+{
+  "scope": "frozen finite BRK software plus disclosed analytic examples",
+  "NS_core_settlements_added": 0,
+  "original_NS_binding": "unresolved",
+  "occupation": {
+    "status": "lean-verified-real-analysis-example",
+    "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "source_sha256": "bed20f757c2dab98b25c511e4c823c76a2fce5a784f4ba0f7cda26f5e35d7a1d",
+    "expected_sha256": "d452742d8e2b3ca2db40738e92eb74439fc725e9478cd59ca4149ad03d987b4e",
+    "combined_sha256": "3ba47268fbc755aa08ddfc9e3908c6e45e0ea6a68897f5a74a59782f68c479c7",
+    "lake_manifest_sha256": "aa016d366e89243c89fa827b782e4b9996ddd51c04a1257ecf9b1c33b1b96a8b",
+    "actual_axiom_dependencies": {
+      "BRKAnalysis.window_volume": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKAnalysis.window_subset_unit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKAnalysis.pulse_nonnegative": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKAnalysis.pulse_positive_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKAnalysis.pulse_zero_outside_unit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKAnalysis.pulse_integrable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKAnalysis.pulse_integral": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKAnalysis.pulse_unit_integral": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKAnalysis.occupation_tends_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKAnalysis.weighted_integrals_unbounded": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKAnalysis.no_uniform_unit_integral_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKAnalysis.amplitude_repair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKAnalysis.supported_amplitude_repair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKAnalysis.uniform_amplitude_repairs_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKAnalysisExpected.expected_shrinking": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKAnalysisExpected.expected_failure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKAnalysisExpected.expected_repair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKAnalysisExpected.expected_uniform_repair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "elapsed_seconds": 19.4797968999992,
+    "formal_scope": "Lebesgue measure on real time; explicit shrinking pulses; amplitude-cap repair",
+    "brk_settlement": false,
+    "ns_counterexample": false,
+    "ns_regularity_result": false,
+    "original_research_consumer_binding": "not-established",
+    "novelty_claim": false,
+    "independent_external_review": false,
+    "discovery_efficiency_gain": null,
+    "trust_boundary": "fixed local source and pinned mathlib cache; no independent kernel rechecker run"
+  },
+  "NS_cases": [
+    {
+      "case": "ns_budget_audit",
+      "isolated_candidate_id": 14,
+      "formal_scope": "real scalar budget composition, abstract measure integral monotonicity, positive-frequency density bound",
+      "actual_axiom_dependencies": {
+        "slice_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "independent_time_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fixed_frequency_density": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "formalization_gaps": [
+        "one-dimensional Sobolev slice inequality",
+        "weighted radial Cauchy-Schwarz, Tonelli and essential supremum measurability",
+        "cylindrical Cartesian gradient identity and NS energy inequality",
+        "Fourier-Plancherel and PDE-to-abstract-integral bridge"
+      ],
+      "formal_settlement": false,
+      "math_document": "source/NS_BUDGET_ELLIPTIC_AUDIT.md",
+      "candidate": "results/ns_budget_audit/candidate.json",
+      "math_document_sha256": "43ca91e406681d0164030738d8df109b9640127903cce2c649d0379aa602c730",
+      "document_binding": "release manifest only; original candidate did not bind an analytic document hash",
+      "artifact_hashes": {
+        "lean_log_sha256": "b0e85a9beaeeb11535e57b7ae352ec87f7e277d1f4ce5fb47c3be22587ed6e40",
+        "lean_source_sha256": "1797a8b7e7f4f09bdaf4de45f0ff13bf4b0a767e3a336a8322a515d85c8f3a25"
+      }
+    },
+    {
+      "case": "ns_radial_audit",
+      "isolated_candidate_id": 15,
+      "formal_scope": "conditional near/far arithmetic, min envelope, and scalar Cauchy-Schwarz composition only",
+      "actual_axiom_dependencies": {
+        "near_region": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "far_region": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "combine_regions": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "evaluation_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "formalization_gaps": [
+        "Bessel function definitions and integral representation bounds",
+        "Green inverse formula, axis and infinity boundary conditions",
+        "weighted L2 Cauchy-Schwarz and source-space density extension",
+        "Fourier-Plancherel, measurability and Tonelli for concrete PDE fields",
+        "analytic-to-frozen-core target binding"
+      ],
+      "formal_settlement": false,
+      "math_document": "source/NS_RADIAL_ENVELOPE.md",
+      "candidate": "results/ns_radial_audit/candidate.json",
+      "math_document_sha256": "80a885e50f10686344204a88ef3fdc937ca9789bb5bf89f48a487868d0eb2c02",
+      "document_binding": "candidate and release manifest",
+      "artifact_hashes": {
+        "lean_log_sha256": "d0eb1a7986ba265652a587516feb916b1d6491a361bb2ed394604ceb212867a6",
+        "lean_source_sha256": "4a19ed40a65434f4aacaf28bec7b9d37cf6791f14014fb8b2d4d2d22408d144a",
+        "analytic_proof_sha256": "80a885e50f10686344204a88ef3fdc937ca9789bb5bf89f48a487868d0eb2c02"
+      }
+    },
+    {
+      "case": "ns_moving_band_audit",
+      "isolated_candidate_id": 16,
+      "formal_scope": "scalar Young inequality, scalar split/absorption arithmetic, residual identity and positivity",
+      "actual_axiom_dependencies": {
+        "young_payment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "moving_split": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "absorption_composition": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "countermodel_residual": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "positive_residual": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "formalization_gaps": [
+        "Fourier-Plancherel and fractional frequency Cauchy-Schwarz bridge",
+        "measurability and time integration of the concrete spectral data",
+        "unbounded countermodel family theorem in real analysis",
+        "typed bridge from analytic fields to the frozen target"
+      ],
+      "formal_settlement": false,
+      "math_document": "source/NS_MOVING_BAND.md",
+      "candidate": "results/ns_moving_band_audit/candidate.json",
+      "math_document_sha256": "5a4e670c4425c60d6a69e8b324fcb1fe50ff78e854ccbaa2e67467d2897f2b66",
+      "document_binding": "candidate and release manifest",
+      "artifact_hashes": {
+        "lean_log_sha256": "c42af062d7236f4e965c6ee70453245028fcd60bd4dacc36d1c3938b175e1068",
+        "lean_source_sha256": "8a459d666e909136f2afd027c9b23de5082c0d88ae06fc59e5e2cc21342f79d1",
+        "analytic_proof_sha256": "5a4e670c4425c60d6a69e8b324fcb1fe50ff78e854ccbaa2e67467d2897f2b66"
+      }
+    },
+    {
+      "case": "ns_joint_location_audit",
+      "isolated_candidate_id": 17,
+      "formal_scope": "quartic identity/positivity and generic exact-recovery obstruction and scalar signed-zero lemma",
+      "actual_axiom_dependencies": {
+        "overlap_polynomial_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "overlap_polynomial_positive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "no_exact_recovery": [],
+        "signed_zero_precludes_positive_lower_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "formalization_gaps": [
+        "concrete Gaussian fields, vorticity and integrals",
+        "actual projection collision instantiated in Lean",
+        "NS time evolution and independent overlap budget",
+        "typed frozen-consumer binding"
+      ],
+      "formal_settlement": false,
+      "math_document": "source/NS_JOINT_LOCATION.md",
+      "candidate": "results/ns_joint_location_audit/candidate.json",
+      "math_document_sha256": "b1e91c7bf5379abc3305d6070207b27e268e079466acd9364a9ff8cc15bedc2c",
+      "document_binding": "candidate and release manifest",
+      "artifact_hashes": {
+        "lean_log_sha256": "2d4ac7dedef8b5d8dd9448451af57ad83bb3df7a4dbae0f3dd4f7cbcccb2679a",
+        "lean_source_sha256": "b8f15a0866364c112d9e74c4e10725d0077574cbc5e012ed6e08438d1c508b99",
+        "analytic_proof_sha256": "b1e91c7bf5379abc3305d6070207b27e268e079466acd9364a9ff8cc15bedc2c"
+      }
+    },
+    {
+      "case": "ns_overlap_evolution_audit",
+      "isolated_candidate_id": 18,
+      "formal_scope": "scalar self-stretch cancellation, product-gradient identity, rate polynomial, positivity conditional on E>=13",
+      "actual_axiom_dependencies": {
+        "explicit_stretch_cancellation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "diffusion_cross_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rate_polynomial_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "finite_radius_rate_positive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "formalization_gaps": [
+        "material derivative and concrete smooth NS PDE bridge",
+        "spatial integration and finite-radius boundary traces",
+        "Gaussian Stokes solution and exact integrals",
+        "Real.exp(4)>=13 instantiated in Lean",
+        "pressure/nonlinear contributions and independent time budget",
+        "typed frozen-consumer binding"
+      ],
+      "formal_settlement": false,
+      "math_document": "source/NS_OVERLAP_EVOLUTION.md",
+      "candidate": "results/ns_overlap_evolution_audit/candidate.json",
+      "math_document_sha256": "414549f8246a177a8b7723f937854540dd14d469ad5c090871c708bb2353fea9",
+      "document_binding": "candidate and release manifest",
+      "artifact_hashes": {
+        "lean_log_sha256": "8074e04494093d7286a3e2eb3356b53e0ed96d4e5979962e2abc3d100564dae7",
+        "lean_source_sha256": "522dbe6cd5c839565f105b85bc6d1ed27d46b4e9c629e91eb02fd89a311d8f07",
+        "analytic_proof_sha256": "414549f8246a177a8b7723f937854540dd14d469ad5c090871c708bb2353fea9"
+      }
+    },
+    {
+      "case": "ns_pressure_jet_audit",
+      "isolated_candidate_id": 19,
+      "formal_scope": "scalar reversal-pair sum and positive-member implication only",
+      "actual_axiom_dependencies": {
+        "reversal_pair_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "positive_member_of_reversal_pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "formalization_gaps": [
+        "concrete Gaussian pressure inverse and PDE bridge",
+        "space integrals, parity and initial-time derivative",
+        "precise numerical intervals",
+        "typed frozen-consumer binding"
+      ],
+      "formal_settlement": false,
+      "math_document": "source/NS_PRESSURE_JET.md",
+      "candidate": "results/ns_pressure_jet_audit/candidate.json",
+      "math_document_sha256": "a2e103a13f10b86bd3745710a70ae775f7f501b6052afb0f28203d0494605538",
+      "document_binding": "candidate and release manifest",
+      "artifact_hashes": {
+        "lean_log_sha256": "277b1550dcf5481a5035e35fc626e3add0a1090623d17d89431306d08cb62b9d",
+        "lean_source_sha256": "df3235b0a40508a0e8c30ac5ee01e4ea8f03ec82acd29427361b53f2df82b3ad",
+        "analytic_proof_sha256": "a2e103a13f10b86bd3745710a70ae775f7f501b6052afb0f28203d0494605538"
+      }
+    },
+    {
+      "case": "ns_swirl_potential_audit",
+      "isolated_candidate_id": 20,
+      "formal_scope": "conditional scalar cancellation, mass budget transfer, kernel polynomial sign, product second-jet algebra",
+      "actual_axiom_dependencies": {
+        "local_source_pressure_cancellation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "independent_mass_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "gaussian_source_nonzero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "product_second_jet": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "formalization_gaps": [
+        "radial primitive and Tonelli identity",
+        "whole-space pressure inverse and regularity",
+        "concrete nonzero source and spatial positivity",
+        "NS local solution/Taylor instantiation",
+        "numerical interval enclosure",
+        "typed frozen-consumer binding"
+      ],
+      "formal_settlement": false,
+      "math_document": "source/NS_SWIRL_POTENTIAL.md",
+      "candidate": "results/ns_swirl_potential_audit/candidate.json",
+      "math_document_sha256": "12a46a88f15da85a67fcba984d25bff09c7d035e5fd1daa742f6eb0473312cbf",
+      "document_binding": "candidate and release manifest",
+      "artifact_hashes": {
+        "lean_log_sha256": "921aac0ea05838342c2c0443d3d574bbc0f2f1c545b53e358cf7270ec128d69f",
+        "lean_source_sha256": "50961f8277ddf4f56d0832094ab95a66ea79b37377b4fbceaa5ef8599ed1ea00",
+        "analytic_proof_sha256": "12a46a88f15da85a67fcba984d25bff09c7d035e5fd1daa742f6eb0473312cbf"
+      }
+    }
+  ],
+  "public_development_benchmark": {
+    "cases": 14,
+    "exact_match_cases": 14,
+    "independent_evaluation": false,
+    "discovery_efficiency_gain": null
+  },
+  "independent_human_review": false,
+  "independent_kernel_recheck": false,
+  "numerical_intervals_certified": false
+}

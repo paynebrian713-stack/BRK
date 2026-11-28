@@ -1,0 +1,198 @@
+{
+  "policy": "brk-controlled-lean-v4",
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "limits": {
+    "variables": 12,
+    "hypotheses": 16,
+    "nodes": 256,
+    "depth": 12,
+    "power": 8,
+    "squares": 8,
+    "json_bytes": 16000,
+    "wall_seconds": 30,
+    "memory_mb": 4096,
+    "heartbeats": 1000000,
+    "cpu_seconds": 20,
+    "pending_jobs": 8,
+    "simultaneous_jobs": 1
+  },
+  "candidate_schema": {
+    "variables": "integer 0..12; variables are x0,x1,...",
+    "hypotheses": "list of [eq|le|lt, expression, expression]",
+    "conclusion": "[eq|le|lt, expression, expression]",
+    "strategy": [
+      "ring",
+      "linarith",
+      "nlinarith",
+      "norm_num",
+      "positivity"
+    ],
+    "squares": "list of expressions, nlinarith only",
+    "expressions": [
+      "[var,index]",
+      "[rat,bounded rational string]",
+      "[add|sub|mul,left,right]",
+      "[neg|abs,value]",
+      "[pow,value,integer 0..8]"
+    ]
+  },
+  "example": {
+    "variables": 3,
+    "hypotheses": [
+      [
+        "le",
+        [
+          "var",
+          2
+        ],
+        [
+          "mul",
+          [
+            "rat",
+            "2"
+          ],
+          [
+            "mul",
+            [
+              "var",
+              0
+            ],
+            [
+              "var",
+              1
+            ]
+          ]
+        ]
+      ]
+    ],
+    "conclusion": [
+      "le",
+      [
+        "var",
+        2
+      ],
+      [
+        "add",
+        [
+          "pow",
+          [
+            "var",
+            0
+          ],
+          2
+        ],
+        [
+          "pow",
+          [
+            "var",
+            1
+          ],
+          2
+        ]
+      ]
+    ],
+    "strategy": "nlinarith",
+    "squares": [
+      [
+        "sub",
+        [
+          "var",
+          0
+        ],
+        [
+          "var",
+          1
+        ]
+      ]
+    ]
+  },
+  "arbitrary_Lean_source_accepted": false,
+  "supported_policies": [
+    "brk-real-algebra-v1",
+    "radial-log-integral-v1",
+    "ns-124-p04a-cutoff-v1",
+    "ns-126-p04b-product-lift-v1"
+  ],
+  "templates": {
+    "radial-log-integral-v1": {
+      "input": {
+        "template": "radial-log-integral-v1",
+        "parameters": {}
+      },
+      "parameters": "must be empty; theorem is universal in positive a and delta",
+      "claims": [
+        "actual integral exact formula",
+        "nonnegative remainder",
+        "remainder <= delta^2/a^2"
+      ],
+      "extra_analytic_hypotheses": [],
+      "debt_settlement": false
+    },
+    "ns-124-p04a-cutoff-v1": {
+      "input": {
+        "template": "ns-124-p04a-cutoff-v1",
+        "parameters": {}
+      },
+      "parameters": "must be empty; universal C1 cutoff, a=1/4,b=1/2,0<delta<=a",
+      "execution_limits": {
+        "wall_seconds": 60,
+        "cpu_seconds": 45,
+        "memory_mb": 6144
+      },
+      "claims": [
+        "actual derivative/support",
+        "X Y Z bounds and I1 I2 I3 integral identities",
+        "theorem124.1 three error bounds",
+        "theorem124.2 joint defect"
+      ],
+      "reuses_Lean_kernel": "BRKRemote.remainder_nonneg and remainder_le recompiled from pinned prior proof",
+      "not_proved": [
+        "124.3 full product-measure L2 binding",
+        "PDE or NS debt settlement"
+      ],
+      "debt_settlement": false
+    },
+    "ns-126-p04b-product-lift-v1": {
+      "input": {
+        "template": "ns-126-p04b-product-lift-v1",
+        "parameters": {}
+      },
+      "parameters": "must be empty; universal cutoff and arbitrary MemLp H 2 volume",
+      "execution_limits": {
+        "wall_seconds": 60,
+        "cpu_seconds": 45,
+        "memory_mb": 6144
+      },
+      "claims": [
+        "actual radial measure (volume restricted to r>0).withDensity(ofReal r)",
+        "radial square integral = Y",
+        "MemLp of product function under radial.prod volume",
+        "actual Lp.toLp norm square = Y times axial norm square; upper bound 3*C1^2/8",
+        "generic finite nonnegative separable envelope: L2 membership and n times sum of product norm squares"
+      ],
+      "reuses_Lean_kernel": "BRKCutoff.defect_inner, defect_outer, e_cont and Y_bound; exact old source recompiled",
+      "not_proved": [
+        "NS five-term residual instance and envelope/factor bounds",
+        "Gaussian constants",
+        "full P04-b, PDE or NS debt settlement"
+      ],
+      "debt_settlement": false
+    }
+  },
+  "compatibility": "pre-upgrade receipts remain readable; changed verifier fingerprint makes them historical, not current; no silent revalidation",
+  "debt_settlement": false,
+  "axiom_policy": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "isolation": "closed AST and fixed trusted code; Windows limited child process, not general-code filesystem/network isolation",
+  "unsupported": [
+    "arbitrary theorem source/tactics/imports",
+    "unregistered functions or integrals",
+    "specific NS residual binding, full PDE/NS and automatic consumer binding"
+  ]
+}

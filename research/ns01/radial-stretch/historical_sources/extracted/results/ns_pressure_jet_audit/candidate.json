@@ -1,0 +1,188 @@
+{
+  "record_type": "ns-whole-space-pressure-initial-derivative-audit",
+  "parent_candidates": [
+    17,
+    18
+  ],
+  "evidence_level": "analytic whole-space pressure construction, exact symbolic identities, converged numerical diagnostic and real Lean scalar pair lemma",
+  "result": "NS-consistent Q_1 first derivative includes pressure; reversal pair has positive mean at L=4",
+  "pressure_normalization": "smooth unbounded-R3 decaying Newton pressure, up to irrelevant constant",
+  "is_constructed_NS_time_trajectory": false,
+  "global_regularity_result": false,
+  "numerical_signs_are_interval_certified": false,
+  "pair_positive_mean_requires_quadrature": false,
+  "consumer_activation": "not_authorized",
+  "binding_status": "unresolved",
+  "domain_compatible_with_active_study": false,
+  "formal_settlement": false,
+  "creates_transport_certificate": false,
+  "scc_or_equivalence": false,
+  "excluded_routes": [],
+  "new_independent_time_budget": false,
+  "new_assumptions_frozen": false,
+  "formal_scope": "scalar reversal-pair sum and positive-member implication only",
+  "full_pressure_or_NS_first_derivative_Lean_verified": false,
+  "formalization_gaps": [
+    "concrete Gaussian pressure inverse and PDE bridge",
+    "space integrals, parity and initial-time derivative",
+    "precise numerical intervals",
+    "typed frozen-consumer binding"
+  ],
+  "remaining_obligations": [
+    "joint spacetime estimate beyond one initial derivative",
+    "independent consumer budget",
+    "original consumer binding"
+  ],
+  "actual_axiom_dependencies": {
+    "reversal_pair_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "positive_member_of_reversal_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "calculation_summary": {
+    "sympy_version": "1.14.0",
+    "mpmath_version": "1.3.0",
+    "exact_symbolic": {
+      "source_polynomial_poloidal": "16*r**4 + 16*r**2*z**2 - 32*r**2 + 24*z**2",
+      "source_polynomial_swirl": "4*r**2 - 2",
+      "pressure_poisson_and_kernel_residuals": "all zero",
+      "pressure_representation": "H(r,z)=1/4*integral_0^1 exp(-2*v^2*(r^2+z^2)) dv; p=a^2*((7/4)*H_zz+(1/4-r^2)*G)-b^2/4*(G_L+H_L_zz)",
+      "local_terms_a_b_1": {
+        "transport_boundary": "-32*sqrt(5)*sqrt(pi)*L*(32*L**4 + 125)*exp(-5)*exp(-6*L**2/5)/15625",
+        "U_stretch": "-32*sqrt(5)*sqrt(pi)*L*(-6 + exp(5))*(32*L**4 + 125)*exp(-5)*exp(-6*L**2/5)/390625",
+        "swirl_source": "-32*sqrt(5)*sqrt(pi)*L*(-6 + exp(5))*(8*L**2 - 15)*exp(-5)*exp(-4*L**2/5)/15625",
+        "pressure_pol_local": "32*sqrt(5)*sqrt(pi)*L*(58 + 7*exp(5))*(4*L**2 - 5)*exp(-5)*exp(-6*L**2/5)/78125",
+        "pressure_swirl_local": "32*sqrt(5)*sqrt(pi)*L*(-6 + exp(5))*(8*L**2 - 15)*exp(-5)*exp(-4*L**2/5)/15625"
+      },
+      "pressure_pol_nonlocal_integrand": "-448*sqrt(pi)*L*v**6*(-(2*v**2 + 4)*exp(-2*v**2 - 3) + 1)*(-64*L**4*v**2 + 32*L**2*v**6 - 16*L**2*v**4 - 24*L**2*v**2 + 108*L**2 - 60*v**6 - 180*v**4 - 135*v**2)*exp(L**2*(-4*v**2 - 2)/(2*v**2 + 3))/((2*v**2 + 3)**(3/2)*(4*v**2 + 6)*(32*v**10 + 240*v**8 + 720*v**6 + 1080*v**4 + 810*v**2 + 243))",
+      "pressure_swirl_nonlocal_integrand": "-32*sqrt(pi)*L*v**6*(-(2*v**2 + 4)*exp(-2*v**2 - 3) + 1)*(-16*L**4*v**6 - 32*L**4*v**4 - 16*L**4*v**2 + 128*L**2*v**6 + 392*L**2*v**4 + 372*L**2*v**2 + 108*L**2 - 132*v**6 - 504*v**4 - 621*v**2 - 243)*exp(L**2*(-2*v**2 - 2)/(2*v**2 + 3))/((2*v**2 + 3)**(3/2)*(4*v**2 + 6)*(32*v**10 + 240*v**8 + 720*v**6 + 1080*v**4 + 810*v**2 + 243))",
+      "viscous_coefficient_D": "sqrt(pi)*(-32*(4*L**4 - 4*L**2 + 11)*exp(-4) + (1 - 5*exp(-4))*(8*L**6 - 100*L**4 + 106*L**2 - 209))*exp(-L**2)/128",
+      "local_swirl_source_pressure_cancellation": true,
+      "nonlinear_terms_odd_in_L": true,
+      "viscous_term_even_in_L": true,
+      "analytic_sign_result": "Qprime(+4)+Qprime(-4)=2*nu*D(4)>0, hence at least one NS-consistent initial derivative is positive",
+      "sign_result_needs_quadrature": false
+    },
+    "numerical_runs": [
+      {
+        "digits": 25,
+        "rows": [
+          {
+            "L": 0,
+            "terms": {
+              "transport_boundary": "0.0",
+              "U_stretch": "0.0",
+              "swirl_source": "0.0",
+              "pressure_pol_local": "0.0",
+              "pressure_swirl_local": "0.0",
+              "pressure_pol_nonlocal": "0.0",
+              "pressure_swirl_nonlocal": "0.0",
+              "viscosity": "-2.718324710436887226071701",
+              "total_NS_initial_Q_derivative": "-2.718324710436887226071701"
+            }
+          },
+          {
+            "L": 4,
+            "terms": {
+              "transport_boundary": "-8.346225638015549734828284e-9",
+              "U_stretch": "-4.754449438770849624769506e-8",
+              "swirl_source": "-0.000009719337612323775510551947",
+              "pressure_pol_local": "1.298880932589592322214593e-8",
+              "pressure_swirl_local": "0.000009719337612323775510551947",
+              "pressure_pol_nonlocal": "0.000002068549174632464607771451",
+              "pressure_swirl_nonlocal": "-0.000000952872893999630847128678",
+              "viscosity": "0.00001136518663176280269095469",
+              "total_NS_initial_Q_derivative": "0.00001243796100169580832883709"
+            }
+          },
+          {
+            "L": -4,
+            "terms": {
+              "transport_boundary": "8.346225638015549734828284e-9",
+              "U_stretch": "4.754449438770849624769506e-8",
+              "swirl_source": "0.000009719337612323775510551947",
+              "pressure_pol_local": "-1.298880932589592322214593e-8",
+              "pressure_swirl_local": "-0.000009719337612323775510551947",
+              "pressure_pol_nonlocal": "-0.000002068549174632464607771451",
+              "pressure_swirl_nonlocal": "0.000000952872893999630847128678",
+              "viscosity": "0.00001136518663176280269095469",
+              "total_NS_initial_Q_derivative": "0.0000102924122618297970530723"
+            }
+          }
+        ]
+      },
+      {
+        "digits": 45,
+        "rows": [
+          {
+            "L": 0,
+            "terms": {
+              "transport_boundary": "0.0",
+              "U_stretch": "0.0",
+              "swirl_source": "0.0",
+              "pressure_pol_local": "0.0",
+              "pressure_swirl_local": "0.0",
+              "pressure_pol_nonlocal": "0.0",
+              "pressure_swirl_nonlocal": "0.0",
+              "viscosity": "-2.71832471043688722607170095599117976492707985",
+              "total_NS_initial_Q_derivative": "-2.71832471043688722607170095599117976492707985"
+            }
+          },
+          {
+            "L": 4,
+            "terms": {
+              "transport_boundary": "-0.00000000834622563801554973482828203187243772342879699",
+              "U_stretch": "-0.0000000475444943877084962476950548152150100741704882",
+              "swirl_source": "-0.00000971933761232377551055194654690796082429789623",
+              "pressure_pol_local": "0.0000000129888093258959232221459253325752641958408126",
+              "pressure_swirl_local": "0.00000971933761232377551055194654690796082429789623",
+              "pressure_pol_nonlocal": "0.00000206854917463246460777145051386340192503684458",
+              "pressure_swirl_nonlocal": "-0.000000952872893999630847128678066864850637429042332",
+              "viscosity": "0.0000113651866317628026909546902657047679842705686",
+              "total_NS_initial_Q_derivative": "0.0000124379610016958083288370853011888070882766124"
+            }
+          },
+          {
+            "L": -4,
+            "terms": {
+              "transport_boundary": "0.00000000834622563801554973482828203187243772342879699",
+              "U_stretch": "0.0000000475444943877084962476950548152150100741704882",
+              "swirl_source": "0.00000971933761232377551055194654690796082429789623",
+              "pressure_pol_local": "-0.0000000129888093258959232221459253325752641958408126",
+              "pressure_swirl_local": "-0.00000971933761232377551055194654690796082429789623",
+              "pressure_pol_nonlocal": "-0.00000206854917463246460777145051386340192503684458",
+              "pressure_swirl_nonlocal": "0.000000952872893999630847128678066864850637429042332",
+              "viscosity": "0.0000113651866317628026909546902657047679842705686",
+              "total_NS_initial_Q_derivative": "0.0000102924122618297970530722952302207288802645248"
+            }
+          }
+        ]
+      }
+    ],
+    "quadrature_convergence_check": true,
+    "rigorous_numerical_interval": false,
+    "unbounded_R3_pressure": true,
+    "periodic_or_finite_box_pressure_used": false,
+    "a_b_nu": 1,
+    "R": 1,
+    "is_NS_consistent_first_time_derivative": true,
+    "is_constructed_NS_time_trajectory": false,
+    "global_regularity_result": false
+  },
+  "lean_source_sha256": "df3235b0a40508a0e8c30ac5ee01e4ea8f03ec82acd29427361b53f2df82b3ad",
+  "lean_log_sha256": "277b1550dcf5481a5035e35fc626e3add0a1090623d17d89431306d08cb62b9d",
+  "analytic_proof_sha256": "a2e103a13f10b86bd3745710a70ae775f7f501b6052afb0f28203d0494605538",
+  "calculation_sha256": "61133928aa0b6f30028b8a7fd38da754eac862a1595031ba7af01e161a34e525",
+  "operation": "local explicit AUDIT; no automatic router authorization claimed",
+  "model_tokens": null,
+  "model_cost_usd": null,
+  "wall_seconds_before_registration": 20.00217060000068
+}

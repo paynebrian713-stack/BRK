@@ -1,0 +1,129 @@
+{
+  "record_type": "ns-general-swirl-potential-and-overlap-generation-audit",
+  "parent_candidates": [
+    17,
+    18,
+    19
+  ],
+  "evidence_level": "general analytic pressure reformulation, exact symbolic tests, positive second-jet kernel, converged numerical diagnostic and real Lean scalar sublemmas",
+  "result": "general local centrifugal-source/pressure cancellation; independent primitive L1 mass; pure swirl generates positive Q quadratic coefficient",
+  "new_independent_quantity_bound": "primitive L1 space mass <= E0; does not pay remaining source or consumer",
+  "full_consumer_payment_proved": false,
+  "constructed_NS_time_trajectory": false,
+  "short_time_conclusion_conditional_on": "sufficiently smooth local NS solution with valid time differentiation and Taylor expansion",
+  "consumer_activation": "not_authorized",
+  "binding_status": "unresolved",
+  "domain_compatible_with_active_study": false,
+  "formal_settlement": false,
+  "creates_transport_certificate": false,
+  "scc_or_equivalence": false,
+  "excluded_routes": [],
+  "formal_scope": "conditional scalar cancellation, mass budget transfer, kernel polynomial sign, product second-jet algebra",
+  "full_potential_Tonelli_or_NS_second_derivative_Lean_verified": false,
+  "formalization_gaps": [
+    "radial primitive and Tonelli identity",
+    "whole-space pressure inverse and regularity",
+    "concrete nonzero source and spatial positivity",
+    "NS local solution/Taylor instantiation",
+    "numerical interval enclosure",
+    "typed frozen-consumer binding"
+  ],
+  "remaining_obligations": [
+    "joint spacetime estimate for the remaining nonlocal response",
+    "additive or coupled consumer budget",
+    "original exact consumer binding"
+  ],
+  "actual_axiom_dependencies": {
+    "local_source_pressure_cancellation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "independent_mass_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "gaussian_source_nonzero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "product_second_jet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "calculation_summary": {
+    "sympy_version": "1.14.0",
+    "mpmath_version": "1.3.0",
+    "general_poisson_reformulation_residual": "0",
+    "general_source_pressure_cancellation_residual": "0",
+    "radial_elliptic_commutation_residual": "0",
+    "primitive": "chi(r,z)=-integral_r^infinity f(s,z)^2 ds/s",
+    "pressure_split": "p_swirl=chi+(-Delta)^(-1) chi_zz",
+    "remaining_force": "R_chi=-(1/r)*partial_rz[(-Delta)^(-1) chi_zz]",
+    "mass_identity": "integral(-chi) dmu = ||f||_L2(dmu)^2/2 <= E0 at basic-energy valid times",
+    "mass_scope": "L1 space mass, not a derivative/pressure-work or Gronwall budget",
+    "examples": [
+      {
+        "f": "r*exp(-r**2 - (-L + z)**2)",
+        "chi": "-exp(-2*L**2 + 4*L*z - 2*r**2 - 2*z**2)/4",
+        "primitive_residual": "0",
+        "mass": "sqrt(2)*sqrt(pi)/32",
+        "swirl_squared_L2": "sqrt(2)*sqrt(pi)/16",
+        "mass_identity_residual": "0"
+      },
+      {
+        "f": "r*(r**2 + 1)*exp(-r**2 - (-L + z)**2)",
+        "chi": "(-2*r**4 - 6*r**2 - 5)*exp(-2*L**2 + 4*L*z - 2*r**2 - 2*z**2)/8",
+        "primitive_residual": "0",
+        "mass": "9*sqrt(2)*sqrt(pi)/64",
+        "swirl_squared_L2": "9*sqrt(2)*sqrt(pi)/32",
+        "mass_identity_residual": "0"
+      }
+    ],
+    "pure_swirl_initial_f": "r*exp(-r^2-z^2)",
+    "pure_swirl_initial_U_V_Omega": "all zero; J generally nonzero",
+    "pure_swirl_V_t_kernel": "(16*v**8*z**3 - 12*v**6*z)*exp(-2*v**2*(r**2 + z**2))",
+    "point_kernel_at_half": "2*v**6*(v**2 - 3)*exp(-v**2)",
+    "Q0": 0,
+    "Qprime0": 0,
+    "Q_second_derivative_formula": "2*integral_(r<1) f^2*R_chi^2 dmu > 0",
+    "quadratic_coefficient_positive_integrand": "-3*sqrt(2)*sqrt(pi)*v**6*w**6*(5*v**2*w**2 + 3*v**2 + 3*w**2 + 3)*(2*v**2*exp(-2)*exp(-2*v**2)*exp(-2*w**2) + 2*w**2*exp(-2)*exp(-2*v**2)*exp(-2*w**2) - 1 + 3*exp(-2)*exp(-2*v**2)*exp(-2*w**2))/(4*(v**2 + w**2 + 1)**(11/2))",
+    "analytic_positivity": "positive compact double-integral kernel; also a pointwise nonzero continuous source",
+    "positivity_depends_on_numerical_quadrature": false,
+    "numerical_runs": [
+      {
+        "digits": 20,
+        "V_t_at_r_z_half": "-0.30114716639462006476",
+        "quadratic_Q_coefficient_C1": "0.002477921548052663398",
+        "Q_second_derivative_at_zero": "0.004955843096105326796"
+      },
+      {
+        "digits": 35,
+        "V_t_at_r_z_half": "-0.30114716639462006475529599424953213",
+        "quadratic_Q_coefficient_C1": "0.0024779215480526633980107687229626403",
+        "Q_second_derivative_at_zero": "0.0049558430961053267960215374459252806"
+      }
+    ],
+    "rigorous_numerical_interval": false,
+    "conditional_short_time_conclusion": "for a sufficiently time-smooth local NS solution, Q1(t)=C1*t^2+o(t^2), C1>0",
+    "constructed_time_trajectory": false,
+    "independent_acceptable_consumer_payment_proved": false,
+    "excluded_general_NS_routes": [],
+    "scoped_obstruction": "homogeneous source-free propagation with Q as the sole state cannot preserve zero Q for all such local NS data",
+    "not_refuted": "additive forcing, coupling to J/Omega/chi, or the original signed consumer"
+  },
+  "lean_source_sha256": "50961f8277ddf4f56d0832094ab95a66ea79b37377b4fbceaa5ef8599ed1ea00",
+  "lean_log_sha256": "921aac0ea05838342c2c0443d3d574bbc0f2f1c545b53e358cf7270ec128d69f",
+  "analytic_proof_sha256": "12a46a88f15da85a67fcba984d25bff09c7d035e5fd1daa742f6eb0473312cbf",
+  "calculation_sha256": "8f562097af9daa2b4e2d6a058be7ba97df391a5818100983911fc1539c73bf67",
+  "operation": "local explicit AUDIT; no automatic router authorization claimed",
+  "model_tokens": null,
+  "model_cost_usd": null,
+  "wall_seconds_before_registration": 20.960806800001592
+}

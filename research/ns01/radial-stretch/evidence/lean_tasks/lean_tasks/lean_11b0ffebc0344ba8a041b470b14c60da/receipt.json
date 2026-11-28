@@ -1,0 +1,220 @@
+{
+  "id": "lean_11b0ffebc0344ba8a041b470b14c60da",
+  "research": "NS_INTERACTION_DEV_V01",
+  "request": "NS-121-P04C-SATURATION-v1",
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "binding": {
+    "budget_version": "analytic-budget-binding-not-established",
+    "context_version": "intuition-dev-01",
+    "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+  },
+  "candidate": {
+    "conclusion": [
+      "le",
+      [
+        "mul",
+        [
+          "rat",
+          "2"
+        ],
+        [
+          "mul",
+          [
+            "var",
+            0
+          ],
+          [
+            "var",
+            1
+          ]
+        ]
+      ],
+      [
+        "add",
+        [
+          "mul",
+          [
+            "rat",
+            "2"
+          ],
+          [
+            "var",
+            2
+          ]
+        ],
+        [
+          "var",
+          4
+        ]
+      ]
+    ],
+    "hypotheses": [
+      [
+        "eq",
+        [
+          "var",
+          3
+        ],
+        [
+          "sub",
+          [
+            "add",
+            [
+              "pow",
+              [
+                "var",
+                0
+              ],
+              2
+            ],
+            [
+              "pow",
+              [
+                "var",
+                1
+              ],
+              2
+            ]
+          ],
+          [
+            "mul",
+            [
+              "rat",
+              "2"
+            ],
+            [
+              "var",
+              2
+            ]
+          ]
+        ]
+      ],
+      [
+        "le",
+        [
+          "var",
+          3
+        ],
+        [
+          "var",
+          4
+        ]
+      ]
+    ],
+    "squares": [
+      [
+        "sub",
+        [
+          "var",
+          0
+        ],
+        [
+          "var",
+          1
+        ]
+      ]
+    ],
+    "strategy": "nlinarith",
+    "variables": 5
+  },
+  "source": "import Mathlib.MeasureTheory.Integral.Bochner.Set\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.Ring\nset_option maxHeartbeats 1000000\nset_option maxRecDepth 256\nnamespace BRKRemote\ntheorem candidate (x0 x1 x2 x3 x4 : ℝ) (h0 : (x3 = (((x0 ^ 2) + (x1 ^ 2)) - (((2 : ℝ) / 1) * x2)))) (h1 : (x3 ≤ x4)) : ((((2 : ℝ) / 1) * (x0 * x1)) ≤ ((((2 : ℝ) / 1) * x2) + x4)) := by\n  nlinarith [sq_nonneg (x0 - x1)]\n#print axioms candidate\nend BRKRemote\n",
+  "statement": "theorem candidate (x0 x1 x2 x3 x4 : ℝ) (h0 : (x3 = (((x0 ^ 2) + (x1 ^ 2)) - (((2 : ℝ) / 1) * x2)))) (h1 : (x3 ≤ x4)) : ((((2 : ℝ) / 1) * (x0 * x1)) ≤ ((((2 : ℝ) / 1) * x2) + x4))",
+  "state": "historical-verified-lemma",
+  "result": {
+    "actual_axiom_dependencies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "checked_statement": "theorem candidate (x0 x1 x2 x3 x4 : ℝ) (h0 : (x3 = (((x0 ^ 2) + (x1 ^ 2)) - (((2 : ℝ) / 1) * x2)))) (h1 : (x3 ≤ x4)) : ((((2 : ℝ) / 1) * (x0 * x1)) ≤ ((((2 : ℝ) / 1) * x2) + x4))",
+    "debt_settlement": false,
+    "formal_scope": "conditional real-arithmetic lemma; no analytic/PDE/consumer/history/payment binding",
+    "generated_source_sha256": "1665fa05b3159ac179b7692ea6cfe610464255bed6ae193be508c7239f66c109",
+    "is_mathematical_counterexample": false,
+    "isolation": "closed AST + fixed imports/tactics; separate process, Windows memory/time/process limits; not an OS filesystem/network sandbox",
+    "lean_log_sha256": "142e4f80ae4ee1a5ed29f00a37ed698733e2dc57562caa39ce76473dce6a1fed",
+    "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "log": "'BRKRemote.candidate' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "log_truncated": false,
+    "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "mathlib_manifest_sha256": "aa016d366e89243c89fa827b782e4b9996ddd51c04a1257ecf9b1c33b1b96a8b",
+    "policy": "brk-real-algebra-v1",
+    "proof_dependencies": {
+      "basis": "exact theorem binders; imported declaration closure represented only by actual axiom audit, not a minimized dependency DAG",
+      "hypotheses": [
+        [
+          "eq",
+          [
+            "var",
+            3
+          ],
+          [
+            "sub",
+            [
+              "add",
+              [
+                "pow",
+                [
+                  "var",
+                  0
+                ],
+                2
+              ],
+              [
+                "pow",
+                [
+                  "var",
+                  1
+                ],
+                2
+              ]
+            ],
+            [
+              "mul",
+              [
+                "rat",
+                "2"
+              ],
+              [
+                "var",
+                2
+              ]
+            ]
+          ]
+        ],
+        [
+          "le",
+          [
+            "var",
+            3
+          ],
+          [
+            "var",
+            4
+          ]
+        ]
+      ]
+    },
+    "run": {
+      "exit_code": 0,
+      "job_limits_enforced": true,
+      "memory_limit_mb": 4096,
+      "process_limit": 1,
+      "timed_out": false,
+      "wall_seconds": 12.053545900002064
+    },
+    "verifier_fingerprint": "437a4476da9b4ec5d3378b0fb2b3031846be2ac2f1772548172c2396b78be1a1"
+  },
+  "created": 1795813733.7236686,
+  "started": 1795813733.7523003,
+  "current": false,
+  "debt_settlement": false,
+  "compatibility": {
+    "receipt_preserved": true,
+    "recorded_verifier_fingerprint": "437a4476da9b4ec5d3378b0fb2b3031846be2ac2f1772548172c2396b78be1a1",
+    "current_verifier_fingerprint": "3dcfb4dfcee9a492bd44cfcabace818a04d4b056f91fef819d61098c7c716d71",
+    "same_verifier": false,
+    "note": "historical proof is preserved; current requires exact verifier fingerprint and head"
+  }
+}
