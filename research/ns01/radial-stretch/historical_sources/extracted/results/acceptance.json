@@ -1,0 +1,449 @@
+{
+  "schema": "brk-review-20261128-v1",
+  "status": "passed-for-frozen-finite-scope",
+  "failure": null,
+  "started_utc": "2026-11-27T17:46:01.402213+00:00",
+  "elapsed_seconds": 284.9137406000009,
+  "stages": [
+    {
+      "stage": "tests",
+      "passed": true,
+      "source_bound_same_session_results": true,
+      "report": "unit/tests.json"
+    },
+    {
+      "stage": "mcp_tests",
+      "passed": true,
+      "source_bound_same_session_results": true,
+      "report": "unit/mcp_tests.json"
+    },
+    {
+      "stage": "review-run-safety",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "review.test_acceptance",
+        "-v"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.2846538000012515,
+      "log": "logs/review-run-safety.log",
+      "log_sha256": "fe3082504a1ab35cd7a89214464a32551ed835a311d62c3d2caff52ac59a7d95"
+    },
+    {
+      "stage": "lean-version",
+      "argv": [
+        "C:\\Users\\lvtao\\.elan\\bin\\lake.exe",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\analysis_case",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.7039903000004415,
+      "log": "logs/lean-version.log",
+      "log_sha256": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407"
+    },
+    {
+      "stage": "finite-demo-and-revocation",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "demo.py"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\finite-demo",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.75727790000019,
+      "log": "logs/finite-demo-and-revocation.log",
+      "log_sha256": "81379606ab30b135c5c146ab20ff4f65555244f82d738f8d24b70798a972c3d9"
+    },
+    {
+      "stage": "occupation",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "analysis_case/verify.py",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\occupation"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 19.564397699999972,
+      "log": "logs/occupation.log",
+      "log_sha256": "0e118a5f2fdea80814968bbdd2ffc5c2a9bc0e1d224f4a2d10c54b4ca51b0350"
+    },
+    {
+      "stage": "occupation-negative-quantifiers",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "analysis_case/check_variants.py",
+        "--receipt-dir",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\occupation",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\occupation-variants"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 32.21179900000061,
+      "log": "logs/occupation-negative-quantifiers.log",
+      "log_sha256": "eefdbd32bb4100325de58ce8cbac68dcb0d9ed0dbd162b34404da1c5c6ca616e"
+    },
+    {
+      "stage": "periodic-setup",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "-m",
+        "examples.intuition_research",
+        "--db",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\periodic.sqlite3",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\periodic-setup"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 1.741176200001064,
+      "log": "logs/periodic-setup.log",
+      "log_sha256": "b53a9677be525f3a936abe2346ec362ad8e160b62f900e53f2de5bd8b855504f"
+    },
+    {
+      "stage": "routed-viscosity",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "-m",
+        "examples.router_math_probe",
+        "--db",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\periodic.sqlite3",
+        "--kind",
+        "viscosity",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\routed-viscosity"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 1.3583364000005531,
+      "log": "logs/routed-viscosity.log",
+      "log_sha256": "f13ebe809aeb759402c9f4ea6398740ea95df3dd7be1518e69c055d7b728097e"
+    },
+    {
+      "stage": "routed-curvature",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "-m",
+        "examples.router_math_probe",
+        "--db",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\periodic.sqlite3",
+        "--kind",
+        "curvature",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\routed-curvature"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 17.237894800000504,
+      "log": "logs/routed-curvature.log",
+      "log_sha256": "539f354745647c03720e8512259b69e49a70ed553ddbd9fe16179b3dfeb31fe8"
+    },
+    {
+      "stage": "routed-remaining",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "-m",
+        "examples.router_math_probe",
+        "--db",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\periodic.sqlite3",
+        "--kind",
+        "remaining",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\routed-remaining"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.2317521999975725,
+      "log": "logs/routed-remaining.log",
+      "log_sha256": "cd2a44770433756b70fad906c8e204de52ce5c2a4358b15e211d8c1ef9b095f3"
+    },
+    {
+      "stage": "routed-pressure",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "-m",
+        "examples.router_math_probe",
+        "--db",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\periodic.sqlite3",
+        "--kind",
+        "pressure",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\routed-pressure"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 4.862804500000493,
+      "log": "logs/routed-pressure.log",
+      "log_sha256": "3f96a6c5104f5c8b6321d70e76f21600ed633ee7376768f0724780f95ebb989f"
+    },
+    {
+      "stage": "routed-time",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "-m",
+        "examples.router_math_probe",
+        "--db",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\periodic.sqlite3",
+        "--kind",
+        "time",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\routed-time"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 8.41427509999994,
+      "log": "logs/routed-time.log",
+      "log_sha256": "44214f5a04a0b144856216aa777f65ffde2e52ec737b9805fc4378456f66c8c4"
+    },
+    {
+      "stage": "routed-basic",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "-m",
+        "examples.router_math_probe",
+        "--db",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\periodic.sqlite3",
+        "--kind",
+        "basic",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\routed-basic"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 17.439375300000393,
+      "log": "logs/routed-basic.log",
+      "log_sha256": "3b7bf717f55f35a7701a53c9481802c949700eb766aaee2d4892d1a3b2dd2060"
+    },
+    {
+      "stage": "routed-bridge",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "-m",
+        "examples.router_math_probe",
+        "--db",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\periodic.sqlite3",
+        "--kind",
+        "bridge",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\routed-bridge"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 3.0623549000010826,
+      "log": "logs/routed-bridge.log",
+      "log_sha256": "cede4be3467b4622a90b33dc9a2e1630599f0dd8608a4ae6f25b39567489e4e9"
+    },
+    {
+      "stage": "historical-source",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "-m",
+        "examples.register_ns_recovery",
+        "--db",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\ns.sqlite3",
+        "--source",
+        "review/fixtures/ns_source.txt",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\ns-recovery"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.11809490000086953,
+      "log": "logs/historical-source.log",
+      "log_sha256": "4179a5b85178bbde3027e9fbc03f4884283b192ceaaf44c8adca52375b18fc1c"
+    },
+    {
+      "stage": "ns_budget_audit",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "-m",
+        "examples.ns_budget_audit",
+        "--db",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\ns.sqlite3",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\ns_budget_audit"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 17.77654330000223,
+      "log": "logs/ns_budget_audit.log",
+      "log_sha256": "5422b98c0c1894bce7265146bc6d3ab9e854e3c37cb75159548bdd1cd232d8c1"
+    },
+    {
+      "stage": "ns_radial_audit",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "-m",
+        "examples.ns_radial_audit",
+        "--db",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\ns.sqlite3",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\ns_radial_audit"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 30.044539300000906,
+      "log": "logs/ns_radial_audit.log",
+      "log_sha256": "d901c81ada715a24f720a21911a5cba70480430b29c575c1b58f891307876c5c"
+    },
+    {
+      "stage": "ns_moving_band_audit",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "-m",
+        "examples.ns_moving_band_audit",
+        "--db",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\ns.sqlite3",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\ns_moving_band_audit"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 17.95361520000006,
+      "log": "logs/ns_moving_band_audit.log",
+      "log_sha256": "b1fcd25e50fb91c34d60277b595597e66270046724dc75d8dbbc42a65da86ed8"
+    },
+    {
+      "stage": "ns_joint_location_audit",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "-m",
+        "examples.ns_joint_location_audit",
+        "--db",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\ns.sqlite3",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\ns_joint_location_audit"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 18.599172300000646,
+      "log": "logs/ns_joint_location_audit.log",
+      "log_sha256": "ff3ab7a381772bd677b4de6a446ce436e56eca96811ec1af06dba0f3677c9c93"
+    },
+    {
+      "stage": "ns_overlap_evolution_audit",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "-m",
+        "examples.ns_overlap_evolution_audit",
+        "--db",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\ns.sqlite3",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\ns_overlap_evolution_audit"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 20.010373600001913,
+      "log": "logs/ns_overlap_evolution_audit.log",
+      "log_sha256": "04d1f4f74a648641f95adebbe552d906a5f81f942502f520a5adc4f4f272dfa5"
+    },
+    {
+      "stage": "ns_pressure_jet_audit",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "-m",
+        "examples.ns_pressure_jet_audit",
+        "--db",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\ns.sqlite3",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\ns_pressure_jet_audit"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 20.62362430000212,
+      "log": "logs/ns_pressure_jet_audit.log",
+      "log_sha256": "7698776c0f64d907208c0fb23d62d2ff74dc5eb011ae63036aea29dbbf3484f1"
+    },
+    {
+      "stage": "ns_swirl_potential_audit",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "-m",
+        "examples.ns_swirl_potential_audit",
+        "--db",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\ns.sqlite3",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\ns_swirl_potential_audit"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 21.554832499998156,
+      "log": "logs/ns_swirl_potential_audit.log",
+      "log_sha256": "fb33c2a0c8c8c5e1e5e7031136c1aaee50fefa66ecd1d616b2411eebbbc54f6c"
+    },
+    {
+      "stage": "pressure-independent-densities",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "-m",
+        "examples.check_pressure_jet_components",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\pressure-components.json"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.8046238999995694,
+      "log": "logs/pressure-independent-densities.log",
+      "log_sha256": "d30c4cad90be510bece48730cec868a8c2976b7bcca88e62c7b1e4d07ae1c742"
+    },
+    {
+      "stage": "public-benchmark-calibration",
+      "argv": [
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\work\\brk-mcp311\\Scripts\\python.exe",
+        "-m",
+        "researchdebtbench",
+        "run",
+        "--suite",
+        "benchmarks/researchdebtbench-dev-v01",
+        "--out",
+        "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\artifacts\\release-review-20261128-final\\benchmark"
+      ],
+      "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 23.417841000002227,
+      "log": "logs/public-benchmark-calibration.log",
+      "log_sha256": "4022b4f289eeebf550df7804a55b06e45bd39e64a3e047157c8c1b19ba44a874"
+    }
+  ],
+  "stages_passed": 25,
+  "sources_unchanged": true,
+  "production_ledger_guarded": true,
+  "production_ledger_unchanged": true,
+  "production_ledger_logical_hash_before": "0a4a4b55f52b418f639b17b87f7c2129597b9454eefed1524d25fb594b4f6295",
+  "NS_core_settlements_added": 0,
+  "consumer_changes_authorized_or_performed": false,
+  "independent_external_review": false,
+  "full_NS_formalized": false,
+  "original_NS_consumer_binding": "unresolved",
+  "all_of_boundary_theory_implemented": false,
+  "scope_reference": "REVIEW_SCOPE.md",
+  "numerics_have_rigorous_intervals": false
+}

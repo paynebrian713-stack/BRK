@@ -1,0 +1,1142 @@
+# 轴对称 Navier–Stokes 涡量伸展的对数锐性与相位恢复障碍
+
+**Sharp Logarithmic Bounds and Phase-Induced Recovery Obstructions for Vortex Stretching in Axisymmetric Flows**
+
+独立解析候选稿 v0.1a  
+2026年11月28日
+
+## 摘要
+
+本文研究三维轴对称 Navier–Stokes 方程联合涡量能量估计中的瞬时伸展项。我们构造光滑、快速衰减、无散度的真实速度场，证明即使旋流与方位涡量在径向完全分离，经典伸展估计中的平方根对数损失仍可达到。
+
+进一步，在保留完整方位涡量场、旋流径向环量包络、轴向 Fourier 模长及相关初值预算的条件下，构造具有相同压缩记录而实际伸展响应不同的速度场，得到归一化伸展消费者最坏恢复误差的匹配对数上下界。
+
+即使增加全部径向实际平方重叠记录，带符号恢复障碍仍然存在。此外，真实速度场相容性本身不足以保证重叠估计中的 Cauchy–Schwarz 常数得到统一严格改善。
+
+本文结论限定于瞬时光滑速度场，不涉及一般轴对称解的全局正则性，也不证明现有 \(5/4\) 对数正则性判据的最优性。
+
+## 1. 定义与对象类
+
+设
+
+\[
+u=u^re_r+u^\theta e_\theta+u^ze_z
+\]
+
+为 \(\mathbb R^3\) 上实值、轴对称、无散度的 Schwartz 向量场。
+
+统一使用柱坐标测度
+
+\[
+d\mu=r\,dr\,dz,
+\]
+
+省略共同角向因子 \(2\pi\)。
+
+除非另作说明，所有二维标量范数均使用 \(d\mu\)，单独的径向范数使用 \(r\,dr\)，轴向范数使用 Lebesgue 测度 \(dz\)。
+
+定义
+
+\[
+F=\frac{u^\theta}{r},\qquad
+\Gamma=r^2F,\qquad
+J=-F_z,
+\]
+
+\[
+\Omega=\frac{\omega^\theta}{r},\qquad
+U=\frac{u^r}{r}.
+\]
+
+记
+
+\[
+L_5=\partial_r^2+\frac3r\partial_r+\partial_z^2.
+\]
+
+由轴对称无散度条件和涡量定义，有
+
+\[
+L_5U=\partial_z\Omega.
+\]
+
+本文研究伸展泛函
+
+\[
+T(u)=\int u^\theta
+(J_zU_r-J_rU_z)\,d\mu.
+\]
+
+定义环量包络和尺度参数
+
+\[
+W(r)=\sup_z|\Gamma(r,z)|,
+\]
+
+\[
+\lambda=(\|F\|_2\|J\|_2)^{1/2}.
+\]
+
+同时记
+
+\[
+M=\|\Gamma\|_\infty,\qquad
+M_1=(1+M)\|u\|_2,
+\]
+
+\[
+M_0=(\|J\|_2+\|\Omega\|_2)M_1^3.
+\]
+
+给定 \(0<\varepsilon\le1\) 和 \(K>1\)，令 \(X_{\varepsilon,K}\) 为满足下列附加条件的上述速度场类：
+
+- 旋流径向支撑包含于 \([0,1/2]\)；
+- 方位涡量径向支撑包含于 \([1,2]\)；
+- \(M\le\varepsilon\)；
+- \(\lambda\le\varepsilon K\)；
+- 下述归一化分母严格为正。
+
+定义
+
+\[
+D_\varepsilon(u)=
+\varepsilon(\|J_r\|_2+\|J_z\|_2)
+\|\Omega_z\|_2,
+\]
+
+\[
+C_\varepsilon(u)=\frac{T(u)}{D_\varepsilon(u)}.
+\]
+
+压缩记录定义为
+
+\[
+\Pi(u)=
+\bigl(W,\Omega,|\widehat F|,\mathcal N(u)\bigr),
+\]
+
+其中 Fourier 变换沿 \(z\) 变量进行，且
+
+\[
+\mathcal N(u)=
+\bigl(\|u\|_2^2,M,M_0,M_1,\lambda,
+\|J_r\|_2,\|J_z\|_2,\|\Omega_z\|_2\bigr).
+\]
+
+最后定义实际平方重叠
+
+\[
+Q_R(u)=
+\int_{r<R}|u^\theta U_z|^2\,d\mu,
+\qquad 0<R\le\infty.
+\]
+
+## 2. 主定理
+
+**定理1（最坏恢复误差的最优对数阶）。**
+
+存在正常数 \(c,C,K_0\)，独立于 \(\varepsilon,K\)，使得对任意
+
+\[
+0<\varepsilon\le1,\qquad K\ge K_0,
+\]
+
+均有
+
+\[
+c\sqrt{\log K}
+\le
+\inf_G\sup_{u\in X_{\varepsilon,K}}
+|C_\varepsilon(u)-G(\Pi(u))|
+\le C\sqrt{\log K}.
+\]
+
+其中下确界遍历定义于压缩记录像空间上的全部实值函数，不附加连续性或可计算性限制。
+
+对于绝对值消费者 \(|C_\varepsilon|\)，相应的最坏恢复误差也具有相同的对数增长阶。
+
+进一步，将记录扩充为
+
+\[
+\Pi_Q(u)=
+\bigl(\Pi(u),(Q_R(u))_{R>0}\bigr),
+\]
+
+则带符号消费者仍满足上述同阶上下界。
+
+**定理2（实际平方重叠估计的近饱和）。**
+
+给定任意 \(\eta>0\) 和 \(0<\varepsilon\le1\)，存在 \(K_S\to\infty\) 以及一族速度场 \(u_S\in X_{\varepsilon,K_S}\)，使得
+
+\[
+\liminf_{S\to\infty}
+\frac{
+\left|\int u_S^\theta J_{S,r}U_{S,z}\,d\mu\right|
+}{
+\|J_{S,r}\|_2\sqrt{Q_\infty(u_S)}
+}
+\ge1-\eta.
+\]
+
+该构造还允许产生具有完全相同 \(\Pi_Q\) 记录、但带符号伸展功精确反号的配对见证。
+
+## 3. 自包含上界
+
+设 \(k\ne0\)，记
+
+\[
+A_k=\partial_r^2+\frac1r\partial_r-k^2,
+\qquad v=\widehat U(\cdot,k).
+\]
+
+由于速度场轴上光滑并快速衰减，\(v_r(0)=0\)，且所需积分边界项在无穷远消失。由分部积分，
+
+\[
+\begin{aligned}
+4\operatorname{Re}
+\int_0^\infty A_kv\,\overline{v_r}\,dr
+={}&4\int_0^\infty|v_r|^2\frac{dr}{r}\\
+&+2k^2|v(0)|^2.
+\end{aligned}
+\]
+
+因此得到完整平方范数恒等式
+
+\[
+\boxed{
+\begin{aligned}
+\left\|A_kv+\frac2r v_r\right\|_{L^2(rdr)}^2
+={}&\|A_kv\|_{L^2(rdr)}^2\\
+&+8\int_0^\infty|v_r|^2\frac{dr}{r}\\
+&+2k^2|v(0)|^2.
+\end{aligned}
+}
+\tag{3.1}
+\]
+
+结合
+
+\[
+A_kv+\frac2r v_r=ik\widehat\Omega,
+\]
+
+得到
+
+\[
+\|A_kv\|_{L^2(rdr)}
+\le |k|\|\widehat\Omega\|_{L^2(rdr)},
+\]
+
+\[
+\|v_r/r\|_{L^2(rdr)}
+\le\frac{|k|}{\sqrt8}
+\|\widehat\Omega\|_{L^2(rdr)}.
+\]
+
+对第二式使用轴向 Plancherel 定理，得到
+
+\[
+\|U_r/r\|_2
+\le\frac1{\sqrt8}\|\Omega_z\|_2.
+\tag{3.2}
+\]
+
+另一方面，采用标准归一化的零阶 Hankel 变换，有
+
+\[
+|\widehat{U_z}(r,k)|^2
+\le
+k^2\|A_kv\|_2^2
+\int_0^\infty
+\frac{J_0(rs)^2s}{(s^2+k^2)^2}\,ds.
+\]
+
+由 \(|J_0|\le1\) 及
+
+\[
+\int_0^\infty\frac{s\,ds}{(s^2+k^2)^2}
+=\frac1{2k^2},
+\]
+
+得到柱面迹估计
+
+\[
+\sup_{r\ge0}\|U_z(r,\cdot)\|_{L^2_z}
+\lesssim\|\Omega_z\|_2.
+\tag{3.3}
+\]
+
+零频不影响 \(U_z\) 的轴向 Plancherel 积分。
+
+由轴向一维积分及 Cauchy–Schwarz 不等式，
+
+\[
+\begin{aligned}
+\int_0^\infty W^2\frac{dr}{r^3}
+&=\int_0^\infty r\sup_z|F|^2\,dr\\
+&\le2\|F\|_2\|F_z\|_2\\
+&=2\lambda^2.
+\end{aligned}
+\]
+
+在半径 \(1/K\) 处分割积分，利用 \(W\le\varepsilon\) 和尺度约束，
+
+\[
+\begin{aligned}
+\int_0^1W^2\frac{dr}{r}
+&\le K^{-2}
+\int_0^{1/K}W^2\frac{dr}{r^3}
++\varepsilon^2\log K\\
+&\le\varepsilon^2(2+\log K).
+\end{aligned}
+\tag{3.4}
+\]
+
+由于旋流支撑于 \(r\le1/2\)，
+
+\[
+\left|\int u^\theta J_zU_r\,d\mu\right|
+\le
+\varepsilon\|J_z\|_2\|U_r/r\|_2.
+\]
+
+同时，
+
+\[
+\begin{aligned}
+\left|\int u^\theta J_rU_z\,d\mu\right|
+&\le\|J_r\|_2
+\left(\int|u^\theta U_z|^2d\mu\right)^{1/2}\\
+&\lesssim
+\varepsilon\sqrt{2+\log K}
+\|J_r\|_2\|\Omega_z\|_2.
+\end{aligned}
+\]
+
+综上，
+
+\[
+|T(u)|
+\lesssim
+\varepsilon
+\left(
+\sqrt{2+\log K}\|J_r\|_2+\|J_z\|_2
+\right)\|\Omega_z\|_2.
+\tag{3.5}
+\]
+
+选择恢复函数 \(G=0\)，即得到定理1的全部上界。
+
+该估计与 Palasek 的已知伸展上界密切相关。本文给出自包含证明，不将上界本身作为原创性主张。
+
+## 4. 全空间相容子午流的构造
+
+固定非零非负函数
+
+\[
+h\in C_c^\infty((1,2)).
+\]
+
+选取实值、偶对称、非零的 Schwartz 函数 \(A_0\)，使
+
+\[
+\operatorname{supp}\widehat A_0
+\subseteq\{1\le|k|\le2\}.
+\]
+
+定义
+
+\[
+\Omega(r,z)=h(r)A_0(z).
+\]
+
+将其提升为五维函数
+
+\[
+\widetilde\Omega(x',z)=h(|x'|)A_0(z),
+\qquad x'\in\mathbb R^4.
+\]
+
+由于 \(h\) 在轴线邻域恒为零，径向提升光滑，且
+
+\[
+\widetilde\Omega\in\mathcal S(\mathbb R^5).
+\]
+
+定义
+
+\[
+\widehat{\widetilde y}(\xi',k)
+=
+\frac{\widehat{\widetilde\Omega}(\xi',k)}
+{|\xi'|^2+k^2}.
+\]
+
+分子支撑于轴向频率远离零的区域，故可以先在分母奇点附近取光滑截断，使乘子具有光滑且多项式有界的各阶导数，而不改变该乘积。
+
+因此
+
+\[
+\widetilde y\in\mathcal S(\mathbb R^5).
+\]
+
+限制回径向变量，得到
+
+\[
+-L_5y=\Omega.
+\]
+
+令
+
+\[
+u^r=-ry_z,\qquad
+u^z=2y+ry_r.
+\]
+
+其 Cartesian 表示为
+
+\[
+b(x_1,x_2,z)=
+(-x_1y_z,-x_2y_z,
+2y+x_1y_{x_1}+x_2y_{x_2}),
+\]
+
+其中 \(y\) 取为五维径向函数在相应三维子空间上的限制。
+
+故 \(b\) 属于 Schwartz 类，在轴线上光滑。
+
+直接计算，
+
+\[
+\partial_ru^r+\frac{u^r}{r}
++\partial_zu^z=0,
+\]
+
+且
+
+\[
+\frac{\partial_zu^r-\partial_ru^z}{r}
+=-L_5y=\Omega.
+\]
+
+这证明所构造的速度和涡量属于同一个合法全空间速度场。
+
+## 5. 近轴椭圆响应及一致余项
+
+记
+
+\[
+H(z)=U_z(0,z),\qquad U=-y_z.
+\]
+
+对非零轴向频率 \(k\)，令 \(\kappa=|k|\)。
+
+径向算子
+
+\[
+\kappa^2-\partial_r^2-\frac3r\partial_r
+\]
+
+的 Green 核为
+
+\[
+G_\kappa(r,s)=
+\frac{I_1(\kappa\min(r,s))}{\min(r,s)}
+\frac{K_1(\kappa\max(r,s))}{\max(r,s)}.
+\]
+
+该核对应径向测度 \(s^3ds\)。其归一化由径向齐次解的 Wronskian
+
+\[
+-\frac1{r^3}
+\]
+
+确定。
+
+由于源支撑于 \(1<s<2\)，当 \(r<1\) 时，
+
+\[
+\widehat{U_z}(r,k)=
+\kappa^2\frac{I_1(\kappa r)}r
+\widehat A_0(k)
+\int_1^2K_1(\kappa s)h(s)s^2\,ds.
+\]
+
+利用
+
+\[
+I_1(x)=x/2+O(x^3),
+\]
+
+得到
+
+\[
+\widehat H(k)=
+\frac{|k|^3}{2}\widehat A_0(k)
+\int_1^2K_1(|k|s)h(s)s^2\,ds.
+\tag{5.1}
+\]
+
+因为 \(K_1>0\)、\(h\ge0\) 且 \(h\not\equiv0\)，所以 \(H\not\equiv0\)。
+
+此外，\(H\) 是实值偶对称 Schwartz 函数，且其 Fourier 支撑远离零频，因而
+
+\[
+\int_{\mathbb R}H(z)\,dz=0.
+\]
+
+由 \(y\) 的 Schwartz 正则性、径向偶对称性及 Taylor 积分余项，对每个非负整数 \(N\)，存在常数 \(C_N\)，使得
+
+\[
+\boxed{
+\begin{aligned}
+|U_z(r,z)-H(z)|
+&\le C_Nr^2(1+|z|)^{-N},\\
+|U_r(r,z)|
+&\le C_Nr(1+|z|)^{-N}
+\end{aligned}
+}
+\tag{5.2}
+\]
+
+对所有 \(0\le r\le1/2\) 和 \(z\in\mathbb R\) 成立。
+
+这些常数仅依赖于固定的子午流构造。
+
+由于 \(A_0\) 偶对称，
+
+\[
+U_z(r,-z)=U_z(r,z),
+\]
+
+\[
+U_r(r,-z)=-U_r(r,z).
+\]
+
+选取非负偶对称紧支撑光滑函数 \(\zeta\)，使
+
+\[
+B(z)=\zeta(z)H'(z)
+\]
+
+不恒为零。
+
+则 \(B\) 为奇函数，并且
+
+\[
+I_B:=\int B'H\,dz
+=-\int\zeta|H'|^2\,dz<0.
+\tag{5.3}
+\]
+
+## 6. 相位配对构造
+
+令
+
+\[
+\delta=e^{-S},\qquad
+\ell=\delta^{-4}.
+\]
+
+固定实值光滑径向截断 \(\chi\)，在 \(r\le1/4\) 时为1，在 \(r\ge1/2\) 时为0，并选择其在轴线处具有光滑偶延拓。
+
+定义
+
+\[
+f_\delta(r)=\frac{\chi(r)}{r^2+\delta^2},
+\]
+
+\[
+g_\delta(r)=
+\chi(r)\log\frac1{\sqrt{r^2+\delta^2}}.
+\]
+
+固定实值偶对称 \(A\in C_c^\infty(\mathbb R)\)，使 \(A=1\) 于原点邻域。
+
+构造两个旋流分量：
+
+\[
+F^\pm_\delta=
+\gamma
+\left[
+f_\delta(r)A(z/\ell)
+\pm g_\delta(r)B(z)
+\right],
+\]
+
+其中
+
+\[
+\gamma=c_0\varepsilon.
+\]
+
+辅助函数首先固定，随后选取充分小的固定常数 \(c_0>0\)。
+
+因为
+
+\[
+\sup_{r,\delta}r^2|f_\delta(r)|<\infty,
+\qquad
+\sup_{r,\delta}r^2|g_\delta(r)|<\infty,
+\]
+
+所以可以保证
+
+\[
+\|\Gamma^\pm_\delta\|_\infty\le\varepsilon.
+\]
+
+完整速度为
+
+\[
+u^\pm=b+rF^\pm_\delta e_\theta.
+\]
+
+在 Cartesian 坐标中，旋流部分为
+
+\[
+(-x_2F^\pm_\delta,x_1F^\pm_\delta,0).
+\]
+
+它光滑、紧支撑且无散度。故 \(u^\pm\) 均属于所声明的 Schwartz 速度场类。
+
+由构造可知，旋流与方位涡量径向支撑完全分离。
+
+## 7. 伸展主项与统一误差
+
+由 \(J=-F_z\)，
+
+\[
+T(u)=
+\int r^2F
+(F_{rz}U_z-F_{zz}U_r)\,dr\,dz.
+\]
+
+对于 \(F^\pm_\delta\)，纯背景二次项与纯扰动二次项均由轴向奇偶性消失。
+
+当 \(S\) 充分大时，\(A(z/\ell)\) 在 \(B\) 及其导数的支撑上恒等于1，而其导数在该区域恒为零。
+
+所以精确得到
+
+\[
+\boxed{
+T(u^\pm)=
+\pm\gamma^2
+\int r^2f_\delta
+\bigl(g_\delta'B'U_z-g_\delta B''U_r\bigr)
+\,dr\,dz.
+}
+\tag{7.1}
+\]
+
+设 \(a=1/4\)。在 \(0<r<a\) 上，
+
+\[
+r^2f_\delta g_\delta'
+=-\frac{r^3}{(r^2+\delta^2)^2}.
+\]
+
+直接积分，
+
+\[
+\begin{aligned}
+\int_0^a\frac{r^3}{(r^2+\delta^2)^2}\,dr
+={}&\frac12\log
+\frac{a^2+\delta^2}{\delta^2}\\
+&+\frac12
+\left(\frac{\delta^2}{a^2+\delta^2}-1\right).
+\end{aligned}
+\]
+
+因此
+
+\[
+\int_0^\infty r^2f_\delta g_\delta'\,dr
+=-S+O(1).
+\tag{7.2}
+\]
+
+截断过渡区域上的函数及其导数一致有界，因此该区域只贡献 \(O(1)\)。
+
+对近轴响应误差，利用式(5.2)及
+
+\[
+\int_0^a\frac{r^5}{(r^2+\delta^2)^2}\,dr
+\le\int_0^a r\,dr,
+\]
+
+得到
+
+\[
+\int r^2f_\delta g_\delta'B'
+(U_z-H)\,dr\,dz=O(1).
+\]
+
+对于包含 \(U_r\) 的项，利用 \(r^2|f_\delta|\lesssim1\)、\(U_r=O(r)\)，以及
+
+\[
+\sup_{\delta}
+\int_0^{1/2}r|g_\delta(r)|\,dr<\infty,
+\]
+
+得到
+
+\[
+\int r^2f_\delta g_\delta B''U_r\,dr\,dz
+=O(1).
+\]
+
+上述误差均独立于 \(S,\varepsilon\)。
+
+结合 \(I_B<0\)，得到
+
+\[
+\boxed{
+T(u^\pm)=
+\pm\gamma^2(S|I_B|+O(1)).
+}
+\tag{7.3}
+\]
+
+特别地，两个见证的伸展功精确反号。
+
+## 8. 范数与参数一致性
+
+采用径向测度 \(r\,dr\)，由直接积分可得
+
+\[
+\|f_\delta\|_{L_r^2}\asymp\delta^{-1},
+\]
+
+\[
+\|f_\delta'\|_{L_r^2}=O(\delta^{-2}),
+\]
+
+\[
+\|g_\delta\|_{L_r^2}\asymp1,
+\]
+
+\[
+\|g_\delta'\|_{L_r^2}^2=S+O(1).
+\tag{8.1}
+\]
+
+其中 \(g_\delta\) 的上界可由可积函数 \(1+|\log r|\) 控制，下界则可通过固定近轴环带获得。
+
+对任意非负整数 \(j\)，
+
+\[
+\|\partial_z^j A(z/\ell)\|_{L_z^2}
+=
+\ell^{1/2-j}\|A^{(j)}\|_{L_z^2}.
+\]
+
+特别地，
+
+\[
+\|\partial_z A(z/\ell)\|_2=O(\delta^2),
+\]
+
+\[
+\|\partial_z^2 A(z/\ell)\|_2=O(\delta^6).
+\]
+
+背景导数对 \(\|J_r\|_2\) 的贡献为 \(O(\gamma)\)，并未删除。
+
+由于轴向背景与扰动具有相反奇偶性，相应平方范数交叉项消失。因此
+
+\[
+\boxed{
+\|J_r^\pm\|_2^2
+=\gamma^2
+\bigl(S\|B'\|_2^2+O(1)\bigr).
+}
+\tag{8.2}
+\]
+
+同理，
+
+\[
+\|J^\pm\|_2\asymp\gamma,\qquad
+\|J_z^\pm\|_2=O(\gamma).
+\tag{8.3}
+\]
+
+背景的 \(F\) 范数占主导，故
+
+\[
+\|F^\pm\|_2
+\asymp\gamma\delta^{-1}\ell^{1/2}
+=\gamma\delta^{-3}.
+\tag{8.4}
+\]
+
+因此
+
+\[
+\lambda\asymp\gamma e^{3S/2}
+\asymp\varepsilon e^{3S/2}.
+\]
+
+所有比较常数仅依赖固定辅助函数。
+
+选择充分大的固定 \(C_1\)，令
+
+\[
+S=\frac23\log K-C_1.
+\]
+
+再选取足够大的 \(K_0\)，使得对 \(K\ge K_0\)，上述所有支撑关系、范数估计和尺度条件同时成立。
+
+于是
+
+\[
+\lambda\le\varepsilon K.
+\]
+
+因为 \(\Omega\) 固定且其轴向频率远离零，
+
+\[
+0<\|\Omega_z\|_2<\infty.
+\]
+
+由式(7.3)、(8.2)及(8.3)，
+
+\[
+D_\varepsilon(u^\pm)
+\asymp\varepsilon\gamma\sqrt S,
+\]
+
+故
+
+\[
+C_\varepsilon(u^\pm)=\pm d_K,
+\qquad
+d_K\asymp\sqrt{\log K}.
+\tag{8.5}
+\]
+
+其中下界常数及 \(K_0\) 均独立于 \(\varepsilon\)。
+
+## 9. 压缩纤维与最坏恢复下界
+
+由于 \(A\) 为偶函数、\(B\) 为奇函数，
+
+\[
+F^-_\delta(r,z)=F^+_\delta(r,-z).
+\]
+
+实值函数的轴向反射保持 Fourier 模长。
+
+因此两个见证具有相同的 \(W\)、完整 \(\Omega\) 及 \(|\widehat F|\) 记录。
+
+反射还保持全部声明的旋流范数和导数范数，而子午速度场完全固定。物理能量中子午速度与旋流贡献正交，故 \(M,M_0,M_1,\lambda\) 及归一化分母亦完全相同。
+
+所以
+
+\[
+\Pi(u^+)=\Pi(u^-).
+\]
+
+记其共同记录为 \(q\)。由式(8.5)，任意恢复函数 \(G\) 均满足
+
+\[
+\max\{|d_K-G(q)|,|-d_K-G(q)|\}
+\ge d_K.
+\]
+
+于是
+
+\[
+\inf_G\sup_{u\in X_{\varepsilon,K}}
+|C_\varepsilon(u)-G(\Pi(u))|
+\gtrsim\sqrt{\log K}.
+\]
+
+这证明带符号消费者的下界。
+
+为处理绝对值消费者，固定子午流，仅平移整个旋流：
+
+\[
+F_a(r,z)=F^+_\delta(r,z-a).
+\]
+
+此操作保持全部 \(\Pi\) 记录和对象类条件。
+
+对每个固定的 \(\delta>0\)，旋流及其导数具有紧轴向支撑，而子午响应快速衰减，所以
+
+\[
+T(u_a)\longrightarrow0
+\quad(|a|\to\infty).
+\]
+
+归一化分母保持不变，因此
+
+\[
+|C_\varepsilon(u_a)|\longrightarrow0.
+\]
+
+同一记录纤维中存在响应 \(d_K\)，以及任意接近零的响应。因此任意恢复函数的最坏误差至少为
+
+\[
+\frac{d_K}{2}.
+\]
+
+得到绝对值消费者的同阶下界。
+
+## 10. 增加真实平方重叠后的带符号障碍
+
+在反射见证中，\(U_z\) 关于 \(z\) 为偶函数。
+
+因此，对每个固定 \(r\)，
+
+\[
+\begin{aligned}
+&\int|u^{\theta,+}(r,z)U_z(r,z)|^2\,dz\\
+&\qquad=
+\int|u^{\theta,-}(r,z)U_z(r,z)|^2\,dz.
+\end{aligned}
+\]
+
+进而
+
+\[
+Q_R(u^+)=Q_R(u^-)
+\]
+
+对所有 \(R>0\) 成立。
+
+所以
+
+\[
+\Pi_Q(u^+)=\Pi_Q(u^-).
+\]
+
+但带符号伸展消费者仍然取相反的 \(d_K\) 与 \(-d_K\)。
+
+故增加完整径向平方重叠记录后，带符号恢复误差仍具有同一对数下界。
+
+结合第3节，定理1证明完成。
+
+这里不宣称增加 \(Q_R\) 后的绝对值恢复障碍已经证明。
+
+## 11. Cauchy–Schwarz 近饱和
+
+以下允许重新选择奇对称紧支撑函数 \(B\)，其余构造不变。
+
+由奇偶性，\(Q_\infty\) 中背景与扰动的交叉项消失。
+
+背景平方项为
+
+\[
+\gamma^2
+\int r^3f_\delta^2
+\int A(z/\ell)^2|U_z(r,z)|^2\,dz\,dr.
+\]
+
+由式(5.2)，一致地有
+
+\[
+\|U_z(r,\cdot)-H\|_{L_z^2}
+\lesssim r^2.
+\]
+
+同时，由 \(A=1\) 于原点邻域及 \(U_z\) 的一致轴向 Schwartz 衰减，对任意固定正整数 \(N\)，
+
+\[
+\int
+\left(A(z/\ell)^2-1\right)
+|U_z(r,z)|^2\,dz
+=O(\ell^{-N}),
+\]
+
+其中常数可取为对 \(0\le r\le1/2\) 一致。
+
+利用
+
+\[
+\int r^3f_\delta^2\,dr=S+O(1),
+\]
+
+以及
+
+\[
+\int r^5f_\delta^2\,dr=O(1),
+\]
+
+得到背景平方项的渐近值
+
+\[
+\gamma^2S\|H\|_2^2+O(\gamma^2).
+\]
+
+纯扰动平方项为 \(O(\gamma^2)\)，因为
+
+\[
+\sup_\delta\int r^3g_\delta^2\,dr<\infty.
+\]
+
+故
+
+\[
+Q_\infty(u^\pm)
+=\gamma^2
+\bigl(S\|H\|_2^2+O(1)\bigr).
+\tag{11.1}
+\]
+
+由与第7节相同的奇偶性及主项计算，
+
+\[
+\left|
+\int u^\theta J_rU_z\,d\mu
+\right|
+=
+\gamma^2
+\bigl(S|\langle B',H\rangle|+O(1)\bigr).
+\tag{11.2}
+\]
+
+因此得到完整极限：
+
+\[
+\boxed{
+\lim_{S\to\infty}
+\frac{
+\left|\int u^\theta J_rU_z\,d\mu\right|
+}{
+\|J_r\|_2\sqrt{Q_\infty}
+}
+=
+\frac{|\langle B',H\rangle|}
+{\|B'\|_2\|H\|_2}.
+}
+\tag{11.3}
+\]
+
+由于 \(H\) 为偶对称、零平均的 Schwartz 函数，定义
+
+\[
+B_0(z)=-\int_{-\infty}^zH(s)\,ds.
+\]
+
+则 \(B_0\) 为奇对称 Schwartz 函数，且
+
+\[
+B_0'=-H.
+\]
+
+选取偶对称光滑紧支撑截断 \(\zeta_0\)，在原点邻域恒为1，令
+
+\[
+B_L(z)=\zeta_0(z/L)B_0(z).
+\]
+
+由 Schwartz 衰减，
+
+\[
+B_L'\to-H\qquad\text{于 }L^2(\mathbb R).
+\]
+
+从而
+
+\[
+\frac{|\langle B_L',H\rangle|}
+{\|B_L'\|_2\|H\|_2}\to1.
+\]
+
+严格的量词顺序如下：先给定 \(\eta>0\)，再选择充分大的固定 \(L\)，将 \(B=B_L\) 固定，随后选取适合该函数的幅值常数 \(c_0\)，最后令 \(S\to\infty\)。
+
+取
+
+\[
+K_S=C_Be^{3S/2}
+\]
+
+且 \(C_B\) 充分大，确保全部构造满足尺度条件。
+
+由式(11.3)得到定理2。
+
+## 12. 初值预算及结论边界
+
+背景旋流能量满足
+
+\[
+\|u^\theta_{\mathrm{bg}}\|_2^2
+=
+\gamma^2\ell\|A\|_{L_z^2}^2
+\int r^3f_\delta^2\,dr.
+\]
+
+由于固定子午流的能量严格为正，且旋流背景与扰动的能量交叉项由奇偶性消失，得到对 \(S\) 充分大、\(0<\varepsilon\le1\) 一致成立的估计：
+
+\[
+\boxed{
+\|u\|_2^2
+\asymp
+1+\varepsilon^2e^{4S}S.
+}
+\]
+
+另一方面，
+
+\[
+\|J\|_2+\|\Omega\|_2\asymp1,
+\]
+
+\[
+1\le1+M\le2.
+\]
+
+所以
+
+\[
+\boxed{
+M_0\asymp
+(1+\varepsilon^2e^{4S}S)^{3/2}.
+}
+\]
+
+在定理1所选择的尺度关系下，
+
+\[
+M_0\asymp
+\bigl(1+\varepsilon^2K^{8/3}\log K\bigr)^{3/2}.
+\]
+
+特别是固定正 \(\varepsilon\) 而令 \(K\to\infty\) 时，
+
+\[
+M_0\asymp
+\varepsilon^3K^4(\log K)^{3/2}.
+\]
+
+虽然每对同纤维见证的初值预算完全相同，但整个反例序列并不具有统一的 \(M_0\) 上界。
+
+此外，由于 \(F,J\) 的径向支撑与 \(\Omega\) 不相交，
+
+\[
+T_1=-4\int FJ\Omega\,d\mu=0.
+\]
+
+因此本文不证明：
+
+1. 在统一 \(M_0\) 下仍具有相同对数锐性；
+2. 两个联合能量生产项同时达到临界饱和；
+3. 相位障碍在长期真实演化中持续存在；
+4. 轴对称 Navier–Stokes 的 \(5/4\) 正则性判据最优；
+5. 一般轴对称 Navier–Stokes 解必然发生或不发生奇异性。
+
+本文的定量结论针对冻结的瞬时对象类与指定消费者，不否定利用额外动力学信息、独立预算或其他单侧恢复估计取得新的正则性结果。
+
+## 参考文献及研究定位
+
+1. Stan Palasek, *A logarithmic regularity criterion for the axisymmetric Navier–Stokes equations*, arXiv:2610.29012v1，2026。尤其是 Lemma 3.1、Lemma 4.1 及 Proposition 5.1。https://arxiv.org/abs/2610.29012
+
+2. Daoguo Zhou, *A special Hardy estimate in the axisymmetric swirl problem*, arXiv:2610.31435v1，2026。尤其是专门的平方旋流形式界。https://arxiv.org/abs/2610.31435
+
+3. Tamir Bendory, Robert Beinert, Yonina C. Eldar, *Fourier Phase Retrieval: Uniqueness and Algorithms*, arXiv:1705.09590，2017。https://arxiv.org/abs/1705.09590
+
+平移与反射导致的 Fourier 模长不唯一性属于已有知识。本文候选贡献是其与真实相容轴对称伸展项的对数级定量结合。
+
+本稿尚未经专业数学同行审查，完整 PDE 构造及解析积分尚未获得 Lean 形式化验收，首创性仍待进一步核查。

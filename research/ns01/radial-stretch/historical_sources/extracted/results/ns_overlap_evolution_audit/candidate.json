@@ -1,0 +1,173 @@
+{
+  "record_type": "ns-overlap-evolution-and-viscosity-audit",
+  "parent_candidates": [
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "evidence_level": "symbolically checked conditional NS balance; exact Stokes heat evolution; real Lean scalar sublemmas",
+  "analytic_result": "explicit V self-stretch terms cancel, but Q balance retains pressure, swirl source, cross diffusion, geometry and radial boundary flux",
+  "diagnostic_result": "viscous contribution to Q_1 derivative at the previous Gaussian datum with L=4 is strictly positive",
+  "exact_time_model": "unforced linear Stokes heat flow only",
+  "is_full_NS_time_solution": false,
+  "full_NS_derivative_sign_computed": false,
+  "pressure_was_deleted_from_NS_identity": false,
+  "viscous_monotonicity_for_Q": "not a valid general termwise assumption",
+  "small_overlap_propagation_proved": false,
+  "new_independent_time_budget": false,
+  "consumer_activation": "not_authorized",
+  "binding_status": "unresolved",
+  "domain_compatible_with_active_study": false,
+  "formal_settlement": false,
+  "creates_transport_certificate": false,
+  "scc_or_equivalence": false,
+  "excluded_routes": [],
+  "formal_scope": "scalar self-stretch cancellation, product-gradient identity, rate polynomial, positivity conditional on E>=13",
+  "formalization_gaps": [
+    "material derivative and concrete smooth NS PDE bridge",
+    "spatial integration and finite-radius boundary traces",
+    "Gaussian Stokes solution and exact integrals",
+    "Real.exp(4)>=13 instantiated in Lean",
+    "pressure/nonlinear contributions and independent time budget",
+    "typed frozen-consumer binding"
+  ],
+  "full_NS_or_Stokes_statement_lean_verified": false,
+  "remaining_obligations": [
+    "joint estimate including pressure work and cross diffusion or direct signed consumer control",
+    "independent spacetime overlap budget",
+    "original exact consumer binding"
+  ],
+  "symbolic_summary": {
+    "sympy_version": "1.14.0",
+    "R": 1,
+    "radial_NS_to_U_residual": "0",
+    "V_material_equation_residual": "0",
+    "local_Q_balance_residual": "0",
+    "V_equation": "D_t V = nu*L5 V + partial_z(f^2/r^2) - p_rz/r",
+    "Q_balance_preserves": [
+      "pressure mixed derivative work",
+      "swirl gradient source",
+      "cross diffusion",
+      "radial geometry and potential",
+      "U-weighted term",
+      "finite-R boundary flux"
+    ],
+    "Stokes_heat_residuals": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "Stokes_s": "1+4*nu*t",
+    "Stokes_f": "b*r*exp((-r**2 - (-L + z)**2)/s)/s**(5/2)",
+    "Stokes_U": "2*a*z*exp(-(r**2 + z**2)/s)/s**(7/2)",
+    "Stokes_V": "2*a*exp(-(r**2 + z**2)/s)/s**(7/2) - 4*a*z**2*exp(-(r**2 + z**2)/s)/s**(9/2)",
+    "Stokes_p": 0,
+    "is_exact_stokes_solution": true,
+    "is_full_NS_solution": false,
+    "nonlinear_swirl_residual_witness": "6*exp(-33/2)",
+    "Q_R_closed": "sqrt(pi)*a**2*b**2*(-(1 + 4/s)*exp(-4/s) + 1)*(4*L**4/s**2 - 4*L**2/s + 11)*exp(-L**2/s)/(256*s**(19/2))",
+    "Q_viscosity_rate_at_0": "sqrt(pi)*a**2*b**2*nu*(-32*(4*L**4 - 4*L**2 + 11)*exp(-4) + (1 - 5*exp(-4))*(8*L**6 - 100*L**4 + 106*L**2 - 209))*exp(-L**2)/128",
+    "direct_viscosity_integration_matches_rate": true,
+    "L_4_positive_rate_bracket": "8655 - 74347*exp(-4)",
+    "positive_bracket_analytic_reason": "exp(4)>13 and 8655*13-74347>0",
+    "relative_viscous_rate": "2*nu*(-8*L**6*exp(4) + 40*L**6 - 372*L**4 + 100*L**4*exp(4) - 106*L**2*exp(4) + 402*L**2 - 693 + 209*exp(4))/((5 - exp(4))*(4*L**4 - 4*L**2 + 11))",
+    "relative_rate_over_L_squared_limit": "nu*(40 - 8*exp(4))/(2*(5 - exp(4)))",
+    "uniform_homogeneous_termwise_Gronwall_from_translation_invariant_norms": "not valid for this Stokes/viscous diagnostic; additive forcing not refuted",
+    "rate_samples_a_b_nu_1": [
+      {
+        "L": 0,
+        "Q_R_at_0": "0.0691855195412243417",
+        "viscous_Q_derivative_at_0_nu_1": "-2.71832471043688723",
+        "relative_viscous_rate": "-39.2903707085290811"
+      },
+      {
+        "L": 1,
+        "Q_R_at_0": "0.0254519302659815134",
+        "viscous_Q_derivative_at_0_nu_1": "-0.935229043811910076",
+        "relative_viscous_rate": "-36.7449161630745357"
+      },
+      {
+        "L": 2,
+        "Q_R_at_0": "0.00679667659477682726",
+        "viscous_Q_derivative_at_0_nu_1": "-0.209905780435284865",
+        "relative_viscous_rate": "-30.8835910475121320"
+      },
+      {
+        "L": 3,
+        "Q_R_at_0": "0.000232083022932097549",
+        "viscous_Q_derivative_at_0_nu_1": "-0.00266377041852163606",
+        "relative_viscous_rate": "-11.4776616784287467"
+      },
+      {
+        "L": 4,
+        "Q_R_at_0": "6.87274199841416316e-7",
+        "viscous_Q_derivative_at_0_nu_1": "0.0000113651866317628027",
+        "relative_viscous_rate": "16.5366117837469230"
+      },
+      {
+        "L": 6,
+        "Q_R_at_0": "7.36883006806970057e-15",
+        "viscous_Q_derivative_at_0_nu_1": "7.11924888128102535e-13",
+        "relative_viscous_rate": "96.6130147596950329"
+      }
+    ],
+    "Stokes_L_4_evolution": [
+      {
+        "t_nu_1": "0",
+        "Q_R_Stokes": "6.87274199841416316e-7"
+      },
+      {
+        "t_nu_1": "1/100",
+        "Q_R_Stokes": "7.98017772788607357e-7"
+      },
+      {
+        "t_nu_1": "1/20",
+        "Q_R_Stokes": "1.12168429884474160e-6"
+      },
+      {
+        "t_nu_1": "1/10",
+        "Q_R_Stokes": "1.16998687042886421e-6"
+      }
+    ],
+    "full_NS_Q_derivative_sign": "not-computed; pressure and nonlinear terms not evaluated",
+    "new_independent_time_budget": false,
+    "consumer_settlement": false
+  },
+  "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "actual_axiom_dependencies": {
+    "explicit_stretch_cancellation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diffusion_cross_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rate_polynomial_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "finite_radius_rate_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "lean_source_sha256": "522dbe6cd5c839565f105b85bc6d1ed27d46b4e9c629e91eb02fd89a311d8f07",
+  "lean_log_sha256": "8074e04494093d7286a3e2eb3356b53e0ed96d4e5979962e2abc3d100564dae7",
+  "analytic_proof_sha256": "414549f8246a177a8b7723f937854540dd14d469ad5c090871c708bb2353fea9",
+  "symbolic_sha256": "8040f5b54b863d2c9981b510275a8e37df64fcddbbd8fba0e8fd389ac54c6fc5",
+  "equation_reference": "https://web.mit.edu/2.25/www/pdf/viscous_flow_eqn.pdf",
+  "operation": "local explicit AUDIT; no automatic router authorization claimed",
+  "model_tokens": null,
+  "model_cost_usd": null,
+  "local_wall_seconds_before_registration": 19.409161399998993
+}

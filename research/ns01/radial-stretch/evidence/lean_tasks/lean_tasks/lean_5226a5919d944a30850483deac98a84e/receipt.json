@@ -1,0 +1,135 @@
+{
+  "id": "lean_5226a5919d944a30850483deac98a84e",
+  "research": "NS_INTERACTION_DEV_V01",
+  "request": "NS-123-P04A-RADIAL-LOG-INTEGRAL-v1",
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "binding": {
+    "budget_version": "analytic-budget-binding-not-established",
+    "context_version": "intuition-dev-01",
+    "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+  },
+  "candidate": {
+    "parameters": {},
+    "template": "radial-log-integral-v1"
+  },
+  "source": "import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus\nimport Mathlib.Analysis.SpecialFunctions.Log.Deriv\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\n\nset_option maxHeartbeats 1000000\nnoncomputable section\nopen MeasureTheory\nnamespace BRKRemote\n\ndef radialIntegral (a d : ℝ) : ℝ :=\n  ∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2\n\ndef primitive (d r : ℝ) : ℝ :=\n  (Real.log (r^2+d^2)+d^2/(r^2+d^2))/2\n\ndef remainder (x : ℝ) : ℝ :=\n  (Real.log (1+x)+x/(1+x))/2\n\ntheorem denominator_pos {d : ℝ} (hd : 0 < d) (r : ℝ) : 0 < r^2+d^2 :=\n  add_pos_of_nonneg_of_pos (sq_nonneg r) (sq_pos_of_pos hd)\n\ntheorem primitive_derivative {d : ℝ} (hd : 0 < d) (r : ℝ) :\n    HasDerivAt (primitive d) (r^3/(r^2+d^2)^2) r := by\n  have hp := denominator_pos hd r\n  have hq : HasDerivAt (fun x : ℝ => x^2+d^2) (2*r) r := by\n    convert ((hasDerivAt_id r).mul (hasDerivAt_id r)).add_const (d^2) using 1 <;>\n      simp [pow_two, id_eq, two_mul]\n  have h := ((hq.log hp.ne').add ((hasDerivAt_const r (d^2)).div hq hp.ne')).div_const 2\n  unfold primitive\n  convert h using 1\n  field_simp\n  ring\n\ntheorem integrand_continuous {d : ℝ} (hd : 0 < d) :\n    Continuous (fun r : ℝ => r^3/(r^2+d^2)^2) :=\n  (continuous_id.pow 3).div (((continuous_id.pow 2).add continuous_const).pow 2)\n    (fun r => pow_ne_zero 2 (denominator_pos hd r).ne')\n\ntheorem integral_endpoints (a d : ℝ) (hd : 0 < d) :\n    radialIntegral a d = primitive d a-primitive d 0 := by\n  exact intervalIntegral.integral_eq_sub_of_hasDerivAt\n    (fun r _ => primitive_derivative hd r) ((integrand_continuous hd).intervalIntegrable 0 a)\n\ntheorem integral_formula (a d : ℝ) (ha : 0 < a) (hd : 0 < d) :\n    radialIntegral a d = Real.log a-Real.log d-1/2+remainder (d^2/a^2) := by\n  have ha2 : a^2 ≠ 0 := pow_ne_zero 2 ha.ne'\n  have hd2 : d^2 ≠ 0 := pow_ne_zero 2 hd.ne'\n  have hx : 0 ≤ d^2/a^2 := div_nonneg (sq_nonneg d) (sq_nonneg a)\n  have hx1 : 0 < 1+d^2/a^2 := by linarith\n  have hfactor : a^2+d^2 = a^2*(1+d^2/a^2) := by field_simp\n  have hlog : Real.log (a^2+d^2) = 2*Real.log a+Real.log (1+d^2/a^2) := by\n    rw [hfactor, Real.log_mul ha2 hx1.ne', Real.log_pow]\n    norm_num\n  have hfrac : d^2/(a^2+d^2) = (d^2/a^2)/(1+d^2/a^2) := by\n    field_simp\n  have hzero : primitive d 0 = (2*Real.log d+1)/2 := by\n    simp [primitive,hd2,Real.log_pow]\n  rw [integral_endpoints a d hd,hzero]\n  simp only [primitive]\n  rw [hlog,hfrac]\n  unfold remainder\n  ring\n\ntheorem remainder_bounds {x : ℝ} (hx : 0 ≤ x) :\n    0 ≤ remainder x ∧ remainder x ≤ x := by\n  have hp : 0 < 1+x := by linarith\n  have hl0 : 0 ≤ Real.log (1+x) := Real.log_nonneg (by linarith)\n  have hl1 : Real.log (1+x) ≤ x := by\n    have h := Real.log_le_sub_one_of_pos hp\n    linarith\n  have hf0 : 0 ≤ x/(1+x) := div_nonneg hx hp.le\n  have hf1 : x/(1+x) ≤ x := (div_le_iff₀ hp).2 (by nlinarith [sq_nonneg x])\n  unfold remainder\n  constructor <;> linarith\n\ntheorem remainder_nonneg (a d : ℝ) (ha : 0 < a) (hd : 0 < d) :\n    0 ≤ radialIntegral a d+Real.log d-Real.log a+1/2 := by\n  have h := (remainder_bounds (div_nonneg (sq_nonneg d) (sq_nonneg a))).1\n  rw [integral_formula a d ha hd]\n  linarith\n\ntheorem remainder_le (a d : ℝ) (ha : 0 < a) (hd : 0 < d) :\n    radialIntegral a d+Real.log d-Real.log a+1/2 ≤ d^2/a^2 := by\n  have h := (remainder_bounds (div_nonneg (sq_nonneg d) (sq_nonneg a))).2\n  rw [integral_formula a d ha hd]\n  linarith\n\ntheorem candidate (a d : ℝ) (ha : 0 < a) (hd : 0 < d) :\n    ((∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2) =\n      Real.log a-Real.log d-1/2+(Real.log (1+d^2/a^2)+(d^2/a^2)/(1+d^2/a^2))/2) ∧\n    (0 ≤ (∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2)+Real.log d-Real.log a+1/2) ∧\n    ((∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2)+Real.log d-Real.log a+1/2 ≤ d^2/a^2) := by\n  exact ⟨integral_formula a d ha hd, remainder_nonneg a d ha hd, remainder_le a d ha hd⟩\n\n#print axioms primitive_derivative\n#print axioms integral_endpoints\n#print axioms integral_formula\n#print axioms remainder_nonneg\n#print axioms remainder_le\n#print axioms candidate\nend BRKRemote\n",
+  "statement": "theorem candidate (a d : ℝ) (ha : 0 < a) (hd : 0 < d) :\n    ((∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2) =\n      Real.log a-Real.log d-1/2+(Real.log (1+d^2/a^2)+(d^2/a^2)/(1+d^2/a^2))/2) ∧\n    (0 ≤ (∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2)+Real.log d-Real.log a+1/2) ∧\n    ((∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2)+Real.log d-Real.log a+1/2 ≤ d^2/a^2)",
+  "state": "historical-verified-lemma",
+  "result": {
+    "actual_axiom_dependencies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actual_axiom_dependencies_by_declaration": {
+      "BRKRemote.candidate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKRemote.integral_endpoints": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKRemote.integral_formula": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKRemote.primitive_derivative": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKRemote.remainder_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKRemote.remainder_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "checked_statement": "theorem candidate (a d : ℝ) (ha : 0 < a) (hd : 0 < d) :\n    ((∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2) =\n      Real.log a-Real.log d-1/2+(Real.log (1+d^2/a^2)+(d^2/a^2)/(1+d^2/a^2))/2) ∧\n    (0 ≤ (∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2)+Real.log d-Real.log a+1/2) ∧\n    ((∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2)+Real.log d-Real.log a+1/2 ≤ d^2/a^2)",
+    "checked_statements": {
+      "candidate": "theorem candidate (a d : ℝ) (ha : 0 < a) (hd : 0 < d) :\n    ((∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2) =\n      Real.log a-Real.log d-1/2+(Real.log (1+d^2/a^2)+(d^2/a^2)/(1+d^2/a^2))/2) ∧\n    (0 ≤ (∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2)+Real.log d-Real.log a+1/2) ∧\n    ((∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2)+Real.log d-Real.log a+1/2 ≤ d^2/a^2)",
+      "integral_endpoints": "theorem integral_endpoints (a d : ℝ) (hd : 0 < d) :\n    radialIntegral a d = primitive d a-primitive d 0",
+      "integral_formula": "theorem integral_formula (a d : ℝ) (ha : 0 < a) (hd : 0 < d) :\n    radialIntegral a d = Real.log a-Real.log d-1/2+remainder (d^2/a^2)",
+      "primitive_derivative": "theorem primitive_derivative {d : ℝ} (hd : 0 < d) (r : ℝ) :\n    HasDerivAt (primitive d) (r^3/(r^2+d^2)^2) r",
+      "remainder_le": "theorem remainder_le (a d : ℝ) (ha : 0 < a) (hd : 0 < d) :\n    radialIntegral a d+Real.log d-Real.log a+1/2 ≤ d^2/a^2",
+      "remainder_nonneg": "theorem remainder_nonneg (a d : ℝ) (ha : 0 < a) (hd : 0 < d) :\n    0 ≤ radialIntegral a d+Real.log d-Real.log a+1/2"
+    },
+    "debt_settlement": false,
+    "definitions": {
+      "radialIntegral": "intervalIntegral.integral (fun r => r^3/(r^2+delta^2)^2) 0 a",
+      "remainder": "(Real.log (1+x)+x/(1+x))/2"
+    },
+    "formal_scope": "actual finite interval integral and Real.log, all positive a and delta; no cutoff-annulus, P04-b, PDE, NS or consumer binding",
+    "gateway_policy": "brk-controlled-lean-v2",
+    "generated_source_sha256": "4e580723b133f2235dfea2547ad4853692f247a624faadca0c92e6a364de51dc",
+    "is_mathematical_counterexample": false,
+    "isolation": "closed AST + fixed imports/tactics; separate process, Windows memory/time/process limits; not an OS filesystem/network sandbox",
+    "lean_log_sha256": "7860b4f29cf5fbf66e8a7e34883a818b31facd62a5307e5e6fa64abd28171e53",
+    "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "log": "'BRKRemote.primitive_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKRemote.integral_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKRemote.integral_formula' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKRemote.remainder_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKRemote.remainder_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BRKRemote.candidate' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "log_truncated": false,
+    "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "mathlib_manifest_sha256": "aa016d366e89243c89fa827b782e4b9996ddd51c04a1257ecf9b1c33b1b96a8b",
+    "policy": "radial-log-integral-v1",
+    "proof_dependencies": {
+      "basis": "exact theorem binders; imported declaration closure represented only by actual axiom audit, not a minimized dependency DAG",
+      "declared_chain": {
+        "candidate": [
+          "integral_formula",
+          "remainder_nonneg",
+          "remainder_le"
+        ],
+        "integral_endpoints": [
+          "primitive_derivative",
+          "integrand_continuous",
+          "intervalIntegral.integral_eq_sub_of_hasDerivAt"
+        ],
+        "integral_formula": [
+          "integral_endpoints",
+          "Real.log_mul",
+          "Real.log_pow"
+        ],
+        "remainder_bounds": [
+          "Real.log_nonneg",
+          "Real.log_le_sub_one_of_pos"
+        ]
+      },
+      "hypotheses": [
+        "a : Real",
+        "delta : Real",
+        "0 < a",
+        "0 < delta"
+      ]
+    },
+    "run": {
+      "exit_code": 0,
+      "job_limits_enforced": true,
+      "memory_limit_mb": 4096,
+      "process_limit": 1,
+      "timed_out": false,
+      "wall_seconds": 11.617779899999732
+    },
+    "source_hash_basis": "exact UTF-8 LF bytes of executed Candidate.lean",
+    "verifier_fingerprint": "d03a97c9110a678874241a2a1e56c32e341be7ac585423d9178701bbedede88f"
+  },
+  "created": 1795815590.724566,
+  "started": 1795815590.8475018,
+  "current": false,
+  "debt_settlement": false,
+  "compatibility": {
+    "receipt_preserved": true,
+    "recorded_verifier_fingerprint": "d03a97c9110a678874241a2a1e56c32e341be7ac585423d9178701bbedede88f",
+    "current_verifier_fingerprint": "3dcfb4dfcee9a492bd44cfcabace818a04d4b056f91fef819d61098c7c716d71",
+    "same_verifier": false,
+    "note": "historical proof is preserved; current requires exact verifier fingerprint and head"
+  }
+}

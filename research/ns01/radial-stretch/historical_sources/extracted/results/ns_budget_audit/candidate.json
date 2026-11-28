@@ -1,0 +1,68 @@
+{
+  "record_type": "historical-ns-budget-and-elliptic-audit",
+  "parent_candidate_id": 13,
+  "source_sha256": "64ce84a7966cd3d81dc61bd53818fc633a99404a8f118da6948ebb6f2aed52b3",
+  "evidence_level": "analytic derivation plus Lean-verified conditional sublemmas and symbolic identities",
+  "formal_scope": "real scalar budget composition, abstract measure integral monotonicity, positive-frequency density bound",
+  "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "lean_source_sha256": "1797a8b7e7f4f09bdaf4de45f0ff13bf4b0a767e3a336a8322a515d85c8f3a25",
+  "lean_log_sha256": "b0e85a9beaeeb11535e57b7ae352ec87f7e277d1f4ce5fb47c3be22587ed6e40",
+  "actual_axiom_dependencies": {
+    "slice_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "independent_time_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fixed_frequency_density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "symbolic_checks": {
+    "streamfunction_divergence_residual": "0",
+    "L5_U_minus_Omega_z": "0",
+    "instantaneous_swirl_example": "u_theta=r*exp(-r^2-z^2), u_r=u_z=0",
+    "H_infinite": "sqrt(2)*sqrt(pi)/8",
+    "Z_infinite": "sqrt(2)*sqrt(pi)/16",
+    "B_infinite": "sqrt(2)*sqrt(pi)/16",
+    "H_plus_Z_over_B": "3",
+    "example_is_ns_solution_trajectory": false,
+    "scope": "exact symbolic identities and one analytic test field; not a universal PDE proof"
+  },
+  "analytic_result": "B_R <= H_R+Z_R <= full cylindrical gradient dissipation; integral B_R <= E0/nu",
+  "assumptions": [
+    "whole axial line; H1 axial slices almost everywhere",
+    "cylindrical swirl geometric term and axial derivative integrable",
+    "unforced NS basic energy inequality in consistent suppressed-2pi units",
+    "E0 = one half initial squared L2 norm in dmu",
+    "unitary axial Fourier convention for the separate low-frequency deduction"
+  ],
+  "formalization_gaps": [
+    "one-dimensional Sobolev slice inequality",
+    "weighted radial Cauchy-Schwarz, Tonelli and essential supremum measurability",
+    "cylindrical Cartesian gradient identity and NS energy inequality",
+    "Fourier-Plancherel and PDE-to-abstract-integral bridge"
+  ],
+  "elliptic_relation": "(d_rr+3/r*d_r+d_zz) U = d_z Omega",
+  "Q_R_le_C_M_R_status": "conditional reduction only; uniform radial resolvent evaluation estimate unproved here",
+  "remaining_resolvent_lemma": "|k^2*(k^2-d_rr-3/r*d_r)^(-1)h(r)|^2 <= C*k^2*min(1,1/(abs(k)*r))*||h||_L2(rdr)^2",
+  "resolvent_domain": "regular axis branch and decaying infinity branch; same universal C for all r>0, k!=0",
+  "non_equivalence": "no reverse implication or SCC certificate",
+  "budget_double_counting_warning": "an independent Gronwall coefficient uses the already available energy budget; no additional dissipation spending slot is created",
+  "domain_compatible_with_active_study": false,
+  "consumer_activation": "not_authorized",
+  "binding_status": "unresolved",
+  "formal_settlement": false,
+  "full_ns_statement_lean_verified": false,
+  "operation": "local explicit AUDIT; not claimed as automatic router execution",
+  "model_tokens": null,
+  "model_cost_usd": null,
+  "local_wall_seconds_before_registration": 17.244883800001844
+}
