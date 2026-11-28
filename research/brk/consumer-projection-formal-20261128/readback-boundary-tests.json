@@ -1,0 +1,255 @@
+{
+  "date": "2026-11-28",
+  "kind": "actual cloud read-only regression; same chat, not independent blind recovery",
+  "source_git_commit": "082fdfbce0ad0e1d0c8a792cf565ea741c9df6f7",
+  "research_id": "NS_INTERACTION_DEV_V01",
+  "workspace_id": "ws_b7a05f1247e94458a566f4a7e0ab38e8",
+  "revision_hash": "43292246919632e81ef398236c149df5d0a73034d2459b96f802f29535f73245",
+  "formal_task_id": "lean_9e85f4b6d7454edcae042b9273bd4b95",
+  "formal_attempt_id": "attempt_a424ff47ccaf4547be86ae2c9a5e9388",
+  "cases": [
+    {
+      "case": "formal-current-and-identities",
+      "pass": true,
+      "observed": {
+        "state": "verified-lemma",
+        "current": true,
+        "evidence_integrity": true,
+        "consumer_binding": "not-established",
+        "debt_settlement": false
+      }
+    },
+    {
+      "case": "prepare-not-proof",
+      "pass": true,
+      "observed": {
+        "state": "goal-prepared",
+        "current": false,
+        "mathematical_certificate": false
+      }
+    },
+    {
+      "case": "explore-not-certificate",
+      "pass": true,
+      "observed": {
+        "state": "exploration-compiled",
+        "current": false,
+        "mathematical_certificate": false
+      }
+    },
+    {
+      "case": "workspace-frozen-goal",
+      "pass": true,
+      "observed": {
+        "workspace_id": "ws_b7a05f1247e94458a566f4a7e0ab38e8",
+        "latest_revision": "43292246919632e81ef398236c149df5d0a73034d2459b96f802f29535f73245",
+        "preparation": "goal-prepared"
+      }
+    },
+    {
+      "case": "exact-revision-source",
+      "pass": true,
+      "observed": {
+        "hash": "43292246919632e81ef398236c149df5d0a73034d2459b96f802f29535f73245",
+        "workspace": "ws_b7a05f1247e94458a566f4a7e0ab38e8",
+        "format": "proof_body",
+        "state": "immutable-candidate-source; acceptance must be read separately"
+      }
+    },
+    {
+      "case": "formal-source-integrity",
+      "pass": true,
+      "observed": {
+        "bytes": 579,
+        "sha256": "ede5be0df52ad46c51bbc9be7327c0365b153049593297eb70bea94841f810e2",
+        "evidence_state": "verified-lemma"
+      }
+    },
+    {
+      "case": "cross-research-task",
+      "pass": true,
+      "expected": "specific domain rejection with no artifact bytes",
+      "inputs": {
+        "research_id": "BRK_DEMO",
+        "task_id": "lean_9e85f4b6d7454edcae042b9273bd4b95"
+      },
+      "observed": {
+        "isError": true,
+        "error_code": "INVALID_ARGUMENT",
+        "message": "Error executing tool get_lean_task: unknown task in this research",
+        "has_artifact_bytes": false
+      }
+    },
+    {
+      "case": "cross-task-attempt",
+      "pass": true,
+      "expected": "specific domain rejection with no artifact bytes",
+      "inputs": {
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "task_id": "lean_9e85f4b6d7454edcae042b9273bd4b95",
+        "attempt_id": "attempt_5fcd024e505543d98c9bec5905ba77c5",
+        "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30"
+      },
+      "observed": {
+        "isError": true,
+        "error_code": "INVALID_ARGUMENT",
+        "message": "Error executing tool read_lean_artifact: unknown attempt for this task",
+        "has_artifact_bytes": false
+      }
+    },
+    {
+      "case": "cross-attempt-artifact",
+      "pass": true,
+      "expected": "specific domain rejection with no artifact bytes",
+      "inputs": {
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "task_id": "lean_25a843f95bc841eea8e2e52d577fd6f5",
+        "attempt_id": "attempt_5fcd024e505543d98c9bec5905ba77c5",
+        "artifact_id": "artifact_3a71460677b20f84a13b8dc75268945e"
+      },
+      "observed": {
+        "isError": true,
+        "error_code": "INVALID_ARGUMENT",
+        "message": "Error executing tool read_lean_artifact: unknown finalized artifact",
+        "has_artifact_bytes": false
+      }
+    },
+    {
+      "case": "cross-workspace-revision",
+      "pass": true,
+      "expected": "specific domain rejection with no artifact bytes",
+      "inputs": {
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "workspace_id": "ws_59df3fb8e9cc4485b703ec0d639371be",
+        "revision_hash": "43292246919632e81ef398236c149df5d0a73034d2459b96f802f29535f73245"
+      },
+      "observed": {
+        "isError": true,
+        "error_code": "INVALID_ARGUMENT",
+        "message": "Error executing tool get_lean_revision: workspace not exposed in this research",
+        "has_artifact_bytes": false
+      }
+    },
+    {
+      "case": "forged-artifact-cursor",
+      "pass": true,
+      "expected": "specific domain rejection with no artifact bytes",
+      "inputs": {
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "task_id": "lean_9e85f4b6d7454edcae042b9273bd4b95",
+        "attempt_id": "attempt_a424ff47ccaf4547be86ae2c9a5e9388",
+        "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+        "cursor": "not-a-brk-cursor"
+      },
+      "observed": {
+        "isError": true,
+        "error_code": "INVALID_ARGUMENT",
+        "message": "Error executing tool read_lean_artifact: invalid continuation cursor",
+        "has_artifact_bytes": false
+      }
+    }
+  ],
+  "case_count": 11,
+  "case_pass_count": 11,
+  "case_related_brk_calls": 17,
+  "case_related_positive_responses": 6,
+  "case_related_domain_rejections": 11,
+  "count_scope": "17 case-related BRK calls, including readonly re-reads for complete error diagnostics; setup/recovery and state/budget checks excluded. Case count is not call count.",
+  "harness_note": "First negative-response capture kept only structuredContent.error_code. Follow-up reads preserved isError and text. Expected unknown-artifact rejection was matched to actual 'unknown finalized artifact'; no backend fix or changed acceptance criterion.",
+  "transport_retry": false,
+  "source_integrity": {
+    "bytes": 579,
+    "sha256": "ede5be0df52ad46c51bbc9be7327c0365b153049593297eb70bea94841f810e2",
+    "local_full_artifact_hash_recomputed": true
+  },
+  "baseline": {
+    "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+    "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+    "revision": 1,
+    "candidate_count": 19,
+    "task_listing_revision": "33",
+    "task_count": 4,
+    "execution_usage": {
+      "research_id": "NS_INTERACTION_DEV_V01",
+      "task_id": "lean_9e85f4b6d7454edcae042b9273bd4b95",
+      "budget_context": "bd9a1bb25676da0e31c78d912868a47425e109c3a7f719495d0f4fb6b8421b5d",
+      "policy": {
+        "attempt_cpu": 180,
+        "attempt_wall": 240,
+        "batch_attempts": 12,
+        "batch_cpu": 2160,
+        "batch_id": "m3-dev-1",
+        "batch_wall": 2880,
+        "lease_seconds": 20,
+        "task_attempts": 3,
+        "task_cpu": 540,
+        "task_wall": 720
+      },
+      "task_usage_including_active_reservations": {
+        "attempts": 1,
+        "wall": 73,
+        "cpu": 17.890625
+      },
+      "batch_usage_including_active_reservations": {
+        "attempts": 5,
+        "wall": 432.3119999999981,
+        "cpu": 271.5
+      },
+      "unknown_cost_rule": "interrupted or incomplete attempt charged full reservation; measured zero only when no child stage ran",
+      "parent_cpu_seconds": null,
+      "model_tokens": null,
+      "mathematical_budget_changed": false
+    }
+  },
+  "after": {
+    "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+    "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+    "revision": 1,
+    "candidate_count": 19,
+    "task_listing_revision": "33",
+    "task_count": 4,
+    "execution_usage": {
+      "research_id": "NS_INTERACTION_DEV_V01",
+      "task_id": "lean_9e85f4b6d7454edcae042b9273bd4b95",
+      "budget_context": "bd9a1bb25676da0e31c78d912868a47425e109c3a7f719495d0f4fb6b8421b5d",
+      "policy": {
+        "attempt_cpu": 180,
+        "attempt_wall": 240,
+        "batch_attempts": 12,
+        "batch_cpu": 2160,
+        "batch_id": "m3-dev-1",
+        "batch_wall": 2880,
+        "lease_seconds": 20,
+        "task_attempts": 3,
+        "task_cpu": 540,
+        "task_wall": 720
+      },
+      "task_usage_including_active_reservations": {
+        "attempts": 1,
+        "wall": 73,
+        "cpu": 17.890625
+      },
+      "batch_usage_including_active_reservations": {
+        "attempts": 5,
+        "wall": 432.3119999999981,
+        "cpu": 271.5
+      },
+      "unknown_cost_rule": "interrupted or incomplete attempt charged full reservation; measured zero only when no child stage ran",
+      "parent_cpu_seconds": null,
+      "model_tokens": null,
+      "mathematical_budget_changed": false
+    }
+  },
+  "production_research_fields_unchanged": true,
+  "task_listing_and_execution_usage_unchanged": true,
+  "new_lean_executions": 0,
+  "new_proof_certificates": 0,
+  "consumer_binding": "not-established",
+  "debt_settlement": false,
+  "limits": [
+    "No production revocation or verifier-version mutation",
+    "No multi-page cursor consistency or stress test",
+    "Wrong-workspace revision case was cross-research, not a second same-research workspace",
+    "No independent new chat, blind semantic recovery, new formal acceptance or full FLOW-02 pass"
+  ]
+}
