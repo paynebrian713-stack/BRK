@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-29 Asia/Shanghai",
+  "stage": "offline baseline identity check before quota transaction",
+  "exit_code": 1,
+  "error": "AssertionError: baseline does not match the actual deployed policy",
+  "cause": "An initial reverse reconstruction of m3_engine.py retained two extra spaces. Exact source was recovered from the previous sealed BRK-M3-RECOVERY-PAGINATION-20261128.zip.",
+  "recovered_source_sha256": "3baca41b0385da4081dce1a9460a25f3be5d3912daf1f060a62429137a3e6045",
+  "resolution": "The exact baseline reproduced the actual old gateway fingerprint in an offline no-worker inspection; deployment then continued with unchanged frozen goal.",
+  "quota_transaction_had_started": false,
+  "lean_attempt_created": false,
+  "historical_costs_changed": false,
+  "backup_protected": true,
+  "mathematical_certificate": false
+}
