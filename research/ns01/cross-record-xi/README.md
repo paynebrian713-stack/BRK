@@ -1,8 +1,8 @@
-# Ξ 跨记录表示不变性：稀疏化障碍与源计数目标 v0.1
+# Ξ 跨记录表示不变性：层析判据与超稀疏账本 v0.2
 
 日期：2026-11-28（Asia/Shanghai）  
 任务：NS-01 / A1AH97 cross-record representation-invariant anti-lacunarity  
-状态：有界结构性推进；手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根债务。
+状态：第二个有界结构性推进；得到精确层析判据及同一有限父测度上的超稀疏账本反例。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根债务。
 
 ## 1. 本轮消费者
 
@@ -161,7 +161,166 @@ N_\star(R)\ge cR,
 3. 抽取规则由父历史／物理源决定，而不是由聊天中的记录编号决定；
 4. 同父、两两不交、余终性质分别证明。
 
-## 7. 径向结果怎样进入、怎样不能进入
+## 7. 定理 E：倒数和的精确 source-count 层析公式
+
+设 \(\mathcal R_\star\) 是可数、已经去重的 source-owned 记录集合，\(\Xi(r)>0\)，并仍记
+\[
+N_\star(R)=\#\{r\in\mathcal R_\star:\Xi(r)\le R\}.
+\]
+
+**命题 E（layer-cake identity）。** 在扩展非负实数意义下，
+\[
+\boxed{
+\sum_{r\in\mathcal R_\star}\frac1{\Xi(r)}
+=
+\int_0^\infty \frac{N_\star(R)}{R^2}\,dR.
+}
+\]
+
+**证明。** 对每个 \(x>0\)，
+\[
+\frac1x
+=
+\int_x^\infty R^{-2}\,dR
+=
+\int_0^\infty
+\mathbf 1_{\{x\le R\}}R^{-2}\,dR.
+\]
+令 \(x=\Xi(r)\)，对 \(r\in\mathcal R_\star\) 求和。被积函数非负，Tonelli 定理允许交换求和与积分：
+\[
+\sum_r\frac1{\Xi(r)}
+=
+\int_0^\infty
+\left(\sum_r\mathbf 1_{\{\Xi(r)\le R\}}\right)R^{-2}\,dR
+=
+\int_0^\infty N_\star(R)R^{-2}\,dR.
+\]
+证毕。
+
+因此表示不变的 anti-lacunarity 消费者可精确写成
+\[
+\boxed{
+\int_0^\infty N_\star(R)R^{-2}\,dR=\infty.
+}
+\]
+命题 D 的线性计数律只是一个方便的充分条件，不是必要条件。这个公式不依赖记录枚举次序；它仍依赖 \(\mathcal R_\star\) 已经按真实 source identity 去重。
+
+## 8. 超稀疏同父测度账本：source ownership 仍然不够
+
+以下构造把 AH96 已给出的 superlacunary scalar separator 压成只含本轮消费者的精确模型。
+
+固定
+\[
+0<\lambda<\kappa,
+\qquad
+1<\vartheta<2,
+\qquad
+c_0=\log(\kappa/\lambda)>0.
+\]
+取充分大的整数 \(N_0\)，并令
+\[
+R_n=2^{\,2^{n+N_0}}.
+\]
+定义
+\[
+B_n(q)
+=
+R_n^2+R_n^\vartheta\log(q/\lambda),
+\qquad q\in[\lambda,\kappa],
+\]
+\[
+L_n
+=
+B_n(\kappa)-B_n(\lambda)
+=
+c_0R_n^\vartheta,
+\qquad
+M_n=R_n^3,
+\]
+\[
+\Lambda_n
+=
+\frac{M_n}{\sqrt{B_n(\kappa)}},
+\qquad
+\Xi_n=\Lambda_nL_n,
+\qquad
+\mu_n=\Xi_n^{-1},
+\qquad
+\mathfrak d_n=\Lambda_n\mu_n.
+\]
+
+这些量满足：
+
+\[
+\mathfrak d_n=\frac1{L_n}\to0,
+\qquad
+L_n\mathfrak d_n=1,
+\]
+\[
+L_n\to\infty,
+\qquad
+\frac{L_n}{B_n(\kappa)}\to0,
+\qquad
+1\ll L_n\ll B_n(\kappa),
+\]
+以及
+\[
+\Xi_n
+\sim
+c_0R_n^{2+\vartheta},
+\qquad
+\sum_n\mu_n
+=
+\sum_n\Xi_n^{-1}
+<\infty.
+\]
+
+现在把所有记录放在同一个 parent timeline \((0,1)\) 上。令
+\[
+J_n=(1-2^{-n},\,1-2^{-(n+1)}).
+\]
+增大 \(N_0\) 后可保证 \(\mu_n<|J_n|\)。取 \(I_n\subset J_n\) 且
+\[
+|I_n|=\mu_n.
+\]
+以 Lebesgue 测度作为 parent payment \(\mu_u\)，则：
+
+- \(I_n\) 两两不交并余终趋于 \(T_\star=1\)；
+- \(\mu_u(I_n)=\Xi_n^{-1}\)；
+- 总 parent payment 有限；
+- source atom 直接定义为 \(n\)，每个 atom 只出现一次，故 participation 常数为 \(D=1\)；
+- 记录集合本身就是 canonical source-owned 全集，没有重标号或重复制造的发散。
+
+但
+\[
+\Xi_n
+\asymp
+2^{(2+\vartheta)2^{n+N_0}},
+\]
+故其 source-count 只有
+\[
+N_\star(R)=O(\log\log R),
+\qquad
+\frac{N_\star(R)}R\to0,
+\]
+并且命题 E 的层析积分有限。
+
+**结论。** 下列条件合在一起仍不推出 Ξ anti-lacunarity：
+
+1. canonical source ownership；
+2. 同一 parent measure；
+3. pairwise-disjoint cofinal physical windows；
+4. bounded participation，甚至 \(D=1\)；
+5. good-D：\(\mathfrak d_n\to0\)；
+6. fixed-gap coercivity：\(L_n\mathfrak d_n\ge c>0\)；
+7. \(1\ll L_n\ll B_n\)；
+8. finite parent payment。
+
+这是一个 same-parent scalar/measure ledger countermodel，不是 divergence-free NS trajectory。它证明：从当前已付 scalar rate ledger 加上“记录去重”仍无法推出本轮计数律；缺失条件必须来自真实 NS record-generation rigidity，而不能只是更换索引或规定 canonical extraction。
+
+AH70 已把 raw event count／genealogy BV 撤销为 final invariant currency，并把 pair provenance 指为 representation-invariant dynamic completion。因此下一步可把 source atom 候选定为“same-parent pair provenance modulo authorized replay”；但当前材料没有把该对象与 \(\Xi\) 的跨记录增长、次水平计数或 predecessor law 绑定起来。
+
+## 9. 径向结果怎样进入、怎样不能进入
 
 可合法复用：
 
@@ -178,9 +337,9 @@ N_\star(R)\ge cR,
 - Gate P 的合法同纤维分裂；
 - 任何 NS 全局结论。
 
-## 8. 证据状态与 BRK 更新
+## 10. 证据状态与 BRK 更新
 
-本文件的命题 A–D 是本轮写出的解析证明，证据等级为：
+本文件的命题 A–E 及超稀疏 scalar/measure countermodel 是本轮写出的解析结果，证据等级为：
 
 \[
 \texttt{human-readable analytic proof / not Lean-certified / not core-bound}.
@@ -193,17 +352,18 @@ Git 已另行归档 [M5 的 BRK_DEMO 工程验收](../../brk/m5-cloud-workspace-
 
 本会话当前可见工具目录尚未暴露 `find_lean_tasks`、workspace、revision 与 formal-run 操作，因而未能读取 NS-127 的实际 M5 task id、checked statement、source/log hashes 与 axioms。本文件不把能力清单或工作流文字升级成证书。旧远程回执在 M5 active policy 下只可作为 historical 读取，除非有新的当前任务重新验收。
 
-## 9. 下一项唯一任务：XI-SOURCE-COUNT-01
+## 11. 下一项唯一任务：XI-NS-GROWTH-01
 
-**精确目标。** 在 AH95–96 的真实记录生成机制中，定义一个不依赖编号的 source-owned 记录集合 \(\mathcal R_\star\)，并二选一：
+**精确目标。** 以 AH70 的 same-parent pair provenance（模 authorized replay）作为 source atom 候选，二选一：
 
-1. 证明存在统一 \(c>0\)，使
+1. 从真实 NS record-generation 机制推出
    \[
-   N_\star(R)\ge cR
-   \quad\text{对所有充分大的 }R;
+   \int_0^\infty N_\star(R)R^{-2}\,dR=\infty;
    \]
    或
-2. 构造满足当前已付 AH95–96 条件的同父模型，证明该计数律可失败，并指出缺失的最小结构假设。
+2. 构造真实 divergence-free same-parent NS 超稀疏实现，表明该层析积分可以有限。
+
+v0.2 的 scalar/measure countermodel已经完成，不能再把“source-owned、canonical、disjoint 或 bounded participation”本身当作缺失条件。下一步必须识别一个 scalar ledger 中不存在、而由真实 NS 父历史强迫的增长／packing 约束。
 
 **必须同时登记的桥接义务：**
 
@@ -214,20 +374,23 @@ Git 已另行归档 [M5 的 BRK_DEMO 工程验收](../../brk/m5-cloud-workspace-
 - \(\Xi\) 与 AH 原定义的一致性；
 - 与父耗散 \(\mu_u\) 的同一支付对象绑定。
 
-**成功标准。** 得到一个可逐项检查的计数定理或同父失败模型；仅给出新的编号、阈值细分、固定倍数递推或瞬时径向见证不算成功。
+**成功标准。** 得到一个作用在真实 pair-provenance source atoms 上的 record-generation 定理，足以使层析积分发散；或得到真实 divergence-free same-parent NS 超稀疏实现。仅给出 scalar ledger、编号、阈值细分、固定倍数递推或瞬时径向见证不算成功。
 
-**停止／重开条件。** 若 AH 原源不足以定义 source identity，则停止在精确缺失定义处；取得原定义、M5 工具刷新或同父构造后重开。
+**停止／重开条件。** 若 AH97 以后已经定义 pair-provenance predecessor law，则先恢复该精确源并核对；若原源不可得，停止在缺失定义处。取得原定义、M5 工具刷新或真实同父构造后重开。
 
-## 10. 本轮结论
+## 12. 本轮结论
 
 \[
 \boxed{
 \begin{array}{c}
+\displaystyle \sum_r\Xi(r)^{-1}
+=
+\displaystyle\int_0^\infty N_\star(R)R^{-2}\,dR,\\
 \text{cofinality does not prevent summable thinning},\\
 \text{constant-factor predecessor control is insufficient},\\
-\text{unbounded record multiplicity destroys invariance},\\
-\text{a source-owned counting lower law is a precise sufficient target}.
+\text{source ownership and }D=1\text{ still allow a superlacunary finite ledger},\\
+\text{the missing input must be genuine NS record-generation rigidity}.
 \end{array}}
 \]
 
-这是一项 reformulation + reduction，不是 Ξ 墙已经关闭。
+这是 exact reformulation + scoped ledger-level no-go，不是 Ξ 墙已经关闭，也不是同父 NS 反例。
