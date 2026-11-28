@@ -1,8 +1,8 @@
-# Ξ 跨记录表示不变性：anchored occurrence conservativity 与 Hall-growth coupling v0.9
+# Ξ 跨记录表示不变性：finite-energy owner replay descent 与 Hall-growth coupling v0.10
 
 日期：2026-11-29（Asia/Shanghai）  
-任务：NS-01 / XI-NS-GROWTH-01；主桥目标 XI-FIRST-SINGULAR-OCCURRENCE-HALL-GROWTH-01；父前置 XI-OCCURRENCE-QUOTIENT-CONSERVATIVITY-01；当前立即子目标 XI-REPLAY-ANCHOR-DESCENT-01  
-状态：第八个有界结构性推进。v0.2 得到精确层析判据及同一有限父测度上的超稀疏账本反例；v0.3 恢复 AH97–116、纠正 AH99–100 的选择器绑定，并确认 generic D-packing 已到 scoped method-exhausted stop；v0.4 用有限无原子 Hall allocation 精确刻画 fresh-carrier，把当前墙分解为 divergent demand 与 uniform finite Hall margin；v0.5 将所有 finite Hall cuts 等价改写为 weighted max-support inequality，并核定 AH25／AH131–133 仍缺 common parent carrier 与 joint nonduplication；v0.6 直接核对 AH95–96，证明余终两两不交 physical windows 已自动支付 Hall／weighted NONDUPLICATION，并把 source 展开后的剩余接口精确分解为逐窗口 fibre Hall；只有 whole-window carrier 获授权时才退化为 fibre-load bound；v0.7 直接核对 AH74／82／89／92／95–96，确认现有 threshold、truncation、window、F/P/E 与 provenance 标签都是同一 physical occurrence 的内部坐标，且 projective qsrc P/AFK 已被 AH95 从 actual mainline 撤下，因此 fibre-load 降为未来 source expansion 的条件适配器，当前主线改为同一 occurrence family 上的 Hall 与 growth 联合消费者；v0.8 直接核对 AH55／70／78–83／92，证明 consumer-null quotient 与 payment identity 不同：未来等价的物理 occurrences 必须加法聚合 demand、并集聚合 carrier，而 quotient Hall 只保留 saturated cuts；AH78–79 已给 occurrence-genuine 但 parent-consumer-null 的源内分离；v0.9 组合 AH55／79／81–83／95–96，在任意固定 AH96 不交抽取上定义 attachment-dependent 的物理窗锚，证明内部 labels 幂等、不同窗口 additive，并证明任意 additive future quotient 保留 AH95 的统一 Hall 证书；但 raw replay 后重新 first-hit 的窗口／Ξ descent 与 source-owned divergent family 仍未支付。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根义务。
+任务：NS-01 / XI-NS-GROWTH-01；主桥目标 XI-FIRST-SINGULAR-OCCURRENCE-HALL-GROWTH-01；父前置 XI-REPLAY-ANCHOR-DESCENT-01；当前立即子目标 XI-REDUCED-RECORD-OWNER-LIFT-01  
+状态：第十个有界结构性推进。v0.2 得到精确层析判据及同一有限父测度上的超稀疏账本反例；v0.3 恢复 AH97–116、纠正 AH99–100 的选择器绑定，并确认 generic D-packing 已到 scoped method-exhausted stop；v0.4 用有限无原子 Hall allocation 精确刻画 fresh-carrier，把当前墙分解为 divergent demand 与 uniform finite Hall margin；v0.5 将所有 finite Hall cuts 等价改写为 weighted max-support inequality，并核定 AH25／AH131–133 仍缺 common parent carrier 与 joint nonduplication；v0.6 直接核对 AH95–96，证明余终两两不交 physical windows 已自动支付 Hall／weighted NONDUPLICATION，并把 source 展开后的剩余接口精确分解为逐窗口 fibre Hall；只有 whole-window carrier 获授权时才退化为 fibre-load bound；v0.7 直接核对 AH74／82／89／92／95–96，确认现有 threshold、truncation、window、F/P/E 与 provenance 标签都是同一 physical occurrence 的内部坐标，且 projective qsrc P/AFK 已被 AH95 从 actual mainline 撤下，因此 fibre-load 降为未来 source expansion 的条件适配器，当前主线改为同一 occurrence family 上的 Hall 与 growth 联合消费者；v0.8 直接核对 AH55／70／78–83／92，证明 consumer-null quotient 与 payment identity 不同：未来等价的物理 occurrences 必须加法聚合 demand、并集聚合 carrier，而 quotient Hall 只保留 saturated cuts；AH78–79 已给 occurrence-genuine 但 parent-consumer-null 的源内分离；v0.9 组合 AH55／79／81–83／95–96，在任意固定 AH96 不交抽取上定义 attachment-dependent 的物理窗锚，证明内部 labels 幂等、不同窗口 additive，并证明任意 additive future quotient 保留 AH95 的统一 Hall 证书；但 raw replay 后重新 first-hit 的窗口／Ξ descent 与 source-owned divergent family 仍未支付；v0.10 利用 AH55 非零均匀速度项离开全空间 L² 的事实，证明 full authorized replay orbit 有唯一到静态平移的 finite-energy owner 截面；在 full history + transported record anchor 上，owner 规范化使 record scale、first-hit landscape、B、L、Ξ、physical interval 与父耗散精确下降，无需小换图速度。ordinary／reduced local record 无法由局部 L² 唯一恢复 owner，因此当前缺口转为 reduced-record owner／anchor lift。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根义务。
 
 ## 1. 本轮消费者
 
@@ -39,6 +39,7 @@ AH96 留下的消费者不是“找到很多记录”，而是：
 - consumer quotient 与 payment identity 的保守性：[AH55／AH70／AH78–83／AH92 审查](consumer-vs-payment-quotient-conservativity-20261128.md)。它证明 additive quotient 精确保留总 demand，却只检查 class-saturated Hall cuts；用 representative demand 去重可以把发散变成可和。AH55／70／79／81 的 future-nullity 不能直接充当 occurrence alias，当前须先支付 carrier-conservative occurrence quotient。
 - 固定记录换图附属桥：[replay 协变](growth-replay-descent-20261128.md)。它在同一物理记录、同一窗口及次主阶相对换图前件下保持耗散并给出 `Ξ′/Ξ→1`，不生成记录或 Hall margin。
 - 固定抽取的最大保守子域：[锚定 occurrence 商与 Hall 证书保守性](fixed-extraction-anchored-occurrence-conservativity-20261129.md)。它以已给 attachment 为前件，用 `(parent, threshold pair, actual outer physical window)` 区分 selected occurrences；不交性使任意 additive consumer quotient 保留统一 Hall 下界。它不构造 raw replay／re-extraction 到物理锚的 descent，也不产生 divergent demand。
+- full-history replay 的规范截面：[有限能量 owner 规范化与精确 replay-anchor descent](finite-energy-owner-replay-descent-20261129.md)。它证明 full AH55 orbit 的 constant owner 唯一、积分后恢复原 parent 到静态平移；transported decorated records 的 M／first-hit／B／L／Ξ／窗口／父耗散精确不变。该定理不适用于只含 local data 的 ordinary/reduced record，后者仍缺 owner cocycle 与 selector lift。
 - 径向支线：[`radial-stretch/FREEZE.md`](../radial-stretch/FREEZE.md) Freeze 1.0。
 - BRK 现态：
   - research id：`NS_INTERACTION_DEV_V01`；
@@ -595,6 +596,36 @@ replay 边界必须保留。AH55 的空间 recentering 在**同一 physical inte
 
 当前立即子目标缩成 **XI-REPLAY-ANCHOR-DESCENT-01**：对实际 raw AH records 与 authorized replay 构造唯一 occurrence certificate，使 parent／阈值对／physical interval 精确下降、父耗散限制协变，并使 \(\Xi\) 至少以统一常数双边可比。完成后还须由 genuine first-singular generation 给出 source-owned family 上的 divergent reciprocal-\(\Xi\) growth；固定 AH96 抽取本身仍满足倒数和有限。
 
+### 11.9 finite-energy owner 规范化与 full-history exact descent
+
+[有限能量 owner replay descent](finite-energy-owner-replay-descent-20261129.md) 从 AH55 的实际换图
+\[
+v(x,t)=u(x-h(t),t)+\dot h(t)
+\]
+出发。对每个 preterminal time，集合
+\[
+\{c\in\mathbb R^3:v(\cdot,t)-c\in L^2(\mathbb R^3)\}
+\]
+恰为 singleton \(\{\dot h(t)\}\)：存在性来自 finite-energy parent，唯一性来自非零常函数不属于全空间 \(L^2\)。积分该唯一 owner velocity 并回拉坐标，得到原 parent 的静态空间平移。因此 full authorized replay orbit 有唯一的 finite-energy parent class modulo static translations。
+
+若 full record 同时运输 physical time labels 与 spatial root／record anchor，则在 owner-normalized section 上：
+\[
+M'=M,\qquad
+F'(A)=F(A),\qquad
+B'(\eta)=B(\eta),\qquad
+L'=L,\qquad
+\Xi'=\Xi,
+\]
+且同一 physical interval 上
+\[
+\mu_{v}(I)=\mu_u(I).
+\]
+于是 v0.9 的 occurrence identity、AH95 demand 与 fixed-extraction Hall certificate 在 full decorated-history replay orbit 上精确下降；不需要 \(H_n/M_n\to0\)。既有小换图引理只在坚持直接使用未规范化 raw chart norm 时保留为条件桥。
+
+该 exact section 不能从 ordinary local record 免费恢复。在有界 cylinder 上常向量属于 \(L^2\)，所以 local velocity／pressure、jets 或 \(A,C,D,E\) 数据不能唯一识别 owner；这与 AH81 的 reduced consumer \(\to\) full record 未付边界及 AH83 的 REC-FULL／REC-ORD 分型一致。full parent metadata 只服务 payment identity，不能作为 ordinary badness oracle。
+
+因此本轮支付 scoped **XI-FULL-HISTORY-OWNER-REPLAY-DESCENT-01**。父义务 **XI-REPLAY-ANCHOR-DESCENT-01** 当前只剩 **XI-REDUCED-RECORD-OWNER-LIFT-01**：证明实际 AH95–96 record 保留 full parent reference 或 replay cocycle，并明确 replay 是运输已有 anchor，还是独立 re-extraction 产生另一 physical occurrence。canonical source-owned selection 与 reciprocal-\(\Xi\) divergent growth仍完全开放。
+
 ## 12. 本轮结论
 
 \[
@@ -619,9 +650,11 @@ replay 边界必须保留。AH55 的空间 recentering 在**同一 physical inte
 \text{additive quotients preserve demand but only saturated Hall cuts},\\
 \text{on a fixed AH96 disjoint extraction, every raw Hall cut is already certified},\\
 \text{so additive future quotients preserve that certified lower bound},\\
-\text{but raw replay-to-anchor descent and }\Xi\text{ covariance remain open},\\
+\text{full replay orbits have a unique finite-energy owner modulo static translation},\\
+\text{so transported decorated records have exact }M,F,B,L,\Xi,I,\mu\text{ descent},\\
+\text{but reduced/local records still lack the owner cocycle and anchor lift},\\
 \text{and the fixed extraction is summable, so source-owned growth remains open}. 
 \end{array}}
 \]
 
-这是 exact reformulation + direct-source quotient typing + fixed-extraction conservativity theorem + scoped ledger-level no-go，不是 Ξ 墙已经关闭，也不是同父 NS 反例。
+这是 exact reformulation + direct-source quotient typing + fixed-extraction conservativity + full-history owner-section theorem + scoped ledger-level no-go，不是 Ξ 墙已经关闭，也不是同父 NS 反例。
