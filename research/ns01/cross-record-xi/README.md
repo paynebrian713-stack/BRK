@@ -1,8 +1,8 @@
-# Ξ 跨记录表示不变性：层析判据与超稀疏账本 v0.2
+# Ξ 跨记录表示不变性：层析判据、超稀疏账本与选择器纠正 v0.3
 
 日期：2026-11-28（Asia/Shanghai）  
 任务：NS-01 / A1AH97 cross-record representation-invariant anti-lacunarity  
-状态：第二个有界结构性推进；得到精确层析判据及同一有限父测度上的超稀疏账本反例。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根债务。
+状态：第三个有界结构性推进。v0.2 已得到精确层析判据及同一有限父测度上的超稀疏账本反例；本轮又恢复 AH97–99，并纠正 AH99 末尾选择器谱隙路线的类型。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根债务。
 
 ## 1. 本轮消费者
 
@@ -30,7 +30,8 @@ AH96 留下的消费者不是“找到很多记录”，而是：
   - `REC-AH-07A_AH176-181.md`，SHA-256 `bd7cb83826004e129b9e64c7193ed99247f5ca56e94a60a3814f7c526badaa24`；
   - `REC-AH-07B_AH182-187.md`，SHA-256 `f404e268024a3123dfec9a253536da22f4d9e3d76fbf8fbba1601e50806f22a3`；
   - `REC-AH-07C_AH188-189.md`，SHA-256 `d84540fe935287e2097079adabba95271dcfa9fafff9da16b6ec45cf9220e225`。
-- 径向支线：[`radial-stretch/FREEZE.md`](../radial-stretch/FREEZE.md) Freeze 1.0。
+- AH97–99 历史恢复与本轮审查： [AH99 选择器谱几何纠正](ah99-selector-audit-20261128.md)。AH97、AH98 为各 12,000 字符的精确恢复片段；AH99 为 12,430 字符的完整恢复回复。文本指纹、线程 ID 与截断边界登记在该工件内，完整私有聊天未上传公开仓库。
+- 径向支线：[\`radial-stretch/FREEZE.md\`](../radial-stretch/FREEZE.md) Freeze 1.0。
 - BRK 现态：
   - research id：`NS_INTERACTION_DEV_V01`；
   - head：`945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9`；
@@ -352,31 +353,56 @@ Git 已另行归档 [M5 的 BRK_DEMO 工程验收](../../brk/m5-cloud-workspace-
 
 本会话当前可见工具目录尚未暴露 `find_lean_tasks`、workspace、revision 与 formal-run 操作，因而未能读取 NS-127 的实际 M5 task id、checked statement、source/log hashes 与 axioms。本文件不把能力清单或工作流文字升级成证书。旧远程回执在 M5 active policy 下只可作为 historical 读取，除非有新的当前任务重新验收。
 
-## 11. 下一项唯一任务：XI-NS-GROWTH-01
+## 11. 当前主任务与下一子门卡
 
-**精确目标。** 以 AH70 的 same-parent pair provenance（模 authorized replay）作为 source atom 候选，二选一：
+主任务仍是 **XI-NS-GROWTH-01**：在真实 pair-provenance source atoms 上证明
 
-1. 从真实 NS record-generation 机制推出
-   \[
-   \int_0^\infty N_\star(R)R^{-2}\,dR=\infty;
-   \]
-   或
-2. 构造真实 divergence-free same-parent NS 超稀疏实现，表明该层析积分可以有限。
+\[
+\int_0^\infty N_\star(R)R^{-2}\,dR=\infty,
+\]
 
-v0.2 的 scalar/measure countermodel 已经完成，不能再把“source-owned、canonical、disjoint 或 bounded participation”本身当作缺失条件。下一步必须识别一个 scalar ledger 中不存在、而由真实 NS 父历史强迫的增长／packing 约束。
+或构造真实 divergence-free same-parent NS 超稀疏实现。v0.2 的 scalar/measure countermodel 已经完成，不能再把 source-owned、canonical、disjoint、bounded participation、标量 enstrophy ODE 或正确的 \(\Xi=\Lambda L\) 本身当作缺失条件。
 
-**必须同时登记的桥接义务：**
+AH97–99 的恢复进一步给出：
+
+1. \(\Xi_k\asymp k\) 的 dense records 仍可通过时间 fan-in 重复使用有限支付；
+2. AH95 支付可局部化到半径趋零的 Galilean tubes，但 tube multiplicity 仍可无界；
+3. common-tip Gaussian–Galilean Gram 只有 \(1/|v-w|\) 尾部，固定 target-blind Bessel packing 失败；
+4. coherent records 应先按同一 carrier 合并，再处理 selector 是否递推。
+
+本轮 [AH99 选择器审查](ah99-selector-audit-20261128.md) 又证明：AH99 所写
+\(\beta\mapsto\chi R_n^\beta\) 是仿射映射，\(T_n^*T_n\) 按原写法没有定义；即使齐次化，最大谱方向也不解决 AH90 的 admissible residual minimization。正确对象是
+
+\[
+J_n(\beta)=\frac12\|a_n-\mathcal L_n\beta\|^2,
+\qquad
+G_n=\mathcal L_n^*\mathcal L_n,
+\qquad
+b_n=\mathcal L_n^*a_n,
+\]
+
+而 selector 稳定性由底谱 coercivity、source-data continuity 与 admissible-set transport 控制。工件内已给出共同闭凸可行集上的精确变分稳定性定理。
+
+### 下一项唯一可执行动作：XI-SELECTOR-TRANSPORT-01
+
+在 AH99 recurrent-carrier 几何上固定明确的 localized cutoff/query，二选一：
+
+1. 证明拉回后的 \((a_n,\mathcal L_n,C_n)\) 连续，并在可行差方向得到尺度正确的底谱 coercivity，由此推出 selector recurrence；或
+2. 构造真实 divergence-free same-parent NS recurrent carrier，使
+   \(\lambda_{\min}(G_n)\to0\) 且 admissible selectors chattering。
+
+**必须保留的桥接义务：**
 
 - source atom 与合法表示等价关系；
-- canonical selection 对父历史的依赖；
-- pairwise-disjoint 与 cofinal；
-- 跨记录重数／参与度上界；
-- \(\Xi\) 与 AH 原定义的一致性；
-- 与父耗散 \(\mu_u\) 的同一支付对象绑定。
+- carrier、cutoff、query 与 AH95 payment tube 的同一对象绑定；
+- AH90 admissible balls 的跨记录运输；
+- selector minimizer 与实际 AH95 query 的绑定；
+- recurrent carrier quotient 后的跨记录 multiplicity；
+- \(\Xi\) 与 AH 原定义以及父耗散支付的同一对象绑定。
 
-**成功标准。** 得到一个作用在真实 pair-provenance source atoms 上的 record-generation 定理，足以使层析积分发散；或得到真实 divergence-free same-parent NS 超稀疏实现。仅给出 scalar ledger、编号、阈值细分、固定倍数递推或瞬时径向见证不算成功。
+**成功标准。** 得到真实 recurrent carrier 上的 selector recurrence，或得到真实 NS 的底谱退化／chattering realization；随后才能进入 source-atom predecessor law 和层析计数。仅给固定线性谱隙、trace 大、tube 半径趋零或瞬时径向见证不算成功。
 
-**停止／重开条件。** 若 AH97 以后已经定义 pair-provenance predecessor law，则先恢复该精确源并核对；若原源不可得，停止在缺失定义处。取得原定义、M5 工具刷新或真实同父构造后重开。
+**停止／重开条件。** 若 cutoff/query 依赖 \(\beta\)，先写出其非线性依赖；若无法把 AH99 carrier inclusion 与 AH95 selector 绑定，停在该缺口并登记所需原定义。取得实际 cocycle、M5 task discovery 或真实同父构造后重开。
 
 ## 12. 本轮结论
 
@@ -389,7 +415,8 @@ v0.2 的 scalar/measure countermodel 已经完成，不能再把“source-owned�
 \text{cofinality does not prevent summable thinning},\\
 \text{constant-factor predecessor control is insufficient},\\
 \text{source ownership and }D=1\text{ still allow a superlacunary finite ledger},\\
-\text{the missing input must be genuine NS record-generation rigidity}.
+\text{the missing input must be genuine NS record-generation rigidity},\\
+\text{and AH99 selector stability is a constrained affine bottom-spectrum problem}.
 \end{array}}
 \]
 
