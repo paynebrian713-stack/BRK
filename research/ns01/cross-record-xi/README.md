@@ -389,34 +389,33 @@ AH105 的 dense-fan-in separator 使用 nested windows 与 \(\Lambda^{-1}\) paym
 
 ### 11.3 当前窄化目标：XI-FIRST-SINGULAR-HALL-MARGIN-01
 
-[有限 Hall 容量](finite-hall-capacity-20261128.md) 把原来的 fresh-carrier 语言精确化。对 source-quotient 记录 (r)、实际支付区域 (E_r) 与需求
-[
-d_r=c_0Xi(r)^{-1},
-]
-定义有限子族 (mathcal F) 的 Hall margin
-[
-eta_H(mathcal F)
+[有限 Hall 容量](finite-hall-capacity-20261128.md) 把原来的 fresh-carrier 语言精确化。对 source-quotient 记录 \(r\)、实际支付区域 \(E_r\) 与需求
+\[
+d_r=c_0\Xi(r)^{-1},
+\]
+定义有限子族 \(\mathcal F\) 的 Hall margin
+\[
+\eta_H(\mathcal F)
 =
-min_{arnothing
-emathcal Jsubsetmathcal F}
-rac{mu_u(igcup_{rinmathcal J}E_r)}
-{sum_{rinmathcal J}d_r}.
-]
+\min_{\varnothing\ne\mathcal J\subset\mathcal F}
+\frac{\mu_u(\bigcup_{r\in\mathcal J}E_r)}
+{\sum_{r\in\mathcal J}d_r}.
+\]
 
-在无原子父耗散测度上，(eta_H(mathcal F)geeta) 当且仅当该有限族能从各自 (E_r) 中切出两两不交、测度为 (eta d_r) 的 subcarriers。证明由有限最大流—最小割及 Boolean cells 的无原子切分给出。
+在无原子父耗散测度上，\(\eta_H(\mathcal F)\ge\eta\) 当且仅当该有限族能从各自 \(E_r\) 中切出两两不交、测度为 \(\eta d_r\) 的 subcarriers。证明由有限最大流—最小割及 Boolean cells 的无原子切分给出。
 
 因此当前消费者精确分成两项：
 
-1. **GROWTH：**存在有限子族 (mathcal F_N)，使
-   [
-   sum_{rinmathcal F_N}Xi(r)^{-1}	oinfty;
-   ]
-2. **NONDUPLICATION：**存在统一 (eta_0>0)，使每个有限 source-quotient 子族满足
-   [
-   mu_u!left(igcup_{rinmathcal F}E_right)
-   ge
-   eta_0c_0sum_{rinmathcal F}Xi(r)^{-1}.
-   ]
+1. **GROWTH：**存在有限子族 \(\mathcal F_N\)，使
+   \[
+   \sum_{r\in\mathcal F_N}\Xi(r)^{-1}\to\infty;
+   \]
+2. **NONDUPLICATION：**存在统一 \(\eta_0>0\)，使每个有限 source-quotient 子族满足
+   \[
+   \mu_u\!\left(\bigcup_{r\in\mathcal F}E_r\right)
+   \ge
+   \eta_0c_0\sum_{r\in\mathcal F}\Xi(r)^{-1}.
+   \]
 
 二者结合立即违反有限父耗散。反之，若需求发散而父耗散有限，则任意穷竭上的 Hall margin 必趋零；这就是 dense fan-in 的精确容量签名。
 
@@ -433,7 +432,7 @@ emathcal Jsubsetmathcal F}
 
 AH147 的 parabolic dwell／smaller-scale subgrid emission 只给单 token 的 owner/provenance；它还缺 cross-scale native reflection，且几何 descent 仍可 Zeno，因此不能推出 finite-union Hall lower bound。
 
-**成功标准。** 在冻结的真实同父首次奇异分支上证明上述 GROWTH 与 NONDUPLICATION；或构造满足完整 AH 条件、需求发散且 (eta_H(mathcal F_N)	o0) 的真实 divergence-free same-parent NS realization。
+**成功标准。** 在冻结的真实同父首次奇异分支上证明上述 GROWTH 与 NONDUPLICATION；或构造满足完整 AH 条件、需求发散且 \(\eta_H(\mathcal F_N)\to0\) 的真实 divergence-free same-parent NS realization。
 
 **停止／重开条件。** 没有新的 first-singular PDE 输入时，不继续微调 ordinary overlap、Carleson、record-count 或几何 recursive descent。只有实际 finite-union lower bound、实际 Hall-margin-collapse 构造，或能绑定这些对象的新 first-singular source theorem 才重开。
 
