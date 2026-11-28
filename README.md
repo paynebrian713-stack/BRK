@@ -26,6 +26,7 @@
 | [AGENTS.md](AGENTS.md) | 多会话协作、证据与提交规则 |
 | [持续研究工作流](docs/RESEARCH_WORKFLOW.md) | 数学与工程的独立目标、任务选择、ChatGPT 接手方式与恢复验收 |
 | [审核与 90 天计划](docs/REVIEW_AND_PLAN.md) | 审核修正、里程碑、投入与停止条件 |
+| [BRK 项目衔接](docs/BRK_PROJECT_INTEGRATION.md) | 现有 M5 能力、Git／BRK 权威边界与按需优化顺序 |
 | [收据协议 v0.1](docs/RECEIPT_PROTOCOL.md) | 字段语义、证据分类、事前冻结和修订方法 |
 | [收据模板](templates/research-receipt.yaml) | 复制后填写的八组 YAML 模板 |
 | [CPU 实验协议](docs/CPU_EXPERIMENT.md) | 摘要不充分的算例、未来实验与分开的迁移测试 |
