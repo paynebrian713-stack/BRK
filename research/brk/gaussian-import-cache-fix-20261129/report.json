@@ -1,0 +1,705 @@
+{
+  "date": "2026-11-29",
+  "role": "BRK-01 engineering dependency repair only",
+  "research_id": "NS_INTERACTION_DEV_V01",
+  "task_id": "lean_7edcf4022d974e2dba252d38f059a15d",
+  "workspace_id": "ws_787ecfe3beed4c94acf84d2a46cb6ca9",
+  "old_attempt_id": "attempt_753a679944dc4f5f97b0e746d95af362",
+  "new_attempt_id": "attempt_daa8789d12ae4ee6bc5a2503ac28f141",
+  "state": "goal-prepared",
+  "current": false,
+  "mathematical_certificate": false,
+  "acceptance_committed": false,
+  "target": {
+    "imports": [
+      "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+      "Mathlib.MeasureTheory.Function.L2Space"
+    ],
+    "kind": "lean_goal",
+    "term": "∀ n : ℕ, MeasureTheory.MemLp (fun z : ℝ => z ^ n * Real.exp (-(z ^ 2))) 2 MeasureTheory.volume"
+  },
+  "target_and_imports_unchanged": true,
+  "target_digest": "ee3d3fbe20e34f782eb8c3131720012ef05f72ce0661e72511f9a2f0ba3bb855",
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "verifier_fingerprint": "34b441bb39a98da8ed2d1613dd7d33f94b74c35a8f2313bee69eb0583c399b6b",
+  "verifier_fingerprint_unchanged": true,
+  "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "goal_status": "goal-kernel-checked",
+  "goal_definition_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "proof_actual_axiom_dependencies": null,
+  "cache_command": {
+    "cwd": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\analysis_case",
+    "argv": [
+      "C:\\Users\\lvtao\\.elan\\bin\\lake.exe",
+      "exe",
+      "cache",
+      "get",
+      "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+      "Mathlib.MeasureTheory.Function.L2Space"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 75.84299999999348,
+    "cpu_seconds": null,
+    "only_named_modules_and_transitive_dependencies": true,
+    "lake_update_invoked": false
+  },
+  "cache_downloaded_files": 49,
+  "cache_decompressed_files": 49,
+  "already_decompressed_files": 3097,
+  "fallback_build_run": false,
+  "full_mathlib_entry_built": false,
+  "freeze_files_unchanged": true,
+  "source_files_and_existing_checked_leaf_oleans_unchanged": true,
+  "before": {
+    "project": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\analysis_case",
+    "mathlib_head": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest_mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "manifest": {
+      "exists": true,
+      "bytes": 3168,
+      "sha256": "aa016d366e89243c89fa827b782e4b9996ddd51c04a1257ecf9b1c33b1b96a8b"
+    },
+    "toolchain_file": {
+      "exists": true,
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    "lakefile": {
+      "exists": false,
+      "bytes": null,
+      "sha256": null
+    },
+    "lakefile_toml": {
+      "exists": true,
+      "bytes": 219,
+      "sha256": "6dd908c59baad432f5a8eecdbea76c90875b66047d4b8dbfb076ff85d88b6566"
+    },
+    "mathlib_manifest": {
+      "exists": true,
+      "bytes": 2897,
+      "sha256": "fcb3a74a4f0e68eec917e592843986fa7a0140798ea7638f12ea9a424a8b5cdc"
+    },
+    "mathlib_tracked_status": "",
+    "disk_free_bytes": 9452544000,
+    "modules": {
+      "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral": {
+        "source": {
+          "exists": true,
+          "bytes": 18040,
+          "sha256": "9bad74cef58d260d6ae9f8ac0916af7b6b666ef8ff5a031b6a120509686ad240"
+        },
+        "olean": {
+          "exists": false,
+          "bytes": null,
+          "sha256": null
+        }
+      },
+      "Mathlib.MeasureTheory.Function.L2Space": {
+        "source": {
+          "exists": true,
+          "bytes": 14107,
+          "sha256": "67565901e87607577ee7540879baa731f7261ab18fe668e623105facf8a40b9a"
+        },
+        "olean": {
+          "exists": true,
+          "bytes": 253488,
+          "sha256": "216197de77ededfc8663101a1a247a63e007105f08b306ca89a90bb6eb9c8a9d"
+        }
+      },
+      "Mathlib.Analysis.InnerProductSpace.Projection.Basic": {
+        "source": {
+          "exists": true,
+          "bytes": 36234,
+          "sha256": "6536490ea8cf2798dce9f93e2c91333559193fc225665f00aac32ae4c7b14eb9"
+        },
+        "olean": {
+          "exists": true,
+          "bytes": 363856,
+          "sha256": "4360a9519ef1c94496728b4704dab3575ed06f78eea39db79892da9586d8fe5c"
+        }
+      }
+    }
+  },
+  "after": {
+    "project": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_v02\\analysis_case",
+    "mathlib_head": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest_mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "manifest": {
+      "exists": true,
+      "bytes": 3168,
+      "sha256": "aa016d366e89243c89fa827b782e4b9996ddd51c04a1257ecf9b1c33b1b96a8b"
+    },
+    "toolchain_file": {
+      "exists": true,
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    "lakefile": {
+      "exists": false,
+      "bytes": null,
+      "sha256": null
+    },
+    "lakefile_toml": {
+      "exists": true,
+      "bytes": 219,
+      "sha256": "6dd908c59baad432f5a8eecdbea76c90875b66047d4b8dbfb076ff85d88b6566"
+    },
+    "mathlib_manifest": {
+      "exists": true,
+      "bytes": 2897,
+      "sha256": "fcb3a74a4f0e68eec917e592843986fa7a0140798ea7638f12ea9a424a8b5cdc"
+    },
+    "mathlib_tracked_status": "",
+    "disk_free_bytes": 9402925056,
+    "modules": {
+      "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral": {
+        "source": {
+          "exists": true,
+          "bytes": 18040,
+          "sha256": "9bad74cef58d260d6ae9f8ac0916af7b6b666ef8ff5a031b6a120509686ad240"
+        },
+        "olean": {
+          "exists": true,
+          "bytes": 41920,
+          "sha256": "f4cbd7062b3eb2a82ac19ad69443808a0d6dfdaf17041412d1d0e279ba6ee57a"
+        }
+      },
+      "Mathlib.MeasureTheory.Function.L2Space": {
+        "source": {
+          "exists": true,
+          "bytes": 14107,
+          "sha256": "67565901e87607577ee7540879baa731f7261ab18fe668e623105facf8a40b9a"
+        },
+        "olean": {
+          "exists": true,
+          "bytes": 253488,
+          "sha256": "216197de77ededfc8663101a1a247a63e007105f08b306ca89a90bb6eb9c8a9d"
+        }
+      },
+      "Mathlib.Analysis.InnerProductSpace.Projection.Basic": {
+        "source": {
+          "exists": true,
+          "bytes": 36234,
+          "sha256": "6536490ea8cf2798dce9f93e2c91333559193fc225665f00aac32ae4c7b14eb9"
+        },
+        "olean": {
+          "exists": true,
+          "bytes": 363856,
+          "sha256": "4360a9519ef1c94496728b4704dab3575ed06f78eea39db79892da9586d8fe5c"
+        }
+      }
+    },
+    "frozen_versions_sources_existing_leaf_modules_unchanged": true
+  },
+  "original_failed_attempt_artifact_index_unchanged": true,
+  "original_failure_log_read_and_sha256_recomputed": true,
+  "old_and_new_attempt_index": [
+    {
+      "id": "attempt_753a679944dc4f5f97b0e746d95af362",
+      "ordinal": 1,
+      "state": "unverified",
+      "charged_wall": 1.812000000005355,
+      "charged_cpu": 0.109375,
+      "artifacts": [
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 45,
+          "sha256": "8a59ad23db07ded073f0bfddeae696ff7bc01fae19284e48abc1e00e446461fb",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_46dbba62fd6eb526d78d7a6d1866091a",
+          "size_bytes": 519,
+          "sha256": "5cfc00904e637ef452cef54287d6591353463e829b92def4b9b824790e2e502e",
+          "chunk_bytes": 65536,
+          "label": "frozen-base-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_4a2c2110ddc5c2da94f831f0dab23cd4",
+          "size_bytes": 3119,
+          "sha256": "e8d357befff77ea36da4296feabe00d90dac5504d7591d2ab1341f48988aaa36",
+          "chunk_bytes": 65536,
+          "label": "verification-result.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_78e369f2dec738a598fd1d251d24ecd8",
+          "size_bytes": 1283,
+          "sha256": "18b467a6d09620f36db6f98515873031daa0d29eeeb796f1252c3d3019c46efa",
+          "chunk_bytes": 65536,
+          "label": "progress.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_821d2e148a90fc024358d77fbae87acf",
+          "size_bytes": 644,
+          "sha256": "9d7f3ba04c6372999197e6bf81592a52ca6a333a5b5870176ec2ab132f1e3f96",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_df9551fd455034c1deb59d62c2db6752",
+          "size_bytes": 2346,
+          "sha256": "34dcfd9bc961b4f0c9484ba7f45cabcbe6e8b561e2119e9e34d310f0776dd60c",
+          "chunk_bytes": 65536,
+          "label": "receipt.json",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "id": "attempt_daa8789d12ae4ee6bc5a2503ac28f141",
+      "ordinal": 2,
+      "state": "goal-prepared",
+      "charged_wall": 82.32799999999406,
+      "charged_cpu": 22.359375,
+      "artifacts": [
+        {
+          "artifact_id": "artifact_00d7d912baf42725ce0a42ae4163bf34",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "goal-data-extract-untrusted.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_135d601070ecba910f491584eff5222c",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "frozen-statements-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_18b4d45c1c6b334341bd0db2dc0158f2",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "independent-goal-inspect.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_1af27eefeaf01232362373a1e379bcb8",
+          "size_bytes": 3528,
+          "sha256": "e2b1fe20c15def43f2b5459cddff260e799101de8a71d55e2eed3b4347a247b2",
+          "chunk_bytes": 65536,
+          "label": "verified-goal.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_1d965968fa1e18faad25e97057a036a8",
+          "size_bytes": 11808,
+          "sha256": "8b6c8a45203b461a9dac5ae90e5fa9dafeb1fd682a335ab79eac6a2cb201c55a",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_2094d7ad8701501cf8e184adff8e3abf",
+          "size_bytes": 24873,
+          "sha256": "a08333ce479cb8860eec917609e1ea26296611da11822e7365aa51033133d1a3",
+          "chunk_bytes": 65536,
+          "label": "kernel-goal.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 45,
+          "sha256": "8a59ad23db07ded073f0bfddeae696ff7bc01fae19284e48abc1e00e446461fb",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_355f1bc9bb8ea2e2fe474093d89a3152",
+          "size_bytes": 3518,
+          "sha256": "27f22f9901963857781ec022c92d058385947125f9a7604894c61cfb1ae9d90d",
+          "chunk_bytes": 65536,
+          "label": "inspected-goal.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_46dbba62fd6eb526d78d7a6d1866091a",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "frozen-base-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_4a2c2110ddc5c2da94f831f0dab23cd4",
+          "size_bytes": 14471,
+          "sha256": "ffd44b275dd9c5b6a3586bf98b4c8c1cdf03e15f59a260284b1989a4a85c8fc7",
+          "chunk_bytes": 65536,
+          "label": "verification-result.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_6db54da2074c340d71cba98cc913426a",
+          "size_bytes": 221,
+          "sha256": "0a0f621f849455b4ad108a8d524bc93a822be1003c5676ef54fa528ceb84d295",
+          "chunk_bytes": 65536,
+          "label": "kernel-goal-request.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_6eec6b14bff421cf03231f4dae7db72a",
+          "size_bytes": 246,
+          "sha256": "1bbc7b1fdd0bb81d7fe21fa475d05e577982682d2fcd23e5799bf02d6935ce58",
+          "chunk_bytes": 65536,
+          "label": "extract-goal-request.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_78e369f2dec738a598fd1d251d24ecd8",
+          "size_bytes": 7743,
+          "sha256": "6239c81150cacf1cb080e7754fa6b3584cbef4c6ea04d93b956f2ab2f37027fd",
+          "chunk_bytes": 65536,
+          "label": "progress.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_8118f53638d03cb926522e1185ba99e1",
+          "size_bytes": 14976,
+          "sha256": "1587895582d4caad27897216ebab06872ba364b9b6af62cca84a2277059d5db9",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_821d2e148a90fc024358d77fbae87acf",
+          "size_bytes": 644,
+          "sha256": "9d7f3ba04c6372999197e6bf81592a52ca6a333a5b5870176ec2ab132f1e3f96",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 644,
+          "sha256": "9d7f3ba04c6372999197e6bf81592a52ca6a333a5b5870176ec2ab132f1e3f96",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_a3434f9ff79bddb547fc3c5d3e4420fc",
+          "size_bytes": 16574,
+          "sha256": "6f5058b65ca4d769e0ed2d21851d222d41601db0b6464cd5cde62d5caec1db69",
+          "chunk_bytes": 65536,
+          "label": "extract-goal.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_a4bde701bf05df1d5b05976ec2cddbd9",
+          "size_bytes": 3168,
+          "sha256": "92341510cc755bb3d64f87e65971e77e7bf2c89281f20d1068a61448ce9fa475",
+          "chunk_bytes": 65536,
+          "label": "Statements.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_a62867ef3f927273832d7766b3051830",
+          "size_bytes": 6958,
+          "sha256": "0db9e0cc1b391f5d936dccbdf18b18c831a0be6a79d547e9b5bcc6146bbb8552",
+          "chunk_bytes": 65536,
+          "label": "inspect-goal.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_b0fe4e3829842d1f27fa923a8c8d6bb8",
+          "size_bytes": 443,
+          "sha256": "0c42c9268201386c1022f5919d776a5683e3891187bd7a6642aa889c6bf5fcb8",
+          "chunk_bytes": 65536,
+          "label": "complete.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_c306188861134481f7e96d2e7cf959eb",
+          "size_bytes": 11808,
+          "sha256": "8b6c8a45203b461a9dac5ae90e5fa9dafeb1fd682a335ab79eac6a2cb201c55a",
+          "chunk_bytes": 65536,
+          "label": "verified-goal.json.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_dc41105ec38d6066fab20b78894a088a",
+          "size_bytes": 4235,
+          "sha256": "6174c8aeb70e122ae1ff28356d684bfb71bc3ccce53d5cbe320b164aaf77d265",
+          "chunk_bytes": 65536,
+          "label": "raw-goal-data.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_df9551fd455034c1deb59d62c2db6752",
+          "size_bytes": 13698,
+          "sha256": "f1fca92737e540a345ddbed475b804eb4b6dd8a3055ca33838ebba75fabdcb27",
+          "chunk_bytes": 65536,
+          "label": "receipt.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_e54f8517bd160057aa9549403e4c64b0",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "kernel-goal-data-check.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_e65cacc07aa5048676a8a8445d438355",
+          "size_bytes": 455,
+          "sha256": "24db3c969574dca3130aa215467f3139f9b3449070f0a24a069bdf7954f7442e",
+          "chunk_bytes": 65536,
+          "label": "inspect-request.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_e878c78be5cc0d749d389849e3b17df7",
+          "size_bytes": 21,
+          "sha256": "c9ed26b0a4327d94df6399fa275faa9837c630d43f9626d4a0320724d5b3918f",
+          "chunk_bytes": 65536,
+          "label": "frozen-base-check.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_fe9505fc95016257fb54cb61b316cf10",
+          "size_bytes": 70,
+          "sha256": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b",
+          "chunk_bytes": 65536,
+          "label": "Statements.lean",
+          "encoding": "base64"
+        }
+      ]
+    }
+  ],
+  "measured_preparation_wall_seconds": 82.2960000000021,
+  "measured_preparation_user_cpu_seconds": 22.359375,
+  "measured_preparation_kernel_cpu_seconds": 37.84375,
+  "stages": [
+    {
+      "stage": "frozen-base-build",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "wall_seconds": 30.883064399997238,
+      "user_cpu_seconds": 6.359375,
+      "kernel_cpu_seconds": 7.859375,
+      "is_appcontainer": true,
+      "network_capabilities": [],
+      "job_limits_enforced": true,
+      "resource_limited": false,
+      "timed_out": false
+    },
+    {
+      "stage": "goal-data-extract-untrusted",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "wall_seconds": 2.8624088000069605,
+      "user_cpu_seconds": 1.328125,
+      "kernel_cpu_seconds": 1.640625,
+      "is_appcontainer": true,
+      "network_capabilities": [],
+      "job_limits_enforced": true,
+      "resource_limited": false,
+      "timed_out": false
+    },
+    {
+      "stage": "kernel-goal-data-check",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "wall_seconds": 13.745044100011,
+      "user_cpu_seconds": 4.265625,
+      "kernel_cpu_seconds": 6.359375,
+      "is_appcontainer": true,
+      "network_capabilities": [],
+      "job_limits_enforced": true,
+      "resource_limited": false,
+      "timed_out": false
+    },
+    {
+      "stage": "frozen-base-check",
+      "log_sha256": "c9ed26b0a4327d94df6399fa275faa9837c630d43f9626d4a0320724d5b3918f",
+      "exit_code": 0,
+      "wall_seconds": 13.433634999993956,
+      "user_cpu_seconds": 1.34375,
+      "kernel_cpu_seconds": 11.921875,
+      "is_appcontainer": true,
+      "network_capabilities": [],
+      "job_limits_enforced": true,
+      "resource_limited": false,
+      "timed_out": false
+    },
+    {
+      "stage": "frozen-statements-build",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "wall_seconds": 10.339049700007308,
+      "user_cpu_seconds": 6.078125,
+      "kernel_cpu_seconds": 4.1875,
+      "is_appcontainer": true,
+      "network_capabilities": [],
+      "job_limits_enforced": true,
+      "resource_limited": false,
+      "timed_out": false
+    },
+    {
+      "stage": "independent-goal-inspect",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "wall_seconds": 8.880339299998013,
+      "user_cpu_seconds": 2.984375,
+      "kernel_cpu_seconds": 5.875,
+      "is_appcontainer": true,
+      "network_capabilities": [],
+      "job_limits_enforced": true,
+      "resource_limited": false,
+      "timed_out": false
+    }
+  ],
+  "budget_before": {
+    "research_id": "NS_INTERACTION_DEV_V01",
+    "task_id": "lean_7edcf4022d974e2dba252d38f059a15d",
+    "budget_context": "bd9a1bb25676da0e31c78d912868a47425e109c3a7f719495d0f4fb6b8421b5d",
+    "policy": {
+      "attempt_cpu": 180,
+      "attempt_wall": 240,
+      "batch_attempts": 12,
+      "batch_cpu": 2160,
+      "batch_id": "m3-dev-1",
+      "batch_wall": 2880,
+      "lease_seconds": 20,
+      "task_attempts": 3,
+      "task_cpu": 540,
+      "task_wall": 720
+    },
+    "task_usage_including_active_reservations": {
+      "attempts": 1,
+      "wall": 1.812000000005355,
+      "cpu": 0.109375
+    },
+    "batch_usage_including_active_reservations": {
+      "attempts": 7,
+      "wall": 436.27999999999156,
+      "cpu": 271.796875
+    },
+    "unknown_cost_rule": "interrupted or incomplete attempt charged full reservation; measured zero only when no child stage ran",
+    "parent_cpu_seconds": null,
+    "model_tokens": null,
+    "mathematical_budget_changed": false
+  },
+  "budget_after": {
+    "research_id": "NS_INTERACTION_DEV_V01",
+    "task_id": "lean_7edcf4022d974e2dba252d38f059a15d",
+    "budget_context": "bd9a1bb25676da0e31c78d912868a47425e109c3a7f719495d0f4fb6b8421b5d",
+    "policy": {
+      "attempt_cpu": 180,
+      "attempt_wall": 240,
+      "batch_attempts": 12,
+      "batch_cpu": 2160,
+      "batch_id": "m3-dev-1",
+      "batch_wall": 2880,
+      "lease_seconds": 20,
+      "task_attempts": 3,
+      "task_cpu": 540,
+      "task_wall": 720
+    },
+    "task_usage_including_active_reservations": {
+      "attempts": 2,
+      "wall": 84.13999999999942,
+      "cpu": 22.46875
+    },
+    "batch_usage_including_active_reservations": {
+      "attempts": 8,
+      "wall": 518.6079999999856,
+      "cpu": 294.15625
+    },
+    "unknown_cost_rule": "interrupted or incomplete attempt charged full reservation; measured zero only when no child stage ran",
+    "parent_cpu_seconds": null,
+    "model_tokens": null,
+    "mathematical_budget_changed": false
+  },
+  "old_certificate_readbacks": [
+    {
+      "task_id": "lean_be87643e2483405aa942262b831b4add",
+      "state": "verified-lemma",
+      "current": true,
+      "verifier_fingerprint": "34b441bb39a98da8ed2d1613dd7d33f94b74c35a8f2313bee69eb0583c399b6b"
+    },
+    {
+      "task_id": "lean_9e85f4b6d7454edcae042b9273bd4b95",
+      "state": "verified-lemma",
+      "current": true,
+      "verifier_fingerprint": "34b441bb39a98da8ed2d1613dd7d33f94b74c35a8f2313bee69eb0583c399b6b"
+    }
+  ],
+  "research_fields_unchanged": true,
+  "candidate_count": 19,
+  "core_obligations": 5,
+  "new_proof_certificates": 0,
+  "consumer_binding": "not-established",
+  "debt_settlement": false,
+  "readback_note": "One parallel readback batch returned HTTP409 mcp_initialization_required; sequential same-ID readonly reads succeeded. No duplicate proof request, service restart, host fallback or version/policy change.",
+  "artifact_hash_checks": [
+    {
+      "name": "goal-data-extract-untrusted.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "frozen-statements-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "independent-goal-inspect.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "verified-goal.json",
+      "sha256": "e2b1fe20c15def43f2b5459cddff260e799101de8a71d55e2eed3b4347a247b2",
+      "bytes": 3528
+    },
+    {
+      "name": "frozen-base-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "FrozenBase.lean",
+      "sha256": "9d7f3ba04c6372999197e6bf81592a52ca6a333a5b5870176ec2ab132f1e3f96",
+      "bytes": 644
+    },
+    {
+      "name": "kernel-goal-data-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "frozen-base-check.log",
+      "sha256": "c9ed26b0a4327d94df6399fa275faa9837c630d43f9626d4a0320724d5b3918f",
+      "bytes": 21
+    },
+    {
+      "name": "original-failure.log",
+      "sha256": "5cfc00904e637ef452cef54287d6591353463e829b92def4b9b824790e2e502e",
+      "bytes": 519
+    }
+  ],
+  "parent_cpu_seconds": null,
+  "model_tokens": null
+}
