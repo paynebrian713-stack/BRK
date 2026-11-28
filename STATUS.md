@@ -116,7 +116,7 @@ LLM-01 被选为唯一主任务时，恢复实际方案、已有进展与资源�
 
 ### 2026-11-28：occurrence bundle 去重与 Ξ Hall-growth 主线纠正
 
-- 初始基准提交：9e84c5c7e2d93b326fda5b0a3242da60fdd0d542；研究分支：math/ns-xi-occurrence-hall-growth-20261128。
+- 初始审查基准：9e84c5c7e2d93b326fda5b0a3242da60fdd0d542；并发重放基准：082fdfbce0ad0e1d0c8a792cf565ea741c9df6f7；整合分支：math/ns-xi-occurrence-hall-growth-v2-20261128。
 - 工件：[occurrence bundle 主线纠正](research/ns01/cross-record-xi/occurrence-bundle-mainline-correction-20261128.md)；总入口更新为 [Ξ v0.7](research/ns01/cross-record-xi/README.md)。
 - 直接源核定：AH82 threshold subdivision 明确不产生 certificate multiplicity；AH74 的 \(M\) 是固定 occurrence 的嵌套 detector 而非 record index；AH89 固定窗口、first detection 与 F/P/E 都属于同一 occurrence；AH92 pair provenance 是 attached-to-occurrence endpoint，不给内部多记录生成律。
 - 主线纠正：AH95 已否定 AH91–94 projective P/AFK 的 actual-mainline 前件。v0.6 fibre Hall／fibre-load 数学公式保留为未来 source expansion 的条件适配器；当前标签按 fibre 求和会随无物理变化的内部细分改变，不能作为 reciprocal-Ξ demand。
