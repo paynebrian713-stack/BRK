@@ -1,7 +1,7 @@
 # AH74／AH82／AH89／AH92／AH95–96：occurrence bundle 无内部重数与 Ξ 主线纠正
 
 研究日期：2026-11-28（Asia/Shanghai）。  
-集成基准：BRK main \`9e84c5c7e2d93b326fda5b0a3242da60fdd0d542\`。  
+初始审查基准：BRK main `9e84c5c7e2d93b326fda5b0a3242da60fdd0d542`；并发重放基准：`082fdfbce0ad0e1d0c8a792cf565ea741c9df6f7`。  
 任务：NS-01 / XI-NS-GROWTH-01；本轮把当前桥接目标纠正为 **XI-FIRST-SINGULAR-OCCURRENCE-HALL-GROWTH-01**。  
 证据等级：直接源定向审查 + 手工解析引理；未 Lean、未 core-bound、未结清任何 BRK／NS／Gate P／Ξ 根义务。
 
@@ -15,10 +15,10 @@
 
 | 恢复包 | 字节 / LF 数 | SHA-256 | 本轮使用范围 |
 | --- | ---: | --- | --- |
-| \`REC-AH-08D_AH69-74.md\` | 30,834 / 634 | \`91906f712fd2ba29d79e0e9e9cdf423c17ed27829033698b71d48c0b455376b0\` | AH74，约 505–558 行 |
-| \`REC-AH-08F_AH81-86.md\` | 31,426 / 973 | \`474f4ce3c6184c9d21ad400395c89b55bb7e2ed1d2a0ca4649a3b5cc330a5fc5\` | AH81–82，约 141–300 行 |
-| \`REC-AH-08G_AH87-92.md\` | 33,266 / 1,134 | \`49801408bdd5057b9f196d259f615edd47569d1d52b539dec2c09109820baa6c\` | AH89、AH92，约 421–537、986–1050 行 |
-| \`REC-AH-08H_AH93-96.md\` | 26,001 / 851 | \`3fa6fd18d9fd888d566511ee84ed55bacec6b0077d315f99801fe5d83485b934\` | AH95–96，约 400–568、622–768 行 |
+| `REC-AH-08D_AH69-74.md` | 30,834 / 634 | `91906f712fd2ba29d79e0e9e9cdf423c17ed27829033698b71d48c0b455376b0` | AH74，约 505–558 行 |
+| `REC-AH-08F_AH81-86.md` | 31,426 / 973 | `474f4ce3c6184c9d21ad400395c89b55bb7e2ed1d2a0ca4649a3b5cc330a5fc5` | AH81–82，约 141–300 行 |
+| `REC-AH-08G_AH87-92.md` | 33,266 / 1,134 | `49801408bdd5057b9f196d259f615edd47569d1d52b539dec2c09109820baa6c` | AH89、AH92，约 421–537、986–1050 行 |
+| `REC-AH-08H_AH93-96.md` | 26,001 / 851 | `3fa6fd18d9fd888d566511ee84ed55bacec6b0077d315f99801fe5d83485b934` | AH95–96，约 400–568、622–768 行 |
 
 这里的行号是恢复包中的定位信息，不代替原始聊天。完整私有原文仍未公开入库；仓库工件只保存可复核结论、指纹、范围和取得条件。
 
@@ -192,14 +192,14 @@ XI-FIRST-SINGULAR-FIBER-LOAD-01 只在未来出现以下全部数据后重开：
 
 本轮重新读取：
 
-- research id：\`NS_INTERACTION_DEV_V01\`；
-- contract：\`4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5\`；
-- head：\`945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9\`。
+- research id：`NS_INTERACTION_DEV_V01`；
+- contract：`4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5`；
+- head：`945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9`。
 
 结果：
 
 - “physical occurrence quotient / internal labels / Hall growth”相关债务文本检索无匹配；这只表示没有文本命中，不表示数学不相关；
-- \`joint-budget\` 是 \`unknown\` singleton，无证书边、无等价类合并、settlement=false；
+- `joint-budget` 是 `unknown` singleton，无证书边、无等价类合并、settlement=false；
 - history compatibility 仍只是空的 abstract finite model；real dynamics、infinite scale 与 cross-component object binding 均未建立；
 - budget slots 为空，mathematical bound mapping 未建立，reusable theorems 不可消费，general sharing／measure overlap 不受支持。
 
