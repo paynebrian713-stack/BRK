@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "research_id": "NS_INTERACTION_DEV_V01",
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "budget_context": "bd9a1bb25676da0e31c78d912868a47425e109c3a7f719495d0f4fb6b8421b5d",
+  "resumed_task_id": "lean_2dd2ed2035954ad08f82855b572e7dd2",
+  "request_id": "BRK01-QUOTA-TOPUP-20261129-01",
+  "base_config": {
+    "batch_id": "m3-dev-1",
+    "task_attempts": 3,
+    "task_wall": 720.0,
+    "task_cpu": 540.0,
+    "batch_attempts": 12,
+    "batch_wall": 2880.0,
+    "batch_cpu": 2160.0,
+    "attempt_wall": 240.0,
+    "attempt_cpu": 180.0,
+    "lease_seconds": 20.0
+  },
+  "before_config": {
+    "attempt_cpu": 180.0,
+    "attempt_wall": 240.0,
+    "batch_attempts": 12,
+    "batch_cpu": 2160.0,
+    "batch_id": "m3-dev-1",
+    "batch_wall": 2880.0,
+    "lease_seconds": 20.0,
+    "task_attempts": 3,
+    "task_cpu": 540.0,
+    "task_wall": 720.0
+  },
+  "after_config": {
+    "attempt_cpu": 180.0,
+    "attempt_wall": 240.0,
+    "batch_attempts": 24,
+    "batch_cpu": 2160.0,
+    "batch_id": "m3-dev-1",
+    "batch_wall": 2880.0,
+    "lease_seconds": 20.0,
+    "task_attempts": 3,
+    "task_cpu": 540.0,
+    "task_wall": 720.0
+  },
+  "added_attempts": 12,
+  "expected_attempts": 12,
+  "usage_before": {
+    "attempts": 12,
+    "wall": 670.2479999999705,
+    "cpu": 348.125
+  },
+  "reason": "User requested recovery of the exhausted NS-128 shared execution batch; add 12 attempts and resume only the original unstarted preparation.",
+  "created": 1795898964.2572846,
+  "previous_grant_id": null,
+  "grant_id": "f9f6471f1300dc01f6f7be4f37b05e06d3d9f62fceef2beda9f7cb75e91d913a",
+  "already_applied": false
+}

@@ -1,0 +1,423 @@
+{
+  "date": "2026-11-29 Asia/Shanghai",
+  "transport": "Actual connected BRK MCP tool calls after local operator deployment; no new cloud task submission",
+  "research_id": "NS_INTERACTION_DEV_V01",
+  "task_id": "lean_2dd2ed2035954ad08f82855b572e7dd2",
+  "workspace_id": "ws_e35786f807c446a49af261908051724f",
+  "attempt_id": "attempt_b4849daa52ed46709c036de55c53aeda",
+  "state": "goal-prepared",
+  "current": false,
+  "mathematical_certificate": false,
+  "acceptance_committed": false,
+  "debt_settlement": false,
+  "target": {
+    "imports": [
+      "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+      "Mathlib.MeasureTheory.Function.L2Space",
+      "Mathlib.MeasureTheory.Integral.IntegralEqImproper"
+    ],
+    "kind": "lean_goal",
+    "term": "(∫ z : ℝ, ((2 - 4 * z ^ 2) * Real.exp (-(z ^ 2))) ^ 2) = 3 * Real.sqrt (Real.pi / 2) ∧ 0 < (∫ z : ℝ, ((2 - 4 * z ^ 2) * Real.exp (-(z ^ 2))) ^ 2)"
+  },
+  "target_digest": "65a08a16aa37359a9d7a85f2c5586961c081cbf61ba19f8d3fa532686adac215",
+  "latest_revision": null,
+  "verifier_fingerprint": "79db2a2c18e419176db2f4b09806b35162f8f4192ebd0e205b6e91709d66d6f5",
+  "acceptance_policy_id": "01d7580231884c041b49b11997bc0357a897f73634b9ea6f9a621e49decbdb20",
+  "verification_wall_seconds": 65.23400000001129,
+  "ledger_charged_wall_seconds": 65.28100000000268,
+  "measured_user_cpu_seconds": 24.40625,
+  "measured_kernel_cpu_seconds": 38.078125,
+  "goal_actual_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "proof_actual_axiom_dependencies": null,
+  "budget": {
+    "research_id": "NS_INTERACTION_DEV_V01",
+    "task_id": "lean_2dd2ed2035954ad08f82855b572e7dd2",
+    "budget_context": "bd9a1bb25676da0e31c78d912868a47425e109c3a7f719495d0f4fb6b8421b5d",
+    "policy": {
+      "attempt_cpu": 180,
+      "attempt_wall": 240,
+      "batch_attempts": 24,
+      "batch_cpu": 2160,
+      "batch_id": "m3-dev-1",
+      "batch_wall": 2880,
+      "lease_seconds": 20,
+      "task_attempts": 3,
+      "task_cpu": 540,
+      "task_wall": 720
+    },
+    "task_usage_including_active_reservations": {
+      "attempts": 1,
+      "wall": 65.28100000000268,
+      "cpu": 24.40625
+    },
+    "batch_usage_including_active_reservations": {
+      "attempts": 13,
+      "wall": 735.5289999999732,
+      "cpu": 372.53125
+    },
+    "operator_execution_grant": {
+      "added_attempts": 12,
+      "after_config": {
+        "attempt_cpu": 180,
+        "attempt_wall": 240,
+        "batch_attempts": 24,
+        "batch_cpu": 2160,
+        "batch_id": "m3-dev-1",
+        "batch_wall": 2880,
+        "lease_seconds": 20,
+        "task_attempts": 3,
+        "task_cpu": 540,
+        "task_wall": 720
+      },
+      "base_config": {
+        "attempt_cpu": 180,
+        "attempt_wall": 240,
+        "batch_attempts": 12,
+        "batch_cpu": 2160,
+        "batch_id": "m3-dev-1",
+        "batch_wall": 2880,
+        "lease_seconds": 20,
+        "task_attempts": 3,
+        "task_cpu": 540,
+        "task_wall": 720
+      },
+      "before_config": {
+        "attempt_cpu": 180,
+        "attempt_wall": 240,
+        "batch_attempts": 12,
+        "batch_cpu": 2160,
+        "batch_id": "m3-dev-1",
+        "batch_wall": 2880,
+        "lease_seconds": 20,
+        "task_attempts": 3,
+        "task_cpu": 540,
+        "task_wall": 720
+      },
+      "budget_context": "bd9a1bb25676da0e31c78d912868a47425e109c3a7f719495d0f4fb6b8421b5d",
+      "created": 1795898964.2572846,
+      "expected_attempts": 12,
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "previous_grant_id": null,
+      "reason": "User requested recovery of the exhausted NS-128 shared execution batch; add 12 attempts and resume only the original unstarted preparation.",
+      "request_id": "BRK01-QUOTA-TOPUP-20261129-01",
+      "research_id": "NS_INTERACTION_DEV_V01",
+      "resumed_task_id": "lean_2dd2ed2035954ad08f82855b572e7dd2",
+      "schema_version": 1,
+      "usage_before": {
+        "attempts": 12,
+        "cpu": 348.125,
+        "wall": 670.2479999999705
+      },
+      "grant_id": "f9f6471f1300dc01f6f7be4f37b05e06d3d9f62fceef2beda9f7cb75e91d913a"
+    },
+    "unknown_cost_rule": "interrupted or incomplete attempt charged full reservation; measured zero only when no child stage ran",
+    "parent_cpu_seconds": null,
+    "model_tokens": null,
+    "mathematical_budget_changed": false
+  },
+  "stages": [
+    {
+      "sequence": 1,
+      "name": "frozen-base-build",
+      "state": "finished",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run": {
+        "cpu_seconds_limit": 60,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "disk_watchdog_reason": null,
+        "disk_watchdog_triggered": false,
+        "exit_code": 0,
+        "isolated_stage": "frozen-base-build",
+        "isolation": {
+          "appcontainer_sid": "S-1-15-2-2945996367-4065154657-249568509-1060849504-1631496480-3089736592-3217005282",
+          "capabilities": [
+            "S-1-15-3-1024-2802242065-3879699863-3346900605-1257489856-1622546272-3906217827-1501246233-3135961102"
+          ],
+          "integrity_rid": 4096,
+          "is_appcontainer": true,
+          "network_capabilities": []
+        },
+        "job_limits_enforced": true,
+        "kernel_cpu_seconds": 4.734375,
+        "memory_limit_mb": 8192,
+        "peak_private_commit_bytes": 4718321664,
+        "peak_working_set_bytes": 1959497728,
+        "process_limit": 1,
+        "profile": "brk.m5.72054a0424e64864b78da88b07663daf",
+        "resource_limited": false,
+        "timed_out": false,
+        "user_cpu_seconds": 6.421875,
+        "wall_seconds": 11.333901100006187
+      }
+    },
+    {
+      "sequence": 2,
+      "name": "goal-data-extract-untrusted",
+      "state": "finished",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run": {
+        "cpu_seconds_limit": 60,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "disk_watchdog_reason": null,
+        "disk_watchdog_triggered": false,
+        "exit_code": 0,
+        "isolated_stage": "goal-data-extract-untrusted",
+        "isolation": {
+          "appcontainer_sid": "S-1-15-2-3124860980-1777416134-692764595-2796314541-2658888518-1870777928-2661759699",
+          "capabilities": [
+            "S-1-15-3-1024-2802242065-3879699863-3346900605-1257489856-1622546272-3906217827-1501246233-3135961102"
+          ],
+          "integrity_rid": 4096,
+          "is_appcontainer": true,
+          "network_capabilities": []
+        },
+        "job_limits_enforced": true,
+        "kernel_cpu_seconds": 1.8125,
+        "memory_limit_mb": 8192,
+        "peak_private_commit_bytes": 2254233600,
+        "peak_working_set_bytes": 908357632,
+        "process_limit": 1,
+        "profile": "brk.m5.be4690ef316b48c698ff4bce2ae547a0",
+        "resource_limited": false,
+        "timed_out": false,
+        "user_cpu_seconds": 1.5,
+        "wall_seconds": 3.0627118999982486
+      }
+    },
+    {
+      "sequence": 3,
+      "name": "kernel-goal-data-check",
+      "state": "finished",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run": {
+        "cpu_seconds_limit": 60,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "disk_watchdog_reason": null,
+        "disk_watchdog_triggered": false,
+        "exit_code": 0,
+        "isolated_stage": "kernel-goal-data-check",
+        "isolation": {
+          "appcontainer_sid": "S-1-15-2-566562310-3424647487-1987742234-695966184-573823924-31155888-71727287",
+          "capabilities": [
+            "S-1-15-3-1024-2802242065-3879699863-3346900605-1257489856-1622546272-3906217827-1501246233-3135961102"
+          ],
+          "integrity_rid": 4096,
+          "is_appcontainer": true,
+          "network_capabilities": []
+        },
+        "job_limits_enforced": true,
+        "kernel_cpu_seconds": 6.953125,
+        "memory_limit_mb": 8192,
+        "peak_private_commit_bytes": 6818832384,
+        "peak_working_set_bytes": 4065705984,
+        "process_limit": 1,
+        "profile": "brk.m5.94bb2ba1427c46619dc8160fb0e7c43a",
+        "resource_limited": false,
+        "timed_out": false,
+        "user_cpu_seconds": 4.796875,
+        "wall_seconds": 11.483978399992338
+      }
+    },
+    {
+      "sequence": 4,
+      "name": "frozen-base-check",
+      "state": "finished",
+      "log_sha256": "c9ed26b0a4327d94df6399fa275faa9837c630d43f9626d4a0320724d5b3918f",
+      "run": {
+        "cpu_seconds_limit": 60,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "disk_watchdog_reason": null,
+        "disk_watchdog_triggered": false,
+        "exit_code": 0,
+        "isolated_stage": "frozen-base-check",
+        "isolation": {
+          "appcontainer_sid": "S-1-15-2-3077018228-3356937947-3606170186-1399475908-2396441598-1018019594-755825321",
+          "capabilities": [
+            "S-1-15-3-1024-2802242065-3879699863-3346900605-1257489856-1622546272-3906217827-1501246233-3135961102"
+          ],
+          "integrity_rid": 4096,
+          "is_appcontainer": true,
+          "network_capabilities": []
+        },
+        "job_limits_enforced": true,
+        "kernel_cpu_seconds": 13.8125,
+        "memory_limit_mb": 8192,
+        "peak_private_commit_bytes": 4632301568,
+        "peak_working_set_bytes": 1564278784,
+        "process_limit": 1,
+        "profile": "brk.m5.92cb172e15d0438dbace14fc12397dd2",
+        "resource_limited": false,
+        "timed_out": false,
+        "user_cpu_seconds": 1.6875,
+        "wall_seconds": 15.76348800001142
+      }
+    },
+    {
+      "sequence": 5,
+      "name": "frozen-statements-build",
+      "state": "finished",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run": {
+        "cpu_seconds_limit": 60,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "disk_watchdog_reason": null,
+        "disk_watchdog_triggered": false,
+        "exit_code": 0,
+        "isolated_stage": "frozen-statements-build",
+        "isolation": {
+          "appcontainer_sid": "S-1-15-2-3963283607-2961591860-2484132073-2029959092-1253241691-1756780839-2610371280",
+          "capabilities": [
+            "S-1-15-3-1024-2802242065-3879699863-3346900605-1257489856-1622546272-3906217827-1501246233-3135961102"
+          ],
+          "integrity_rid": 4096,
+          "is_appcontainer": true,
+          "network_capabilities": []
+        },
+        "job_limits_enforced": true,
+        "kernel_cpu_seconds": 4.71875,
+        "memory_limit_mb": 8192,
+        "peak_private_commit_bytes": 4716019712,
+        "peak_working_set_bytes": 1947533312,
+        "process_limit": 1,
+        "profile": "brk.m5.07594e21106a41f8bb455fa8a75f4737",
+        "resource_limited": false,
+        "timed_out": false,
+        "user_cpu_seconds": 6.171875,
+        "wall_seconds": 10.969951899998705
+      }
+    },
+    {
+      "sequence": 6,
+      "name": "independent-goal-inspect",
+      "state": "finished",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run": {
+        "cpu_seconds_limit": 60,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "disk_watchdog_reason": null,
+        "disk_watchdog_triggered": false,
+        "exit_code": 0,
+        "isolated_stage": "independent-goal-inspect",
+        "isolation": {
+          "appcontainer_sid": "S-1-15-2-4049114139-555001486-946395907-1726785825-501800847-2412290637-512252254",
+          "capabilities": [
+            "S-1-15-3-1024-2802242065-3879699863-3346900605-1257489856-1622546272-3906217827-1501246233-3135961102"
+          ],
+          "integrity_rid": 4096,
+          "is_appcontainer": true,
+          "network_capabilities": []
+        },
+        "job_limits_enforced": true,
+        "kernel_cpu_seconds": 6.046875,
+        "memory_limit_mb": 8192,
+        "peak_private_commit_bytes": 6789394432,
+        "peak_working_set_bytes": 4028841984,
+        "process_limit": 1,
+        "profile": "brk.m5.549e1b14dc744db6b9f1043c21a2faa2",
+        "resource_limited": false,
+        "timed_out": false,
+        "user_cpu_seconds": 3.828125,
+        "wall_seconds": 10.016413599994848
+      }
+    }
+  ],
+  "old_receipt": {
+    "task_id": "lean_c58dd4411f1f4c7fb3467a45d6803dd2",
+    "state": "historical-verified-lemma",
+    "current": false,
+    "validity": {
+      "proof_record": "accepted-at-recorded-policy",
+      "policy_recognition": "reassessment-required",
+      "package_and_target_current": false,
+      "context_current": true,
+      "evidence_integrity": true,
+      "consumer_binding": "not-established"
+    },
+    "original_result_fp": "34b441bb39a98da8ed2d1613dd7d33f94b74c35a8f2313bee69eb0583c399b6b"
+  },
+  "core_state": {
+    "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+    "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+    "revision": 1,
+    "candidate_count": 19,
+    "consumers": [],
+    "payments": [],
+    "verified_results": [],
+    "frontier": [
+      {
+        "goal": "ActualConsumerInteractionEstimate",
+        "history": false,
+        "name": "consumer-control",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      },
+      {
+        "goal": "CommutatorControl",
+        "history": false,
+        "name": "commutator",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      },
+      {
+        "goal": "NonDuplicatedJointPayment",
+        "history": false,
+        "name": "joint-budget",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      },
+      {
+        "goal": "UniformScaleBound",
+        "history": false,
+        "name": "scale-uniformity",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      },
+      {
+        "goal": "TypedAnalyticCertificateBinding",
+        "history": false,
+        "name": "formal-binding",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      }
+    ]
+  },
+  "cloud_brk_tools": [
+    "mcp__codex_apps__brk_create_lean_workspace",
+    "mcp__codex_apps__brk_detect_stagnation",
+    "mcp__codex_apps__brk_find_lean_tasks",
+    "mcp__codex_apps__brk_find_related_debts",
+    "mcp__codex_apps__brk_get_abstraction_contract",
+    "mcp__codex_apps__brk_get_branch_trajectory",
+    "mcp__codex_apps__brk_get_budget_dependencies",
+    "mcp__codex_apps__brk_get_consumer_audit",
+    "mcp__codex_apps__brk_get_counterexamples",
+    "mcp__codex_apps__brk_get_debt_relations",
+    "mcp__codex_apps__brk_get_effective_evidence",
+    "mcp__codex_apps__brk_get_frontier",
+    "mcp__codex_apps__brk_get_history_compatibility",
+    "mcp__codex_apps__brk_get_lean_attempts",
+    "mcp__codex_apps__brk_get_lean_capabilities",
+    "mcp__codex_apps__brk_get_lean_execution_budget",
+    "mcp__codex_apps__brk_get_lean_revision",
+    "mcp__codex_apps__brk_get_lean_task",
+    "mcp__codex_apps__brk_get_lean_workspace",
+    "mcp__codex_apps__brk_get_recommendation_history",
+    "mcp__codex_apps__brk_get_record",
+    "mcp__codex_apps__brk_get_recovery_obligations",
+    "mcp__codex_apps__brk_get_research_delta",
+    "mcp__codex_apps__brk_get_research_state",
+    "mcp__codex_apps__brk_get_research_value",
+    "mcp__codex_apps__brk_get_verification",
+    "mcp__codex_apps__brk_get_workspace_capabilities",
+    "mcp__codex_apps__brk_read_lean_artifact",
+    "mcp__codex_apps__brk_retry_lean_task",
+    "mcp__codex_apps__brk_run_lean_revision",
+    "mcp__codex_apps__brk_save_lean_revision",
+    "mcp__codex_apps__brk_submit_lean_task",
+    "mcp__codex_apps__brk_suggest_research_actions"
+  ]
+}
