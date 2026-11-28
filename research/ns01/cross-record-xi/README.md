@@ -1,8 +1,8 @@
-# Ξ 跨记录表示不变性：occurrence quotient 与 Hall-growth coupling v0.7
+# Ξ 跨记录表示不变性：occurrence quotient conservativity 与 Hall-growth coupling v0.8
 
 日期：2026-11-28（Asia/Shanghai）  
-任务：NS-01 / XI-NS-GROWTH-01；当前桥接子目标 XI-FIRST-SINGULAR-OCCURRENCE-HALL-GROWTH-01  
-状态：第七个有界结构性推进。v0.2 得到精确层析判据及同一有限父测度上的超稀疏账本反例；v0.3 恢复 AH97–116、纠正 AH99–100 的选择器绑定，并确认 generic D-packing 已到 scoped method-exhausted stop；v0.4 用有限无原子 Hall allocation 精确刻画 fresh-carrier，把当前墙分解为 divergent demand 与 uniform finite Hall margin；v0.5 将所有 finite Hall cuts 等价改写为 weighted max-support inequality，并核定 AH25／AH131–133 仍缺 common parent carrier 与 joint nonduplication；v0.6 直接核对 AH95–96，证明余终两两不交 physical windows 已自动支付 Hall／weighted NONDUPLICATION，并把 source 展开后的剩余接口精确分解为逐窗口 fibre Hall；只有 whole-window carrier 获授权时才退化为 fibre-load bound；v0.7 直接核对 AH74／82／89／92／95–96，确认现有 threshold、truncation、window、F/P/E 与 provenance 标签都是同一 physical occurrence 的内部坐标，且 projective qsrc P/AFK 已被 AH95 从 actual mainline 撤下，因此 fibre-load 降为未来 source expansion 的条件适配器，当前主线改为同一 occurrence family 上的 Hall 与 growth 联合消费者。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根债务。
+任务：NS-01 / XI-NS-GROWTH-01；主桥目标 XI-FIRST-SINGULAR-OCCURRENCE-HALL-GROWTH-01；当前前置子目标 XI-OCCURRENCE-QUOTIENT-CONSERVATIVITY-01  
+状态：第八个有界结构性推进。v0.2 得到精确层析判据及同一有限父测度上的超稀疏账本反例；v0.3 恢复 AH97–116、纠正 AH99–100 的选择器绑定，并确认 generic D-packing 已到 scoped method-exhausted stop；v0.4 用有限无原子 Hall allocation 精确刻画 fresh-carrier，把当前墙分解为 divergent demand 与 uniform finite Hall margin；v0.5 将所有 finite Hall cuts 等价改写为 weighted max-support inequality，并核定 AH25／AH131–133 仍缺 common parent carrier 与 joint nonduplication；v0.6 直接核对 AH95–96，证明余终两两不交 physical windows 已自动支付 Hall／weighted NONDUPLICATION，并把 source 展开后的剩余接口精确分解为逐窗口 fibre Hall；只有 whole-window carrier 获授权时才退化为 fibre-load bound；v0.7 直接核对 AH74／82／89／92／95–96，确认现有 threshold、truncation、window、F/P/E 与 provenance 标签都是同一 physical occurrence 的内部坐标，且 projective qsrc P/AFK 已被 AH95 从 actual mainline 撤下，因此 fibre-load 降为未来 source expansion 的条件适配器，当前主线改为同一 occurrence family 上的 Hall 与 growth 联合消费者；v0.8 直接核对 AH55／70／78–83／92，证明 consumer-null quotient 与 payment identity 不同：未来等价的物理 occurrences 必须加法聚合 demand、并集聚合 carrier，而 quotient Hall 只保留 saturated cuts；AH78–79 已给 occurrence-genuine 但 parent-consumer-null 的源内分离。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根债务。
 
 ## 1. 本轮消费者
 
@@ -36,6 +36,7 @@ AH96 留下的消费者不是“找到很多记录”，而是：
 - 新的容量刻画与 AH147 兼容审查：[有限 Hall 容量](finite-hall-capacity-20261128.md)。它证明 finite-union Hall cuts 与有限 disjoint carrier allocation 等价，并把 dense fan-in 精确识别为 Hall margin collapse；AH147 的 dwell／subgrid emission 仍只支付 singleton provenance，不能替代 joint payment。
 - AH95–96 物理窗口与 source 展开接口：[物理窗口 Hall 与纤维负载公式](ah95-96-physical-window-fiber-load-20261128.md)。它证明 AH96 任意余终两两不交窗口抽取已经满足 weighted Hall；若多个 source records 映到同一窗口，global Hall 精确分解为逐窗口 fibre Hall；只有当每条记录获准使用整个 coarse window 时，才退化为“窗口质量／纤维总需求”的最差比。AH55／AH70 尚未定义该映射或 carrier authorization；AH74 还明确区分 provenance ledger 与 quotient-source activation，禁止免费升级。
 - occurrence bundle 的直接源审查与主线纠正：[AH74／AH82／AH89／AH92／AH95–96 审查](occurrence-bundle-mainline-correction-20261128.md)。它确认现有 threshold、truncation、time-window、F/P/E 与 pair-provenance 标签不产生 occurrence 内部 certificate multiplicity；v0.6 fibre Hall 保留为条件定理，但多记录 fibre 尚无当前 source object，当前消费者须回到 occurrence quotient 上同族的 Hall + growth。
+- consumer quotient 与 payment identity 的保守性：[AH55／AH70／AH78–83／AH92 审查](consumer-vs-payment-quotient-conservativity-20261128.md)。它证明 additive quotient 精确保留总 demand，却只检查 class-saturated Hall cuts；用 representative demand 去重可以把发散变成可和。AH55／70／79／81 的 future-nullity 不能直接充当 occurrence alias，当前须先支付 carrier-conservative occurrence quotient。
 - 固定记录换图附属桥：[replay 协变](growth-replay-descent-20261128.md)。它在同一物理记录、同一窗口及次主阶相对换图前件下保持耗散并给出 `Ξ′/Ξ→1`，不生成记录或 Hall margin。
 - 径向支线：[`radial-stretch/FREEZE.md`](../radial-stretch/FREEZE.md) Freeze 1.0。
 - BRK 现态：
@@ -537,6 +538,36 @@ AH96 的 disjoint extraction 有第二项但第一项有限；dense fan-in famil
 
 这项纠正不宣布 full-record factorization 或 authorized replay quotient 已支付；AH81 的 reduced consumer → full record bridge 仍是开放义务。也不排除未来真正的多 source-atom theorem；那时必须先定义 atoms、demands、actual \(E_r\) 与映射，再重开 fibre Hall。
 
+### 11.7 consumer quotient 不等于 payment identity
+
+[consumer／payment quotient 保守性审查](consumer-vs-payment-quotient-conservativity-20261128.md) 直接使用 AH55、AH70、AH78–83 与 AH92，区分：
+
+1. **presentation alias：**同一 physical occurrence 的内部 labels，先幂等去重，再定义一份 intrinsic demand；
+2. **physical occurrence：**Hall-growth 的原生索引域，每个 occurrence 有 actual \(E_o\) 与 \(d_o=c_0\Xi(o)^{-1}\)；
+3. **consumer quotient：**多个 physical occurrences 对 future consumer 等价时，需求仍须相加、carriers 须取并。
+
+对有限 occurrence family \(\mathcal F\) 与任意 equivalence classes \(C\)，令
+\[
+D_C=\sum_{o\in C}d_o,
+\qquad
+U_C=\bigcup_{o\in C}E_o.
+\]
+则 quotient 精确保留 total demand，但 quotient Hall margin 等于 raw Hall ratio 在 class-saturated subsets 上的最小值，因此
+\[
+\eta_{\rm raw}\le\eta_Q.
+\]
+该不等式可以严格；positive quotient Hall 不推出 positive raw Hall。只有 whole-carrier class，或另付 class-internal Hall／cut-preservation theorem，才能恢复 full Hall。
+
+若按 future class 只保留一个 representative demand，可改变发散类型：取 \(|C_k|=k\)、每 occurrence demand \(k^{-2}\)，raw sum 为 \(\sum k^{-1}=\infty\)，representative sum 为 \(\sum k^{-2}<\infty\)。
+
+直接源中，AH78 把 nonzero relative holonomy 定为 genuine occurrence ancestry token；AH79 又证明 parent-only／global-regularity target 可忘掉 pure-address representation。因此 consumer kernel 实际可以比 occurrence identity 更粗。AH55 authorized replay 只支付 global-regularity future-null，未支付 frozen-root／record replay covariance；AH70／81 的 full-state／full-record factorization也仍是 consumer-side；AH92 pair provenance 不提供 packing。
+
+当前前置子目标据此冻结为 **XI-OCCURRENCE-QUOTIENT-CONSERVATIVITY-01**。必须定义
+\[
+q_{\rm occ}:R_{\rm AH}\to\mathcal O_\star
+\]
+并支付 alias correctness、replay 对 \(I_o,\Xi(o),\mu_u\) 的 covariance、alias／additive role declaration 与 Hall cut fidelity。完成后仍需在同一 \(\mathcal O_\star\) 上证明 GROWTH + HALL；本节不把 identity 本身升级为终点。
+
 ## 12. 本轮结论
 
 \[
@@ -557,8 +588,10 @@ AH96 的 disjoint extraction 有第二项但第一项有限；dense fan-in famil
 \text{source expansion decomposes exactly into per-window fibre Hall},\\
 \text{and the authorized whole-window case reduces to fibre load},\\
 \text{but current threshold/truncation/window/provenance labels are internal},\\
-\text{so the active wall is occurrence-level Hall + growth on one family}. 
+\text{consumer-null quotients cannot deduplicate physical demand},\\
+\text{additive quotients preserve demand but only saturated Hall cuts},\\
+\text{so a carrier-conservative occurrence quotient precedes Hall + growth}. 
 \end{array}}
 \]
 
-这是 exact reformulation + direct-source domain deduplication + scoped ledger-level no-go，不是 Ξ 墙已经关闭，也不是同父 NS 反例。
+这是 exact reformulation + direct-source quotient typing + scoped ledger-level no-go，不是 Ξ 墙已经关闭，也不是同父 NS 反例。
