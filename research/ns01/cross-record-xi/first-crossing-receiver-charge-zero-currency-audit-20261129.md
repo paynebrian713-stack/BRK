@@ -504,7 +504,7 @@ first-crossing-alone 路线停止后，下一项改为对阈值分离本身做�
 \tag{9.1}
 \]
 
-具体只审计 v0.16 构造在 \(k<\ell\) 时的承重项。源区 \(|\mathcal F|>\ell\) 上有
+具体只审计 v0.16 构造在 \(k<\ell\) 时的承重项。在 source-core cutoff \(q_A\) 的支撑内若 \(|\mathcal F|>\ell\)，则
 
 \[
 H_k(\mathcal F)
@@ -513,17 +513,17 @@ H_\ell(\mathcal F)+(\ell^2-k^2).
 \tag{9.2}
 \]
 
-因此 equal-threshold 构造中 near receiver 只有 newborn order 的关键阶数差会消失；新的 leading near work 是
+因此 equal-threshold 构造中 near receiver 只有 newborn order 的关键阶数差会消失；在观察区间 \(I\) 上，source-core 的 near contribution 精确分成
 
 \[
 -(\ell^2-k^2)
-\int U_A q_{\rm near}r^2
+\int_I\!\int q_AU_A r^2\,dA\,ds
 -
-\int U_AH_\ell q_{\rm near}r^2.
+\int_I\!\int q_AU_AH_\ell r^2\,dA\,ds.
 \tag{9.3}
 \]
 
-下一步必须逐项判定 (9.3)：
+near cutoff 位于 \(\{k<|\mathcal F|\le\ell\}\) 的 collar 部分不并入 (9.3)，必须作为独立 transition/cutoff 项保留。下一步必须逐项判定 (9.3) 及该 collar：
 
 - 若 self-source/Hodge 结构使它非正或可独立支付，可尝试构造 separated-threshold far-column separator；
 - 若它具有统一正下界，则这才是阈值分离可能提供 near incidence 的真实 PDE 机制；
