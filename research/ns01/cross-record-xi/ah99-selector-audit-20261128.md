@@ -25,7 +25,9 @@ K_n=T_n^*T_n\text{ 因而按原写法没有定义};\\
     AH99-COMMON-TIP-GRAM-NOGO-RETAINED /
     AH99-SOURCE-MAP-AS-STATED-AFFINE-NOT-LINEAR /
     K-EQUALS-TSTAR-T-UNTYPED /
-    AH95-BETA-DOMAIN-IS-THREE-DIMENSIONAL-SO-GROWING-RANK-BRANCH-REJECTED-AS-STATED /
+    AH99-BETA-DOMAIN-AND-HILBERT-METRIC-NOT-TYPED /
+    POINTWISE-TRANSPORT-FIBER-DIMENSION-THREE-BUT-WINDOWED-SELECTOR-FIBER-MAY-BE-INFINITE /
+    GROWING-RANK-BRANCH-UNTYPED-NOT-REJECTED /
     TOP-SPECTRAL-GAP-NEITHER-NECESSARY-NOR-SUFFICIENT-FOR-ADM-SELECTOR-STABILITY /
     CONSTRAINED-LEAST-SQUARES-GRAM-AND-VARIATIONAL-STABILITY-PAID-CONDITIONALLY /
     CARRIER-DATA-CONTINUITY-ADM-SET-TRANSPORT-AND-COERCIVITY-NOT-PAID /
@@ -203,11 +205,19 @@ T(\beta)=1-\beta,\qquad \beta\in[-1,1].
 
 其最大特征向量是 \((1,-1)\)，在 \(c=1\) 切片上给出 \(\beta=-1\)，恰是该区间上的残差最大端点。故“齐次化以后取最大谱方向”不能修复原选择规则。
 
-还有一个维数约束：AH95 的 \(\beta\) 是 \(\mathbb R^3\) 中的 transport speed。固定 cutoff 后，\(\mathcal L_n^*\mathcal L_n\) 至多是 \(3\times3\) 矩阵；即使齐次化也只有四维。因此 AH99 所述“efficient rank 不断增长”不能发生在这个已类型化的 \(\beta\)-fiber 中。若它意指更大的 Hodge/query label 空间，就必须另行定义该空间并证明它与 AH95 selector 的绑定，不能把两种 fiber 静默合并。
+还必须区分 selector 的定义域。AH95 在每个固定 \(A\) 上有 \(\beta_n(A)\in\mathbb R^3\)，但 AH99 的 (99.24) 没有说明 \(T_n\) 的输入是：
+
+1. 单个冻结的三维 transport vector；
+2. 整个 collision window 上的函数 \(\beta(\cdot)\)；
+3. 还是另一个 projective Hodge/query label。
+
+若取第一种解释，\(\mathcal L_n^*\mathcal L_n\) 至多是 \(3\times3\) 矩阵，efficient rank 不可能随 \(n\) 无界增长。若取第二或第三种解释，定义域可以是无限维，增长 rank 不能仅凭维数排除；但必须先给出 Hilbert metric、admissible set、transport cocycle，并证明相应算子紧致或谱投影／trace 有定义。
+
+因此本轮裁定不是“degenerate-rank 分支已被否定”，而是：AH99 的 growing-rank branch 按现有文字尚未类型化。无论采用哪种定义域，仿射项 \(a_n\) 与 admissible constraint 都不能被省略。
 
 ## 5. 正确对象：受约束仿射最小二乘
 
-令 \(V=\mathbb R^3\)，\(H\) 为局部 source Hilbert space，\(C_n\subset V\) 为 AH90 admissible ball。定义
+令 \(V\) 为已经明确选择的 selector Hilbert space，\(H\) 为局部 source Hilbert space，\(C_n\subset V\) 为对应的 AH90 admissible set。点态解释下 \(V=\mathbb R^3\)；windowed 解释下必须另行指定函数空间与范数。若 selector 延续 AH90 的 admissible residual minimization，定义
 
 \[
 J_n(\beta)
@@ -246,7 +256,7 @@ selector 的几何由 \((G_n,b_n,C_n)\) 三者共同决定。只看 \(G_n\) 的�
 ## 6. 条件稳定性定理
 
 **定理（共同可行集上的 selector 稳定性）。**  
-设 \(V\) 为有限维实 Hilbert 空间，\(C\subset V\) 为非空闭凸集。对 \(i=0,1\)，令
+设 \(V\) 为实 Hilbert 空间，\(C\subset V\) 为非空闭凸集。对 \(i=0,1\)，令
 
 \[
 J_i(\beta)
@@ -256,7 +266,7 @@ J_i(\beta)
 \qquad \beta\in C,
 \]
 
-其中 \(G_i\) 自伴非负。设 \(\beta_i\) 是 \(J_i\) 在 \(C\) 上的 minimizer，并且对所有 \(v\in\operatorname{span}(C-C)\) 有
+其中 \(G_i\) 自伴非负。设 \(\beta_i\) 是 \(J_i\) 在 \(C\) 上的 minimizer，并且对所有 \(v\in\overline{\operatorname{span}}(C-C)\) 有
 
 \[
 \langle G_1v,v\rangle\ge m\|v\|^2
@@ -374,9 +384,11 @@ e_{\mathcal L}\|a_n\|.
 
 所以 AH100 真正需要支付的是 localized source data 的 zoom/frame 连续性、admissible set 的运输以及底谱 coercivity；Davis–Kahan 型最大谱投影估计不是这里缺失的主桥。
 
-## 7. 底谱退化代表什么
+## 7. 底谱退化与 trace：必须先固定 selector 空间
 
-在标准坐标下，
+### 7.1 冻结三维 selector
+
+若每条 record 只选择一个固定 \(\beta\in\mathbb R^3\)，则在标准坐标下
 
 \[
 (G_n)_{ij}
@@ -398,8 +410,9 @@ e_{\mathcal L}\|a_n\|.
 \int\chi_n^2|\nabla W_n|^2.
 \]
 
-因此：
+此时：
 
+- rank 至多为三；
 - 顶谱／trace 测量局部梯度能量；
 - 底谱小意味着存在单位方向 \(e_n\) 使
   \[
@@ -409,10 +422,31 @@ e_{\mathcal L}\|a_n\|.
   \ll1,
   \]
   即 carrier 在某个方向近似平移不变；
-- 这是一种 approximate symmetry／shear／低维化分支，不是“高秩 source fiber”；
-- trace 虽与局部耗散同型，但 AH97–99 已显示同一 carrier 可被许多 records 重复读取。没有 carrier quotient 或统一 multiplicity，逐记录求和仍会重复收费。
+- 这是一种 approximate symmetry／shear／低维化分支，不是高维 rank growth。
 
-若 coercivity 失败，下一步应研究真实 same-parent NS 是否允许这种近对称方向随 records 快速旋转并造成 selector chattering；不能仅凭 \(\operatorname{tr}G_n\) 大或维数为三就推出矛盾。
+### 7.2 Windowed 或 projective selector
+
+若输入是 \(\beta(A)\) 或更大的 query label，\(V\) 可以是函数空间。此时 \(G_n=\mathcal L_n^*\mathcal L_n\) 仍是正确的二次 Hessian，但：
+
+- 它未必紧致；
+- \(\lambda_1,\lambda_2\) 未必是离散特征值；
+- spectral projector 的区间必须避开 essential spectrum；
+- \(\operatorname{tr}G_n\) 可能不存在或为无穷；
+- “efficient rank 增长”必须先定义阈值、度量与有限性。
+
+所以 AH99 的 trace-packing 分支在这种解释下不是被否定，而是还缺 operator class 与 budget binding。若要使用它，必须先证明 \(G_n\) 是 trace class／有受控的有限维截断，并说明该 trace 如何对应同一个 parent currency。
+
+两种解释共有的正确分叉是：
+
+\[
+\text{coercive Hessian on feasible differences}
+\quad\text{or}\quad
+\text{near-null feasible directions}.
+\]
+
+后者可能表现为 approximate symmetry、函数空间中的高维退化，或 selector chattering；不能在定义域未固定时提前命名为其中某一种。
+
+即使在冻结三维情形，trace 与局部耗散同型，AH97–99 仍显示同一 carrier 可被许多 records 重复读取。没有 carrier quotient 或统一 multiplicity，逐记录求和仍会重复收费。
 
 ## 8. 对 \(\Xi\) 层析消费者的影响
 
@@ -455,28 +489,29 @@ AH97 的 dense fan-in separator、AH98 的 localized tube payment 和 AH99 的 G
 3. 证明齐次化的最大谱方向不等于 admissible residual minimizer；
 4. 证明最大谱隙对 selector 稳定性既非必要也非充分；
 5. 给出共同闭凸可行集、底谱 coercivity 下的精确稳定性估计；
-6. 识别真实 \(\beta\)-fiber 维数至多为三及 trace 的局部梯度能量意义。
+6. 区分点态三维 selector 与 windowed／projective selector；在前者中给出 rank／trace 恒等式，在后者中明确 trace-class 与谱类型仍未支付。
 
 ### 未支付
 
-1. AH99 carrier inclusion 与实际 cutoff/query 的同一对象绑定；
-2. 相邻 records 间 \(a_n,\mathcal L_n\) 的 zoom/frame 连续性；
-3. AH90 admissible balls 的精确或定量运输；
-4. \(G_n\) 在可行差方向上的统一底谱下界；
-5. 底谱退化时的 same-parent NS approximate-symmetry realization或排除；
-6. 稳定 minimizer 与 AH95 实际 selector/query 的绑定；
-7. recurrent carrier quotient 后的 source identity、predecessor law 与 \(\Xi\) 层析计数；
-8. 任何非重复父预算、LIFE-1 或 NS 全局结论。
+1. AH99 中 \(\beta\)-domain、Hilbert metric、admissible set 与 operator class 的精确定义；
+2. AH99 carrier inclusion 与实际 cutoff/query 的同一对象绑定；
+3. 相邻 records 间 \(a_n,\mathcal L_n\) 的 zoom/frame 连续性；
+4. AH90 admissible sets 的精确或定量运输；
+5. \(G_n\) 在可行差方向上的统一底谱下界；
+6. 底谱退化时的 same-parent NS approximate-symmetry／高维退化 realization 或排除；
+7. 稳定 minimizer 与 AH95 实际 selector/query 的绑定；
+8. recurrent carrier quotient 后的 source identity、predecessor law 与 \(\Xi\) 层析计数；
+9. 任何非重复父预算、LIFE-1 或 NS 全局结论。
 
 ### 下一项唯一动作：XI-SELECTOR-TRANSPORT-01
 
-在 AH99 已给的 recurrent-carrier 几何上，固定一个明确的 localized cutoff/query，二选一：
+在 AH99 已给的 recurrent-carrier 几何上，先固定 \(\beta\)-domain、Hilbert metric、admissible set 和 localized cutoff/query，再二选一：
 
 1. 证明拉回后的 \((a_n,\mathcal L_n,C_n)\) 连续，并在可行差方向上得到尺度正确的底谱 coercivity，从而应用本篇定理得到 selector recurrence；或
 2. 构造真实 divergence-free same-parent NS recurrent carrier，使
    \(\lambda_{\min}(G_n)\to0\) 且 admissible selectors 发生 chattering，证明该路线仍不足。
 
-若 cutoff/query 依赖 \(\beta\)，先写出其非线性依赖并证明相应连续性；不得继续使用固定线性 \(T_n^*T_n\) 记号。完成该动作后，才返回 XI-NS-GROWTH-01 的 source atom quotient 与层析计数。
+若 cutoff/query 依赖 \(\beta\)，先写出其非线性依赖并证明相应连续性；若采用 windowed selector，先证明所用谱与 trace 的 operator-class 前提；不得继续使用未类型化的固定线性 \(T_n^*T_n\) 记号。完成该动作后，才返回 XI-NS-GROWTH-01 的 source atom quotient 与层析计数。
 
 ## 10. BRK 现态
 
