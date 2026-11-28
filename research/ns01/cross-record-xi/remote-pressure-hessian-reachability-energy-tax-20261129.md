@@ -426,7 +426,7 @@ C_4^{-1}D^5\|H(w)\|.
 \tag{5.1}
 \]
 
-特别地，若 \(H(w)=E_0\ne0\)，则把 corrector 推到更远处必使其能量至少按 \(D^5\) 墲长。该结论只使用 divergence-free pressure identity 与支撑距离，不依赖本轮的特殊 packet。
+特别地，若 \(H(w)=E_0\ne0\)，则把 corrector 推到更远处必使其能量至少按 \(D^5\) 增长。该结论只使用 divergence-free pressure identity 与支撑距离，不依赖本轮的特殊 packet。
 
 指数 \(5\) 是尺度 sharp 的。取任一 \(H(w_1)\ne0\) 且支撑远离原点的 reference corrector，令
 
