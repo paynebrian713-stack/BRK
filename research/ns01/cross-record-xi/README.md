@@ -1,8 +1,8 @@
-# Ξ 跨记录表示不变性：层析判据、超稀疏账本、选择器纠正与有限 Hall 容量 v0.4
+# Ξ 跨记录表示不变性：层析判据、超稀疏账本、有限 Hall 容量与加权对偶 v0.5
 
 日期：2026-11-28（Asia/Shanghai）  
 任务：NS-01 / XI-NS-GROWTH-01；当前窄化目标 XI-FIRST-SINGULAR-HALL-MARGIN-01  
-状态：第四个有界结构性推进。v0.2 得到精确层析判据及同一有限父测度上的超稀疏账本反例；v0.3 恢复 AH97–116、纠正 AH99–100 的选择器绑定，并确认 generic D-packing 已到 scoped method-exhausted stop；v0.4 用有限无原子 Hall allocation 精确刻画 fresh-carrier，把当前墙分解为 divergent demand 与 uniform finite Hall margin。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根债务。
+状态：第五个有界结构性推进。v0.2 得到精确层析判据及同一有限父测度上的超稀疏账本反例；v0.3 恢复 AH97–116、纠正 AH99–100 的选择器绑定，并确认 generic D-packing 已到 scoped method-exhausted stop；v0.4 用有限无原子 Hall allocation 精确刻画 fresh-carrier，把当前墙分解为 divergent demand 与 uniform finite Hall margin；v0.5 将所有 finite Hall cuts 等价改写为 weighted max-support inequality，并核定 AH25／AH131–133 仍缺 common parent carrier 与 joint nonduplication。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根债务。
 
 ## 1. 本轮消费者
 
@@ -437,6 +437,27 @@ AH147 的 parabolic dwell／smaller-scale subgrid emission 只给单 token 的 o
 
 **停止／重开条件。** 没有新的 first-singular PDE 输入时，不继续微调 ordinary overlap、Carleson、record-count 或几何 recursive descent。只有实际 finite-union lower bound、实际 Hall-margin-collapse 构造，或能绑定这些对象的新 first-singular source theorem 才重开。
 
+### 11.4 AH25／AH131–133 到 Hall 的加权对偶接口
+
+[加权 Hall 对偶与联合非重复审查](ah25-ah133-hall-dual-adapter-20261128.md) 证明，对每个有限记录族 \(\mathcal F\)，uniform Hall margin 与下式对所有非负权重 \(\lambda_r\) 成立完全等价：
+
+\[
+\int_{X_P}
+\max_{r\in\mathcal F}
+\bigl(\lambda_r\mathbf1_{E_r}\bigr)
+\,d\mu_P
+\ge
+\eta_0c_0
+\sum_{r\in\mathcal F}
+\lambda_r\Xi(r)^{-1}.
+\]
+
+在无原子父测度上，这又等价于 finite disjoint allocation，也等价于存在 joint fractional payments \(a_r\)，满足 \(\sum_ra_r\le1\) 与 \(\int a_r=\eta_0c_0\Xi(r)^{-1}\)。因此加权式不是新增更强消费者，而是 Hall NONDUPLICATION 的精确 dual form。
+
+AH25 已取得单记录 signed pair query 与同父回拉；AH131 已区分 best-transport residual work 和 address flux；AH132 的 \(p_{n,m}\) 是每条记录自己的 positive work variation。它们尚未定义共同父空间 \((X_P,\mu_P)\)、actual \(E_r\)、demand binding 和 joint capacity；recordwise work floor 仍只支付 singleton cuts。
+
+当前可执行子目标收缩为 XI-FIRST-SINGULAR-HALL-DUAL-01，隶属于 XI-FIRST-SINGULAR-HALL-MARGIN-01：对 actual source quotient／payment regions 证明上述 weighted inequality，或在完整同父首次奇异约束下给出其真实 collapse。没有 common base 与 record map 时，不再把新的单记录 work floor 记作 fresh-carrier 进展。
+
 ## 12. 本轮结论
 
 \[
@@ -451,7 +472,8 @@ AH147 的 parabolic dwell／smaller-scale subgrid emission 只给单 token 的 o
 \text{the missing input must be genuine NS record-generation rigidity},\\
 \text{AH99 literal selector map needs affine binding},\\
 \text{generic record/Carleson/quadratic D-packing is method-exhausted},\\
-\text{and fresh carriers are exactly a uniform finite Hall-margin problem}. 
+\text{fresh carriers are exactly a uniform finite Hall-margin problem},\\
+\text{and its exact joint form is the weighted max-support inequality}. 
 \end{array}}
 \]
 
