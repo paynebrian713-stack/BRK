@@ -145,7 +145,7 @@ c_{\lambda,\kappa}
 
 所以本定理没有产生矛盾，也没有关闭 Ξ 墙。它只是把原来的“Hall 与 growth 都未知”精确修正为：**物理窗口轨道上 Hall 已付，growth 未付。**
 
-## 4. 定理二：source records 展开后的最优 Hall margin 等于最差纤维负载比
+## 4. 定理二：coarse whole-window 纤维负载公式与一般 fibre-Hall 分解
 
 物理窗口记录与 source-quotient records 不能未经绑定混为一谈。下面给出二者之间的精确 adapter。
 
@@ -382,7 +382,7 @@ AH74 在预声明 log-time interval 上定义 quotient-source activation currenc
    \]
    其中 \(C\) 与 \(k\) 无关。
 
-在 coarse-window carrier 已获授权的前件下，由定理 2，(11) 立即给 source-expanded family 的 uniform Hall margin至少 \(C^{-1}\)。若只有 \(E_r\subseteq I_{n_k}\)，还必须支付 (10a) 的 intra-window Hall margin。
+在 coarse-window carrier 已获授权的前件下，由定理 2，(11) 立即给 source-expanded family 的 uniform Hall margin 至少 \(C^{-1}\)。若只有 \(E_r\subseteq I_{n_k}\)，还必须支付 (10a) 的 intra-window Hall margin。
 
 若 replay quotient 最终证明每个物理 occurrence 只保留一个 record，则纤维负载退化为 AH95 的 singleton bound；若一个窗口保留多个 atoms，则必须支付其总 reciprocal-\(\Xi\) 负载，不能靠“每个 atom 单独有 provenance”替代。
 
@@ -420,7 +420,7 @@ E_r=I_{\pi(r)}\ \text{时}\quad
 \displaystyle\frac{\mu_u(I_k)}
 {\sum_{\pi(r)=k}d_r};
 \\[3mm]
-\text{remaining bridges: }\pi,\ \text{uniform fibre load, and divergent demand}.
+\text{remaining bridges: }\pi,\ \text{carrier authorization/fibre Hall, and divergent demand}.
 \end{array}
 }
 \]
