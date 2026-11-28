@@ -1,8 +1,8 @@
-# Ξ 跨记录表示不变性：层析判据、物理窗口 Hall 与纤维负载 v0.6
+# Ξ 跨记录表示不变性：occurrence quotient 与 Hall-growth coupling v0.7
 
 日期：2026-11-28（Asia/Shanghai）  
-任务：NS-01 / XI-NS-GROWTH-01；当前桥接子目标 XI-FIRST-SINGULAR-FIBER-LOAD-01（隶属 Hall-margin 主目标）  
-状态：第六个有界结构性推进。v0.2 得到精确层析判据及同一有限父测度上的超稀疏账本反例；v0.3 恢复 AH97–116、纠正 AH99–100 的选择器绑定，并确认 generic D-packing 已到 scoped method-exhausted stop；v0.4 用有限无原子 Hall allocation 精确刻画 fresh-carrier，把当前墙分解为 divergent demand 与 uniform finite Hall margin；v0.5 将所有 finite Hall cuts 等价改写为 weighted max-support inequality，并核定 AH25／AH131–133 仍缺 common parent carrier 与 joint nonduplication；v0.6 直接核对 AH95–96，证明余终两两不交 physical windows 已自动支付 Hall／weighted NONDUPLICATION，并把 source 展开后的剩余接口精确分解为逐窗口 fibre Hall；只有 whole-window carrier 获授权时才退化为 fibre-load bound。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根债务。
+任务：NS-01 / XI-NS-GROWTH-01；当前桥接子目标 XI-FIRST-SINGULAR-OCCURRENCE-HALL-GROWTH-01  
+状态：第七个有界结构性推进。v0.2 得到精确层析判据及同一有限父测度上的超稀疏账本反例；v0.3 恢复 AH97–116、纠正 AH99–100 的选择器绑定，并确认 generic D-packing 已到 scoped method-exhausted stop；v0.4 用有限无原子 Hall allocation 精确刻画 fresh-carrier，把当前墙分解为 divergent demand 与 uniform finite Hall margin；v0.5 将所有 finite Hall cuts 等价改写为 weighted max-support inequality，并核定 AH25／AH131–133 仍缺 common parent carrier 与 joint nonduplication；v0.6 直接核对 AH95–96，证明余终两两不交 physical windows 已自动支付 Hall／weighted NONDUPLICATION，并把 source 展开后的剩余接口精确分解为逐窗口 fibre Hall；只有 whole-window carrier 获授权时才退化为 fibre-load bound；v0.7 直接核对 AH74／82／89／92／95–96，确认现有 threshold、truncation、window、F/P/E 与 provenance 标签都是同一 physical occurrence 的内部坐标，且 projective qsrc P/AFK 已被 AH95 从 actual mainline 撤下，因此 fibre-load 降为未来 source expansion 的条件适配器，当前主线改为同一 occurrence family 上的 Hall 与 growth 联合消费者。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根债务。
 
 ## 1. 本轮消费者
 
@@ -35,6 +35,7 @@ AH96 留下的消费者不是“找到很多记录”，而是：
 - AH131–133 的新来源复核：[work ownership 审查](ah131-133-work-ownership-audit.md) 与 [来源索引](ah131-133-source-index-20261128.json)。该审查恢复 finite-energy owner、pair-work/address-flux 类型及四条跨记录桥，但没有给出 record quotient、统一 Ξ 权重或 joint payment。
 - 新的容量刻画与 AH147 兼容审查：[有限 Hall 容量](finite-hall-capacity-20261128.md)。它证明 finite-union Hall cuts 与有限 disjoint carrier allocation 等价，并把 dense fan-in 精确识别为 Hall margin collapse；AH147 的 dwell／subgrid emission 仍只支付 singleton provenance，不能替代 joint payment。
 - AH95–96 物理窗口与 source 展开接口：[物理窗口 Hall 与纤维负载公式](ah95-96-physical-window-fiber-load-20261128.md)。它证明 AH96 任意余终两两不交窗口抽取已经满足 weighted Hall；若多个 source records 映到同一窗口，global Hall 精确分解为逐窗口 fibre Hall；只有当每条记录获准使用整个 coarse window 时，才退化为“窗口质量／纤维总需求”的最差比。AH55／AH70 尚未定义该映射或 carrier authorization；AH74 还明确区分 provenance ledger 与 quotient-source activation，禁止免费升级。
+- occurrence bundle 的直接源审查与主线纠正：[AH74／AH82／AH89／AH92／AH95–96 审查](occurrence-bundle-mainline-correction-20261128.md)。它确认现有 threshold、truncation、time-window、F/P/E 与 pair-provenance 标签不产生 occurrence 内部 certificate multiplicity；v0.6 fibre Hall 保留为条件定理，但多记录 fibre 尚无当前 source object，当前消费者须回到 occurrence quotient 上同族的 Hall + growth。
 - 固定记录换图附属桥：[replay 协变](growth-replay-descent-20261128.md)。它在同一物理记录、同一窗口及次主阶相对换图前件下保持耗散并给出 `Ξ′/Ξ→1`，不生成记录或 Hall margin。
 - 径向支线：[`radial-stretch/FREEZE.md`](../radial-stretch/FREEZE.md) Freeze 1.0。
 - BRK 现态：
@@ -501,7 +502,40 @@ D_k=\sum_{\pi(r)=k}d_r,
 
 所以 source-expanded Hall 不再是无结构的 global overlap 问题，而是三个明确接口：定义 replay-compatible 的 \(\pi\)，证明 actual payment regions 的 fibre typing，并支付逐窗口 fibre Hall；coarse-window 分支才进一步缩成总 reciprocal-\(\Xi\) fibre load。AH55 的 replay-orbit quotient 与 AH70 的 pair provenance 都没有提供这些接口；AH74 还明确说明 AH42 provenance ledger 不蕴含 quotient-source activation。
 
-当前桥接子目标为 **XI-FIRST-SINGULAR-FIBER-LOAD-01**：先检验 whole-window carrier 是否获实际定义授权；若没有，则义务保持为一般 fibre Hall。主任务仍是 **XI-NS-GROWTH-01**。NONDUPLICATION 与 GROWTH 必须在同一 source-owned family 上结合才可能与有限父耗散冲突。
+v0.6 的 fibre Hall／fibre-load 公式作为未来 source expansion 的条件适配器保留；它不再是当前主攻目标。只有新的 source theorem 真正定义同一 occurrence 内多个物理上不同的 records、独立 demands、actual payment regions 与 replay-compatible 映射时，才重开 **XI-FIRST-SINGULAR-FIBER-LOAD-01**。当前主线回到 physical occurrence quotient；NONDUPLICATION 与 GROWTH 必须在同一 source-owned occurrence family 上结合才可能与有限父耗散冲突。
+
+### 11.6 occurrence bundle 去重与当前联合目标
+
+[occurrence bundle 主线纠正](occurrence-bundle-mainline-correction-20261128.md) 对 AH74、AH82、AH89、AH92、AH95–96 的直接源作了定向核查：
+
+1. threshold subpairs 对同一 occurrence 可给不同 \(O\)，但 AH82 明说 subdivision 不产生 certificate multiplicity；
+2. AH74 的 \(M\) 是固定 occurrence \(n\) 的嵌套 detection order，不是 record index；AH89 的 \(M_n^{first}\) 也只是同一 occurrence 的首次检测器；
+3. 固定窗口、first reentry time 与 F/P/E trichotomy 都属于同一 occurrence，不能各收一份 reciprocal-\(\Xi\) demand；
+4. AH92 pair provenance 是 attached to occurrence 的表示不变 endpoint，没有给出 occurrence 内多记录生成律；
+5. AH95 否定 AH91–94 projective P/AFK 所需的 \(L_n\mathfrak d_n\to0\) actual-mainline 前件；该分支只保留为 conditional separator theory。
+
+若把内部标签集 \(R\) 通过 \(q:R\to\mathcal O\) 遗忘到 physical occurrences，并给每个 occurrence 权重 \(w(o)=\Xi(o)^{-1}\)，则标签和
+\[
+\sum_{\rho\in R}w(q(\rho))
+=\sum_o\#q^{-1}(o)\,w(o)
+\]
+会在无物理变化的标签细分下改变；商和 \(\sum_{o\in q(R)}w(o)\) 才保持不变。这把 AH106 的 generic no-multiplicity 结论绑定到当前实际源域。
+
+因此当前桥接目标改为 **XI-FIRST-SINGULAR-OCCURRENCE-HALL-GROWTH-01**。需在一个 replay/threshold/truncation-quotiented、source-owned physical occurrence family \(\mathcal O_\star\) 上，构造有限族 \(\mathcal F_N\) 同时满足
+
+\[
+\sum_{o\in\mathcal F_N}\Xi(o)^{-1}\to\infty
+\]
+和
+\[
+\inf_N\min_{\varnothing\ne\mathcal J\subseteq\mathcal F_N}
+\frac{\mu_u(\bigcup_{o\in\mathcal J}E_o)}
+{\sum_{o\in\mathcal J}\Xi(o)^{-1}}>0.
+\]
+
+AH96 的 disjoint extraction 有第二项但第一项有限；dense fan-in family 可能有第一项却发生 Hall collapse。两项必须来自同一 family。或者，构造满足完整 AH 条件的真实 divergence-free same-parent NS occurrence-level Hall collapse。
+
+这项纠正不宣布 full-record factorization 或 authorized replay quotient 已支付；AH81 的 reduced consumer → full record bridge 仍是开放义务。也不排除未来真正的多 source-atom theorem；那时必须先定义 atoms、demands、actual \(E_r\) 与映射，再重开 fibre Hall。
 
 ## 12. 本轮结论
 
@@ -521,8 +555,10 @@ D_k=\sum_{\pi(r)=k}d_r,
 \text{its exact joint form is the weighted max-support inequality},\\
 \text{AH95--96 physical disjoint windows already pay that inequality},\\
 \text{source expansion decomposes exactly into per-window fibre Hall},\\
-\text{and the authorized whole-window case reduces to fibre load}. 
+\text{and the authorized whole-window case reduces to fibre load},\\
+\text{but current threshold/truncation/window/provenance labels are internal},\\
+\text{so the active wall is occurrence-level Hall + growth on one family}. 
 \end{array}}
 \]
 
-这是 exact reformulation + scoped ledger-level no-go，不是 Ξ 墙已经关闭，也不是同父 NS 反例。
+这是 exact reformulation + direct-source domain deduplication + scoped ledger-level no-go，不是 Ξ 墙已经关闭，也不是同父 NS 反例。
