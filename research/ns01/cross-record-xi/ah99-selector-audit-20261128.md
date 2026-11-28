@@ -4,6 +4,8 @@
 任务：NS-01 / XI-NS-GROWTH-01 的一个有界子步骤  
 状态：AH97–99 的相关历史记录已恢复；AH99 的 dense-fan-in、局部支付管与 Gaussian–Galilean Gram 负结果保留。其最后提出的 \(T_n^*T_n\) 选择器谱隙路线存在类型错误，本篇给出正确的受约束仿射最小二乘对象及一个条件稳定性定理。尚未推出 \(\Xi\) 层析积分发散，不结清 NS、Gate P、\(\Xi\) 或 BRK 根债务。
 
+接续说明：本篇最初列出的 XI-SELECTOR-TRANSPORT-01 是该局部 operator 支线的内部下一动作。随后恢复的 [AH100–109／AH116 审查](ah100-109-recovery-audit-20261128.md) 显示历史主线已把该支线重新压回 D／\(O_\infty\)，并在 AH107、AH116 重新确认 fresh-carrier 缺口。因此全局当前任务以 README／STATUS 的 XI-FIRST-SINGULAR-FRESH-CARRIER-01 为准；本篇保留为 selector-binding 附属义务。
+
 ## 1. 本轮裁定
 
 \[
@@ -503,7 +505,7 @@ AH97 的 dense fan-in separator、AH98 的 localized tube payment 和 AH99 的 G
 8. recurrent carrier quotient 后的 source identity、predecessor law 与 \(\Xi\) 层析计数；
 9. 任何非重复父预算、LIFE-1 或 NS 全局结论。
 
-### 下一项唯一动作：XI-SELECTOR-TRANSPORT-01
+### 本局部支线的未支付动作：XI-SELECTOR-TRANSPORT-01
 
 在 AH99 已给的 recurrent-carrier 几何上，先固定 \(\beta\)-domain、Hilbert metric、admissible set 和 localized cutoff/query，再二选一：
 
