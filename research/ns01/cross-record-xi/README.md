@@ -787,7 +787,7 @@ q_j/m_j\ge2/\rho_j.
 
 据此，XI-NS151-TO-AH-SCALE-RECORD-BRIDGE-01 的**中性账本／尺度适配器**含义停止；真正开放的版本改记为 **XI-SOURCE-ARRIVAL-TO-FIRST-HIT-COERCIVITY-01**。它必须直接构造 actual \(F_n\)-crossing、固定阈值 \(B_n(\lambda),B_n(\kappa)\)、同一 physical interval、record scale \(M_n\) 与 reciprocal-Ξ lower bound。只再得到 \(q_j\)、\(A_j^{hi}\)、\(1/\rho_j\) 权重或新的绝对代理范数，不构成主桥推进。
 
-最新并发 NS-152／153 依次改善了实际高振幅 source ownership、终端符号见证与高阈值 signed work；但 NS-153 的真实压缩公式仍含有限物理测度上的无界 (1/r) 权，且两者均未产生 AH occurrence／first-hit／Ξ binding，因此不改变本 no-go。
+最新并发 NS-152／153 依次改善了实际高振幅 source ownership、终端符号见证与高阈值 signed work；但 NS-153 的真实压缩公式仍含有限物理测度上的无界 \(1/r\) 权，且两者均未产生 AH occurrence／first-hit／Ξ binding，因此不改变本 no-go。
 
 
 ## 12. 本轮结论
