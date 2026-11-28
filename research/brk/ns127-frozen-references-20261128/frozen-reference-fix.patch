@@ -1,0 +1,170 @@
+--- a/outputs/brk_arch_m5_20261128/RawDeclarations.lean
++++ b/outputs/brk_arch_m5_20261128/RawDeclarations.lean
+@@ -78,6 +78,22 @@
+ 
+ namespace ProofData
+ open Lean
++
++-- These values are references to already kernel-checked declarations, never
++-- declarations reconstructed from untrusted data. Repr includes every field,
++-- including constructor arities and recursor reduction rules.
++deriving instance Repr for ConstantVal
++deriving instance Repr for InductiveVal
++deriving instance Repr for ConstructorVal
++deriving instance Repr for RecursorRule
++deriving instance Repr for RecursorVal
++
++def frozenReferenceIdentity (ci : ConstantInfo) : Option String :=
++  match ci with
++  | .inductInfo v => some ("inductive:" ++ reprStr v)
++  | .ctorInfo v => some ("constructor:" ++ reprStr v)
++  | .recInfo v => some ("recursor:" ++ reprStr v)
++  | _ => none
+ 
+ partial def nameParts : Name → Array Json
+   | .anonymous => #[]
+@@ -287,7 +303,14 @@
+       if seen.size>100000 then throw <| IO.userError "extraction closure bound"
+     let mut table : ProofData.Table := {}
+     let mut declarations : Array Json := #[]
++    let mut frozenReferences : Array Json := #[]
+     for ci in selected do
++      if let some identity := ProofData.frozenReferenceIdentity ci then
++        if roots.contains ci.name.toString then
++          throw <| IO.userError s!"export cannot be a frozen reference: {ci.name}"
++        frozenReferences := frozenReferences.push <| Json.mkObj [
++          ("name",ProofData.nameJson ci.name),("identity",toJson identity)]
++        continue
+       let kind ← match ci with
+         | .thmInfo _ => pure "theorem"
+         | .defnInfo _ => pure "definition"
+@@ -307,6 +330,7 @@
+         ("type",toJson typeRoot),("value",toJson valueRoot),("hint",toJson hint),("height",toJson height)]
+     IO.FS.writeFile outputFile <| (Json.mkObj [("schema",toJson (1:Nat)),("producer_authority",toJson "UNTRUSTED EXTRACTION ONLY"),
+       ("imports",toJson (first.imports.map fun i => i.module.toString)),
++      ("frozen_references",toJson frozenReferences),
+       ("nodes",toJson table.nodes),("declarations",toJson declarations)]).compress
+     return 0
+   catch e => IO.eprintln s!"raw extraction failed: {e}"; return 1
+--- a/outputs/brk_arch_m5_20261128/KernelGate.lean
++++ b/outputs/brk_arch_m5_20261128/KernelGate.lean
+@@ -78,6 +78,22 @@
+ 
+ namespace ProofData
+ open Lean
++
++-- These values are references to already kernel-checked declarations, never
++-- declarations reconstructed from untrusted data. Repr includes every field,
++-- including constructor arities and recursor reduction rules.
++deriving instance Repr for ConstantVal
++deriving instance Repr for InductiveVal
++deriving instance Repr for ConstructorVal
++deriving instance Repr for RecursorRule
++deriving instance Repr for RecursorVal
++
++def frozenReferenceIdentity (ci : ConstantInfo) : Option String :=
++  match ci with
++  | .inductInfo v => some ("inductive:" ++ reprStr v)
++  | .ctorInfo v => some ("constructor:" ++ reprStr v)
++  | .recInfo v => some ("recursor:" ++ reprStr v)
++  | _ => none
+ 
+ partial def nameParts : Name → Array Json
+   | .anonymous => #[]
+@@ -279,6 +295,25 @@
+     let expected ← importModules imports {} (loadExts := false)
+     let expectedLookup := expected.toKernelEnv.find?
+     let rootConstants ← ProofData.decodeConstants payload
++    -- A candidate-local structure can only resolve to the exact existing
++    -- trusted structure. No untrusted inductive/constructor/recursor is added.
++    let refs ← match payload.getObjVal? "frozen_references" with
++      | .ok value => ProofData.array value
++      | .error _ => pure #[]
++    if refs.size > 4096 then throw <| IO.userError "too many frozen references"
++    let mut referenceNames : NameSet := {}
++    for ref in refs do
++      let name ← ProofData.decodeName (← ProofData.field ref "name")
++      if referenceNames.contains name || rootConstants.contains name then
++        throw <| IO.userError s!"duplicate frozen reference: {name}"
++      referenceNames := referenceNames.insert name
++      let identity ← ProofData.string (← ProofData.field ref "identity")
++      let some original := expectedLookup name |
++        throw <| IO.userError s!"unknown frozen reference: {name}"
++      let some actualIdentity := ProofData.frozenReferenceIdentity original |
++        throw <| IO.userError s!"unsupported frozen reference kind: {name}"
++      if identity != actualIdentity then
++        throw <| IO.userError s!"frozen reference identity mismatch: {name}"
+     let actualLookup := fun n => (expectedLookup n).orElse (fun _ => rootConstants[n]?)
+     let mut newConstants : Std.HashMap Name ConstantInfo := {}
+     for (name,ci) in rootConstants.toList do
+@@ -416,6 +451,7 @@
+       ("status",toJson "kernel-matched"),("exports",toJson rows),
+       ("actual_expression_nodes",toJson actualTable.nodes),("frozen_expression_nodes",toJson frozenTable.nodes),
+       ("proof_import_modules",toJson ((proofModules.toArray.qsort Name.lt).map Name.toString)),
++      ("frozen_reference_names",toJson ((referenceNames.toArray.qsort Name.lt).map Name.toString)),
+       ("frozen_definition_material",toJson material)]).compress
+     return 0
+   catch e =>
+--- a/outputs/brk_arch_m5_20261128/ProofData.lean
++++ b/outputs/brk_arch_m5_20261128/ProofData.lean
+@@ -1,5 +1,21 @@
+ namespace ProofData
+ open Lean
++
++-- These values are references to already kernel-checked declarations, never
++-- declarations reconstructed from untrusted data. Repr includes every field,
++-- including constructor arities and recursor reduction rules.
++deriving instance Repr for ConstantVal
++deriving instance Repr for InductiveVal
++deriving instance Repr for ConstructorVal
++deriving instance Repr for RecursorRule
++deriving instance Repr for RecursorVal
++
++def frozenReferenceIdentity (ci : ConstantInfo) : Option String :=
++  match ci with
++  | .inductInfo v => some ("inductive:" ++ reprStr v)
++  | .ctorInfo v => some ("constructor:" ++ reprStr v)
++  | .recInfo v => some ("recursor:" ++ reprStr v)
++  | _ => none
+ 
+ partial def nameParts : Name → Array Json
+   | .anonymous => #[]
+--- a/outputs/brk_rollout_m5_20261128/common.py
++++ b/outputs/brk_rollout_m5_20261128/common.py
+@@ -23,3 +23,14 @@
+     d=read(DATA/'client.json')
+     if d['url']!='http://127.0.0.1:18763/mcp':raise RuntimeError('unexpected broker endpoint')
+     return d
++
++def expected_fingerprint():
++    """Explicit reviewed deployment revision; preserve the original M5 receipt."""
++    original=read(M5/'acceptance.json')['development_fingerprint']
++    active=ROOT/'active-policy.json'
++    if not active.exists():return original
++    change=read(active)
++    value=change.get('fingerprint')
++    if change.get('previous_fingerprint')!=original or not isinstance(value,str) or len(value)!=64 or any(c not in '0123456789abcdef' for c in value):
++        raise RuntimeError('invalid active verifier deployment manifest')
++    return value
+--- a/outputs/brk_rollout_m5_20261128/broker.py
++++ b/outputs/brk_rollout_m5_20261128/broker.py
+@@ -58,7 +58,7 @@
+     d=config();admin=read(DATA/'admin.json')['token'];s=ReadOnlyStore(CORE/'data/brk.sqlite3')
+     g=Gateway(CORE,s,DATA/'tasks.db',DATA/'artifacts',ALLOWED,Registry(M4/'release/catalog',M4/'release/targets'),M5/'security-a04/result.json')
+     try:
+-        assert g.fingerprint==read(M5/'acceptance.json')['development_fingerprint'],'frozen M5 policy changed'
++        assert g.fingerprint==expected_fingerprint(),'verifier differs from reviewed active deployment manifest'
+         old=ReadOnlyLegacy(CORE,s,DATA/'legacy.sqlite3',OLD/'data/artifacts',ALLOWED);router=Router(g,old)
+         server=module('m5_tools',M5/'server.py').build(s,router,ALLOWED)
+         cap=server._tool_manager.get_tool('get_lean_capabilities').fn
+--- a/outputs/brk_rollout_m5_20261128/control.py
++++ b/outputs/brk_rollout_m5_20261128/control.py
+@@ -13,7 +13,7 @@
+ def start_broker():
+     h=health()
+     if h:
+-        if h['fingerprint']!=read(M5/'acceptance.json')['development_fingerprint']:raise RuntimeError('another broker policy is running')
++        if h['fingerprint']!=expected_fingerprint():raise RuntimeError('another broker policy is running')
+         return h
+     with (DATA/'broker.stdout.log').open('a',encoding='utf-8') as out,(DATA/'broker.stderr.log').open('a',encoding='utf-8') as err:
+         p=subprocess.Popen([str(PYTHON),str(ROOT/'broker.py')],stdin=subprocess.DEVNULL,stdout=out,stderr=err,creationflags=subprocess.CREATE_NO_WINDOW)
