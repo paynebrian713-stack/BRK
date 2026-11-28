@@ -13,7 +13,7 @@
 - `REC-AH-08A_AH51-56.md`：30,261 bytes，1,056 LF，SHA-256  
   `0dc76075eb6ee19c26e103e01b63082d8759be2705f0c1dc039490d84280fc8c`。本篇使用 AH55 的 history-fibre / replay-orbit 语义，第 660–805 行。
 - `REC-AH-08D_AH69-74.md`：30,834 bytes，634 LF，SHA-256  
-  `91906f712fd2ba29d79e0e9e9cdf423c17ed27829033698b71d48c0b455376b0`。本篇使用 AH70 的 root residual / pair provenance 语义，第 158–224 行。
+  `91906f712fd2ba29d79e0e9e9cdf423c17ed27829033698b71d48c0b455376b0`。本篇使用 AH70 的 root residual / pair provenance 语义（第 158–224 行），并使用 AH74 对 provenance 与 quotient-source activation 的分型（第 505–558 行）。
 
 本篇不使用网页摘要替代这些原文，也不把瞬时场、抽象测度账本或径向候选升级成同父首次奇异 NS 历史。
 
@@ -321,6 +321,24 @@ AH70 把 full marked root field 识别为 same-parent PDE future-sufficient stat
 - 也没有把 pair residual、\(\Xi\) 与单窗口总负载 \(D_k\) 绑定。
 
 故从现有历史不能合法声称 source quotient 已经是 physical-window extraction 的一一重命名。
+
+### 5.3 AH74 明确拒绝 provenance 到 quotient source 的免费升级
+
+AH74 在预声明 log-time interval 上定义 quotient-source activation currency
+
+\[
+\mathscr A_{n,M}^{qsrc}(I)
+=
+\int_I\mathfrak R_{n,M}(s)^2\,ds,
+\qquad
+\mathscr A_{n,\infty}^{qsrc}(I)
+=
+\sup_M\mathscr A_{n,M}^{qsrc}(I),
+\]
+
+并明确写出：AH42 source provenance 是 collision port/current 的来源账，AH17 quotient nonlinear source 是 modulo uniform transport 的 source；二者类型不同，现有 D/O current ledger 不蕴含 qsrc activation floor。
+
+这不仅没有支付 \(E_r=I_{\pi(r)}\)，反而禁止把“一个物理窗口内有 provenance”直接解释成“每个 quotient-source record 获准使用整个窗口”。因此 whole-window carrier 必须作为独立 binding 证明；在此之前只能保留一般的 intra-window fibre Hall 义务。
 
 ## 6. 对 v0.5 接口结论的域分层修正
 
