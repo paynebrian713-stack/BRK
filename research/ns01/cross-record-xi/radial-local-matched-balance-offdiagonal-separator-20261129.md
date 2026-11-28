@@ -243,6 +243,10 @@ r^2\beta_k(\mathcal F)
 
 并令 \(U_\alpha=\mathcal H(r\Omega_\alpha)\) 为同一衰减 Hodge 分支的径向恢复。线性唯一性给
 
+这里分配的是 source density \(H_\ell\)，不是把 \(\partial_zH_\ell\) 点态截断；恒等式
+\(\partial_z(p_\alpha H_\ell)=p_\alpha\partial_zH_\ell+(\partial_zp_\alpha)H_\ell\)
+中的 cutoff commutator 完整保留。
+
 \[
 \Omega_{>\ell}=\sum_\alpha\Omega_\alpha,
 \qquad
