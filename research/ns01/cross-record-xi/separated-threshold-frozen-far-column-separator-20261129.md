@@ -287,7 +287,8 @@ N_{\rm out}=S_0+P_{\rm out}>S_0.
 2. source 外存在会产生负 work 的正叶 \(P_{\rm out}>0\)，可不放 receiver；
 3. 为补偿前两项，source 外负叶总质量必须达到 \(S_0+P_{\rm out}\)，严格大于整个 source 正质量。
 
-由 \(L^1(r^2drdz)\) 的内正则性，可取
+由 \(L^1(r^2drdz)\) 的内正则性，并用开集
+\(D^c\cap\{u_0<0\}\) 中递增的有限光滑子域并逼近负质量，可取一个有限个光滑紧子域之并
 
 \[
 B\Subset D^c\cap\{u_0<0\},
