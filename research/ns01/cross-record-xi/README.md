@@ -1,8 +1,8 @@
-# Ξ 跨记录表示不变性：层析判据与超稀疏账本 v0.2
+# Ξ 跨记录表示不变性：层析判据、超稀疏账本与选择器纠正 v0.3
 
 日期：2026-11-28（Asia/Shanghai）  
-任务：NS-01 / A1AH97 cross-record representation-invariant anti-lacunarity  
-状态：第二个有界结构性推进；得到精确层析判据及同一有限父测度上的超稀疏账本反例。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根债务。
+任务：NS-01 / XI-NS-GROWTH-01；当前窄化目标 XI-FIRST-SINGULAR-FRESH-CARRIER-01  
+状态：第三个有界结构性推进。v0.2 已得到精确层析判据及同一有限父测度上的超稀疏账本反例；本轮恢复 AH97–109，纠正 AH99–100 选择器／抽象算子的绑定类型，并确认 AH105–107 已把 generic D-packing 路线推进到 method-exhausted stop。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根债务。
 
 ## 1. 本轮消费者
 
@@ -30,6 +30,8 @@ AH96 留下的消费者不是“找到很多记录”，而是：
   - `REC-AH-07A_AH176-181.md`，SHA-256 `bd7cb83826004e129b9e64c7193ed99247f5ca56e94a60a3814f7c526badaa24`；
   - `REC-AH-07B_AH182-187.md`，SHA-256 `f404e268024a3123dfec9a253536da22f4d9e3d76fbf8fbba1601e50806f22a3`；
   - `REC-AH-07C_AH188-189.md`，SHA-256 `d84540fe935287e2097079adabba95271dcfa9fafff9da16b6ec45cf9220e225`。
+- AH97–99 历史恢复与本轮审查： [AH99 选择器谱几何纠正](ah99-selector-audit-20261128.md)。AH97、AH98 为各 12,000 字符的精确恢复片段；AH99 为 12,430 字符的完整恢复回复。文本指纹、线程 ID 与截断边界登记在该工件内，完整私有聊天未上传公开仓库。
+- AH100–109 历史恢复及与当前 Ξ 消费者的兼容审查：[AH100–109 恢复审查](ah100-109-recovery-audit-20261128.md)。AH100–108 为完整恢复回复，AH109 为 20,000 字符上限处的片段；同一工件还登记 AH110–147 定向检索及 AH116 对 fresh-carrier 缺口的明确再确认。
 - 径向支线：[`radial-stretch/FREEZE.md`](../radial-stretch/FREEZE.md) Freeze 1.0。
 - BRK 现态：
   - research id：`NS_INTERACTION_DEV_V01`；
@@ -352,31 +354,57 @@ Git 已另行归档 [M5 的 BRK_DEMO 工程验收](../../brk/m5-cloud-workspace-
 
 本会话当前可见工具目录尚未暴露 `find_lean_tasks`、workspace、revision 与 formal-run 操作，因而未能读取 NS-127 的实际 M5 task id、checked statement、source/log hashes 与 axioms。本文件不把能力清单或工作流文字升级成证书。旧远程回执在 M5 active policy 下只可作为 historical 读取，除非有新的当前任务重新验收。
 
-## 11. 下一项唯一任务：XI-NS-GROWTH-01
+## 11. 恢复后的当前主任务
 
-**精确目标。** 以 AH70 的 same-parent pair provenance（模 authorized replay）作为 source atom 候选，二选一：
+主任务仍是 **XI-NS-GROWTH-01**：在真实 pair-provenance source atoms 上证明
 
-1. 从真实 NS record-generation 机制推出
-   \[
-   \int_0^\infty N_\star(R)R^{-2}\,dR=\infty;
-   \]
-   或
-2. 构造真实 divergence-free same-parent NS 超稀疏实现，表明该层析积分可以有限。
+\[
+\int_0^\infty N_\star(R)R^{-2}\,dR=\infty,
+\]
 
-v0.2 的 scalar/measure countermodel 已经完成，不能再把“source-owned、canonical、disjoint 或 bounded participation”本身当作缺失条件。下一步必须识别一个 scalar ledger 中不存在、而由真实 NS 父历史强迫的增长／packing 约束。
+或构造真实 divergence-free same-parent NS 超稀疏实现。v0.2 的 scalar/measure countermodel 已经完成，不能再把 source-owned、canonical、disjoint、bounded participation、标量 enstrophy ODE 或正确的 \(\Xi=\Lambda L\) 本身当作缺失条件。
 
-**必须同时登记的桥接义务：**
+### 11.1 AH97–109 已经排除的 generic 捷径
 
-- source atom 与合法表示等价关系；
-- canonical selection 对父历史的依赖；
-- pairwise-disjoint 与 cofinal；
-- 跨记录重数／参与度上界；
-- \(\Xi\) 与 AH 原定义的一致性；
-- 与父耗散 \(\mu_u\) 的同一支付对象绑定。
+[AH100–109 恢复审查](ah100-109-recovery-audit-20261128.md) 连同 AH97–99 给出：
 
-**成功标准。** 得到一个作用在真实 pair-provenance source atoms 上的 record-generation 定理，足以使层析积分发散；或得到真实 divergence-free same-parent NS 超稀疏实现。仅给出 scalar ledger、编号、阈值细分、固定倍数递推或瞬时径向见证不算成功。
+1. \(\Xi_k\asymp k\) 的 dense records 仍可通过 temporal fan-in 重复使用有限支付；
+2. payment tubes 半径趋零不推出跨记录 bounded overlap；
+3. fixed target-blind Gaussian/Hodge Bessel packing 失败；
+4. coherent records 必须先按 physical carrier quotient；
+5. AH100 的 spectral-projector lemmas 只在给定真正线性 Hilbert operator 后条件成立；实际 AH95 residual 到该 operator 的绑定未支付；
+6. anti-lacunarity、HF tails、普通 Carleson、threshold refinement 与 quadratic arity 都不推出 fresh physical ancestry；
+7. AH107 已把 generic D-packing by record multiplicity／Carleson／quadratic branching 标为 method-exhausted，但没有否定 first-singular PDE rigidity。
 
-**停止／重开条件。** 若 AH97 以后已经定义 pair-provenance predecessor law，则先恢复该精确源并核对；若原源不可得，停止在缺失定义处。取得原定义、M5 工具刷新或真实同父构造后重开。
+AH105 的 dense-fan-in separator 使用 nested windows 与 \(\Lambda^{-1}\) payment，不是 v0.2 的 pairwise-disjoint \(\Xi^{-1}\) 消费者反例；它证明的是 carrier multiplicity 不能由 anti-lacunarity 或高频自动消除。
+
+### 11.2 AH99–100 类型桥仍是附属义务
+
+[AH99 选择器审查](ah99-selector-audit-20261128.md) 证明：若把
+\(T_n\) 逐字解释为 \(\beta\mapsto\chi R_n^\beta\)，它是仿射而不是线性。AH100 随后改用 abstract Hilbert operator，抽象谱论可保留，但缺少与实际 AH95 selector/payment 的 binding。
+
+若 selector 指 AH90 admissible residual minimizer，一个合法修复是 constrained affine least squares，并由底谱 coercivity、source-data continuity 与 admissible-set transport 控制稳定性。若 selector 是另一个 maximizing source direction，则必须先定义 domain、metric、operator class 与 selector authority。该桥需要保存，但历史主线到 AH104 已经把其未闭合结果重新压回 D／\(O_\infty\)，不再把它列为当前唯一主攻方向。
+
+### 11.3 当前窄化目标：XI-FIRST-SINGULAR-FRESH-CARRIER-01
+
+二选一：
+
+1. 从 first-singular KNSS／first-hit genealogy 证明 pairwise-disjoint、source-owned fresh carriers 的真实生成定理，并得到足以使层析积分发散的权重；或
+2. 构造真实 divergence-free same-parent first-singular dense-fan-in realization，满足 AH payment、record-max、admissible selector 与 genealogy 约束，而层析积分仍有限。
+
+**必须保留的桥接义务：**
+
+- source atom 与 authorized replay 的等价关系；
+- fresh physical carrier 与 raw record／threshold label 的区别；
+- pairwise-disjoint、cofinal 与 parent ownership；
+- AH95 的 \(\Xi=\Lambda L\) payment，不能用后期 \(\Lambda^{-1}\) D-rate 静默替代；
+- selector/query 与实际 payment tube 的绑定；
+- first-singular genealogy，而非 ordinary smooth shared-pump ladder；
+- 跨记录 multiplicity 与父耗散的同一对象绑定。
+
+**成功标准。** 得到 genuinely first-singular fresh-carrier theorem，足以推出 v0.2 层析积分发散；或得到满足全部声明约束的真实 same-parent NS dense-fan-in realization。普通记录计数、Carleson 改良、HF annularization、quadratic branching 口号或 scalar nested measure 均不算成功。
+
+**停止／重开条件。** AH107 已给 generic method stop，AH116 又明确确认 record multiplicity 不等于 fresh physical multiplicity，fresh-carrier theorem 仍缺。没有新的 first-singular PDE 输入时，不继续微调 ordinary packing。若新证据涉及后续 holonomy、pair-response 或 \(O_\infty\)，再恢复对应 Gate；不公开复制完整私有聊天。
 
 ## 12. 本轮结论
 
@@ -389,7 +417,9 @@ v0.2 的 scalar/measure countermodel 已经完成，不能再把“source-owned�
 \text{cofinality does not prevent summable thinning},\\
 \text{constant-factor predecessor control is insufficient},\\
 \text{source ownership and }D=1\text{ still allow a superlacunary finite ledger},\\
-\text{the missing input must be genuine NS record-generation rigidity}.
+\text{the missing input must be genuine NS record-generation rigidity},\\
+\text{AH99 literal selector map needs affine binding},\\
+\text{and generic record/Carleson/quadratic D-packing is method-exhausted}. 
 \end{array}}
 \]
 
