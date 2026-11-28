@@ -1,0 +1,7 @@
+{
+  "kind": "lean_goal",
+  "imports": [
+    "Mathlib.Analysis.InnerProductSpace.Projection.Basic"
+  ],
+  "term": "∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] (K : Submodule ℝ E) [CompleteSpace K] (Q ψ : E), (inner ℝ (Q - K.starProjection Q) ψ = inner ℝ (Q - K.starProjection Q) (ψ - K.starProjection ψ)) ∧ |inner ℝ (Q - K.starProjection Q) ψ| ≤ ‖Q - K.starProjection Q‖ * ‖ψ - K.starProjection ψ‖"
+}

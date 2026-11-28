@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-28",
+  "research_id": "NS_INTERACTION_DEV_V01",
+  "workspace_id": "ws_b7a05f1247e94458a566f4a7e0ab38e8",
+  "revision_hash": "43292246919632e81ef398236c149df5d0a73034d2459b96f802f29535f73245",
+  "preparation_task_id": "lean_a7477421b7644bd7bbb6c6caf25e6ab9",
+  "explore_task_id": "lean_25a843f95bc841eea8e2e52d577fd6f5",
+  "formal_task_id": "lean_9e85f4b6d7454edcae042b9273bd4b95",
+  "formal_attempt_id": "attempt_a424ff47ccaf4547be86ae2c9a5e9388",
+  "state": "verified-lemma",
+  "current": true,
+  "validity": {
+    "proof_record": "accepted-at-recorded-policy",
+    "policy_recognition": "same-policy",
+    "package_and_target_current": true,
+    "context_current": true,
+    "evidence_integrity": true,
+    "consumer_binding": "not-established"
+  },
+  "acceptance_committed": true,
+  "acceptance_evidence_identity": "9ad0194b9d2f38149acb716f804905fe784e3f252d934f13f5778d2493dc6149",
+  "acceptance_policy": "m5-appcontainer-frozen-workspace-v1",
+  "acceptance_policy_id": "01d7580231884c041b49b11997bc0357a897f73634b9ea6f9a621e49decbdb20",
+  "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+  "scope_binding": "Abstract complete real subspace only; instantiation as the actual Gaussian derivative span and the NS consumer is not established.",
+  "actual_axiom_dependencies": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "actual_axiom_dependencies_by_declaration": {
+    "BRKWorkspace.candidate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "proof_dependency_basis": "pure JSON expressions reconstructed and kernel checked in a fixed program; extraction is untrusted; not a minimized proof DAG",
+  "audit_response_contains_full_dependency_graph": false,
+  "verifier_fingerprint": "34b441bb39a98da8ed2d1613dd7d33f94b74c35a8f2313bee69eb0583c399b6b",
+  "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source_sha256": "ede5be0df52ad46c51bbc9be7327c0365b153049593297eb70bea94841f810e2",
+  "pure_proof_data_sha256": "4f89d3b8a1e31f500d42ed99368a651b29ab2501f367029d74b0038bf398c4a7",
+  "audit_artifact_sha256": "ad9cbe9f3c5b335d7654347ceef15e05f72ae5f77bb13960094492ae5716e9b5",
+  "target_bundle_digest": "a3a6b2d332cafc1e4a3f7e50e6fbe810ae929d4fc9a8fac5dfff3b19d5fba7a9",
+  "proposition_identity": "d8c768c35f0617f0ad7a7caed023a67e1752ee909423a67d959738254f46180a",
+  "frozen_definition_identity": "5303e8df2fb5795910c43756fa1f9f3baede74f5870f09626539b6054a7f9dc6",
+  "proof_build_identity": "71d67d29d4a05528c5e0cb907c047b386475f26679dd414704c4c740c49cc218",
+  "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e",
+  "consumer_binding": "not-established",
+  "debt_settlement": false,
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "production_research_fields_unchanged": true,
+  "capabilities": {
+    "tool_count": 33,
+    "isolation_available": true,
+    "no_host_fallback": true
+  },
+  "attempts": [
+    {
+      "mode": "prepare",
+      "state": "goal-prepared",
+      "attempt_id": "attempt_d67a7cebb07c46b6922c0f040a19eeff",
+      "measured_wall_seconds": 75.46800000000076,
+      "measured_user_cpu_seconds": 26.828125,
+      "measured_kernel_cpu_seconds": 45,
+      "charged_wall_seconds": 75.5309999999954,
+      "charged_user_cpu_seconds": 26.828125,
+      "all_exit_zero": true
+    },
+    {
+      "mode": "explore",
+      "state": "exploration-compiled",
+      "attempt_id": "attempt_5fcd024e505543d98c9bec5905ba77c5",
+      "measured_wall_seconds": 10.968999999997322,
+      "measured_user_cpu_seconds": 6.40625,
+      "measured_kernel_cpu_seconds": 3.9375,
+      "charged_wall_seconds": 11,
+      "charged_user_cpu_seconds": 6.40625,
+      "all_exit_zero": true
+    },
+    {
+      "mode": "formal",
+      "state": "verified-lemma",
+      "attempt_id": "attempt_a424ff47ccaf4547be86ae2c9a5e9388",
+      "measured_wall_seconds": 72.95300000000134,
+      "measured_user_cpu_seconds": 17.890625,
+      "measured_kernel_cpu_seconds": 50.5,
+      "charged_wall_seconds": 73,
+      "charged_user_cpu_seconds": 17.890625,
+      "all_exit_zero": true
+    }
+  ],
+  "measured_totals": {
+    "wall_seconds": 159.38999999999942,
+    "user_cpu_seconds": 51.125,
+    "kernel_cpu_seconds": 99.4375,
+    "parent_cpu_seconds": null,
+    "model_tokens": null
+  },
+  "transient_read_failure": "One read returned HTTP409 mcp_initialization_required; same immutable artifact read retried successfully, no proof resubmission or verifier change.",
+  "receipt_kind": "export of actual BRK remote reads; exported Git JSON is not the verifier"
+}
