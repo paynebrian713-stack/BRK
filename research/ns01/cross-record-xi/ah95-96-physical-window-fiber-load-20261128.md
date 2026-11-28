@@ -48,6 +48,8 @@ I_{n_1},I_{n_2},\ldots .
 \tag{2}
 \]
 
+这里的“可抽取”只是存在性结论；AH96 没有指定 canonical／source-owned 选择规则。以下 Hall 结论对每一条已经选定的两两不交抽取都成立，但不自动给出不同抽取之间的表示不变性。
+
 有限父耗散与 (1) 随即推出
 
 \[
@@ -138,7 +140,7 @@ c_{\lambda,\kappa}
 - COMMON BASE 已有：同一父历史的物理时间线与 \(\mu_u\)；
 - PAYMENT REGION 已有：\(E_k=I_{n_k}\)；
 - DEMAND BINDING 已有：\(d_k=\Xi_{n_k}^{-1}\)；
-- NONDUPLICATION 已有：由两两不交直接给出 (5)–(6)；
+- NONDUPLICATION 在每条已选定的两两不交抽取上已有：直接给出 (5)–(6)；canonical／source-owned 抽取规则仍未付；
 - 未付的是 GROWTH／anti-lacunarity；而当前实际抽取反而满足 (3)。
 
 所以本定理没有产生矛盾，也没有关闭 Ξ 墙。它只是把原来的“Hall 与 growth 都未知”精确修正为：**物理窗口轨道上 Hall 已付，growth 未付。**
