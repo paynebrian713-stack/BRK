@@ -1,0 +1,58 @@
+# 模板；不是已完成的研究收据。字段语义见 docs/RECEIPT_PROTOCOL.md。
+# 先提交预测，再运行；结果另存修订，引用冻结提交。
+meta:
+  id: null
+  protocol_version: "0.1"
+  semantic_type: null
+  recorded_at: null
+  timing: null  # prospective | retrospective | illustrative
+  owner_role: null  # brk | llm | human；职责，不是原创认定
+  revision_of: null
+
+contract:
+  target: null
+  consumer: null
+  scope: null
+  assumptions: null
+  forbidden_inferences: null
+
+origin:
+  human_contribution: null
+  ai_extension: null
+  tool_verification: null
+  external_sources: null
+
+proposal:
+  claim: null
+  prediction_before_result: null
+  falsification_condition: null
+  planned_budget: null
+  frozen_ref: null  # r0 提交后由运行记录或结果修订引用；不改写 r0
+
+trace:
+  start_state_ref: null
+  operations_and_order: null
+  versions_and_seed: null
+  actual_cost: null
+
+outcome:
+  observations: null
+  evidence_level: unassessed
+  artifact_refs: null
+  discarded_information: null
+
+decision:
+  status: hold  # adopt | hold | reject | revise
+  reason: null
+  reopen_when: null
+
+# 若本次不涉及迁移，可以将整个 bridge 设为 null。
+bridge:
+  source_context: null  # 默认引用 contract 和 start_state_ref
+  target_context: null
+  property_to_preserve: null
+  checked_conditions: null
+  unchecked_conditions: null
+  known_losses: null
+  stop_using_when: null
+
