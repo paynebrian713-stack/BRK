@@ -31,7 +31,7 @@ AH96 留下的消费者不是“找到很多记录”，而是：
   - `REC-AH-07B_AH182-187.md`，SHA-256 `f404e268024a3123dfec9a253536da22f4d9e3d76fbf8fbba1601e50806f22a3`；
   - `REC-AH-07C_AH188-189.md`，SHA-256 `d84540fe935287e2097079adabba95271dcfa9fafff9da16b6ec45cf9220e225`。
 - AH97–99 历史恢复与本轮审查： [AH99 选择器谱几何纠正](ah99-selector-audit-20261128.md)。AH97、AH98 为各 12,000 字符的精确恢复片段；AH99 为 12,430 字符的完整恢复回复。文本指纹、线程 ID 与截断边界登记在该工件内，完整私有聊天未上传公开仓库。
-- AH100–109 历史恢复及与当前 Ξ 消费者的兼容审查：[AH100–109 恢复审查](ah100-109-recovery-audit-20261128.md)。AH100–108 为完整恢复回复，AH109 为 20,000 字符上限处的片段；每条指纹与边界见工件。
+- AH100–109 历史恢复及与当前 Ξ 消费者的兼容审查：[AH100–109 恢复审查](ah100-109-recovery-audit-20261128.md)。AH100–108 为完整恢复回复，AH109 为 20,000 字符上限处的片段；同一工件还登记 AH110–147 定向检索及 AH116 对 fresh-carrier 缺口的明确再确认。
 - 径向支线：[`radial-stretch/FREEZE.md`](../radial-stretch/FREEZE.md) Freeze 1.0。
 - BRK 现态：
   - research id：`NS_INTERACTION_DEV_V01`；
@@ -404,7 +404,7 @@ AH105 的 dense-fan-in separator 使用 nested windows 与 \(\Lambda^{-1}\) paym
 
 **成功标准。** 得到 genuinely first-singular fresh-carrier theorem，足以推出 v0.2 层析积分发散；或得到满足全部声明约束的真实 same-parent NS dense-fan-in realization。普通记录计数、Carleson 改良、HF annularization、quadratic branching 口号或 scalar nested measure 均不算成功。
 
-**停止／重开条件。** AH107 已给 generic method stop。没有新的 first-singular PDE 输入时，不继续微调 ordinary packing。新证明前先检索 AH110 以后是否曾回到 D／\(\Xi\) 并修改该 stop；只恢复相关 Gate 与结论，不公开复制完整私有聊天。
+**停止／重开条件。** AH107 已给 generic method stop，AH116 又明确确认 record multiplicity 不等于 fresh physical multiplicity，fresh-carrier theorem 仍缺。没有新的 first-singular PDE 输入时，不继续微调 ordinary packing。若新证据涉及后续 holonomy、pair-response 或 \(O_\infty\)，再恢复对应 Gate；不公开复制完整私有聊天。
 
 ## 12. 本轮结论
 
