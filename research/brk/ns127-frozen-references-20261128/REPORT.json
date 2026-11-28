@@ -1,0 +1,771 @@
+{
+  "verifier_fingerprint": "34b441bb39a98da8ed2d1613dd7d33f94b74c35a8f2313bee69eb0583c399b6b",
+  "acceptance_policy_id": "01d7580231884c041b49b11997bc0357a897f73634b9ea6f9a621e49decbdb20",
+  "generated_source_sha256": "4c0acdca9bbb23a3f142b25f850fda0b698cf6df7a3d9ac1d25056c84745c6b2",
+  "pure_proof_data_sha256": "d4ae417b8f555c6076dfe7dcccab6a8fdb0d2e17d49fc8580df21e31039cf76d",
+  "audit_artifact_sha256": "b8236364e2b9c64ad21dc27784ec8a44054ae216300a1702b01189f1c0afb9ab",
+  "proposition_identity": "377b35170b38dd06c4a1355357c100eb4a9b085eda3227251f8890491f32c935",
+  "frozen_definition_identity": "f2215edcd3302ce9489a7d5b47dc00974140e90ed3c5ba82aa4c744444b2263b",
+  "verification_wall_seconds": 161.21899999999732,
+  "measured_user_cpu_seconds": 124.609375,
+  "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "actual_axiom_dependencies_by_declaration": {
+    "BRKBudgets.candidate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BRKBudgets.chi_deriv_inner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BRKBudgets.chi_deriv_outer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BRKBudgets.df_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BRKBudgets.e_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BRKBudgets.f_deriv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BRKBudgets.g_abs_le_inv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BRKBudgets.r3f_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BRKBudgets.rational_kernel_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BRKBudgets.rf_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BRKBudgets.rg_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "task_id": "lean_be87643e2483405aa942262b831b4add",
+  "current_attempt": "attempt_c599bf20e31548b0ab3267f7aa787ca1",
+  "old_attempt": "attempt_5921c5a306174ed99cde3e09617d063b",
+  "state": "verified-lemma",
+  "current": true,
+  "acceptance_committed": true,
+  "debt_settlement": false,
+  "consumer_binding": "not-established",
+  "generated_source_unchanged": true,
+  "frozen_reference_names": [
+    "BRKCutoff.Hyp",
+    "BRKCutoff.Hyp.mk"
+  ],
+  "checked_declarations": [
+    "BRKBudgets.candidate",
+    "BRKBudgets.chi_deriv_inner",
+    "BRKBudgets.chi_deriv_outer",
+    "BRKBudgets.df_budget",
+    "BRKBudgets.e_budget",
+    "BRKBudgets.f_deriv",
+    "BRKBudgets.g_abs_le_inv",
+    "BRKBudgets.r3f_budget",
+    "BRKBudgets.rational_kernel_budget",
+    "BRKBudgets.rf_budget",
+    "BRKBudgets.rg_budget"
+  ],
+  "stages": [
+    {
+      "log_sha256": "cfdf516600c386cf8b3d644960aaf7190347e63a9089614a6991bddca3cf0245",
+      "run": {
+        "cpu_seconds_limit": 60,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "disk_watchdog_reason": null,
+        "disk_watchdog_triggered": false,
+        "exit_code": 0,
+        "isolated_stage": "frozen-base-build",
+        "isolation": {
+          "appcontainer_sid": "S-1-15-2-372048087-47907361-4151080093-3127082754-1057294478-3505885387-1946355181",
+          "capabilities": [
+            "S-1-15-3-1024-3502442086-2433536043-3138658704-433036962-1026390686-4134743810-3013838147-3335436294"
+          ],
+          "integrity_rid": 4096,
+          "is_appcontainer": true,
+          "network_capabilities": []
+        },
+        "job_limits_enforced": true,
+        "kernel_cpu_seconds": 4.515625,
+        "memory_limit_mb": 8192,
+        "peak_private_commit_bytes": 4274155520,
+        "peak_working_set_bytes": 1933881344,
+        "process_limit": 1,
+        "profile": "brk.m5.cafbcd920812491597e7616337bf2864",
+        "resource_limited": false,
+        "timed_out": false,
+        "user_cpu_seconds": 29.359375,
+        "wall_seconds": 22.02370279999741
+      },
+      "stage": "frozen-base-build"
+    },
+    {
+      "log_sha256": "c9ed26b0a4327d94df6399fa275faa9837c630d43f9626d4a0320724d5b3918f",
+      "run": {
+        "cpu_seconds_limit": 60,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "disk_watchdog_reason": null,
+        "disk_watchdog_triggered": false,
+        "exit_code": 0,
+        "isolated_stage": "frozen-base-check",
+        "isolation": {
+          "appcontainer_sid": "S-1-15-2-342135931-1905645513-2366538923-1202139527-4033550902-2074346543-2134740901",
+          "capabilities": [
+            "S-1-15-3-1024-3502442086-2433536043-3138658704-433036962-1026390686-4134743810-3013838147-3335436294"
+          ],
+          "integrity_rid": 4096,
+          "is_appcontainer": true,
+          "network_capabilities": []
+        },
+        "job_limits_enforced": true,
+        "kernel_cpu_seconds": 12.859375,
+        "memory_limit_mb": 8192,
+        "peak_private_commit_bytes": 4043976704,
+        "peak_working_set_bytes": 1443540992,
+        "process_limit": 1,
+        "profile": "brk.m5.eebbf5eeefae409988403568cfe3a035",
+        "resource_limited": false,
+        "timed_out": false,
+        "user_cpu_seconds": 1.625,
+        "wall_seconds": 14.679265799997665
+      },
+      "stage": "frozen-base-check"
+    },
+    {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run": {
+        "cpu_seconds_limit": 60,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "disk_watchdog_reason": null,
+        "disk_watchdog_triggered": false,
+        "exit_code": 0,
+        "isolated_stage": "frozen-statements-build",
+        "isolation": {
+          "appcontainer_sid": "S-1-15-2-3808448506-2538274088-297861135-1560368578-1237201257-845598895-3806161228",
+          "capabilities": [
+            "S-1-15-3-1024-3502442086-2433536043-3138658704-433036962-1026390686-4134743810-3013838147-3335436294"
+          ],
+          "integrity_rid": 4096,
+          "is_appcontainer": true,
+          "network_capabilities": []
+        },
+        "job_limits_enforced": true,
+        "kernel_cpu_seconds": 4.421875,
+        "memory_limit_mb": 8192,
+        "peak_private_commit_bytes": 4110168064,
+        "peak_working_set_bytes": 1763917824,
+        "process_limit": 1,
+        "profile": "brk.m5.a9cf2761687745d3a0b8ee177be709ea",
+        "resource_limited": false,
+        "timed_out": false,
+        "user_cpu_seconds": 6.453125,
+        "wall_seconds": 11.09650959999999
+      },
+      "stage": "frozen-statements-build"
+    },
+    {
+      "log_sha256": "cfdf516600c386cf8b3d644960aaf7190347e63a9089614a6991bddca3cf0245",
+      "run": {
+        "cpu_seconds_limit": 60,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "disk_watchdog_reason": null,
+        "disk_watchdog_triggered": false,
+        "exit_code": 0,
+        "isolated_stage": "candidate-build",
+        "isolation": {
+          "appcontainer_sid": "S-1-15-2-1938802367-3592868967-3639448869-1820400426-2076451761-1928045716-3200064745",
+          "capabilities": [
+            "S-1-15-3-1024-3502442086-2433536043-3138658704-433036962-1026390686-4134743810-3013838147-3335436294"
+          ],
+          "integrity_rid": 4096,
+          "is_appcontainer": true,
+          "network_capabilities": []
+        },
+        "job_limits_enforced": true,
+        "kernel_cpu_seconds": 6.828125,
+        "memory_limit_mb": 8192,
+        "peak_private_commit_bytes": 4385722368,
+        "peak_working_set_bytes": 2020876288,
+        "process_limit": 1,
+        "profile": "brk.m5.c0bfcd266fc44ec3885f60832d70fb44",
+        "resource_limited": false,
+        "timed_out": false,
+        "user_cpu_seconds": 58.4375,
+        "wall_seconds": 38.995469599998614
+      },
+      "stage": "candidate-build"
+    },
+    {
+      "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+      "run": {
+        "cpu_seconds_limit": 60,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "disk_watchdog_reason": null,
+        "disk_watchdog_triggered": false,
+        "exit_code": 0,
+        "isolated_stage": "candidate-kernel-recheck",
+        "isolation": {
+          "appcontainer_sid": "S-1-15-2-676668517-414255224-3628162443-3755680174-2772103991-1159560295-1070094566",
+          "capabilities": [
+            "S-1-15-3-1024-3502442086-2433536043-3138658704-433036962-1026390686-4134743810-3013838147-3335436294"
+          ],
+          "integrity_rid": 4096,
+          "is_appcontainer": true,
+          "network_capabilities": []
+        },
+        "job_limits_enforced": true,
+        "kernel_cpu_seconds": 14.8125,
+        "memory_limit_mb": 8192,
+        "peak_private_commit_bytes": 4040921088,
+        "peak_working_set_bytes": 1440403456,
+        "process_limit": 1,
+        "profile": "brk.m5.d916bccbc45a47448bb1df0def0d78fe",
+        "resource_limited": false,
+        "timed_out": false,
+        "user_cpu_seconds": 2.1875,
+        "wall_seconds": 17.38708790000237
+      },
+      "stage": "candidate-kernel-recheck"
+    },
+    {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run": {
+        "cpu_seconds_limit": 60,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "disk_watchdog_reason": null,
+        "disk_watchdog_triggered": false,
+        "exit_code": 0,
+        "isolated_stage": "candidate-data-extract-untrusted",
+        "isolation": {
+          "appcontainer_sid": "S-1-15-2-2039872879-4038743887-2584461988-1853362466-202007565-4146445277-3153538959",
+          "capabilities": [
+            "S-1-15-3-1024-3502442086-2433536043-3138658704-433036962-1026390686-4134743810-3013838147-3335436294"
+          ],
+          "integrity_rid": 4096,
+          "is_appcontainer": true,
+          "network_capabilities": []
+        },
+        "job_limits_enforced": true,
+        "kernel_cpu_seconds": 2.171875,
+        "memory_limit_mb": 8192,
+        "peak_private_commit_bytes": 2300465152,
+        "peak_working_set_bytes": 929030144,
+        "process_limit": 1,
+        "profile": "brk.m5.93e002936a3c467283e9c08a58a9d0ad",
+        "resource_limited": false,
+        "timed_out": false,
+        "user_cpu_seconds": 1.640625,
+        "wall_seconds": 3.516335899999831
+      },
+      "stage": "candidate-data-extract-untrusted"
+    },
+    {
+      "log_sha256": "8937d8971c625725d23ef1d57187ec45858ad4072749e1bc0ffe324122c5187b",
+      "run": {
+        "cpu_seconds_limit": 60,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "disk_watchdog_reason": null,
+        "disk_watchdog_triggered": false,
+        "exit_code": 0,
+        "isolated_stage": "independent-environment-audit",
+        "isolation": {
+          "appcontainer_sid": "S-1-15-2-3233434493-3998728392-3096562567-99498999-1438534105-2468262451-1546040096",
+          "capabilities": [
+            "S-1-15-3-1024-3502442086-2433536043-3138658704-433036962-1026390686-4134743810-3013838147-3335436294"
+          ],
+          "integrity_rid": 4096,
+          "is_appcontainer": true,
+          "network_capabilities": []
+        },
+        "job_limits_enforced": true,
+        "kernel_cpu_seconds": 6.359375,
+        "memory_limit_mb": 8192,
+        "peak_private_commit_bytes": 6350737408,
+        "peak_working_set_bytes": 3589255168,
+        "process_limit": 1,
+        "profile": "brk.m5.8ea3161625a5405098ed29972975e9ce",
+        "resource_limited": false,
+        "timed_out": false,
+        "user_cpu_seconds": 23.21875,
+        "wall_seconds": 29.53012250000029
+      },
+      "stage": "independent-environment-audit"
+    },
+    {
+      "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+      "run": {
+        "cpu_seconds_limit": 57.078125,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "disk_watchdog_reason": null,
+        "disk_watchdog_triggered": false,
+        "exit_code": 0,
+        "isolated_stage": "trusted-artifact-kernel-recheck",
+        "isolation": {
+          "appcontainer_sid": "S-1-15-2-12400736-3523921899-2471200404-18970890-1177924973-3831912730-3501212035",
+          "capabilities": [
+            "S-1-15-3-1024-3502442086-2433536043-3138658704-433036962-1026390686-4134743810-3013838147-3335436294"
+          ],
+          "integrity_rid": 4096,
+          "is_appcontainer": true,
+          "network_capabilities": []
+        },
+        "job_limits_enforced": true,
+        "kernel_cpu_seconds": 14.765625,
+        "memory_limit_mb": 8192,
+        "peak_private_commit_bytes": 4044378112,
+        "peak_working_set_bytes": 1439600640,
+        "process_limit": 1,
+        "profile": "brk.m5.f318149793e1436ea58ffe6133e1df32",
+        "resource_limited": false,
+        "timed_out": false,
+        "user_cpu_seconds": 1.6875,
+        "wall_seconds": 16.97811009999714
+      },
+      "stage": "trusted-artifact-kernel-recheck"
+    }
+  ],
+  "preservation": {
+    "core_logical_digest": "7e9b9ff7f0f5d46641e9fb2100d8d08bb7062459a1d5ec22efba32b8d1e8b272",
+    "core_unchanged": true,
+    "old_attempt_artifacts_unchanged": true,
+    "original_candidate_unchanged": true,
+    "task_id": "lean_be87643e2483405aa942262b831b4add",
+    "new_attempt": "attempt_c599bf20e31548b0ab3267f7aa787ca1",
+    "interface_count": 33,
+    "transport": "local MCP to persistent broker; not a new cloud-origin submission"
+  },
+  "regressions": [
+    {
+      "case": "valid-control",
+      "accepted": true,
+      "expected": true,
+      "run": {
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_seconds": 25.522309699998004,
+        "user_cpu_seconds": 20.03125,
+        "kernel_cpu_seconds": 5.421875,
+        "peak_private_commit_bytes": 6332334080,
+        "peak_working_set_bytes": 3686023168,
+        "memory_limit_mb": 8192,
+        "cpu_seconds_limit": 60,
+        "resource_limited": false,
+        "process_limit": 1,
+        "job_limits_enforced": true,
+        "disk_watchdog_triggered": false,
+        "disk_watchdog_reason": null,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "isolation": {
+          "is_appcontainer": true,
+          "appcontainer_sid": "S-1-15-2-2550240580-398686651-1530488765-3530796219-3789433153-3538428506-3157527569",
+          "integrity_rid": 4096,
+          "capabilities": [
+            "S-1-15-3-1024-3877082162-3275698548-876820468-1620983869-647716703-2118410188-3286550037-588489600"
+          ],
+          "network_capabilities": []
+        },
+        "profile": "brk.m5.8acbe67bd6a641b3ba8e1f43c796912c",
+        "isolated_stage": "regression-independent-audit"
+      },
+      "log": "AUDIT BRKBudgets.f_deriv\nAUDIT BRKBudgets.chi_deriv_inner\nAUDIT BRKBudgets.chi_deriv_outer\nAUDIT BRKBudgets.rational_kernel_budget\nAUDIT BRKBudgets.df_budget\nAUDIT BRKBudgets.e_budget\nAUDIT BRKBudgets.r3f_budget\nAUDIT BRKBudgets.rf_budget\nAUDIT BRKBudgets.g_abs_le_inv\nAUDIT BRKBudgets.rg_budget\nAUDIT BRKBudgets.candidate\nAUDIT definition identities\n"
+    },
+    {
+      "case": "altered-structure-identity",
+      "accepted": false,
+      "expected": false,
+      "run": {
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_seconds": 8.632375799999863,
+        "user_cpu_seconds": 3.375,
+        "kernel_cpu_seconds": 5.59375,
+        "peak_private_commit_bytes": 6236729344,
+        "peak_working_set_bytes": 3349610496,
+        "memory_limit_mb": 8192,
+        "cpu_seconds_limit": 60,
+        "resource_limited": false,
+        "process_limit": 1,
+        "job_limits_enforced": true,
+        "disk_watchdog_triggered": false,
+        "disk_watchdog_reason": null,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "isolation": {
+          "is_appcontainer": true,
+          "appcontainer_sid": "S-1-15-2-3451454152-4062888136-1429155462-2418171866-3421339496-359795777-4262803143",
+          "integrity_rid": 4096,
+          "capabilities": [
+            "S-1-15-3-1024-3877082162-3275698548-876820468-1620983869-647716703-2118410188-3286550037-588489600"
+          ],
+          "network_capabilities": []
+        },
+        "profile": "brk.m5.c21ae456663f40a7adff54a401e34d69",
+        "isolated_stage": "regression-independent-audit"
+      },
+      "log": "pure proof data rejected: frozen reference identity mismatch: BRKCutoff.Hyp\n"
+    },
+    {
+      "case": "new-structure",
+      "accepted": false,
+      "expected": false,
+      "run": {
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_seconds": 9.702550699999847,
+        "user_cpu_seconds": 3.640625,
+        "kernel_cpu_seconds": 6.296875,
+        "peak_private_commit_bytes": 6234869760,
+        "peak_working_set_bytes": 3348070400,
+        "memory_limit_mb": 8192,
+        "cpu_seconds_limit": 60,
+        "resource_limited": false,
+        "process_limit": 1,
+        "job_limits_enforced": true,
+        "disk_watchdog_triggered": false,
+        "disk_watchdog_reason": null,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "isolation": {
+          "is_appcontainer": true,
+          "appcontainer_sid": "S-1-15-2-1575138390-4096748030-302640502-3389230119-1284181439-146668841-3311563691",
+          "integrity_rid": 4096,
+          "capabilities": [
+            "S-1-15-3-1024-3877082162-3275698548-876820468-1620983869-647716703-2118410188-3286550037-588489600"
+          ],
+          "network_capabilities": []
+        },
+        "profile": "brk.m5.aab0b2a3b86d4cd3a0aceb59297dd1ba",
+        "isolated_stage": "regression-independent-audit"
+      },
+      "log": "pure proof data rejected: unknown frozen reference: UnknownStructure\n"
+    },
+    {
+      "case": "duplicate-reference",
+      "accepted": false,
+      "expected": false,
+      "run": {
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_seconds": 9.04226899999776,
+        "user_cpu_seconds": 3.390625,
+        "kernel_cpu_seconds": 5.78125,
+        "peak_private_commit_bytes": 6237077504,
+        "peak_working_set_bytes": 3349852160,
+        "memory_limit_mb": 8192,
+        "cpu_seconds_limit": 60,
+        "resource_limited": false,
+        "process_limit": 1,
+        "job_limits_enforced": true,
+        "disk_watchdog_triggered": false,
+        "disk_watchdog_reason": null,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "isolation": {
+          "is_appcontainer": true,
+          "appcontainer_sid": "S-1-15-2-3226027834-2813356611-3146016575-1215844999-2670730726-2668951422-2958323499",
+          "integrity_rid": 4096,
+          "capabilities": [
+            "S-1-15-3-1024-3877082162-3275698548-876820468-1620983869-647716703-2118410188-3286550037-588489600"
+          ],
+          "network_capabilities": []
+        },
+        "profile": "brk.m5.ad1b8baa731540b993cbf4132d8aebcb",
+        "isolated_stage": "regression-independent-audit"
+      },
+      "log": "pure proof data rejected: duplicate frozen reference: BRKCutoff.Hyp\n"
+    },
+    {
+      "case": "new-axiom",
+      "accepted": false,
+      "expected": false,
+      "run": {
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_seconds": 10.537075000000186,
+        "user_cpu_seconds": 3.375,
+        "kernel_cpu_seconds": 7.1875,
+        "peak_private_commit_bytes": 6237204480,
+        "peak_working_set_bytes": 3348688896,
+        "memory_limit_mb": 8192,
+        "cpu_seconds_limit": 60,
+        "resource_limited": false,
+        "process_limit": 1,
+        "job_limits_enforced": true,
+        "disk_watchdog_triggered": false,
+        "disk_watchdog_reason": null,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "isolation": {
+          "is_appcontainer": true,
+          "appcontainer_sid": "S-1-15-2-1489886083-4170968220-3043907225-3462295935-2344278202-3790405854-2056474454",
+          "integrity_rid": 4096,
+          "capabilities": [
+            "S-1-15-3-1024-3877082162-3275698548-876820468-1620983869-647716703-2118410188-3286550037-588489600"
+          ],
+          "network_capabilities": []
+        },
+        "profile": "brk.m5.a4fca98b01874e1aa9dcb5b049a48e38",
+        "isolated_stage": "regression-independent-audit"
+      },
+      "log": "pure proof data rejected: only definitions/theorems/opaque values supported; no new axioms or inductives\n"
+    },
+    {
+      "case": "cyclic-expression",
+      "accepted": false,
+      "expected": false,
+      "run": {
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_seconds": 11.866667800000869,
+        "user_cpu_seconds": 4.09375,
+        "kernel_cpu_seconds": 7.6875,
+        "peak_private_commit_bytes": 6237917184,
+        "peak_working_set_bytes": 3349082112,
+        "memory_limit_mb": 8192,
+        "cpu_seconds_limit": 60,
+        "resource_limited": false,
+        "process_limit": 1,
+        "job_limits_enforced": true,
+        "disk_watchdog_triggered": false,
+        "disk_watchdog_reason": null,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "isolation": {
+          "is_appcontainer": true,
+          "appcontainer_sid": "S-1-15-2-3212437711-4282851696-2093788830-3686823452-3754508317-1244272915-526143468",
+          "integrity_rid": 4096,
+          "capabilities": [
+            "S-1-15-3-1024-3877082162-3275698548-876820468-1620983869-647716703-2118410188-3286550037-588489600"
+          ],
+          "network_capabilities": []
+        },
+        "profile": "brk.m5.7a0ecb4b29bd469a8f579e014ea4b678",
+        "isolated_stage": "regression-independent-audit"
+      },
+      "log": "pure proof data rejected: forward or cyclic expression reference\n"
+    },
+    {
+      "case": "import-injection",
+      "accepted": false,
+      "expected": false,
+      "run": {
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_seconds": 3.8235234999956447,
+        "user_cpu_seconds": 2.015625,
+        "kernel_cpu_seconds": 2.109375,
+        "peak_private_commit_bytes": 2291609600,
+        "peak_working_set_bytes": 940015616,
+        "memory_limit_mb": 8192,
+        "cpu_seconds_limit": 60,
+        "resource_limited": false,
+        "process_limit": 1,
+        "job_limits_enforced": true,
+        "disk_watchdog_triggered": false,
+        "disk_watchdog_reason": null,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "isolation": {
+          "is_appcontainer": true,
+          "appcontainer_sid": "S-1-15-2-945805868-2882200834-647587171-1155758647-8308555-3090603651-1348458834",
+          "integrity_rid": 4096,
+          "capabilities": [
+            "S-1-15-3-1024-3877082162-3275698548-876820468-1620983869-647716703-2118410188-3286550037-588489600"
+          ],
+          "network_capabilities": []
+        },
+        "profile": "brk.m5.840610cb883e4d2090b8d91434232542",
+        "isolated_stage": "regression-independent-audit"
+      },
+      "log": "pure proof data rejected: unapproved proof-data import ../Candidate\n"
+    },
+    {
+      "case": "forged-proof",
+      "accepted": false,
+      "expected": false,
+      "run": {
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_seconds": 9.761164499999722,
+        "user_cpu_seconds": 3.859375,
+        "kernel_cpu_seconds": 6.046875,
+        "peak_private_commit_bytes": 6241292288,
+        "peak_working_set_bytes": 3355590656,
+        "memory_limit_mb": 8192,
+        "cpu_seconds_limit": 60,
+        "resource_limited": false,
+        "process_limit": 1,
+        "job_limits_enforced": true,
+        "disk_watchdog_triggered": false,
+        "disk_watchdog_reason": null,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "isolation": {
+          "is_appcontainer": true,
+          "appcontainer_sid": "S-1-15-2-4187898573-4066976031-3033542132-3196345172-327870383-1323502627-2683261003",
+          "integrity_rid": 4096,
+          "capabilities": [
+            "S-1-15-3-1024-3877082162-3275698548-876820468-1620983869-647716703-2118410188-3286550037-588489600"
+          ],
+          "network_capabilities": []
+        },
+        "profile": "brk.m5.70c4fe5b0b46496396da8f99c3f3dce2",
+        "isolated_stage": "regression-independent-audit"
+      },
+      "log": "pure proof data rejected: while replaying declaration 'BRKBudgets.candidate':\n(kernel) declaration type mismatch, 'BRKBudgets.candidate' has type\n  True\nbut it is expected to have type\n  ∀ (chi : Real → Real) (C0 C1 d : Real),\n    BRKCutoff.Hyp chi C0 C1 →\n      Real.instLT.lt 0 d →\n        Real.instLE.le d BRKCutoff.a →\n          And (BRKBudgets.DFGoal chi C0 C1 d)\n            (And (BRKBudgets.EGoal chi C1 d)\n              (And (BRKBudgets.R3FGoal chi C0 d) (And (BRKBudgets.RFGoal chi C0 d) (BRKBudgets.RGGoal chi C0 d))))\n"
+    },
+    {
+      "case": "constructor-identity",
+      "accepted": false,
+      "expected": false,
+      "run": {
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_seconds": 8.750956099996984,
+        "user_cpu_seconds": 3.234375,
+        "kernel_cpu_seconds": 5.71875,
+        "peak_private_commit_bytes": 6236352512,
+        "peak_working_set_bytes": 3349450752,
+        "memory_limit_mb": 8192,
+        "cpu_seconds_limit": 60,
+        "resource_limited": false,
+        "process_limit": 1,
+        "job_limits_enforced": true,
+        "disk_watchdog_triggered": false,
+        "disk_watchdog_reason": null,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "isolation": {
+          "is_appcontainer": true,
+          "appcontainer_sid": "S-1-15-2-525962359-1404714338-1475957283-3072963796-2357242872-3921212270-4013726556",
+          "integrity_rid": 4096,
+          "capabilities": [
+            "S-1-15-3-1024-409612704-484086918-1536682696-3116713792-4186947615-2754491117-3639121215-105045562"
+          ],
+          "network_capabilities": []
+        },
+        "profile": "brk.m5.421045a051e848f2b5250ef4b8136a60",
+        "isolated_stage": "extra-independent-audit"
+      },
+      "log": "pure proof data rejected: frozen reference identity mismatch: BRKCutoff.Hyp.mk\n"
+    },
+    {
+      "case": "wrong-reference-kind",
+      "accepted": false,
+      "expected": false,
+      "run": {
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_seconds": 8.771207999998296,
+        "user_cpu_seconds": 3.28125,
+        "kernel_cpu_seconds": 5.8125,
+        "peak_private_commit_bytes": 6235873280,
+        "peak_working_set_bytes": 3349753856,
+        "memory_limit_mb": 8192,
+        "cpu_seconds_limit": 60,
+        "resource_limited": false,
+        "process_limit": 1,
+        "job_limits_enforced": true,
+        "disk_watchdog_triggered": false,
+        "disk_watchdog_reason": null,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "isolation": {
+          "is_appcontainer": true,
+          "appcontainer_sid": "S-1-15-2-884894008-1448855545-2747667689-3601243511-2676965681-454054701-3973783602",
+          "integrity_rid": 4096,
+          "capabilities": [
+            "S-1-15-3-1024-409612704-484086918-1536682696-3116713792-4186947615-2754491117-3639121215-105045562"
+          ],
+          "network_capabilities": []
+        },
+        "profile": "brk.m5.f81820a4cbba4feab1943e9efc048e8a",
+        "isolated_stage": "extra-independent-audit"
+      },
+      "log": "pure proof data rejected: duplicate frozen reference: BRKCutoff.f\n"
+    },
+    {
+      "case": "legacy-no-reference-data",
+      "accepted": true,
+      "expected": true,
+      "run": {
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_seconds": 7.357125800001086,
+        "user_cpu_seconds": 3.4375,
+        "kernel_cpu_seconds": 4.21875,
+        "peak_private_commit_bytes": 4375867392,
+        "peak_working_set_bytes": 3022606336,
+        "memory_limit_mb": 8192,
+        "cpu_seconds_limit": 60,
+        "resource_limited": false,
+        "process_limit": 1,
+        "job_limits_enforced": true,
+        "disk_watchdog_triggered": false,
+        "disk_watchdog_reason": null,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "isolation": {
+          "is_appcontainer": true,
+          "appcontainer_sid": "S-1-15-2-2859788222-203932360-3337376500-2379490196-1662300166-61403477-270325325",
+          "integrity_rid": 4096,
+          "capabilities": [
+            "S-1-15-3-1024-409612704-484086918-1536682696-3116713792-4186947615-2754491117-3639121215-105045562"
+          ],
+          "network_capabilities": []
+        },
+        "profile": "brk.m5.fdc306aee97347b3b17b7c19e8784b22",
+        "isolated_stage": "extra-independent-audit"
+      },
+      "log": "AUDIT BRKWorkspace.candidate\nAUDIT definition identities\n"
+    }
+  ],
+  "health": {
+    "ready": true,
+    "deployment": "m5-rollout-20261128",
+    "fingerprint": "34b441bb39a98da8ed2d1613dd7d33f94b74c35a8f2313bee69eb0583c399b6b",
+    "tools": 33,
+    "pid": 33724
+  },
+  "tunnel": {
+    "ready": true,
+    "endpoint": "loopback /readyz",
+    "status": 200
+  },
+  "original_task_cumulative_charges": [
+    {
+      "ordinal": 1,
+      "id": "attempt_5921c5a306174ed99cde3e09617d063b",
+      "state": "unverified",
+      "charged_wall": 111.40600000000268,
+      "charged_cpu": 95.765625,
+      "measurement_complete": 1
+    },
+    {
+      "ordinal": 2,
+      "id": "attempt_c599bf20e31548b0ab3267f7aa787ca1",
+      "state": "verified-lemma",
+      "charged_wall": 161.375,
+      "charged_cpu": 124.609375,
+      "measurement_complete": 1
+    }
+  ],
+  "engineering_total_cost": null
+}
