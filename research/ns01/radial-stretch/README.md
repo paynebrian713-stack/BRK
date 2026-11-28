@@ -20,3 +20,5 @@
 - [NS-135：临界源记忆的耗散预算及全部未来响应](NS-135-heat-memory-dissipation-budget-20261128.md) — 统一热-Hodge (L^1_t L^\infty_x) 响应由同源临界耗散控制；按互斥源集合计入未来记忆；真实热分解的条件吸收。NS-136 只查 transport-Hodge 剩余项；解析、未 Lean，不是无条件正则性。
 
 - [NS-136：真实输运-Hodge 多尺度支付障碍](NS-136-transport-hodge-multiscale-obstruction-20261128.md) — 固定动能、真实有限多尺度无旋流父解及小非零旋流扰动否定全空间累计负部统一预算；不否定实际接收者。NS-137 保留带符号接收者；解析、未 Lean。
+
+- [NS-137：真实旋流接收者的跨尺度接替](NS-137-receiver-succession-net-compression-20261128.md) — 固定能量、小旋流和小绝对临界耗散下，真实带符号累计压缩无统一上界；可伴随终端质量下降。改进扣除部分相对耗散的条件吸收，NS-138 检验补偿量上确界。解析、未 Lean。
