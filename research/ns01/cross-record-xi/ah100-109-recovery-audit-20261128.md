@@ -305,9 +305,30 @@ v0.2 的 exact identity
 
 这不是宣布应立即重攻 AH107。历史上 AH107 已给 generic method stop；若没有新的 first-singular PDE 输入，继续做普通 packing 只会重复。
 
-### 7.3 在新数学前的恢复动作
+### 7.3 AH110 以后是否修改了 AH107 stop
 
-本地线程历史还存在 AH110 以后的页。它们主要延续 \(O_\infty\)／holonomy 主线，但在新建 first-singular fresh-carrier 证明之前，仍应先检索后续 Gate 是否回到 D／\(\Xi\) 并修改 AH107 stop。只需恢复相关 Gate 与结论，不必把整个私有聊天公开复制。
+本轮又对本地 AH110–147 历史页做了关键词定向检索；这不是对全部回复的完整审计。直接相关的 AH116 恢复片段明确写道：
+
+\[
+\text{record multiplicity}
+\neq
+\text{fresh physical multiplicity},
+\]
+
+并把仍缺的桥写成
+
+\[
+\text{different threshold rows}
+\Longrightarrow
+\text{bounded-overlap fresh source carriers}.
+\]
+
+AH116 20,000 字符恢复片段的 SHA-256 为  
+44678a07f048645c65b89a2389ffd67b6c4cc6c0e90d919d3dc62178f55131f2；该回复触及历史工具上限，不能称完整归档。
+
+AH116 还把 genuine negative realization 进一步限定为同一 frozen finite-energy first-singular parent，并要求非零 global \(L^2_{s,x}\) source core、祖先 Duhamel packet及 collision-side payment failure等同时成立；当时仍明确写“fresh-carrier theorem 仍然没有”且“目前没有这种 realization”。
+
+因此，至少到 AH116，AH107 的 generic method stop 没有被撤销；它反而被重新确认。当前可以进入 XI-FIRST-SINGULAR-FRESH-CARRIER-01，而不必先完整公开恢复 AH110–147。若以后使用 holonomy、pair-response 或 \(O_\infty\) 结论，再对相应 Gate 做逐条恢复。
 
 ## 8. 证据与 BRK 边界
 
