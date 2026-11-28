@@ -7,7 +7,7 @@
 
 - [Ξ v0.19 分离阈值 source-core 符号审计](separated-threshold-source-core-sign-audit-20261129.md)，blob 1e8bf94e5b83374792cf951ed951c0c69868f93a；
 - [Ξ v0.16 initial-empty 同阈值非对角分离](initial-empty-offdiagonal-incidence-separator-20261129.md)，blob 87a0f251d44dba805b6f7da102123e3dd296b727；
-- [Ξ v0.15 局部匹配余额与有限历史 separator](radial-local-matched-balance-offdiagonal-separator-20261129.md)，blob 18b2a955；
+- [Ξ v0.15 局部匹配余额与有限历史 separator](radial-local-matched-balance-offdiagonal-separator-20261129.md)，blob 18b2a9558e6979cd5ca87bf8261950872f6959df；
 - [NS-148 分离源正功](../radial-stretch/NS-148-separated-source-positive-work-20261129.md)，blob 8d8b54b6c55e9427d0c7301d035fedf15ff46df6；
 - [NS-155 双时钟记忆障碍](../radial-stretch/NS-155-two-clock-memory-20261129.md)，blob 02a988c09bf80a4d7532e609024b84b9f33b3b72。
 
