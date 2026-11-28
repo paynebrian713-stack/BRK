@@ -13,9 +13,9 @@
 - 审核期间已用有理数运算核对一个说明性标量算例；它的结果已经公开，不是预注册发现。
 - 未来 CPU 扩展实验、Bridge 盲测、流程经济性比较和真实 LoRA 主实验均未由本次工作执行。
 - 三个历史案例尚未选定；不得为填满成功／失败／未完成三格编造结果。
-- 本轮已激活 NS-01 的 Ξ 跨记录表示不变性子任务；第二个有界结构性结果见 [cross-record-xi v0.2](research/ns01/cross-record-xi/README.md)。现已得到倒数和的精确 source-count 层析恒等式，并构造同一有限父测度、source-owned、参与度 \(D=1\) 的超稀疏 scalar/measure 账本反例。该结果排除的是纯账本条件，不是同父 NS 轨迹，也不结算 NS、Gate P、Ξ 或 BRK 根债务。
+- 本轮已激活 NS-01 的 Ξ 跨记录表示不变性子任务；第三个有界结构性结果见 [cross-record-xi v0.3](research/ns01/cross-record-xi/README.md)、[AH99 选择器审查](research/ns01/cross-record-xi/ah99-selector-audit-20261128.md) 与 [AH100–109 恢复审查](research/ns01/cross-record-xi/ah100-109-recovery-audit-20261128.md)。v0.2 的层析恒等式与同父超稀疏 scalar/measure 账本反例保持；恢复后确认 AH105–107 已把 generic record／Carleson／quadratic D-packing 推进到 scoped method-exhausted stop，AH116 又明确重申 fresh-carrier theorem 仍缺。当前窄化目标是 genuinely first-singular fresh-carrier rigidity 或真实 same-parent NS dense-fan-in realization；选择器稳定性定理仍只是条件性手工解析结果。
 - 在线 BRK 账本已刷新核对：`NS_INTERACTION_DEV_V01` 的 head 仍为 `945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9`；consumers、payments、verified results 仍为空，五项根义务仍未单独认证。M5 reviewed package 可用性不等于本命题已取得 formal acceptance。
-- FLOW-02 已对径向 Freeze 完成仓库恢复并对照 BRK 现态，但 AH95–96 精确源仍只存在于项目本地；M5 工程验收虽已归档，本会话的工具目录仍未暴露 NS task discovery/workspace 操作。因此“仅凭仓库与当前工具恢复整个主轨”本轮未通过。
+- FLOW-02 已对径向 Freeze 完成仓库恢复并对照 BRK 现态；AH95–96 私有包及 AH97–109 历史聊天已在项目本地核对并登记指纹，其中 AH100–108 为完整恢复回复、AH109 为 20,000 字符截断片段，但完整原文仍未公开入库。M5 工程验收虽已归档，本会话的工具目录仍未暴露 NS task discovery/workspace 操作。因此“仅凭仓库与当前工具恢复整个主轨”仍未通过。
 
 - M5 云端工作区链路已验收并归档，见 [工程证据](research/brk/m5-cloud-workspace-20261128/README.md) 与 [项目衔接方案](docs/BRK_PROJECT_INTEGRATION.md)。这是 BRK_DEMO 的小命题与工具链验收，不完成 FLOW-02、不改变 NS-01／BL-01 的选择及状态。
 
@@ -37,7 +37,7 @@
 
 | 位置 | 本轮建议 | 选择理由 |
 | --- | --- | --- |
-| 主要成果任务 | NS-01 / Ξ 跨记录表示不变性；当前有界目标为 XI-NS-GROWTH-01 | source-count 消费者已精确化为层析积分，且 canonical source ownership、同父有限测度与 \(D=1\) 仍不足；下一步只查真实 NS record-generation rigidity，不并行推进 BL-01 |
+| 主要成果任务 | NS-01 / Ξ 跨记录表示不变性；当前窄化目标 XI-FIRST-SINGULAR-FRESH-CARRIER-01 | AH97–107 已排除 generic temporal／tube／Bessel／record-count／Carleson／quadratic-branching 闭合；下一步只查 first-singular fresh-carrier rigidity 或真实 NS dense-fan-in，不并行推进 BL-01 |
 | 可选保温探针 | LLM-01 的一个具体小探针或 CPU-01，需另有明确预算和停止条件 | 保持研究连续性，但不能以辅助名义展开第二个主实验 |
 | 支持工作 | 仅处理上述任务实际暴露的 BRK／Git 阻塞 | 工具改进要对应具体使用需要 |
 | 暂缓扩展 | 自动调度、统一运行时、更多字段、独立资产评分系统 | 当前优先得到实际研究增量 |
@@ -66,10 +66,10 @@
 | SETUP-01 | 审核用户建议并建立共享文档 | 本次会话 | 已完成文档 | 见 docs/REVIEW_AND_PLAN.md |
 | FLOW-01 | 明确研究独立目标和 ChatGPT／Git 接续方法 | 本次会话 | 已完成文档 | 见 docs/RESEARCH_WORKFLOW.md；不等于恢复验收通过 |
 | MATH-01 | 旧数学总入口 | 历史引用 | 已拆分，不再领取 | 由 NS-01／BL-01 承接；保留旧引用，不表示原候选已经完成或被否定 |
-| NS-01 | 恢复并推进一个精确 NS 局部命题 | NS 研究职责 | 已激活／第二个有界推进完成 | [Ξ 跨记录表示不变性 v0.2](research/ns01/cross-record-xi/README.md) 给出 \(\sum_r\Xi(r)^{-1}=\int_0^\infty N_\star(R)R^{-2}\,dR\)，并构造 source-owned、同父、两两不交、余终且 \(D=1\) 仍可和的超稀疏 scalar/measure 账本；下一步 XI-NS-GROWTH-01，在真实 pair-provenance source atoms 上证明层析积分发散，或构造真实 divergence-free same-parent NS 超稀疏实现。径向 NS-127—129 不因本任务自动激活 |
+| NS-01 | 恢复并推进一个精确 NS 局部命题 | NS 研究职责 | 已激活／第三个有界推进完成 | [Ξ v0.3](research/ns01/cross-record-xi/README.md) 保留层析公式与账本 no-go；[AH99 选择器审查](research/ns01/cross-record-xi/ah99-selector-audit-20261128.md) 纠正 affine／abstract-operator binding；[AH100–109 恢复审查](research/ns01/cross-record-xi/ah100-109-recovery-audit-20261128.md) 确认 generic D-packing 在 AH107 scoped method-exhausted。主目标 XI-NS-GROWTH-01 未完成；当前窄化目标 XI-FIRST-SINGULAR-FRESH-CARRIER-01，或真实 same-parent first-singular dense-fan-in realization |
 | BL-01 | §5.4 命题 4 的独立陈述、证明核对与经典来源边界 | 持有同版原稿的本地研究会话（建议，待认领） | 排队／未激活 | 交接材料保留；当前唯一主任务为 NS-01，不并行启动 BL-01 |
 | LLM-01 | 恢复在线 LoRA 主方案并选一个资源可负担的实验 | 模型研究职责 | 排队／未激活 | 可被选为唯一主任务；仅作保温探针时需具体预算、停止条件和交付，目前未登记，不启动 |
-| FLOW-02 | 对照原文验收一次真实任务的语义恢复与接续 | 随唯一主任务执行的会话 | 部分执行／仓库-only 与独立验收未通过 | [原文与计数边界复核](research/ns01/cross-record-xi/source-count-boundary-20261128.md)：两次 main 更新均已对齐；用户补私有路径1次，AH93–96 指纹吻合；条件计数引理/C¹ 标量账本与1016个子对复算完成。原稿未公开、无盲恢复，完整人工成本未知；下一任务以 NS-01 当前任务行为准 |
+| FLOW-02 | 对照原文验收一次真实任务的语义恢复与接续 | 随唯一主任务执行的会话 | 部分执行／仓库-only 与独立验收未通过 | [原文与计数边界复核](research/ns01/cross-record-xi/source-count-boundary-20261128.md) 已核 AH95–96；[AH99 选择器审查](research/ns01/cross-record-xi/ah99-selector-audit-20261128.md) 登记 AH97–99；[AH100–109 恢复审查](research/ns01/cross-record-xi/ah100-109-recovery-audit-20261128.md) 登记完整／截断边界并去重历史主线。完整私有源未入库、无盲恢复，完整人工成本未知；下一步以 NS-01 当前任务行为准 |
 | BRK-01 | M5 云端链路验收与实际研究阻塞修复 | BRK 开发职责 | NS-127 引用识别阻塞已修复／原任务重新验收通过 | [专项修复与真实回执](research/brk/ns127-frozen-references-20261128/README.md)：冻结 Hyp/mk 完整身份核对，原任务新增 attempt_c599bf20e31548b0ab3267f7aa787ca1，11项声明、8阶段通过，11项专项回归符合预期；原失败及累计计费保留，云端回读 current=true。33接口、契约与消费者不变；旧指纹证据需重新评估，不结清 PDE/NS/Ξ 债务 |
 | AUDIT-01 | 核对指定 BRK 研究快照 | BRK／本次会话 | 已读取快照 | 见审核计划中的精确 ID、head 与限制；下次使用前刷新 |
 | CPU-00 | 核对已知说明性算例 | 本次会话 | 已计算核对 | 见 docs/CPU_EXPERIMENT.md；不计作新研究成果 |
@@ -113,6 +113,18 @@ LLM-01 被选为唯一主任务时，恢复实际方案、已有进展与资源�
 在线 LoRA 有独立验收标准，不表示与数学主任务默认同时活跃。本文的案例数量门槛限制的是新基础设施扩张，不是要求等待 90 天才能进行必要的真实模型实验。
 
 ## 最近交接记录
+
+### 2026-11-28：AH97–109 恢复、选择器绑定审查与 Ξ 主轨窄化
+
+- 基准提交：4ad411039cd3394fedd68dd5daae8dadc180f87f；研究分支：math/ns-xi-ah99-selector-audit-20261128。
+- 工件：[AH99 选择器审查](research/ns01/cross-record-xi/ah99-selector-audit-20261128.md)、[AH100–109 恢复审查](research/ns01/cross-record-xi/ah100-109-recovery-audit-20261128.md)；总入口更新为 [Ξ v0.3](research/ns01/cross-record-xi/README.md)。
+- 来源恢复：AH97、AH98 各恢复 12,000 字符精确片段，AH99–108 恢复完整回复，AH109 恢复 20,000 字符截断片段；线程 ID、SHA-256 和边界已登记。完整私有聊天未上传公开仓库。
+- 保留结论：AH97 的 dense temporal fan-in、AH98 的 localized payment tube 与 AH99 的 common-tip Gaussian–Galilean Gram no-go 继续有效；AH100 的抽象 spectral lemmas 在真正线性 operator 前提下条件保留；AH105–107 说明 anti-lacunarity、HF、普通 Carleson 和 quadratic branching 仍不足。
+- 新纠正：AH95 residual 对 transport selector 是仿射映射，因此 AH99 的 \(T_n^*T_n\) 按原写法没有定义。点态 transport fiber 为三维，但若 selector 是整个 collision window 上的函数，定义域可以无限维；AH99 未固定 domain、metric 与 operator class，所以 growing-rank 分支是未类型化而非已否定。无论哪种解释，最大谱隙对 admissible residual minimizer 的唯一性／稳定性都不是正确的一般判据。
+- 新正结果：对共同闭凸可行集，若 \(G_1=\mathcal L_1^*\mathcal L_1\) 在可行差方向有底谱下界 \(m>0\)，则 minimizer 满足显式变分稳定性估计。该结果为手工解析、条件性、未 Lean／未 core binding。
+- BRK：state／contract／frontier 仍在 head 945c042...，无 verified result；三组 related-debt 文本搜索均无匹配，不据此推断数学无关。
+- 边界：尚未支付实际 source-data cocycle、AH90 admissible-ball transport、底谱 coercivity、selector 与 AH95 query 绑定，也未推出 \(\Xi\) 层析积分发散或 NS 结论。
+- 下一项：XI-FIRST-SINGULAR-FRESH-CARRIER-01；从 genuine first-singular genealogy 推出 fresh source-owned disjoint carriers 与层析发散，或构造满足完整 AH 条件的真实 same-parent NS dense-fan-in realization。AH110–147 定向检索已完成，AH116 明确确认该缺口仍在。
 
 ### 2026-11-28：Ξ 层析判据与超稀疏账本反例
 
