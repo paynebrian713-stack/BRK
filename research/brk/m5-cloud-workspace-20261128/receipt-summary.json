@@ -1,0 +1,90 @@
+{
+  "record_kind": "retrospective engineering acceptance; not a research discovery or BRK settlement",
+  "date": "2026-11-28 Asia/Shanghai",
+  "repository_base": "be4d4c95670304fb20be192b406285dd785b1068",
+  "research_id": "BRK_DEMO",
+  "contract_revision": 2,
+  "head": "89540a03f48f598790723948ee87f99b74792cb4e273a236edf7b67951a109ce",
+  "workspace_id": "ws_59df3fb8e9cc4485b703ec0d639371be",
+  "preparation_task_id": "lean_08df2f05cb9840a180ecf0ac8663c86b",
+  "explore_task_id": "lean_52cd462bf4d2432b8d6f07fa2d0a83ca",
+  "formal_task_id": "lean_26fc0eab2c794c619ccce32f72750dc6",
+  "revision_hash": "9d9c93b8ef973e2f67a39dc275f8377cef1af5a242a8f2656365db1313bc7c07",
+  "proposition": "forall n : Nat, n + 0 = n",
+  "proof_body": "intro n\nrfl",
+  "state": "verified-lemma",
+  "current_observed": true,
+  "current_basis": "independent live BRK read in development conversation; refresh before reuse",
+  "acceptance_committed": true,
+  "policy": "m5-appcontainer-frozen-workspace-v1",
+  "verifier_fingerprint": "32a5d69f17fe56caab615bbc58b6915eda432bf1ce7f130cd4cd5bc6c8efdc9a",
+  "acceptance_evidence_identity": "22c2913f8c8a51abd14f8a1a628c44c19132bd9d975f7419f9d2977947f77125",
+  "checked_statement": {
+    "format": "lean-expression-dag-v1",
+    "level_params": [],
+    "nodes": {
+      "0": [
+        "const",
+        "BRKWorkspace.target",
+        []
+      ]
+    },
+    "root": 0
+  },
+  "actual_axiom_dependencies": [],
+  "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source_sha256": "3629e479e71f132aa0c685bde2ea701081fbc1acb24414854baeca2d5aeaa096",
+  "audit_sha256": "588aebd83d73546c1c12bd5155e6974dbbaf348a4743baa64f7106433ad1468e",
+  "published_source_hashes": {
+    "Candidate.lean": "3629e479e71f132aa0c685bde2ea701081fbc1acb24414854baeca2d5aeaa096",
+    "FrozenBase.lean": "3bbac7e6796559602161f525c2cf4c0031221eb406eaf76dd00259bef5495bdf",
+    "Statements.lean": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b"
+  },
+  "formal_wall_seconds": 20.937999999994645,
+  "formal_measured_user_cpu_seconds": 5.515625,
+  "stages": [
+    {
+      "name": "candidate-build",
+      "exit_code": 0,
+      "wall_seconds": 2.3327283000035095,
+      "user_cpu_seconds": 0.6875
+    },
+    {
+      "name": "candidate-kernel-recheck",
+      "exit_code": 0,
+      "wall_seconds": 3.8572597000020323,
+      "user_cpu_seconds": 0.453125
+    },
+    {
+      "name": "candidate-data-extract-untrusted",
+      "exit_code": 0,
+      "wall_seconds": 2.849406100001943,
+      "user_cpu_seconds": 1.546875
+    },
+    {
+      "name": "independent-environment-audit",
+      "exit_code": 0,
+      "wall_seconds": 5.826559699999052,
+      "user_cpu_seconds": 2.328125
+    },
+    {
+      "name": "trusted-artifact-kernel-recheck",
+      "exit_code": 0,
+      "wall_seconds": 4.110487900004955,
+      "user_cpu_seconds": 0.5
+    }
+  ],
+  "consumer_binding": "not-established",
+  "debt_settlement": false,
+  "kernel_reexecuted_for_this_archive": false,
+  "independent_new_conversation_test": false,
+  "full_33_tool_business_coverage": false,
+  "source_attribution": {
+    "full_cloud_workflow": "user mathematical-session report, independently matched to shared preparation/revision/explore/formal records",
+    "formal_current": "development conversation direct cloud get_lean_task read",
+    "published_sources": "hash-checked copies of actual formal attempt files"
+  },
+  "parent_cpu_seconds": null,
+  "model_tokens": null
+}
