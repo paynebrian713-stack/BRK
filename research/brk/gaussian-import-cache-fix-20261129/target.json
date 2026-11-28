@@ -1,0 +1,8 @@
+{
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+    "Mathlib.MeasureTheory.Function.L2Space"
+  ],
+  "kind": "lean_goal",
+  "term": "∀ n : ℕ, MeasureTheory.MemLp (fun z : ℝ => z ^ n * Real.exp (-(z ^ 2))) 2 MeasureTheory.volume"
+}
