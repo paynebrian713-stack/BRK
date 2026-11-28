@@ -1,8 +1,8 @@
-# Ξ 跨记录表示不变性：source provenance、row/column incidence audit、first-hit physical pullback 与 Hall-growth coupling v0.17
+# Ξ 跨记录表示不变性：source provenance、first-crossing charge audit、joint incidence 与 Hall-growth coupling v0.18
 
 日期：2026-11-29（Asia/Shanghai）  
 任务：NS-01 / XI-NS-GROWTH-01；主桥目标 XI-FIRST-SINGULAR-OCCURRENCE-HALL-GROWTH-01；当前立即子目标 XI-FIRST-SINGULAR-DISJOINT-GROWTH-01（source-owned form）
-状态：第十七个有界结构性推进。v0.2 得到精确层析判据及同一有限父测度上的超稀疏账本反例；v0.3 恢复 AH97–116、纠正 AH99–100 的选择器绑定，并确认 generic D-packing 已到 scoped method-exhausted stop；v0.4 用有限无原子 Hall allocation 精确刻画 fresh-carrier，把当前墙分解为 divergent demand 与 uniform finite Hall margin；v0.5 将所有 finite Hall cuts 等价改写为 weighted max-support inequality，并核定 AH25／AH131–133 仍缺 common parent carrier 与 joint nonduplication；v0.6 直接核对 AH95–96，证明余终两两不交 physical windows 已自动支付 Hall／weighted NONDUPLICATION，并把 source 展开后的剩余接口精确分解为逐窗口 fibre Hall；只有 whole-window carrier 获授权时才退化为 fibre-load bound；v0.7 直接核对 AH74／82／89／92／95–96，确认现有 threshold、truncation、window、F/P/E 与 provenance 标签都是同一 physical occurrence 的内部坐标，且 projective qsrc P/AFK 已被 AH95 从 actual mainline 撤下，因此 fibre-load 降为未来 source expansion 的条件适配器，当前主线改为同一 occurrence family 上的 Hall 与 growth 联合消费者；v0.8 直接核对 AH55／70／78–83／92，证明 consumer-null quotient 与 payment identity 不同：未来等价的物理 occurrences 必须加法聚合 demand、并集聚合 carrier，而 quotient Hall 只保留 saturated cuts；AH78–79 已给 occurrence-genuine 但 parent-consumer-null 的源内分离；v0.9 组合 AH55／79／81–83／95–96，在任意固定 AH96 不交抽取上定义 attachment-dependent 的物理窗锚，证明内部 labels 幂等、不同窗口 additive，并证明任意 additive future quotient 保留 AH95 的统一 Hall 证书；但 raw replay 后重新 first-hit 的窗口／Ξ descent 与 source-owned divergent family 仍未支付；v0.10 利用 AH55 非零均匀速度项离开全空间 L² 的事实，证明 full authorized replay orbit 有唯一到静态平移的 finite-energy owner 截面；在 full history + transported record anchor 上，owner 规范化使 record scale、first-hit landscape、B、L、Ξ、physical interval 与父耗散精确下降，无需小换图速度；v0.11 直接核对 AH70／81–83／95–96，把 actual source-generation witness 定义为 payment-only dependent-sum lift：ordinary backend 先遗忘 provenance，payment ledger 则保留 parent／threshold／physical interval／anchor／Ξ。结合 v0.9–0.10，transported replay 在这一来源保留、固定抽取域上精确支付 occurrence identity、Hall 与 replay-anchor descent；不声称 erased reduced record 可逆恢复，也不把 independent re-extraction 当作同一 occurrence。当前瓶颈回到 genuine source-owned first-singular growth。v0.12 进一步审查 NS-151D：条件 first-singular 同父事件确有严格时间不交的 weighted-query growth 与有限物理载体，但其相对原物理测度的尺度化 Hall 裕量趋零；按末端尺度归一化可支付保证阈值，却使共同父总预算发散。该结果是实际 same-parent weighted-query Hall-collapse mechanism，不是 AH95–96 的 reciprocal-Ξ growth 或完整 AH realization。v0.13 直接恢复 AH95–96 的 first-hit／payment currency，并证明：在同一不交 AH occurrence family 上，reciprocal-Ξ 必可求和，故它与 NS-151 势需求的比较系数属于 ℓ¹ 并趋零；坚持 NS-151 局部载体时，反向支付至少需要 \(2/\rho_j\) 的无界权。于是中性尺度适配器路线停止，剩余内容必须是真正的 source-arrival→first-hit coercivity theorem。v0.14 再把 AH first-hit 精确拉回为 owner-normalized 全速度的 backward Gaussian kinetic profile，证明其 physical gap identity 必须同时保留耗散、输运、压力与锚点通量；NS-153—155 当前只有 local terminal arrival 与 global signed history，NS-155 还否定 global dissipation age 充当共同载体。一个光滑纯旋流尺度族进一步证明 instantaneous high-source variation／critical (D_k) 单独不能强迫固定 AH crossing。父义务因此拆成 local source–work common carrier 与 common-carrier→AH first-hit coercivity 两债。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根义务。v0.15 对 NS-154 matched entropy 建立任意移动 cutoff 的精确局部余额，并以 source-birth／receiver 双分区把 global work 写成 actual carrier matrix；receiver partition 精确保预算，但 terminal arrival 与 work column 仍需 incidence coercivity。NS-155C 进一步给真实有限 NS off-diagonal separator：同一 high-source label 在源球到达、正 matched work 在抛物远距接收球发生。该构造 initial-high-source 非空，故不否定 initial-empty first-singular bridge，却停止 local-arrival + global-work 直接推出共同载体。XI-RADIAL-LOCAL-MATCHED-BALANCE-01 scoped 支付；父债剩 initial-empty incidence 与 carrier leakage/nonlocality，手工解析未 Lean，不结清根义务。 v0.16 进一步构造起点同阈值全局为空的真实有限 NS 两区历史：远区 receiver 先越阈，源区 row 稍后出生；该 row 的 terminal arrival 留在源区，而远距正 matched work 为三阶、任意固定源区邻域 work 为四阶，故近对角比例可趋零并跨过任意有限抛物 aperture。由此停止“initial-empty 单独产生 incidence”的版本；真正剩余项改为 first-singular cofinal incidence，必须实际使用阈值分离、同父选择和统一事件 demand。 v0.17 对 NS-154 §7 做 backward deletion audit：其现有回执只给 global high-source arrival 与 global memory work；有限非负矩阵已经表明两者甚至不必落在同一 localized source row，而 v0.16 又表明即使人工固定同一 row，initial-empty 仍不强迫 near receiver column。故 scoped 支付 XI-NS154-AGGREGATE-TO-JOINT-INCIDENCE-NOGO-01，父 incidence 债拆成 source-row coherence 与 row-to-near-column 两层；阈值分离、同父余终、统一 demand 和终端选择在当前公式中分别只有振幅、历史、全局标量和终端观测信息，尚无 joint source/carrier observable。
+状态：第十八个有界结构性推进。v0.2 得到精确层析判据及同一有限父测度上的超稀疏账本反例；v0.3 恢复 AH97–116、纠正 AH99–100 的选择器绑定，并确认 generic D-packing 已到 scoped method-exhausted stop；v0.4 用有限无原子 Hall allocation 精确刻画 fresh-carrier，把当前墙分解为 divergent demand 与 uniform finite Hall margin；v0.5 将所有 finite Hall cuts 等价改写为 weighted max-support inequality，并核定 AH25／AH131–133 仍缺 common parent carrier 与 joint nonduplication；v0.6 直接核对 AH95–96，证明余终两两不交 physical windows 已自动支付 Hall／weighted NONDUPLICATION，并把 source 展开后的剩余接口精确分解为逐窗口 fibre Hall；只有 whole-window carrier 获授权时才退化为 fibre-load bound；v0.7 直接核对 AH74／82／89／92／95–96，确认现有 threshold、truncation、window、F/P/E 与 provenance 标签都是同一 physical occurrence 的内部坐标，且 projective qsrc P/AFK 已被 AH95 从 actual mainline 撤下，因此 fibre-load 降为未来 source expansion 的条件适配器，当前主线改为同一 occurrence family 上的 Hall 与 growth 联合消费者；v0.8 直接核对 AH55／70／78–83／92，证明 consumer-null quotient 与 payment identity 不同：未来等价的物理 occurrences 必须加法聚合 demand、并集聚合 carrier，而 quotient Hall 只保留 saturated cuts；AH78–79 已给 occurrence-genuine 但 parent-consumer-null 的源内分离；v0.9 组合 AH55／79／81–83／95–96，在任意固定 AH96 不交抽取上定义 attachment-dependent 的物理窗锚，证明内部 labels 幂等、不同窗口 additive，并证明任意 additive future quotient 保留 AH95 的统一 Hall 证书；但 raw replay 后重新 first-hit 的窗口／Ξ descent 与 source-owned divergent family 仍未支付；v0.10 利用 AH55 非零均匀速度项离开全空间 L² 的事实，证明 full authorized replay orbit 有唯一到静态平移的 finite-energy owner 截面；在 full history + transported record anchor 上，owner 规范化使 record scale、first-hit landscape、B、L、Ξ、physical interval 与父耗散精确下降，无需小换图速度；v0.11 直接核对 AH70／81–83／95–96，把 actual source-generation witness 定义为 payment-only dependent-sum lift：ordinary backend 先遗忘 provenance，payment ledger 则保留 parent／threshold／physical interval／anchor／Ξ。结合 v0.9–0.10，transported replay 在这一来源保留、固定抽取域上精确支付 occurrence identity、Hall 与 replay-anchor descent；不声称 erased reduced record 可逆恢复，也不把 independent re-extraction 当作同一 occurrence。当前瓶颈回到 genuine source-owned first-singular growth。v0.12 进一步审查 NS-151D：条件 first-singular 同父事件确有严格时间不交的 weighted-query growth 与有限物理载体，但其相对原物理测度的尺度化 Hall 裕量趋零；按末端尺度归一化可支付保证阈值，却使共同父总预算发散。该结果是实际 same-parent weighted-query Hall-collapse mechanism，不是 AH95–96 的 reciprocal-Ξ growth 或完整 AH realization。v0.13 直接恢复 AH95–96 的 first-hit／payment currency，并证明：在同一不交 AH occurrence family 上，reciprocal-Ξ 必可求和，故它与 NS-151 势需求的比较系数属于 ℓ¹ 并趋零；坚持 NS-151 局部载体时，反向支付至少需要 \(2/\rho_j\) 的无界权。于是中性尺度适配器路线停止，剩余内容必须是真正的 source-arrival→first-hit coercivity theorem。v0.14 再把 AH first-hit 精确拉回为 owner-normalized 全速度的 backward Gaussian kinetic profile，证明其 physical gap identity 必须同时保留耗散、输运、压力与锚点通量；NS-153—155 当前只有 local terminal arrival 与 global signed history，NS-155 还否定 global dissipation age 充当共同载体。一个光滑纯旋流尺度族进一步证明 instantaneous high-source variation／critical (D_k) 单独不能强迫固定 AH crossing。父义务因此拆成 local source–work common carrier 与 common-carrier→AH first-hit coercivity 两债。手工证明已写出，尚无当前 Lean 证书，不结清 NS、Gate P、Ξ 或 BRK 根义务。v0.15 对 NS-154 matched entropy 建立任意移动 cutoff 的精确局部余额，并以 source-birth／receiver 双分区把 global work 写成 actual carrier matrix；receiver partition 精确保预算，但 terminal arrival 与 work column 仍需 incidence coercivity。NS-155C 进一步给真实有限 NS off-diagonal separator：同一 high-source label 在源球到达、正 matched work 在抛物远距接收球发生。该构造 initial-high-source 非空，故不否定 initial-empty first-singular bridge，却停止 local-arrival + global-work 直接推出共同载体。XI-RADIAL-LOCAL-MATCHED-BALANCE-01 scoped 支付；父债剩 initial-empty incidence 与 carrier leakage/nonlocality，手工解析未 Lean，不结清根义务。 v0.16 进一步构造起点同阈值全局为空的真实有限 NS 两区历史：远区 receiver 先越阈，源区 row 稍后出生；该 row 的 terminal arrival 留在源区，而远距正 matched work 为三阶、任意固定源区邻域 work 为四阶，故近对角比例可趋零并跨过任意有限抛物 aperture。由此停止“initial-empty 单独产生 incidence”的版本；真正剩余项改为 first-singular cofinal incidence，必须实际使用阈值分离、同父选择和统一事件 demand。 v0.17 对 NS-154 §7 做 backward deletion audit：其现有回执只给 global high-source arrival 与 global memory work；有限非负矩阵已经表明两者甚至不必落在同一 localized source row，而 v0.16 又表明即使人工固定同一 row，initial-empty 仍不强迫 near receiver column。故 scoped 支付 XI-NS154-AGGREGATE-TO-JOINT-INCIDENCE-NOGO-01，父 incidence 债拆成 source-row coherence 与 row-to-near-column 两层；阈值分离、同父余终、统一 demand 和终端选择在当前公式中分别只有振幅、历史、全局标量和终端观测信息，尚无 joint source/carrier observable。 v0.18 继续审计先行 receiver 的 first-crossing 收费：history-hit cutoff 在当前 H_k、β_k 与 matched dissipation support 上恒等于 1，且 β_k(k)=β_k′(k)=H_k(k)=0，故没有正 crossing atom；固定 early-hit set 则重新引入未付 transport/diffusion leakage 与 rest-source work。receiver stock 在阈值上二阶而 source-specific work 一阶，τ_k 又只细分 columns、不恢复 source row。由此 scoped 支付 XI-FIRST-CROSSING-RECEIVER-CHARGE-ALONE-NOGO-01，停止 τ_k-only 路线；下一步改查 separated thresholds 下 source-near leading work 的真实符号。
 
 ## 1. 本轮消费者
 
@@ -45,6 +45,7 @@ AH96 留下的消费者不是“找到很多记录”，而是：
 - AH first-hit 的对象级桥接审查：[物理拉回、共同载体拆分与 source-only no-go](ah-first-hit-physical-pullback-source-only-no-go-20261129.md)。它给出 \(B=M^2\tau\)、\(L=M^2(\tau_\kappa-\tau_\lambda)\) 与 \(\Xi=M^2(\tau_\kappa-\tau_\lambda)/\sqrt{\tau_\kappa}\) 的 physical pullback，分离 local arrival／global signed work，并用 smooth pure-swirl slice 排除 instantaneous source／\(D_k\)-only coercivity。
 - initial-empty incidence 删除测试：[同阈值非对角分离](initial-empty-offdiagonal-incidence-separator-20261129.md)。它用真实有限正规 NS 两区 crossing jet、actual source-density partition 与短时 Hodge 核证明：即使阈值在起点全局为空，同一 arrival row 的正 matched work 仍可由抛物远距 receiver 主导，而固定源区邻域的 work 比例趋零。它只取 \(k=\ell\)，不否定 NS-154 §7 的阈值分离、同父 cofinal first-singular 版本。
 - NS-154 §7 的反向删除审计：[source-row coherence 与 joint-incidence 最小目标](ns154-backward-deletion-source-row-incidence-audit-20261129.md)。它把 terminal signed arrival 与 memory work 在任意 physical source/receiver partition 下写成两个矩阵总和，给出全非负的两行代数 separator：aggregate arrival 与 aggregate positive work 不选择同一 localized source row；再结合 v0.16，确认 row coherence 与 near-column incidence 是两项独立义务。该结论是现有回执的信息不足审计，不是分离阈值 first-singular PDE 反例。
+- first-crossing receiver charge 删除测试：[零 crossing currency 与 joint-source 重开条件](first-crossing-receiver-charge-zero-currency-audit-20261129.md)。它证明 full-field history-hit cutoff 对当前 matched receiver 是恒等的，β_k 与 H_k 在首次 crossing 上均无正原子；early-hit column 的局部余额仍含完整 cutoff leakage 与 rest-source work，且 matched stock 对 receiver excess 为二阶、source-row work 为一阶。τ_k 只细分 columns，不能支付 source-row coherence。该结果不排除 source-conditioned joint first-hit 或新的 level-set budget。
 - NS-151／AH95–96 的需求比较 no-go：[同族支付迫使比较系数消失](ns151-ah95-96-demand-comparison-no-go-20261129.md)。它证明任意 same-parent、固定阈值、AH96 不交窗口绑定都满足 \(\sum_j\Xi(o_j)^{-1}/(q_j/\nu^2)<\infty\)，所以 uniform lower comparison 不能是账本适配；直接局部载体换算至少付 \(2/\rho_j\)。该结论不排除用真正 PDE coercivity theorem 直接反证首次奇异 survivor。
 - BRK 现态：
   - research id：`NS_INTERACTION_DEV_V01`；
@@ -989,6 +990,64 @@ v0.16 独立处理下一层：即使人工固定同一 actual row，使它同时
 本轮 scoped 支付 **XI-NS154-AGGREGATE-TO-JOINT-INCIDENCE-NOGO-01**。backward deletion 的逐项裁定是：initial-empty 只清旧标签；\(\ell/k\) 只分振幅且不禁止远区处于 \(k<|\mathcal F|<\ell\)；\(P_c\) 与 memory lower bound 是 global scalar/time query；terminal selection 只选终端 cell；same-parent/cofinal/disjoint 只支付跨窗口历史身份和时间 nonduplication。当前没有一项形成 source-space × receiver-space joint observable。
 
 保留 umbrella **XI-FIRST-SINGULAR-COFINAL-INCIDENCE-01**，但后续不再从同一组 aggregate inequalities 中“选好 row”。下一有界动作只接受：真正的 source-row coherence PDE 定理、分离阈值的真实 finite-NS separator，或对 arrival-source 出生前已越 \(k\) 的 far receivers 给出独立同父可和收费。仅新增 global norm、global clock、总矩阵正值或时间不交不计为推进。
+
+
+### 11.17 first-crossing receiver charge：零 matched currency 与 column-only stop
+
+[first-crossing 收费审计](first-crossing-receiver-charge-zero-currency-audit-20261129.md) 检查 v0.17 留下的“先行远区 receiver 独立收费”候选。对 initial-empty 正规历史定义
+
+\[
+\tau_k(x)=\inf\{s\ge a:|\mathcal F(s,x)|>k\},
+\qquad
+q_{\rm hit}(t,x)=\mathbf1_{\{t>\tau_k(x)\}}.
+\]
+
+逐点有
+
+\[
+q_{\rm hit}H_k(\mathcal F)=H_k(\mathcal F),
+\qquad
+q_{\rm hit}\beta_k(\mathcal F)=\beta_k(\mathcal F),
+\]
+
+并对 matched dissipation density a.e. 同样成立。原因是当前 active receiver 必已越阈，而非 active 区的 \(H_k,\beta_k,\beta_k''\) 均为零。又因
+
+\[
+\beta_k(k)=\beta_k'(k)=H_k(k)=0,
+\]
+
+moving hit cutoff 在首次 crossing 上没有正 matched-entropy 原子；代入局部余额只会返回 global matched balance。
+
+若固定 \(\sigma\) 并用 early-hit set \(E_\sigma=\{\tau_k\le\sigma\}\) 细分 columns，则其指示一般不可直接进入光滑 cutoff identity。任意平滑近似仍保留
+
+\[
+\mathcal C_{k,q}
+=
+\int\beta_k(\mathcal F)
+(\partial_tq+b\cdot\nabla q+\nu\Delta_{\rm ax}q)r^2
+\]
+
+与同一 column 上的 rest-source work；first-crossing 数据不控制界面的横截性、尺度、曲率或 material deformation。输运 cutoff 仍有 diffusion leakage；adjoint cutoff 则不再表示 early-hit set。
+
+阈值代数还给
+
+\[
+H_k(k+w)=2kw+w^2,
+\qquad
+\frac13w^2\le\beta_k(k+w)\le\frac12w^2,
+\]
+
+所以 \(H_k/\beta_k\ge4k/w\to\infty\)。receiver matched stock 是二阶，给定非零 source-row velocity 的 work 是一阶；没有 source–receiver correlation 时，纯 receiver-side fee 不能统一支付 source-specific work。complementary entropy \(B_k(k)=k^2/2\) 虽产生形式 crossing atom，却与同一 moving-boundary leakage 绑定，其 compression weight 也不是 \(H_k\)，并无 varying-threshold 共同父预算。
+
+更早的逻辑缺口也未改变：\(\tau_k\) 只继续细分 receiver columns，不随 source-density partition 改变，所以 v0.17 的不同-row 非负矩阵 separator 在任意 early/late 列细分后仍成立。本轮 scoped 支付 **XI-FIRST-CROSSING-RECEIVER-CHARGE-ALONE-NOGO-01**；它不排除 source-conditioned 两点 kernel、joint first-hit、level-set/local-time 新预算或真正 separated-threshold PDE incidence。
+
+下一有界动作转为 **XI-SEPARATED-THRESHOLD-INITIAL-EMPTY-OFFDIAGONAL-TEST-01**。在 source 区 \(|\mathcal F|>\ell\)，
+
+\[
+H_k=H_\ell+(\ell^2-k^2),
+\]
+
+所以 v0.16 的 equal-threshold 阶数差不再自动成立。下一步只计算 constant baseline 产生的 near leading work 与同源项的符号；若它非正/可付，才构造 far-column separator；若它有统一正下界，才可能成为 threshold separation 的真正 incidence 机制。
 
 
 ## 12. 本轮结论
