@@ -1,0 +1,10 @@
+{
+  "kind": "lean_goal",
+  "imports": [
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Analysis.Calculus.MeanValue",
+    "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+    "Mathlib.Analysis.Calculus.LocalExtr.Basic"
+  ],
+  "term": "∀ ρ : ℝ → ℝ, ContDiff ℝ 2 ρ → ρ 0 = 1 →\n (∀ r : ℝ, 2 ≤ r → ρ r = 0) →\n ∃ r : ℝ, 0 < r ∧ r < 3 ∧ deriv ρ r < 0 ∧\n r*deriv (deriv ρ) r + 3*deriv ρ r = 0"
+}
