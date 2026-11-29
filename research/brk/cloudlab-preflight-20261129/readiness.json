@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-29 Asia/Shanghai",
+  "deployed": false,
+  "remote_lean_executed": false,
+  "research_id": "NS_INTERACTION_DEV_V01",
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "local_tool_count": 33,
+  "local_policy": "m5-appcontainer-frozen-workspace-v1",
+  "verifier_fingerprint": "79db2a2c18e419176db2f4b09806b35162f8f4192ebd0e205b6e91709d66d6f5",
+  "execution_policy": {
+    "mode": "continuous-research",
+    "fingerprint": "0fd4f92a6faea8b6ddbf8a5568d9ba4f40eb00413b9339ea375426e8a2cdf578",
+    "cumulative_limits_enforced": false,
+    "unlimited_sentinel": null,
+    "lifetime_tasks": null,
+    "workspaces": null,
+    "revisions_per_workspace": null,
+    "active_queue": 16,
+    "worker_concurrency": 1,
+    "automatic_retries": false,
+    "usage_accounting": "retained; never reset"
+  },
+  "compiler_execution_policy": {
+    "mode": "candidate-command-heartbeats-v1",
+    "fingerprint": "032088dc21e9f501cd01ac7aeace52214326169673bb9efa532c78862c1ec082",
+    "candidate_max_heartbeats": 2000000,
+    "applied_stage": "candidate-build",
+    "kernel_rechecks_modified": false,
+    "os_limits_modified": false,
+    "proof_verifier_fingerprint": "79db2a2c18e419176db2f4b09806b35162f8f4192ebd0e205b6e91709d66d6f5"
+  },
+  "configured_portal": {
+    "status": "RED",
+    "active_count": 0,
+    "target_experiment_name": "mn-rc1-1027b",
+    "target_count": 0,
+    "target_experiments": [],
+    "experiments": []
+  },
+  "candidate_host": "c220g5-110916.wisc.cloudlab.us",
+  "ssh_user": "lvtao",
+  "host_key_basis": "first-use candidate pin; not independently verified; no successful user authentication",
+  "first_seen_host_key_fingerprint": "256 SHA256:KmvHCWC89vGQQU5xWIF4kyjKVOkM/oPvUYXRl5BxXDU c220g5-110916.wisc.cloudlab.us (ED25519)",
+  "authentication_attempts": [
+    {
+      "identity": "configured id_ed25519",
+      "result": "Permission denied (publickey)"
+    },
+    {
+      "identity": "KeyPair-b84a.pem",
+      "exit_code": 255,
+      "result": "lvtao@c220g5-110916.wisc.cloudlab.us: Permission denied (publickey)."
+    },
+    {
+      "identity": "cloudlab.pem",
+      "exit_code": 255,
+      "result": "lvtao@c220g5-110916.wisc.cloudlab.us: Permission denied (publickey)."
+    },
+    {
+      "identity": "default SSH agent",
+      "result": "Permission denied (publickey)"
+    }
+  ],
+  "blocker": "A valid SSH alias/private-key path or current experiment link is required; Linux isolation port and migration acceptance remain unimplemented",
+  "source_acquisition": [
+    {
+      "source": "green-project local CloudLab preflight source",
+      "sha256": "0941e9d56e2dd3d645eed183bdd325ff9af47aca1bd6afccc2847ac14b947fd1"
+    },
+    {
+      "source": "current local broker capabilities/state/contract/frontier",
+      "sha256": "a12a10831db75ee992429991a77f0d968f0b276e52a72927ac7b35489d809c8c"
+    }
+  ],
+  "production_service_changed": false,
+  "remote_files_uploaded": false,
+  "private_ledger_copied": false,
+  "green_services_changed": false,
+  "mathematical_certificate": false,
+  "debt_settlement": false
+}
