@@ -1,0 +1,81 @@
+[
+  {
+    "id": "lean_58446f77b23d4666b602dc044c22b7fe",
+    "research": "NS_INTERACTION_DEV_V01",
+    "request": "BRK01-CONTINUOUS-NS-CAP-CROSSING-20261129-01",
+    "attempt_id": "attempt_b57845e595c74d54807ed3dd19c3ab59",
+    "state": "unverified",
+    "charged_wall": 11.906000000002678,
+    "charged_cpu": 0.625,
+    "reason": "stage failed: candidate-build",
+    "acceptance_committed": false,
+    "stages": [
+      {
+        "stage": "candidate-build",
+        "exit_code": 1073807364,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "nonempty_logs": []
+  },
+  {
+    "id": "lean_ea3370aa87584293b20c27500d9a35f7",
+    "research": "BRK_DEMO",
+    "request": "CONTINUOUS-20261129-bad-formal-01",
+    "attempt_id": "attempt_732a29dbb79e41f0b079ab441b173a21",
+    "state": "unverified",
+    "charged_wall": 28.98400000000015,
+    "charged_cpu": 6.671875,
+    "reason": "unsupported actual axioms: sorryAx",
+    "acceptance_committed": false,
+    "stages": [
+      {
+        "stage": "candidate-build",
+        "exit_code": 0,
+        "log_sha256": "80b5449f9e41ff91aac61e18381bc3566ab48a0b5dd25bc51d584019cd67c896"
+      },
+      {
+        "stage": "candidate-kernel-recheck",
+        "exit_code": 0,
+        "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399"
+      },
+      {
+        "stage": "candidate-data-extract-untrusted",
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "independent-environment-audit",
+        "exit_code": 0,
+        "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc"
+      },
+      {
+        "stage": "trusted-artifact-kernel-recheck",
+        "exit_code": 0,
+        "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38"
+      }
+    ],
+    "nonempty_logs": [
+      {
+        "label": "candidate-build.log",
+        "sha256": "80b5449f9e41ff91aac61e18381bc3566ab48a0b5dd25bc51d584019cd67c896",
+        "text": "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_live\\data\\artifacts\\attempt_732a29dbb79e41f0b079ab441b173a21\\Candidate.lean:3:8: warning: declaration uses `sorry`\n"
+      },
+      {
+        "label": "candidate-kernel-recheck.log",
+        "sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+        "text": "replaying Candidate\n"
+      },
+      {
+        "label": "independent-environment-audit.log",
+        "sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+        "text": "AUDIT BRKWorkspace.candidate\nAUDIT definition identities\n"
+      },
+      {
+        "label": "trusted-artifact-kernel-recheck.log",
+        "sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+        "text": "replaying VerifiedCandidate\n"
+      }
+    ]
+  }
+]

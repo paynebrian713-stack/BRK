@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-29 Asia/Shanghai",
+  "records": [
+    {"stage": "first cloud read after broker restart", "result": "read stalled/internal error; same private tunnel reconnected, read later succeeded", "proof_acceptance": false},
+    {"stage": "later cloud MCP read", "result": "external MCP SSE probe returned HTTP 429", "scope": "platform transport; not the local cumulative execution quota"},
+    {"stage": "original background broker", "result": "broker and tunnel disappeared without graceful stopped record; original SDK lease restored under exclusive ownership", "root_cause": "not proven; lifecycle changed to an independent fixed WMI launch", "history_reset": false},
+    {"stage": "first detached launch", "result": "PowerShell script execution policy refused the script", "resolution": "use fixed WMI process creation; system script execution policy unchanged"},
+    {"stage": "first process isolation assertion", "result": "Python venv redirector has its own Job object", "resolution": "record actual job state and ancestor chain; do not incorrectly equate any Job with a tool launcher job"},
+    {"stage": "first WMI call", "result": "AttributeError for SWbemServices.ExecMethod_", "resolution": "use the actual SWbemServices.ExecMethod API"}
+  ],
+  "original_mathematical_verifier_changed": false,
+  "all_failed_lean_attempts_retained": true,
+  "mathematical_debt_settlement": false
+}
