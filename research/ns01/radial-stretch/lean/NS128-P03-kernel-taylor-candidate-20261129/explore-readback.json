@@ -1,0 +1,124 @@
+{
+  "evidence_type": "structured-explore-response-excerpt-not-acceptance-receipt",
+  "research_id": "NS_INTERACTION_DEV_V01",
+  "task_id": "lean_662a042f92c04b8ebbe5c239ce6c1290",
+  "state": "unverified",
+  "current": false,
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "validity": {
+    "proof_record": "not-accepted",
+    "policy_recognition": "same-policy",
+    "package_and_target_current": true,
+    "context_current": true,
+    "evidence_integrity": false,
+    "consumer_binding": "not-established"
+  },
+  "workspace_id": "ws_92c809db801f4771bde7086356f8d5ec",
+  "revision_hash": "2d31d58eaa0c4a78871e416943f886009e09e068be3385fb4afca70d721d2813",
+  "formal_run": false,
+  "actual_axiom_dependencies": null,
+  "history": [
+    {
+      "revision": "5ac51d1baf1f2f84ba457b634c709a5ffd860b09e38bac42904d58546d6c15a6",
+      "explore_task": "lean_b56743da18ce4a25ad34fc39f0d5c453"
+    },
+    {
+      "revision": "fd5caf9d53b547a858c981d78951746f8c0274d2ed945e4fdac77cf8baa7c9b1",
+      "explore_task": "lean_f7f821f2c3eb4c709a44e4a26778710c"
+    },
+    {
+      "revision": "ee949060d26e8d56988266ddb92f0b471410daad0eb1d30c137051af52dafc82",
+      "explore_task": "lean_1b52dcf6840148328e8da1cbff613e42"
+    },
+    {
+      "revision": "75e97e2a91ab7645e810bc52d84c144da82f382eca70eba52878e5ded4d9645b",
+      "explore_task": "lean_a8e2c6ca58424546942aa99f56176ce0"
+    },
+    {
+      "revision": "209b01e58e87281d529dc63e7898cb181224c99be32f46ed50b6ddaff9668e9e",
+      "explore_task": "lean_125e54f21e2447c595933c194f218467"
+    },
+    {
+      "revision": "40153b9aa02693cf4cf09f8928884d3cc582eb9ef23ab8756430068f432e5590",
+      "explore_task": "lean_f77a95ee15644583a88b2bf8330f9388"
+    },
+    {
+      "revision": "de17b6e0869790de74ea05248b2c22392735ab622978edc26c99c2a2d6008a88",
+      "explore_task": "lean_3cc3ee6652584b54856ce72e72497159"
+    },
+    {
+      "revision": "bfa8912c4d0f306f91e44f3db23f596a40bcb7710d1dca6f2711338c3a999723",
+      "explore_task": "lean_343b06fa50f4439997e3eb10a2941810"
+    },
+    {
+      "revision": "a313777ca670aaf80d97b13ac721eabba9b6967e97ac8ba9cde298d73c188c26",
+      "explore_task": "lean_74da1d996b9d47448adf0d4af4d56d78"
+    },
+    {
+      "revision": "43e7f3d8c497704ccf6420d2c1f2aef9a3e2d62ed7a9c49cbdec4e362ab1e606",
+      "explore_task": "lean_ac455c7f9f054fcb9e80874246e82a6f"
+    },
+    {
+      "revision": "2d31d58eaa0c4a78871e416943f886009e09e068be3385fb4afca70d721d2813",
+      "explore_task": "lean_662a042f92c04b8ebbe5c239ce6c1290"
+    }
+  ],
+  "result": {
+    "acceptance_committed": false,
+    "consumer_binding_status": "not-established",
+    "debt_settlement": false,
+    "is_mathematical_counterexample": false,
+    "reason": "stage failed: candidate-build",
+    "verifier_fingerprint": "79db2a2c18e419176db2f4b09806b35162f8f4192ebd0e205b6e91709d66d6f5",
+    "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "generated_source_sha256": "c45e83a7216f303b7917b4ab049120bfd631432462945d9d8a8f9e291aefc60f",
+    "package_binding": {
+      "mode": "explore",
+      "revision_hash": "2d31d58eaa0c4a78871e416943f886009e09e068be3385fb4afca70d721d2813",
+      "target_digest": "6c2fae33bfa708a352ebd653cdc965fd4a995135488f69e74cf65d9575f9b9af",
+      "underlying_package": null,
+      "workspace_id": "ws_92c809db801f4771bde7086356f8d5ec"
+    },
+    "diagnostics": [
+      {
+        "column": 0,
+        "file": "Candidate.lean",
+        "line": 3,
+        "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "severity": "error"
+      }
+    ],
+    "verification_wall_seconds": 62.54600000000028,
+    "measured_user_cpu_seconds": 53.140625
+  },
+  "actual_artifacts": [
+    {
+      "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+      "size_bytes": 444,
+      "sha256": "9fb1492d50b127f47d31b88bde967dd4d02ca2e04cf0a2dbfaf69ec4f8a4d2f1",
+      "chunk_bytes": 65536,
+      "label": "candidate-build.log",
+      "encoding": "base64"
+    },
+    {
+      "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+      "size_bytes": 11194,
+      "sha256": "c45e83a7216f303b7917b4ab049120bfd631432462945d9d8a8f9e291aefc60f",
+      "chunk_bytes": 65536,
+      "label": "Candidate.lean",
+      "encoding": "base64"
+    },
+    {
+      "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+      "size_bytes": 1723,
+      "sha256": "b6b7a48858afffd57f8f14227c6e97928985335a8f1f98b1f5a5cf1e2b1cce84",
+      "chunk_bytes": 65536,
+      "label": "FrozenBase.lean",
+      "encoding": "base64"
+    }
+  ],
+  "raw_build_log_read_and_hash_checked": true,
+  "published_build_log": "normalized-host-paths-removed"
+}
