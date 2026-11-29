@@ -1,0 +1,94 @@
+{
+  "evidence_type": "structured-tool-response-excerpt-not-original-receipt",
+  "research_id": "NS_INTERACTION_DEV_V01",
+  "task_id": "lean_5bbcd6c9a2634fc4b14d03e787188eaa",
+  "state": "verified-lemma",
+  "current": true,
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "validity": {
+    "proof_record": "accepted-at-recorded-policy",
+    "policy_recognition": "same-policy",
+    "package_and_target_current": true,
+    "context_current": true,
+    "evidence_integrity": true,
+    "consumer_binding": "not-established"
+  },
+  "workspace_id": "ws_ae4737fa600b4363a0202c06cde8cf08",
+  "revision_hash": "abecc5304d3af5bb8879eede0823ce2c0289f8ff0c8c7b329ce5dab19ede225a",
+  "result": {
+    "acceptance_committed": true,
+    "acceptance_evidence_identity": "ebaccd3e0bc082db595e575f8062c1169c557c1b22d806d0968924d629494187",
+    "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+    "consumer_binding_status": "not-established",
+    "debt_settlement": false,
+    "actual_axiom_dependencies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "verifier_fingerprint": "79db2a2c18e419176db2f4b09806b35162f8f4192ebd0e205b6e91709d66d6f5",
+    "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "target_bundle_digest": "5aa98e81842c3c474c0ac6ab44376858ba57ad2a3c90832b4af3b45c4a3713fa",
+    "generated_source_sha256": "b4a9ab553fc94129fdbbc98913e159d09061cc02c29a633db2c93e8e9ad9bd92",
+    "audit_artifact_sha256": "89e48bebd49d327bb4bc9f7f5cb83c15f3f962064f61480ceedc674b17175e3c",
+    "dependency_manifest_sha256": "aa016d366e89243c89fa827b782e4b9996ddd51c04a1257ecf9b1c33b1b96a8b",
+    "leanchecker_scope": "candidate and frozen-base modules replayed against trusted installed imports; not a fresh recheck of all mathlib",
+    "verification_wall_seconds": 142.95299999999997,
+    "measured_user_cpu_seconds": 44.171875
+  },
+  "stages": [
+    {
+      "stage": "candidate-build",
+      "exit_code": 0,
+      "log_sha256": "be5876b653ebf8d36838f65e4141e7a9c0b9b42d4c32fbd298622cadd215cc7b"
+    },
+    {
+      "stage": "candidate-kernel-recheck",
+      "exit_code": 0,
+      "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399"
+    },
+    {
+      "stage": "candidate-data-extract-untrusted",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "independent-environment-audit",
+      "exit_code": 0,
+      "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc"
+    },
+    {
+      "stage": "trusted-artifact-kernel-recheck",
+      "exit_code": 0,
+      "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+      "size_bytes": 4726,
+      "sha256": "b4a9ab553fc94129fdbbc98913e159d09061cc02c29a633db2c93e8e9ad9bd92",
+      "chunk_bytes": 65536,
+      "label": "Candidate.lean",
+      "encoding": "base64"
+    },
+    {
+      "artifact_id": "artifact_49c665f81d18d34ce0a53eba8096db81",
+      "size_bytes": 28,
+      "sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+      "chunk_bytes": 65536,
+      "label": "trusted-artifact-kernel-recheck.log",
+      "encoding": "base64"
+    },
+    {
+      "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+      "size_bytes": 2001,
+      "sha256": "a054e1bbf449649b6923d5d8a688638a59b673e54ad654a08b2a2771583a84a5",
+      "chunk_bytes": 65536,
+      "label": "FrozenBase.lean",
+      "encoding": "base64"
+    }
+  ]
+}
