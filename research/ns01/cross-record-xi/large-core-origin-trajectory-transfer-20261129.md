@@ -1,6 +1,6 @@
 # Ξ v0.26：双参数大核极限、Euler→NS 严格裕量转移与单位尺度射击门
 
-日期：2026-11-29（Asia/Shanghai）  
+日期：2026-11-29（Asia/Shanghai）
 任务：NS-01 / XI-FINITE-STRAIN-EULER-CORE-PERSISTENCE-01
 
 本轮 scoped 结果：
@@ -518,4 +518,3 @@ P(0)=-A_0^2,\ P'(0)=0
 \]
 
 本轮把 two-cell 空间问题和小黏性转移从 finite-strain 动态门中剥离，并停止“继续调大核心、改振幅或堆有限 jets”三条无小参数路线。剩余障碍现在是一个紧、单位尺度、可被严格上界或下界检验的 Euler 射击问题。
-
