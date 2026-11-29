@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-29 Asia/Shanghai",
+  "stage": "temporary-ledger unit tests before deployment",
+  "tests": 19,
+  "passed": 18,
+  "failed": 1,
+  "failure": "test_admission_copies_change_only_lifetime_guards",
+  "cause": "The test initially removed only top-level AST if nodes; the original quota guard is inside the transaction's with block.",
+  "resolution": "Recursively remove exactly one named quota guard and compare all remaining AST nodes. No acceptance or source validation is excluded.",
+  "live_service_changed": false,
+  "lean_attempts_created": 0
+}

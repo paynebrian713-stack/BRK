@@ -1,0 +1,67 @@
+{
+  "scope": "operator diagnostics only; not a proof or receipt",
+  "runs": [
+    {
+      "label": "default",
+      "run": {
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_seconds": 7.537767799999983,
+        "user_cpu_seconds": 1.796875,
+        "kernel_cpu_seconds": 4.234375,
+        "peak_private_commit_bytes": 4328497152,
+        "peak_working_set_bytes": 2961526784,
+        "memory_limit_mb": 8192,
+        "cpu_seconds_limit": 40,
+        "resource_limited": false,
+        "process_limit": 1,
+        "job_limits_enforced": true,
+        "disk_watchdog_triggered": false,
+        "disk_watchdog_reason": null,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "isolation": {
+          "is_appcontainer": true,
+          "appcontainer_sid": "S-1-15-2-314987704-2966446616-3386136347-555985675-2633809170-1149102160-831961231",
+          "integrity_rid": 4096,
+          "capabilities": [
+            "S-1-15-3-1024-2355312905-3208215830-556565145-944121048-97707483-1914438299-145789588-3898384284"
+          ],
+          "network_capabilities": []
+        },
+        "profile": "brk.m5.490c4f91a7de4d688212d96b2e32b9bf"
+      },
+      "log": "trusted imports loaded: 2419\n"
+    },
+    {
+      "label": "single-thread",
+      "run": {
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_seconds": 5.319943899999998,
+        "user_cpu_seconds": 1.515625,
+        "kernel_cpu_seconds": 3.671875,
+        "peak_private_commit_bytes": 4325994496,
+        "peak_working_set_bytes": 2961248256,
+        "memory_limit_mb": 8192,
+        "cpu_seconds_limit": 40,
+        "resource_limited": false,
+        "process_limit": 1,
+        "job_limits_enforced": true,
+        "disk_watchdog_triggered": false,
+        "disk_watchdog_reason": null,
+        "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+        "isolation": {
+          "is_appcontainer": true,
+          "appcontainer_sid": "S-1-15-2-3076671058-2137610778-1796558463-2661120174-3347911530-1983321520-3937470689",
+          "integrity_rid": 4096,
+          "capabilities": [
+            "S-1-15-3-1024-2355312905-3208215830-556565145-944121048-97707483-1914438299-145789588-3898384284"
+          ],
+          "network_capabilities": []
+        },
+        "profile": "brk.m5.ae67ef59021940ee82b09ed25453641b"
+      },
+      "log": "trusted imports loaded: 2419\n"
+    }
+  ]
+}

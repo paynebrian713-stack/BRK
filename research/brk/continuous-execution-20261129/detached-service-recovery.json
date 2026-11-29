@@ -1,0 +1,63 @@
+{
+  "health": {
+    "ready": true,
+    "deployment": "m5-rollout-20261128",
+    "fingerprint": "79db2a2c18e419176db2f4b09806b35162f8f4192ebd0e205b6e91709d66d6f5",
+    "tools": 33,
+    "pid": 22724,
+    "execution_mode": "continuous-research",
+    "execution_policy_fingerprint": "0fd4f92a6faea8b6ddbf8a5568d9ba4f40eb00413b9339ea375426e8a2cdf578"
+  },
+  "tunnel": {
+    "ready": true,
+    "endpoint": "loopback /readyz",
+    "status": 200
+  },
+  "broker_lifecycle": {
+    "pid": 22724,
+    "started": 1795934116.4104936,
+    "launcher": "local Win32_Process.Create; hidden pythonw",
+    "parent_process": "pythonw.exe",
+    "parent_pid": 32712,
+    "session_id": 1,
+    "ancestors": [
+      {
+        "name": "pythonw.exe",
+        "pid": 32712
+      },
+      {
+        "name": "WmiPrvSE.exe",
+        "pid": 8672
+      }
+    ],
+    "in_any_job": true,
+    "job_limit_flags": 12288,
+    "independent_service_parent": true,
+    "in_launcher_job": false
+  },
+  "tunnel_lifecycle": {
+    "pid": 14300,
+    "started": 1795934139.9164705,
+    "launcher": "local Win32_Process.Create; hidden pythonw",
+    "parent_process": "pythonw.exe",
+    "parent_pid": 8428,
+    "session_id": 1,
+    "ancestors": [
+      {
+        "name": "pythonw.exe",
+        "pid": 8428
+      },
+      {
+        "name": "WmiPrvSE.exe",
+        "pid": 8672
+      }
+    ],
+    "in_any_job": true,
+    "job_limit_flags": 12288,
+    "independent_service_parent": true,
+    "in_launcher_job": false
+  },
+  "sdk_lease_restored": true,
+  "proof_fingerprint_unchanged": true,
+  "historical_costs_reset": false
+}

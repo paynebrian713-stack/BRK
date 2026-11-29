@@ -1,0 +1,210 @@
+{
+  "ns_receipt": {
+    "task_id": "lean_58446f77b23d4666b602dc044c22b7fe",
+    "state": "verified-lemma",
+    "current": true,
+    "validity": {
+      "proof_record": "accepted-at-recorded-policy",
+      "policy_recognition": "same-policy",
+      "package_and_target_current": true,
+      "context_current": true,
+      "evidence_integrity": true,
+      "consumer_binding": "not-established"
+    },
+    "candidate": {
+      "kind": "workspace_revision",
+      "mode": "formal",
+      "research_id": "NS_INTERACTION_DEV_V01",
+      "revision_hash": "a0ed1a9bddfa7fb2ae120f9ccd95cdd7a2f14ac400f94f71ded6034c2d3b5e68",
+      "workspace_id": "ws_cdb32e71e41f411081026d911834eea9"
+    },
+    "result": {
+      "verifier_fingerprint": "79db2a2c18e419176db2f4b09806b35162f8f4192ebd0e205b6e91709d66d6f5",
+      "acceptance_policy_id": "01d7580231884c041b49b11997bc0357a897f73634b9ea6f9a621e49decbdb20",
+      "execution_policy_fingerprint": "0fd4f92a6faea8b6ddbf8a5568d9ba4f40eb00413b9339ea375426e8a2cdf578",
+      "cumulative_limits_enforced": false,
+      "actual_axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "verification_wall_seconds": 154.6719999999998,
+      "measured_user_cpu_seconds": 35.8125,
+      "acceptance_evidence_identity": "27ec7cf2520fbe32f1488d1925956abb391dbc693976310f15d5d83fe9ca902b"
+    },
+    "debt_settlement": false
+  },
+  "ns_budget": {
+    "research_id": "NS_INTERACTION_DEV_V01",
+    "task_id": "lean_58446f77b23d4666b602dc044c22b7fe",
+    "budget_context": "bd9a1bb25676da0e31c78d912868a47425e109c3a7f719495d0f4fb6b8421b5d",
+    "policy": {
+      "attempt_cpu": 180,
+      "attempt_wall": 240,
+      "batch_attempts": null,
+      "batch_cpu": null,
+      "batch_id": "m3-dev-1",
+      "batch_wall": null,
+      "lease_seconds": 20,
+      "task_attempts": null,
+      "task_cpu": null,
+      "task_wall": null
+    },
+    "task_usage_including_active_reservations": {
+      "attempts": 2,
+      "wall": 166.78100000000268,
+      "cpu": 36.4375
+    },
+    "batch_usage_including_active_reservations": {
+      "attempts": 26,
+      "wall": 1279.465999999964,
+      "cpu": 549.65625
+    },
+    "operator_execution_grant": {
+      "added_attempts": 12,
+      "after_config": {
+        "attempt_cpu": 180,
+        "attempt_wall": 240,
+        "batch_attempts": 24,
+        "batch_cpu": 2160,
+        "batch_id": "m3-dev-1",
+        "batch_wall": 2880,
+        "lease_seconds": 20,
+        "task_attempts": 3,
+        "task_cpu": 540,
+        "task_wall": 720
+      },
+      "base_config": {
+        "attempt_cpu": 180,
+        "attempt_wall": 240,
+        "batch_attempts": 12,
+        "batch_cpu": 2160,
+        "batch_id": "m3-dev-1",
+        "batch_wall": 2880,
+        "lease_seconds": 20,
+        "task_attempts": 3,
+        "task_cpu": 540,
+        "task_wall": 720
+      },
+      "before_config": {
+        "attempt_cpu": 180,
+        "attempt_wall": 240,
+        "batch_attempts": 12,
+        "batch_cpu": 2160,
+        "batch_id": "m3-dev-1",
+        "batch_wall": 2880,
+        "lease_seconds": 20,
+        "task_attempts": 3,
+        "task_cpu": 540,
+        "task_wall": 720
+      },
+      "budget_context": "bd9a1bb25676da0e31c78d912868a47425e109c3a7f719495d0f4fb6b8421b5d",
+      "created": 1795898964.2572846,
+      "expected_attempts": 12,
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "previous_grant_id": null,
+      "reason": "User requested recovery of the exhausted NS-128 shared execution batch; add 12 attempts and resume only the original unstarted preparation.",
+      "request_id": "BRK01-QUOTA-TOPUP-20261129-01",
+      "research_id": "NS_INTERACTION_DEV_V01",
+      "resumed_task_id": "lean_2dd2ed2035954ad08f82855b572e7dd2",
+      "schema_version": 1,
+      "usage_before": {
+        "attempts": 12,
+        "cpu": 348.125,
+        "wall": 670.2479999999705
+      },
+      "grant_id": "f9f6471f1300dc01f6f7be4f37b05e06d3d9f62fceef2beda9f7cb75e91d913a"
+    },
+    "unknown_cost_rule": "interrupted or incomplete attempt charged full reservation; measured zero only when no child stage ran",
+    "parent_cpu_seconds": null,
+    "model_tokens": null,
+    "mathematical_budget_changed": false,
+    "recorded_capped_policy": {
+      "attempt_cpu": 180,
+      "attempt_wall": 240,
+      "batch_attempts": 24,
+      "batch_cpu": 2160,
+      "batch_id": "m3-dev-1",
+      "batch_wall": 2880,
+      "lease_seconds": 20,
+      "task_attempts": 3,
+      "task_cpu": 540,
+      "task_wall": 720
+    },
+    "execution_policy": {
+      "mode": "continuous-research",
+      "fingerprint": "0fd4f92a6faea8b6ddbf8a5568d9ba4f40eb00413b9339ea375426e8a2cdf578",
+      "cumulative_limits_enforced": false,
+      "unlimited_sentinel": null,
+      "lifetime_tasks": null,
+      "workspaces": null,
+      "revisions_per_workspace": null,
+      "active_queue": 16,
+      "worker_concurrency": 1,
+      "automatic_retries": false,
+      "usage_accounting": "retained; never reset"
+    }
+  },
+  "state": {
+    "research_id": "NS_INTERACTION_DEV_V01",
+    "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+    "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+    "revision": 1,
+    "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported",
+    "target": "consumer-control",
+    "external_assumptions": [],
+    "debts": [
+      {
+        "goal": "ActualConsumerInteractionEstimate",
+        "history": false,
+        "name": "consumer-control",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      },
+      {
+        "goal": "CommutatorControl",
+        "history": false,
+        "name": "commutator",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      },
+      {
+        "goal": "NonDuplicatedJointPayment",
+        "history": false,
+        "name": "joint-budget",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      },
+      {
+        "goal": "UniformScaleBound",
+        "history": false,
+        "name": "scale-uniformity",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      },
+      {
+        "goal": "TypedAnalyticCertificateBinding",
+        "history": false,
+        "name": "formal-binding",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      }
+    ],
+    "consumers": [],
+    "payments": [],
+    "budget": {},
+    "verified_results": [],
+    "candidate_count": 19,
+    "source_record": "contract",
+    "verified_results_limit": 20,
+    "compression_audit": "not-formally-verified",
+    "excluded_routes": [],
+    "excluded_routes_note": "failed proof attempts are not mathematical counterexamples"
+  },
+  "transport": "Actual connected cloud BRK MCP reads and NS replay submission/retry; BRK_DEMO positive/negative submitted through local MCP.",
+  "previous_receipts_after": [
+    null,
+    null,
+    null
+  ]
+}
