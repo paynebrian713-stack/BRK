@@ -1,0 +1,17 @@
+{
+  "prior_repository_ref": "08f2576b9cca14cde48d11be38d7a537206fa06b",
+  "prior_path": "research/ns01/radial-stretch/lean/NS128-offaxis-divcurl-20261130/Candidate.lean",
+  "prior_actual_task_id": "lean_441fb44b28af407d8f95c6d21b99b602",
+  "prior_public_candidate_matches_actual_formal_source_sha256": true,
+  "prior_actual_candidate_sha256": "f6c7d8efa3709923eabfc90b337afb6c6905d721ca88e6c9cc4af6b15392a7c6",
+  "N_definition_identical": true,
+  "N_definition": "let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)",
+  "q_definition_identical": true,
+  "q_definition": "let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s : ℂ)+(z : ℂ)*Complex.I)^2)).re",
+  "Y_definition_identical": true,
+  "Y_definition": "let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)",
+  "R_definition_identical": true,
+  "R_definition": "let R : ℝ → ℝ → ℝ := fun a b => Real.sqrt (a^2+b^2)",
+  "y_definition_identical": true,
+  "y_definition": "let y : ℝ → ℝ → ℝ := fun r z => ρ r*Y r z"
+}
