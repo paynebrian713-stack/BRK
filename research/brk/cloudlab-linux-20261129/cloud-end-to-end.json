@@ -1,0 +1,67 @@
+{
+  "transport": "Actual calls from this Codex conversation through the connected BRK cloud plugin and existing private tunnel",
+  "separate_new_conversation_created": false,
+  "workspace": {
+    "workspace_id": "ws_29323e7ed6ae4d48942232d6419432ed",
+    "preparation_task_id": "lean_4845dcfb61b745cf8b8aba4edb11bb1e",
+    "goal_status": "preparing-not-proved",
+    "debt_settlement": false
+  },
+  "revision": {
+    "workspace_id": "ws_29323e7ed6ae4d48942232d6419432ed",
+    "revision_hash": "2cd7f7164f931d4228f44545b0bead2fabbaef756340ab6ee24a5feba63bf1bd",
+    "state": "candidate-unverified",
+    "debt_settlement": false
+  },
+  "formal": {
+    "task_id": "lean_ec8c09e1c3314460a278d55dea9f34a6",
+    "state": "verified-lemma",
+    "current": true,
+    "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+    "actual_axiom_dependencies": [],
+    "acceptance_evidence_identity": "0cbfaa933e2f4d930e36e307e88169a2cf8822104ed6d0dcd05e6ad50dd27f83",
+    "verification_wall_seconds": 30.636818172999483,
+    "measured_user_cpu_seconds": 12.309073999999999
+  },
+  "after_broker_restart": {
+    "state": "verified-lemma",
+    "current": true
+  },
+  "parallel_read_requests": 8,
+  "parallel_read_failures": 0,
+  "transport_rpc_dispatch_limit": 1,
+  "ns": {
+    "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+    "frontier_head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+    "revision": 1,
+    "candidate_count": 19,
+    "verified_results": [],
+    "consumers": [],
+    "payments": [],
+    "unsettled_core_debts": 5,
+    "original_task_id": "lean_da890a6fedc14cbcae7dd254b32c3229",
+    "original_state": "historical-verified-lemma",
+    "original_current": false,
+    "native_task_id": "lean_a1da57661c0647d081862857da8e6355",
+    "native_state": "verified-lemma",
+    "native_current": true
+  },
+  "effective_execution_policy": {
+    "attempt_cpu": 180,
+    "attempt_wall": 240,
+    "batch_attempts": null,
+    "batch_cpu": null,
+    "batch_id": "m3-dev-1",
+    "batch_wall": null,
+    "lease_seconds": 20,
+    "task_attempts": null,
+    "task_cpu": null,
+    "task_wall": null
+  },
+  "math_debt_settlement": false,
+  "observed_failures_before_fix": [
+    "Concurrent cloud calls intermittently returned MCP initialization conflict; enabled tunnel client's initialized notification and serialized RPC dispatch, then 8/8 simultaneous read calls passed",
+    "One caller test used a mistranscribed head and was correctly rejected without a write; subsequent writes use the live-read head"
+  ],
+  "no_plugin_interfaces_added": true
+}

@@ -1,0 +1,153 @@
+{
+  "date": "2026-11-29 Asia/Shanghai",
+  "phase": "production-deployed-and-cloud-end-to-end-verified",
+  "deployment": {
+    "deployed": true,
+    "active_host": "CloudLab",
+    "deployment": "m5-linux-cloudlab-20261129",
+    "unix": 1795963263.184196,
+    "proof_verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+    "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+    "lease_expiry": "2026-12-06 20:29 Asia/Shanghai",
+    "tool_count": 33,
+    "consumer_binding": "not-established",
+    "debt_settlement": false,
+    "mathematical_contract_changed": false,
+    "cumulative_limits_enforced": false,
+    "usage_reset": false,
+    "workspace_preparations": {
+      "total": 23,
+      "prepared": 21,
+      "failed_ids": [
+        "ws_2b39910a6de347efb6e8bb0c7d49af2e",
+        "ws_853f6291d497437388f05611f28aa1cd"
+      ]
+    },
+    "runtime_proof_source_hashes": {
+      "brk_arch_m5_20261128/ProofData.lean": "b2861c25617be541b07516308ebdb978df3fd1e9744e3109b3520bc6ef939d00",
+      "brk_arch_m5_20261128/GoalInspector.lean": "0db9e0cc1b391f5d936dccbdf18b18c831a0be6a79d547e9b5bcc6146bbb8552",
+      "brk_arch_m5_20261128/KernelGate.lean": "e5db78963ac167598060f012beeac0349463f658bc08ae74b966d1ba99c58706",
+      "brk_arch_m5_20261128/RawDeclarations.lean": "e99b824066c092151f859f27bfcbae0699fbe463fb5ea71ed8061e3d0f4d4281",
+      "brk_arch_m5_20261128/SanitizeGoal.lean": "8340c228cd67b4fe8eb1bbaa62147e9f5b4134733b2d97c48e93a1e8fcb6c142",
+      "brk_arch_m5_20261128/Audit.lean": "fa02886d13ce901047c04c7bcc350beb75039060d7fd0b42582e1453b7e0ce35"
+    },
+    "source_archive": "private NFS deployment/node-source-final.tar.gz; no service credentials",
+    "transport": "existing private tunnel; stdio initialized notification enabled; RPC concurrency 1; no plugin tool/schema changes",
+    "tasks": 147,
+    "attempts": 155,
+    "usage": [
+      [
+        155,
+        8582.583705081961,
+        3981.622161
+      ]
+    ]
+  },
+  "migration": {
+    "windows_tasks": 89,
+    "windows_attempts": 95,
+    "original_windows_rows_preserved": true,
+    "original_usage": [
+      95,
+      6248.92799999996,
+      2922.859375
+    ],
+    "linux_tasks_added": 32,
+    "linux_attempts_added": 34,
+    "old_preparation_pointers_preserved": true,
+    "linux_workspace_repreparation_required": true,
+    "mathematical_debt_settlement": false,
+    "unix": 1795961685.818826
+  },
+  "preparations": {
+    "total": 23,
+    "prepared": 21,
+    "target_unchanged": true,
+    "unverified_workspace_ids": [
+      "ws_2b39910a6de347efb6e8bb0c7d49af2e",
+      "ws_853f6291d497437388f05611f28aa1cd"
+    ],
+    "two_unverified_targets_already_failed_on_windows": true,
+    "original_windows_workspaces": 20,
+    "original_windows_workspaces_prepared": 18
+  },
+  "original_ns_source_native_recheck": {
+    "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+    "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+    "actual_axiom_dependencies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "acceptance_evidence_identity": "5aa8e7e2a61e27f7f2fc6b9da4572b9e1acdb37032fc1c2bd978007663d173f7",
+    "verification_wall_seconds": 64.81935930199961,
+    "measured_user_cpu_seconds": 29.985713,
+    "debt_settlement": false,
+    "task_id": "lean_a1da57661c0647d081862857da8e6355",
+    "state": "verified-lemma",
+    "current": true,
+    "attempt_id": "attempt_61fe6eb972fa4023bc0732933a8fd821",
+    "original_task_id": "lean_da890a6fedc14cbcae7dd254b32c3229",
+    "source_sha256": "7a5ffc3e588bdb7c246e93888fe86c94da790ef15f468705ec77f913de746180",
+    "source_unchanged": true
+  },
+  "restart": {
+    "broker_restart_passed": true,
+    "tunnel_restarted_with_broker": true,
+    "readyz": 200,
+    "unix": 1795963036.562921
+  },
+  "backup_restore": {
+    "passed": true,
+    "databases": 3,
+    "evidence_files": 2749,
+    "snapshot": "snapshot-20261129T144103Z",
+    "service_credentials_included": false
+  },
+  "public_adapter_deployed_hashes_match": true,
+  "public_adapter_sha256": {
+    "linux_supervisor.py": "520a872aae6be1f9d232ae3dc1a127fcb3c4c2de8c6e90eb5edb129649dfa8b9",
+    "runner.py": "27d6bbf033e9eea68e01a3f70b47c104bb60a6701ce52de83d1c44bbaebafb8f",
+    "linux_engine.py": "b9b7a47a5a4bb18dcd2185dc5e0d1b18ee7c5c5d0dd9790cad2c6c2af6968c27",
+    "broker.py": "fdcce4d21aed93e9b9b357a5cf0ddb8736ffc1211d2ebe7d5f0df07626a15f80",
+    "backup.py": "2097194289c336912adf7e8359430e39fc8b24688f4259f96f22ae78e9417420",
+    "warm_sdk.py": "683d42569c356bc2900500181ab80d13e1496c3f482c189500c5948404c35823",
+    "frontend.py": "4572014cd60aa173e6857ab6265dc13f300c14bb56a240209c075c66fcf93892",
+    "launch_tunnel.py": "b41cfc4aa1c2b536409a7875e4f18186d6e4a328d8628394f10d2d6c324833e2",
+    "Dockerfile": "50e405ffa678db4c4ed1118331e900584460e380423b41e1dbe575005228c271",
+    "brk-broker.service": "014d186375eb1fd9a79e583136e57510648104f36d671b1b29e95d17db957547",
+    "brk-sdk-warm.service": "03eb7ee448b98763b6a2d96868be4c718ba8ee668fcde809a8ddad422887f018",
+    "brk-tunnel.service": "dbddba7257af5cbf93ffadc21982c00f47386e84d0cf614da119399d2cd9e265",
+    "brk-backup.service": "c2542b266e1f11d0c09868c4d54f744d7bd74ae7508d12f3944e73d90da932f0",
+    "brk-backup.timer": "aed57f5bb96ab00a29d9f27dadb743f10184412ab7d8f9564f9783c6992a6730",
+    "test_ledger_port.py": "313d5b645974c97613a914a11748f6ea504ea6bc2f16a84095f963e10678b4b8",
+    "migrate_preparations.py": "349e525fa341d6732a9cde2723359dc287a03d252c8ccf347e745ae833214c3c"
+  },
+  "windows_duplicate_writer_guard": {
+    "local_start_blocked": true,
+    "old_tunnel_start_blocked": true,
+    "original_archive_retained": true,
+    "windows_math_fingerprint_unchanged": true
+  },
+  "scope": {
+    "existing_tools": 33,
+    "new_interfaces": 0,
+    "same_private_tunnel": true,
+    "consumer_binding": "not-established",
+    "debt_settlement": false,
+    "mathematical_contract_changed": false,
+    "full_pde_or_ns_verified": false,
+    "independent_new_conversation_test": false,
+    "whole_machine_disaster_recovery_test": false,
+    "long_duration_soak_test": false
+  },
+  "storage": {
+    "live_sqlite": "node-local disk",
+    "finalized_evidence_and_snapshots": "independent private project NFS",
+    "snapshot_interval_minutes": 5,
+    "service_credentials_in_snapshots": false,
+    "node_root_available_GiB": 44,
+    "project_nfs_available_GiB": 40,
+    "recovery_archive": "private source, native Lean archive, runner image, operator files; pinned mathlib caches can be reacquired"
+  }
+}

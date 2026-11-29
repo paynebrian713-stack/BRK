@@ -1,0 +1,13 @@
+[Unit]
+Description=BRK consistent private ledger and evidence backup
+After=network-online.target
+RequiresMountsFor=/proj/NYU-NetSec
+
+[Service]
+Type=oneshot
+User=lvtao
+Group=NYU-NetSec
+Environment=BRK_DATA=/local/brk/data
+ExecStart=/local/brk/venv/bin/python /local/brk/src/brk_arch_m5_20261128/backup.py
+UMask=0077
+TimeoutStartSec=900

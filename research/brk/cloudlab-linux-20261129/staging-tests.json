@@ -1,0 +1,1130 @@
+{
+  "date": "2026-11-29 Asia/Shanghai",
+  "phase": "staging-tests-passed; production cutover pending",
+  "source_baseline": "a1be22ee09ead0b00531e4526768b6a46a8650db",
+  "planning_commit": "0ad0a3a6f854f1c1cd4709463e79f6f2e82083c1",
+  "hardware": {
+    "os": "Ubuntu 24.04.5",
+    "kernel": "6.8.0-149-generic",
+    "cpus": 64,
+    "memory_GiB": 126,
+    "cgroup": 2,
+    "root_disk": "rotational HDD"
+  },
+  "lean": "4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "native_lean_archive_sha256": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+  "mcp_version": "1.30.0",
+  "native_tool_count": 33,
+  "tool_schemas": [
+    {
+      "name": "get_research_state",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id"
+        ],
+        "title": "get_research_stateArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_frontier",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id"
+        ],
+        "title": "get_frontierArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "find_related_debts",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "after": {
+            "default": 0,
+            "title": "After",
+            "type": "integer"
+          },
+          "limit": {
+            "default": 20,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "research_id",
+          "query"
+        ],
+        "title": "find_related_debtsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_counterexamples",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "after": {
+            "default": 0,
+            "title": "After",
+            "type": "integer"
+          },
+          "limit": {
+            "default": 20,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "research_id"
+        ],
+        "title": "get_counterexamplesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_record",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "record_type": {
+            "title": "Record Type",
+            "type": "string"
+          },
+          "record_id": {
+            "default": 0,
+            "title": "Record Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "research_id",
+          "record_type"
+        ],
+        "title": "get_recordArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_verification",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "job_id": {
+            "title": "Job Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "research_id",
+          "job_id"
+        ],
+        "title": "get_verificationArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_effective_evidence",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "candidate_id": {
+            "title": "Candidate Id",
+            "type": "integer"
+          },
+          "contract_head": {
+            "title": "Contract Head",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id",
+          "candidate_id",
+          "contract_head"
+        ],
+        "title": "get_effective_evidenceArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_consumer_audit",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "consumer_id": {
+            "title": "Consumer Id",
+            "type": "integer"
+          },
+          "contract_head": {
+            "title": "Contract Head",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id",
+          "consumer_id",
+          "contract_head"
+        ],
+        "title": "get_consumer_auditArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_abstraction_contract",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "consumer_id": {
+            "title": "Consumer Id",
+            "type": "integer"
+          },
+          "contract_head": {
+            "title": "Contract Head",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id",
+          "consumer_id",
+          "contract_head"
+        ],
+        "title": "get_abstraction_contractArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_recovery_obligations",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "contract_head": {
+            "title": "Contract Head",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id",
+          "contract_head"
+        ],
+        "title": "get_recovery_obligationsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_debt_relations",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "debt_id": {
+            "title": "Debt Id",
+            "type": "string"
+          },
+          "contract_head": {
+            "title": "Contract Head",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id",
+          "debt_id",
+          "contract_head"
+        ],
+        "title": "get_debt_relationsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_history_compatibility",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "contract_head": {
+            "title": "Contract Head",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id",
+          "contract_head"
+        ],
+        "title": "get_history_compatibilityArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_budget_dependencies",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "contract_head": {
+            "title": "Contract Head",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id",
+          "contract_head"
+        ],
+        "title": "get_budget_dependenciesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_research_delta",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "contract_head": {
+            "title": "Contract Head",
+            "type": "string"
+          },
+          "branch_id": {
+            "default": "",
+            "title": "Branch Id",
+            "type": "string"
+          },
+          "window": {
+            "default": 5,
+            "title": "Window",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "research_id",
+          "contract_head"
+        ],
+        "title": "get_research_deltaArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_branch_trajectory",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "contract_head": {
+            "title": "Contract Head",
+            "type": "string"
+          },
+          "branch_id": {
+            "title": "Branch Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id",
+          "contract_head",
+          "branch_id"
+        ],
+        "title": "get_branch_trajectoryArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "detect_stagnation",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "contract_head": {
+            "title": "Contract Head",
+            "type": "string"
+          },
+          "branch_id": {
+            "default": "",
+            "title": "Branch Id",
+            "type": "string"
+          },
+          "window": {
+            "default": 5,
+            "title": "Window",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "research_id",
+          "contract_head"
+        ],
+        "title": "detect_stagnationArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_research_value",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "contract_head": {
+            "title": "Contract Head",
+            "type": "string"
+          },
+          "branch_id": {
+            "default": "",
+            "title": "Branch Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id",
+          "contract_head"
+        ],
+        "title": "get_research_valueArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "suggest_research_actions",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "contract_head": {
+            "title": "Contract Head",
+            "type": "string"
+          },
+          "token_budget": {
+            "default": 1000,
+            "title": "Token Budget",
+            "type": "integer"
+          },
+          "branch_id": {
+            "default": "",
+            "title": "Branch Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id",
+          "contract_head"
+        ],
+        "title": "suggest_research_actionsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_recommendation_history",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "contract_head": {
+            "title": "Contract Head",
+            "type": "string"
+          },
+          "branch_id": {
+            "default": "",
+            "title": "Branch Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id",
+          "contract_head"
+        ],
+        "title": "get_recommendation_historyArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "submit_lean_task",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "expected_head": {
+            "title": "Expected Head",
+            "type": "string"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "candidate": {
+            "additionalProperties": true,
+            "title": "Candidate",
+            "type": "object"
+          },
+          "research_step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Research Step"
+          }
+        },
+        "required": [
+          "research_id",
+          "expected_head",
+          "request_id",
+          "candidate"
+        ],
+        "title": "submit_lean_taskArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_lean_task",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "task_id": {
+            "title": "Task Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id",
+          "task_id"
+        ],
+        "title": "get_lean_taskArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "find_lean_tasks",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Request Id"
+          },
+          "package_digest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Package Digest"
+          },
+          "declaration": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Declaration"
+          },
+          "research_step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Research Step"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "State"
+          },
+          "head": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Head"
+          },
+          "limit": {
+            "default": 20,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          }
+        },
+        "required": [
+          "research_id"
+        ],
+        "title": "find_lean_tasksArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_lean_attempts",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "task_id": {
+            "title": "Task Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 5,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          }
+        },
+        "required": [
+          "research_id",
+          "task_id"
+        ],
+        "title": "get_lean_attemptsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "read_lean_artifact",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "task_id": {
+            "title": "Task Id",
+            "type": "string"
+          },
+          "attempt_id": {
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "artifact_id": {
+            "title": "Artifact Id",
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          }
+        },
+        "required": [
+          "research_id",
+          "task_id",
+          "attempt_id",
+          "artifact_id"
+        ],
+        "title": "read_lean_artifactArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "retry_lean_task",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "task_id": {
+            "title": "Task Id",
+            "type": "string"
+          },
+          "expected_head": {
+            "title": "Expected Head",
+            "type": "string"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id",
+          "task_id",
+          "expected_head",
+          "request_id"
+        ],
+        "title": "retry_lean_taskArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "create_lean_workspace",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "expected_head": {
+            "title": "Expected Head",
+            "type": "string"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "target": {
+            "additionalProperties": true,
+            "title": "Target",
+            "type": "object"
+          }
+        },
+        "required": [
+          "research_id",
+          "expected_head",
+          "request_id",
+          "target"
+        ],
+        "title": "create_lean_workspaceArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_lean_workspace",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "workspace_id": {
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id",
+          "workspace_id"
+        ],
+        "title": "get_lean_workspaceArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "save_lean_revision",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "workspace_id": {
+            "title": "Workspace Id",
+            "type": "string"
+          },
+          "expected_head": {
+            "title": "Expected Head",
+            "type": "string"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "expected_parent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Expected Parent"
+          },
+          "format": {
+            "default": "proof_body",
+            "title": "Format",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id",
+          "workspace_id",
+          "expected_head",
+          "request_id",
+          "source"
+        ],
+        "title": "save_lean_revisionArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_lean_revision",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "workspace_id": {
+            "title": "Workspace Id",
+            "type": "string"
+          },
+          "revision_hash": {
+            "title": "Revision Hash",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id",
+          "workspace_id",
+          "revision_hash"
+        ],
+        "title": "get_lean_revisionArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "run_lean_revision",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "workspace_id": {
+            "title": "Workspace Id",
+            "type": "string"
+          },
+          "expected_head": {
+            "title": "Expected Head",
+            "type": "string"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "revision_hash": {
+            "title": "Revision Hash",
+            "type": "string"
+          },
+          "mode": {
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id",
+          "workspace_id",
+          "expected_head",
+          "request_id",
+          "revision_hash",
+          "mode"
+        ],
+        "title": "run_lean_revisionArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_lean_capabilities",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id"
+        ],
+        "title": "capabilitiesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_workspace_capabilities",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id"
+        ],
+        "title": "capabilitiesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_lean_execution_budget",
+      "inputSchema": {
+        "properties": {
+          "research_id": {
+            "title": "Research Id",
+            "type": "string"
+          },
+          "task_id": {
+            "title": "Task Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_id",
+          "task_id"
+        ],
+        "title": "get_lean_execution_budgetArguments",
+        "type": "object"
+      }
+    }
+  ],
+  "execution": {
+    "cumulative_limits_enforced": false,
+    "usage_reset": false,
+    "worker_concurrency": 1,
+    "active_queue": 16,
+    "attempt_wall_seconds": 240,
+    "attempt_user_cpu_seconds": 180,
+    "stage_wall_seconds": 90,
+    "stage_total_cpu_seconds": 60,
+    "stage_memory_MiB": 8192,
+    "untrusted_processes": 1,
+    "pids_including_threads": 128,
+    "max_heartbeats": 2000000
+  },
+  "formal_natural": {
+    "task_id": "lean_9bb83f6d75e14093974446e00ad682e8",
+    "state": "verified-lemma",
+    "current": true,
+    "attempt_id": "attempt_4a839e6fb5274891a501be0ed35502d9",
+    "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+    "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+    "actual_axiom_dependencies": [],
+    "actual_axiom_dependencies_by_declaration": {
+      "BRKWorkspace.candidate": []
+    },
+    "acceptance_evidence_identity": "391f6682c2e57424eef4868204403c7ce74ae4c70c96379a9b6f0566bcb5c6ef",
+    "verification_wall_seconds": 38.914806578000025,
+    "measured_user_cpu_seconds": 12.864002,
+    "debt_settlement": false,
+    "reason": null
+  },
+  "exploration": {
+    "task_id": "lean_0fd3b671a4e949fc8ee113aeddbc6899",
+    "state": "exploration-compiled",
+    "current": false,
+    "attempt_id": "attempt_ddb270abb78e48298eee6c4145bf1bfc",
+    "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+    "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+    "actual_axiom_dependencies": null,
+    "actual_axiom_dependencies_by_declaration": null,
+    "acceptance_evidence_identity": null,
+    "verification_wall_seconds": 6.008831577000137,
+    "measured_user_cpu_seconds": 1.176005,
+    "debt_settlement": false,
+    "reason": null
+  },
+  "sorry_rejection": {
+    "task_id": "lean_2077ced97454414291513b9a671e5db2",
+    "state": "unverified",
+    "current": false,
+    "attempt_id": "attempt_1f5ffd8e8a2345c7834939d0554ca949",
+    "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+    "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+    "actual_axiom_dependencies": null,
+    "actual_axiom_dependencies_by_declaration": null,
+    "acceptance_evidence_identity": null,
+    "verification_wall_seconds": 36.45273281999994,
+    "measured_user_cpu_seconds": 12.545036,
+    "debt_settlement": false,
+    "reason": "unsupported actual axioms: sorryAx"
+  },
+  "real_integral": {
+    "task_id": "lean_9bb6a6ce829d4732b9e055dda7a72a2b",
+    "state": "verified-lemma",
+    "current": true,
+    "attempt_id": "attempt_4212d926c3e647d9bc815201c73eabe2",
+    "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+    "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+    "actual_axiom_dependencies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actual_axiom_dependencies_by_declaration": {
+      "BRKRemote.candidate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKRemote.integral_endpoints": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKRemote.integral_formula": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKRemote.primitive_derivative": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKRemote.remainder_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BRKRemote.remainder_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "acceptance_evidence_identity": "1588c4b41b49a7cac149ef76640f1a61ba36a169f3c90918183c63227e1d6e37",
+    "verification_wall_seconds": 104.2318979659999,
+    "measured_user_cpu_seconds": 60.543855,
+    "debt_settlement": false,
+    "reason": null
+  },
+  "ns_contract_changed": false,
+  "debt_settlement": false,
+  "ledger_regressions": {
+    "Windows_passed": 7,
+    "Linux_passed": 7,
+    "these_are_transition_tests_not_math_certificates": true
+  },
+  "known_failures": [
+    "Initial private task file unreadable by capability-reduced init: failed closed; permission/drop order fixed",
+    "One provisioning-time kernel writeback stall/SSH outage; one soft reboot restored the node; exact kernel cause not proven",
+    "Cold SDK reads on HDD exceeded stage wall limit; all failures retained; read-only host SDK warming added; no candidate runs on host",
+    "Initial retry request identifier was too long and correctly rejected; shortened without changing theorem/source",
+    "Cloud connector before cutover returned Session terminated; no successful cloud call claimed"
+  ],
+  "acceptance_scope": "Native isolated workspace workflow and independent actual real interval integral lemma. No full PDE/NS, consumer binding or core debt settlement.",
+  "public_data_policy": "No private ledgers, proof history, credentials, tunnel key, host SSH key or full conversations exported"
+}
