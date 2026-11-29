@@ -1,0 +1,1243 @@
+{
+  "evidence_note": "Actual task/attempt excerpts; includes all failures and intentional diagnostic stops. At most four errors per task, 500 characters each. Full immutable artifact identity retained. Checkpoints were never submitted for formal acceptance. Unknown cost is not zero.",
+  "tasks": [
+    {
+      "task_id": "lean_2fe5b70540fa40f4bfeec786697a4bc3",
+      "state": "unverified",
+      "current": false,
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "52bf3589375d86d0eb8497fd86a9a4294c2e9af1c5233d43e77e57569cc2ffdc",
+        "workspace_id": "ws_73eaf7726da943c7827950533c6b3c36"
+      },
+      "attempt_id": "attempt_cddb6e5c624a4a448f56ae6b716d3229",
+      "reason": "stage failed: candidate-build",
+      "wall": 12.77847735099931,
+      "cpu": 8.565768,
+      "diagnostic_checkpoint": true,
+      "error_diagnostic_excerpts": [
+        {
+          "line": 58,
+          "column": 12,
+          "message_excerpt": "`dsimp` made no progress",
+          "message_excerpt_truncated": false
+        },
+        {
+          "line": 61,
+          "column": 70,
+          "message_excerpt": "unsolved goals",
+          "message_excerpt_truncated": false
+        },
+        {
+          "line": 89,
+          "column": 73,
+          "message_excerpt": "unsolved goals",
+          "message_excerpt_truncated": false
+        },
+        {
+          "line": 104,
+          "column": 40,
+          "message_excerpt": "Application type mismatch: The argument",
+          "message_excerpt_truncated": false
+        }
+      ],
+      "total_error_count": 10,
+      "total_diagnostic_count": 13,
+      "stage_measurements": [
+        {
+          "stage": "candidate-build",
+          "exit_code": 1,
+          "user_cpu_seconds": 8.565768,
+          "kernel_cpu_seconds": 1.754157,
+          "wall_seconds": 10.280702881998877,
+          "measurement_complete": true,
+          "resource_limited": false,
+          "timed_out": false
+        }
+      ],
+      "charged_wall": 12.907501069003047,
+      "charged_cpu": 8.565768,
+      "artifact_index": [
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 18158,
+          "sha256": "17e603ca5958353d5da74191f2f0500d4a79c020f5f367607ad76706bb74ee5b",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 9848,
+          "sha256": "64a0d2dbe81714ad5d6608dbf8399a0c0475ae92dba2bb438403722a779263eb",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 3961,
+          "sha256": "7235c84bfaab07177ba11bbb7f141ebf97eaa7a01a0e519e1cf5355330a8a8e1",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_6b27baf71bdb41dd91cf30f2f79aeaa3",
+      "state": "resource-limit",
+      "current": false,
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "3bd7e18062e43d7cdfb1c9b7b51530fd66d6ae2390b4b82b6d943e31f3fe3042",
+        "workspace_id": "ws_73eaf7726da943c7827950533c6b3c36"
+      },
+      "attempt_id": "attempt_8676f6f5c48447feb190e9b683a8bbd8",
+      "reason": "stage failed: candidate-build",
+      "wall": 62.907148443999176,
+      "cpu": 58.124166,
+      "diagnostic_checkpoint": true,
+      "error_diagnostic_excerpts": [],
+      "total_error_count": 0,
+      "total_diagnostic_count": 0,
+      "stage_measurements": [
+        {
+          "stage": "candidate-build",
+          "exit_code": -9,
+          "user_cpu_seconds": 58.124166,
+          "kernel_cpu_seconds": 2.322567,
+          "wall_seconds": 60.22440251900116,
+          "measurement_complete": true,
+          "resource_limited": true,
+          "timed_out": false
+        }
+      ],
+      "charged_wall": 63.06316624199826,
+      "charged_cpu": 58.124166,
+      "artifact_index": [
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 14308,
+          "sha256": "2a5964c95fdec8b139bbf0ebee64daa09f927945f2ae94e615a8c13464644943",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 3961,
+          "sha256": "7235c84bfaab07177ba11bbb7f141ebf97eaa7a01a0e519e1cf5355330a8a8e1",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_df94e560b4134086a4df916668daa5ad",
+      "state": "unverified",
+      "current": false,
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "65d8380f44048dae8be50132f8a0423c6139fc820ca4fa71d29a87643ede6113",
+        "workspace_id": "ws_73eaf7726da943c7827950533c6b3c36"
+      },
+      "attempt_id": "attempt_7f4cd5c5d5284336a1b3a903cf06b951",
+      "reason": "stage failed: candidate-build",
+      "wall": 10.817318077999516,
+      "cpu": 6.720901,
+      "diagnostic_checkpoint": true,
+      "error_diagnostic_excerpts": [
+        {
+          "line": 166,
+          "column": 4,
+          "message_excerpt": "diagnostic checkpoint after radial identity",
+          "message_excerpt_truncated": false
+        }
+      ],
+      "total_error_count": 1,
+      "total_diagnostic_count": 7,
+      "stage_measurements": [
+        {
+          "stage": "candidate-build",
+          "exit_code": 1,
+          "user_cpu_seconds": 6.720901,
+          "kernel_cpu_seconds": 1.5322930000000001,
+          "wall_seconds": 8.23011032100112,
+          "measurement_complete": true,
+          "resource_limited": false,
+          "timed_out": false
+        }
+      ],
+      "charged_wall": 11.077198748000228,
+      "charged_cpu": 6.720901,
+      "artifact_index": [
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 4440,
+          "sha256": "0009ac815dde6459dc4d3bc90ed99c05c48172ddbce20420f442c95c904a9a89",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 10138,
+          "sha256": "a329038d196cd4580dda21902b46639cb5fb70a54a378a263fe15458819ad5e1",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 3961,
+          "sha256": "7235c84bfaab07177ba11bbb7f141ebf97eaa7a01a0e519e1cf5355330a8a8e1",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_47bb356d84124c9896b413d9dea4c1c3",
+      "state": "resource-limit",
+      "current": false,
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "0221157ab363c35fc871c1a1b13696e3a5042287eeaea62002df32bfce4dcc0f",
+        "workspace_id": "ws_73eaf7726da943c7827950533c6b3c36"
+      },
+      "attempt_id": "attempt_9d6d7860383b47d896bd8deef5064bfe",
+      "reason": "stage failed: candidate-build",
+      "wall": 62.835902680999425,
+      "cpu": 58.156516,
+      "diagnostic_checkpoint": false,
+      "error_diagnostic_excerpts": [],
+      "total_error_count": 0,
+      "total_diagnostic_count": 0,
+      "stage_measurements": [
+        {
+          "stage": "candidate-build",
+          "exit_code": -9,
+          "user_cpu_seconds": 58.156516,
+          "kernel_cpu_seconds": 2.32762,
+          "wall_seconds": 60.24715861500226,
+          "measurement_complete": true,
+          "resource_limited": true,
+          "timed_out": false
+        }
+      ],
+      "charged_wall": 62.95844172199941,
+      "charged_cpu": 58.156516,
+      "artifact_index": [
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 23255,
+          "sha256": "be487f38631da6ce1dc8d3543c2fa6a75faad16d43aee5318a92f61481053ae0",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 3961,
+          "sha256": "7235c84bfaab07177ba11bbb7f141ebf97eaa7a01a0e519e1cf5355330a8a8e1",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_9be08e49596b4c7cb8742166c34158d9",
+      "state": "resource-limit",
+      "current": false,
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "14f0f493b0f147e8f29a72bcbb1d3689461167b5879a316c2292aad96d67ef96",
+        "workspace_id": "ws_73eaf7726da943c7827950533c6b3c36"
+      },
+      "attempt_id": "attempt_e25472ab5a7e45b9b84517c350afcad7",
+      "reason": "stage failed: candidate-build",
+      "wall": 62.75923167000292,
+      "cpu": 58.238589,
+      "diagnostic_checkpoint": true,
+      "error_diagnostic_excerpts": [],
+      "total_error_count": 0,
+      "total_diagnostic_count": 0,
+      "stage_measurements": [
+        {
+          "stage": "candidate-build",
+          "exit_code": -9,
+          "user_cpu_seconds": 58.238589,
+          "kernel_cpu_seconds": 2.16165,
+          "wall_seconds": 60.177747907000594,
+          "measurement_complete": true,
+          "resource_limited": true,
+          "timed_out": false
+        }
+      ],
+      "charged_wall": 62.91182762600147,
+      "charged_cpu": 58.238589,
+      "artifact_index": [
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 13275,
+          "sha256": "2428712a49d7b668906f971088e3276de1dd09726c37a8b5dc5a62f41cbba097",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 3961,
+          "sha256": "7235c84bfaab07177ba11bbb7f141ebf97eaa7a01a0e519e1cf5355330a8a8e1",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_6fce98ca0124432d9455d97b092d7ca6",
+      "state": "unverified",
+      "current": false,
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "db950ba99266320ec58902f1963b21c2911705ff531c4bdc1a4885d6b5edf0fd",
+        "workspace_id": "ws_73eaf7726da943c7827950533c6b3c36"
+      },
+      "attempt_id": "attempt_f08f95e6506c4414bcdca3059297d46b",
+      "reason": "stage failed: candidate-build",
+      "wall": 10.494575750999502,
+      "cpu": 6.809917,
+      "diagnostic_checkpoint": true,
+      "error_diagnostic_excerpts": [
+        {
+          "line": 207,
+          "column": 10,
+          "message_excerpt": "Type mismatch: After simplification, term",
+          "message_excerpt_truncated": false
+        },
+        {
+          "line": 214,
+          "column": 12,
+          "message_excerpt": "`dsimp` made no progress",
+          "message_excerpt_truncated": false
+        },
+        {
+          "line": 218,
+          "column": 4,
+          "message_excerpt": "diagnostic checkpoint after angular rotation",
+          "message_excerpt_truncated": false
+        }
+      ],
+      "total_error_count": 3,
+      "total_diagnostic_count": 9,
+      "stage_measurements": [
+        {
+          "stage": "candidate-build",
+          "exit_code": 1,
+          "user_cpu_seconds": 6.809917,
+          "kernel_cpu_seconds": 1.495225,
+          "wall_seconds": 8.088338408000709,
+          "measurement_complete": true,
+          "resource_limited": false,
+          "timed_out": false
+        }
+      ],
+      "charged_wall": 10.62913292200028,
+      "charged_cpu": 6.809917,
+      "artifact_index": [
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 5416,
+          "sha256": "d6a180c2d98fddc75240c7249cd819db102aaa8b2e96675b3587017ea927848c",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 12544,
+          "sha256": "2c55f150a7ba7f2f6f91a841dab2f7418fa69b5918305d96ae8654e99ccf32a8",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 3961,
+          "sha256": "7235c84bfaab07177ba11bbb7f141ebf97eaa7a01a0e519e1cf5355330a8a8e1",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_365a73eca330412b8e427d206f686a32",
+      "state": "resource-limit",
+      "current": false,
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "8d3bca787ea1addcfbc16ba0f5873ba1ba2d436b7f85985dd0169e0b6b8897c9",
+        "workspace_id": "ws_73eaf7726da943c7827950533c6b3c36"
+      },
+      "attempt_id": "attempt_ca51352f5ee141a09322bb0adb607ee0",
+      "reason": "stage failed: candidate-build",
+      "wall": 62.605862229000195,
+      "cpu": 58.579701,
+      "diagnostic_checkpoint": false,
+      "error_diagnostic_excerpts": [],
+      "total_error_count": 0,
+      "total_diagnostic_count": 0,
+      "stage_measurements": [
+        {
+          "stage": "candidate-build",
+          "exit_code": -9,
+          "user_cpu_seconds": 58.579701,
+          "kernel_cpu_seconds": 1.684818,
+          "wall_seconds": 59.93130860000019,
+          "measurement_complete": true,
+          "resource_limited": true,
+          "timed_out": false
+        }
+      ],
+      "charged_wall": 62.873778531000426,
+      "charged_cpu": 58.579701,
+      "artifact_index": [
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 24140,
+          "sha256": "09db8abc69aae25953000598601c08523be0b0186e755f9cf3ec00e67e4b19b6",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 3961,
+          "sha256": "7235c84bfaab07177ba11bbb7f141ebf97eaa7a01a0e519e1cf5355330a8a8e1",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_859903b92e564b3ab9aacac85534bd85",
+      "state": "resource-limit",
+      "current": false,
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "260b90d0c8a7d062d32f15584b8d8b1cff731fc3360fd737f6767cdc465c6bb4",
+        "workspace_id": "ws_73eaf7726da943c7827950533c6b3c36"
+      },
+      "attempt_id": "attempt_7b91f9e144454a339bbbb44cd7cd65ea",
+      "reason": "stage failed: candidate-build",
+      "wall": 62.393024249999144,
+      "cpu": 58.457274,
+      "diagnostic_checkpoint": false,
+      "error_diagnostic_excerpts": [],
+      "total_error_count": 0,
+      "total_diagnostic_count": 0,
+      "stage_measurements": [
+        {
+          "stage": "candidate-build",
+          "exit_code": -9,
+          "user_cpu_seconds": 58.457274,
+          "kernel_cpu_seconds": 1.8087909999999998,
+          "wall_seconds": 59.92145623900069,
+          "measurement_complete": true,
+          "resource_limited": true,
+          "timed_out": false
+        }
+      ],
+      "charged_wall": 62.52185173199905,
+      "charged_cpu": 58.457274,
+      "artifact_index": [
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 24429,
+          "sha256": "ae2f9c527f30b229fec4f6bc584b6a8e850b6efcd2ff426d5abbabc2ced89fc0",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 3961,
+          "sha256": "7235c84bfaab07177ba11bbb7f141ebf97eaa7a01a0e519e1cf5355330a8a8e1",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_dff1e8f59041469daa0c92f76fb2113c",
+      "state": "resource-limit",
+      "current": false,
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "f85c414ec1f26fd5bdb5d40aec4811ef4528d2f94c1b63a3c6c57b9b914876a9",
+        "workspace_id": "ws_73eaf7726da943c7827950533c6b3c36"
+      },
+      "attempt_id": "attempt_fc3fcc016bc046efa073c1572d322f27",
+      "reason": "stage failed: candidate-build",
+      "wall": 62.42712937599936,
+      "cpu": 58.476333,
+      "diagnostic_checkpoint": true,
+      "error_diagnostic_excerpts": [],
+      "total_error_count": 0,
+      "total_diagnostic_count": 0,
+      "stage_measurements": [
+        {
+          "stage": "candidate-build",
+          "exit_code": -9,
+          "user_cpu_seconds": 58.476333,
+          "kernel_cpu_seconds": 1.801856,
+          "wall_seconds": 59.88275642799999,
+          "measurement_complete": true,
+          "resource_limited": true,
+          "timed_out": false
+        }
+      ],
+      "charged_wall": 62.55796040000132,
+      "charged_cpu": 58.476333,
+      "artifact_index": [
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 25081,
+          "sha256": "eb3454c7f4301e78829c41e5c33da17fdad8a117bef9731af90b924e0e443d80",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 3961,
+          "sha256": "7235c84bfaab07177ba11bbb7f141ebf97eaa7a01a0e519e1cf5355330a8a8e1",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_1c9fb9e5241543ffbd78b410ac388faa",
+      "state": "unverified",
+      "current": false,
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "1b9150e2c71d26d98026002fc2b1ee15ad65e501a10690561315dc0d542a0053",
+        "workspace_id": "ws_73eaf7726da943c7827950533c6b3c36"
+      },
+      "attempt_id": "attempt_de1fbcef75284eb2b91677617cd0ff8f",
+      "reason": "stage failed: candidate-build",
+      "wall": 11.085369480999361,
+      "cpu": 7.256367,
+      "diagnostic_checkpoint": true,
+      "error_diagnostic_excerpts": [
+        {
+          "line": 261,
+          "column": 4,
+          "message_excerpt": "diagnostic checkpoint before actual q instantiation",
+          "message_excerpt_truncated": false
+        }
+      ],
+      "total_error_count": 1,
+      "total_diagnostic_count": 7,
+      "stage_measurements": [
+        {
+          "stage": "candidate-build",
+          "exit_code": 1,
+          "user_cpu_seconds": 7.256367,
+          "kernel_cpu_seconds": 1.685156,
+          "wall_seconds": 8.611681182999746,
+          "measurement_complete": true,
+          "resource_limited": false,
+          "timed_out": false
+        }
+      ],
+      "charged_wall": 11.221413398998266,
+      "charged_cpu": 7.256367,
+      "artifact_index": [
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 5708,
+          "sha256": "e1f5f58e315df1b01b6b76b1a7d8291a63e7c92eb9b2128e3689617e0c9644d7",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 14853,
+          "sha256": "4765f0b0140e1ec384b6e352e9cece93732a84d4b3caa998f6ebd4f8831741e2",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 3961,
+          "sha256": "7235c84bfaab07177ba11bbb7f141ebf97eaa7a01a0e519e1cf5355330a8a8e1",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_74c352908bb84f79a4f23c83e061b1b9",
+      "state": "resource-limit",
+      "current": false,
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "6cb1d59560da18f6d0311c81dda7257ebb04b8705323747eac32af76318b0a03",
+        "workspace_id": "ws_73eaf7726da943c7827950533c6b3c36"
+      },
+      "attempt_id": "attempt_9a487390ccba4f0a8a89fabfc4257a36",
+      "reason": "stage failed: candidate-build",
+      "wall": 62.729187388002174,
+      "cpu": 58.500523,
+      "diagnostic_checkpoint": false,
+      "error_diagnostic_excerpts": [],
+      "total_error_count": 0,
+      "total_diagnostic_count": 0,
+      "stage_measurements": [
+        {
+          "stage": "candidate-build",
+          "exit_code": -9,
+          "user_cpu_seconds": 58.500523,
+          "kernel_cpu_seconds": 1.747836,
+          "wall_seconds": 60.00420852499883,
+          "measurement_complete": true,
+          "resource_limited": true,
+          "timed_out": false
+        }
+      ],
+      "charged_wall": 62.88246818100015,
+      "charged_cpu": 58.500523,
+      "artifact_index": [
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 24535,
+          "sha256": "56e73063d6ed0a84948f633659cb362196bc360aea32131cfdf5cc216d50bd56",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 3961,
+          "sha256": "7235c84bfaab07177ba11bbb7f141ebf97eaa7a01a0e519e1cf5355330a8a8e1",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_8c55ec9b17ce4455bbc275573b7f77db",
+      "state": "unverified",
+      "current": false,
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "d087a28c009767745c95430bfed7e568b407950a772f8c7a335545189fd37b85",
+        "workspace_id": "ws_73eaf7726da943c7827950533c6b3c36"
+      },
+      "attempt_id": "attempt_2afc9e269e66465ab4c71c6f52eb6b05",
+      "reason": "stage failed: candidate-build",
+      "wall": 11.210724315002153,
+      "cpu": 7.4391680000000004,
+      "diagnostic_checkpoint": true,
+      "error_diagnostic_excerpts": [
+        {
+          "line": 263,
+          "column": 6,
+          "message_excerpt": "Type mismatch: After simplification, term",
+          "message_excerpt_truncated": false
+        },
+        {
+          "line": 264,
+          "column": 4,
+          "message_excerpt": "diagnostic checkpoint after actual q smoothness",
+          "message_excerpt_truncated": false
+        }
+      ],
+      "total_error_count": 2,
+      "total_diagnostic_count": 8,
+      "stage_measurements": [
+        {
+          "stage": "candidate-build",
+          "exit_code": 1,
+          "user_cpu_seconds": 7.4391680000000004,
+          "kernel_cpu_seconds": 1.425648,
+          "wall_seconds": 8.550574279997818,
+          "measurement_complete": true,
+          "resource_limited": false,
+          "timed_out": false
+        }
+      ],
+      "charged_wall": 11.360989119002625,
+      "charged_cpu": 7.4391680000000004,
+      "artifact_index": [
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 5963,
+          "sha256": "bcca2a17abcace054f15230333f7000c49c3c3a0e2e7d4f911f3e4fbf653019b",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 14926,
+          "sha256": "6c6962c9e26709b33e660deed3f6ca0942498d9f31c63db4d395bdb72d9efb35",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 3961,
+          "sha256": "7235c84bfaab07177ba11bbb7f141ebf97eaa7a01a0e519e1cf5355330a8a8e1",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_a931b18661ff46328e60a7a4596159a5",
+      "state": "resource-limit",
+      "current": false,
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "2e54abb89f4ebc7aae90154b7915d944c9540fad27933d2600c541db77f8b59d",
+        "workspace_id": "ws_73eaf7726da943c7827950533c6b3c36"
+      },
+      "attempt_id": "attempt_116b5374817e4d7cabbc6ea7ebee972f",
+      "reason": "stage failed: candidate-build",
+      "wall": 62.615639699000894,
+      "cpu": 58.306526,
+      "diagnostic_checkpoint": false,
+      "error_diagnostic_excerpts": [],
+      "total_error_count": 0,
+      "total_diagnostic_count": 0,
+      "stage_measurements": [
+        {
+          "stage": "candidate-build",
+          "exit_code": -9,
+          "user_cpu_seconds": 58.306526,
+          "kernel_cpu_seconds": 2.1706469999999998,
+          "wall_seconds": 60.17159407999861,
+          "measurement_complete": true,
+          "resource_limited": true,
+          "timed_out": false
+        }
+      ],
+      "charged_wall": 62.76543352899898,
+      "charged_cpu": 58.306526,
+      "artifact_index": [
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 28424,
+          "sha256": "d6c6a8c9726f9958fe13e4fe3c4926c8cf112564fd7d509982d022264ee49bb5",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 3961,
+          "sha256": "7235c84bfaab07177ba11bbb7f141ebf97eaa7a01a0e519e1cf5355330a8a8e1",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_a3df94c30e56433ea0a992858f9fa50e",
+      "state": "resource-limit",
+      "current": false,
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "a255d2fb33cc47c5ed9bcfc991f18053579665a15b865efd52dd53f59a0eff43",
+        "workspace_id": "ws_73eaf7726da943c7827950533c6b3c36"
+      },
+      "attempt_id": "attempt_cb9c75ea1d9c48eeb6b6643ef03234ae",
+      "reason": "stage failed: candidate-build",
+      "wall": 62.519764036002016,
+      "cpu": 58.400414,
+      "diagnostic_checkpoint": false,
+      "error_diagnostic_excerpts": [],
+      "total_error_count": 0,
+      "total_diagnostic_count": 0,
+      "stage_measurements": [
+        {
+          "stage": "candidate-build",
+          "exit_code": -9,
+          "user_cpu_seconds": 58.400414,
+          "kernel_cpu_seconds": 1.930749,
+          "wall_seconds": 60.01405242600231,
+          "measurement_complete": true,
+          "resource_limited": true,
+          "timed_out": false
+        }
+      ],
+      "charged_wall": 62.65458461099843,
+      "charged_cpu": 58.400414,
+      "artifact_index": [
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 28520,
+          "sha256": "27848eefc7feb4bf43b2f2a34d6cffdbf12b0e53d9c157b2118ab19ab84c1ca6",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 3961,
+          "sha256": "7235c84bfaab07177ba11bbb7f141ebf97eaa7a01a0e519e1cf5355330a8a8e1",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_6f134d213aff41ac80c57d7688d358e5",
+      "state": "resource-limit",
+      "current": false,
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "e39de4c26e56e608460de4bd38641bca759acbdc45df5d75b3a69737763649ef",
+        "workspace_id": "ws_73eaf7726da943c7827950533c6b3c36"
+      },
+      "attempt_id": "attempt_e0233e642935454f81075e6e0f415a48",
+      "reason": "stage failed: candidate-build",
+      "wall": 62.35779342800015,
+      "cpu": 58.447234,
+      "diagnostic_checkpoint": true,
+      "error_diagnostic_excerpts": [],
+      "total_error_count": 0,
+      "total_diagnostic_count": 0,
+      "stage_measurements": [
+        {
+          "stage": "candidate-build",
+          "exit_code": -9,
+          "user_cpu_seconds": 58.447234,
+          "kernel_cpu_seconds": 1.7984529999999999,
+          "wall_seconds": 59.830718877001345,
+          "measurement_complete": true,
+          "resource_limited": true,
+          "timed_out": false
+        }
+      ],
+      "charged_wall": 62.51190576600129,
+      "charged_cpu": 58.447234,
+      "artifact_index": [
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 15643,
+          "sha256": "2b9452d19aeb9297e7b84cce629d8c6cbb005541f51eb1654f8311d4a1f48e92",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 3961,
+          "sha256": "7235c84bfaab07177ba11bbb7f141ebf97eaa7a01a0e519e1cf5355330a8a8e1",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_643a967f73cc4e80b82cd62611dfea04",
+      "state": "unverified",
+      "current": false,
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "e7eb4fe21fa5d1eb153eee395824e18d3f1648925810135a7b23c4aacfdf9a97",
+        "workspace_id": "ws_73eaf7726da943c7827950533c6b3c36"
+      },
+      "attempt_id": "attempt_18c2a00b08d1489097f0abe42b2f1c76",
+      "reason": "stage failed: candidate-build",
+      "wall": 11.25718168199819,
+      "cpu": 7.421939,
+      "diagnostic_checkpoint": true,
+      "error_diagnostic_excerpts": [
+        {
+          "line": 269,
+          "column": 4,
+          "message_excerpt": "diagnostic checkpoint after cq exact binding",
+          "message_excerpt_truncated": false
+        }
+      ],
+      "total_error_count": 1,
+      "total_diagnostic_count": 7,
+      "stage_measurements": [
+        {
+          "stage": "candidate-build",
+          "exit_code": 1,
+          "user_cpu_seconds": 7.421939,
+          "kernel_cpu_seconds": 1.5787740000000001,
+          "wall_seconds": 8.691415784996934,
+          "measurement_complete": true,
+          "resource_limited": false,
+          "timed_out": false
+        }
+      ],
+      "charged_wall": 11.38257892600086,
+      "charged_cpu": 7.421939,
+      "artifact_index": [
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 5654,
+          "sha256": "3b3720dae480083b748fcdd92fd7308d488e7c3c89452456d47e7656f4adf3d6",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 15068,
+          "sha256": "336d7527859fe223873368165502928e895d62ec9f5a05fa8d247d6d4fd708f2",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 3961,
+          "sha256": "7235c84bfaab07177ba11bbb7f141ebf97eaa7a01a0e519e1cf5355330a8a8e1",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_b282654454ee4c31af7011ccb0264ac0",
+      "state": "unverified",
+      "current": false,
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "98bdb3f90e53aed8ca0da9af075f2fc96297db478ca03aece79dcc8a0144c599",
+        "workspace_id": "ws_73eaf7726da943c7827950533c6b3c36"
+      },
+      "attempt_id": "attempt_571b12f587b943d5bb8bd26a949eb2a6",
+      "reason": "stage failed: candidate-build",
+      "wall": 11.711828660001629,
+      "cpu": 7.730637,
+      "diagnostic_checkpoint": true,
+      "error_diagnostic_excerpts": [
+        {
+          "line": 274,
+          "column": 6,
+          "message_excerpt": "diagnostic checkpoint after cq.of_le",
+          "message_excerpt_truncated": false
+        },
+        {
+          "line": 275,
+          "column": 4,
+          "message_excerpt": "diagnostic checkpoint after rep",
+          "message_excerpt_truncated": false
+        }
+      ],
+      "total_error_count": 2,
+      "total_diagnostic_count": 8,
+      "stage_measurements": [
+        {
+          "stage": "candidate-build",
+          "exit_code": 1,
+          "user_cpu_seconds": 7.730637,
+          "kernel_cpu_seconds": 1.7483339999999998,
+          "wall_seconds": 9.179801581998618,
+          "measurement_complete": true,
+          "resource_limited": false,
+          "timed_out": false
+        }
+      ],
+      "charged_wall": 11.887376177997794,
+      "charged_cpu": 7.730637,
+      "artifact_index": [
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 8118,
+          "sha256": "a1a08af31ba7db858f719ea01ba1c198d9e25604461faa696a3435153b1a26e6",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 15425,
+          "sha256": "1a775529e95ddeb5ebf222adb28501aab14f670008f999b1c9f1a637394315b3",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 3961,
+          "sha256": "7235c84bfaab07177ba11bbb7f141ebf97eaa7a01a0e519e1cf5355330a8a8e1",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_8fe6ff8b27984851a8bede66ab247758",
+      "state": "unverified",
+      "current": false,
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "0479c3cbe4b826754b34bde3211e9062f403dda65bb9f0f8bfba53c67b22bacf",
+        "workspace_id": "ws_73eaf7726da943c7827950533c6b3c36"
+      },
+      "attempt_id": "attempt_9cff562c3fae4426bfe11e7e946614f4",
+      "reason": "stage failed: candidate-build",
+      "wall": 20.421948662999057,
+      "cpu": 16.688383,
+      "diagnostic_checkpoint": false,
+      "error_diagnostic_excerpts": [
+        {
+          "line": 315,
+          "column": 12,
+          "message_excerpt": "Type mismatch: After simplification, term",
+          "message_excerpt_truncated": false
+        }
+      ],
+      "total_error_count": 1,
+      "total_diagnostic_count": 10,
+      "stage_measurements": [
+        {
+          "stage": "candidate-build",
+          "exit_code": 1,
+          "user_cpu_seconds": 16.688383,
+          "kernel_cpu_seconds": 1.823369,
+          "wall_seconds": 17.89432473800116,
+          "measurement_complete": true,
+          "resource_limited": false,
+          "timed_out": false
+        }
+      ],
+      "charged_wall": 20.570836583003256,
+      "charged_cpu": 16.688383,
+      "artifact_index": [
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 3962,
+          "sha256": "1bef274ad06fd0e7b9b6d867d3e6034c99e9928e04d838e2ce35ce9db54a9f38",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 28773,
+          "sha256": "6d6beef1e34f4f639a157ad0caa9947e0139cebd962d79ac73d99ef62a654268",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 3961,
+          "sha256": "7235c84bfaab07177ba11bbb7f141ebf97eaa7a01a0e519e1cf5355330a8a8e1",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_676c6ec49ef6437896ad59fba8f738e9",
+      "state": "exploration-compiled",
+      "current": false,
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "ab6c9d71000aa9d1861c2e39fba2e678a94e6ac61bd8e2ed7d11e6b2003c5374",
+        "workspace_id": "ws_73eaf7726da943c7827950533c6b3c36"
+      },
+      "attempt_id": "attempt_72482ff8c7b3477197ddfab217fdd262",
+      "reason": null,
+      "wall": 21.618644610000047,
+      "cpu": 17.554981,
+      "diagnostic_checkpoint": false,
+      "error_diagnostic_excerpts": [],
+      "total_error_count": 0,
+      "total_diagnostic_count": 31,
+      "stage_measurements": [
+        {
+          "stage": "candidate-build",
+          "exit_code": 0,
+          "user_cpu_seconds": 17.554981,
+          "kernel_cpu_seconds": 2.107517,
+          "wall_seconds": 18.99067139500039,
+          "measurement_complete": true,
+          "resource_limited": false,
+          "timed_out": false
+        }
+      ],
+      "charged_wall": 21.814748755001347,
+      "charged_cpu": 17.554981,
+      "artifact_index": [
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 8498,
+          "sha256": "7a1d5be871a2a80d77488e04d4454b6081543a5309e361ab6bd33a98d5f8cc15",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 28774,
+          "sha256": "cea7e5a32baa43a99e284b752836062675f84e4dc9f8a9b442affb6fae2dc35c",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 3961,
+          "sha256": "7235c84bfaab07177ba11bbb7f141ebf97eaa7a01a0e519e1cf5355330a8a8e1",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        }
+      ]
+    }
+  ]
+}
