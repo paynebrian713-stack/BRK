@@ -1,0 +1,13 @@
+{
+  "prior_actual_task_id": "lean_de7ff3f3fab144c4ba28f8fb0d11e5bb",
+  "prior_actual_candidate_expected_sha256": "9fdc248bf71121d3680ed6d0a40b7e9a8166fc03280952d17e07cca66ed0141d",
+  "prior_repository_ref": "f0154b83e0be53268b5d635fb135d31ead0d738b",
+  "q_definition_identical": true,
+  "Y_definition_identical": true,
+  "L5_definition_identical": true,
+  "L5_definition": "let L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun f r z =>\niteratedDeriv 2 (fun t : ℝ => f t z) r +\n(3/r)*deriv (fun t : ℝ => f t z) r + iteratedDeriv 2 (f r) z",
+  "actual_D_definition": "let D : ℝ × ℝ → ℝ := fun p => deriv (Ω p.1) p.2",
+  "actual_W_definition": "let W : ℝ × ℝ → ℝ := fun p => if 0 < p.1 then p.1*(D p)^2 else 0",
+  "weight": "r on r>0, zero extension otherwise; product Lebesgue",
+  "candidate_executed_on_host": false
+}

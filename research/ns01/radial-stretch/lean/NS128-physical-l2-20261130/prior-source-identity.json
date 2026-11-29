@@ -1,0 +1,12 @@
+{
+  "prior_repository_ref": "f0154b83e0be53268b5d635fb135d31ead0d738b",
+  "prior_path": "research/ns01/radial-stretch/lean/NS128-axial-decay-20261130/Candidate.lean",
+  "prior_actual_task_id": "lean_de7ff3f3fab144c4ba28f8fb0d11e5bb",
+  "prior_actual_candidate_expected_sha256": "9fdc248bf71121d3680ed6d0a40b7e9a8166fc03280952d17e07cca66ed0141d",
+  "q_definition_identical": true,
+  "Y_definition_identical": true,
+  "q_definition": "let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s : ℂ)+(z : ℂ)*Complex.I)^2)).re",
+  "Y_definition": "let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)",
+  "prior_public_candidate_matches_actual_formal_source_sha256": true,
+  "prior_actual_candidate_sha256": "9fdc248bf71121d3680ed6d0a40b7e9a8166fc03280952d17e07cca66ed0141d"
+}
