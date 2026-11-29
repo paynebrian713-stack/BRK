@@ -141,7 +141,7 @@ LLM-01 被选为唯一主任务时，恢复实际方案、已有进展与资源�
 - 两个不交壳层各取 Hessian \(e\)，则 \(W_\theta=\cos\theta Q_1+\sin\theta Q_2\) 对所有 \(\theta\) 保持同一个 Hessian；端点三次自响应异号并压过 bounded baseline coupling。介值定理给出同时满足 \(P(0)=-A^2,\dot P(0)=0\) 的远场 corrector；零缺陷情形用第三个独立壳层先移出零值再补回。
 - scoped 支付 XI-PRESSURE-HESSIAN-FIRST-TIME-JET-REACHABILITY-01；手工解析、未 Lean、未独立同行复核。不是 two-cell、finite-strain、固定比双初空 NS separator、同父 first-singular、AH/Gate P/Ξ 或 BRK 根债务结算。
 - 构造边界：\(\|\nabla^mQ_\varepsilon\|_2^2\asymp |e|d^5\varepsilon^{-2m}\)，当前符号改变 proof 不提供统一 Lipschitz／高 Sobolev 时间预算；这不是所有补偿器的必要 norm-cost lower bound。
-- BRK 再刷新连接返回 429；保留同日最近已核 contract/head 4a3ce246…／945c0429… 及空 consumers/payments/verified-results 边界，不冒充新的服务端确认。
+- BRK 写作中间刷新曾返回 429；合并后最终刷新成功，确认 contract/head 仍为 4a3ce246…／945c0429…，consumers/payments/verified-results 仍为空，五项根义务仍开放。
 - 下一项：XI-UNIFORM-NORM-COMPENSATED-EULER-CORE-01。先取得与 \(T_m\) 相容的统一 norm／Euler 时间控制，再进入 two-cell 与 finite-strain persistence；不继续单独堆高点态时间 jet。
 
 ### 2026-11-29：Ξ v0.23 远场 pressure-Hessian 点可达性与 \(D^5\) 能量税
