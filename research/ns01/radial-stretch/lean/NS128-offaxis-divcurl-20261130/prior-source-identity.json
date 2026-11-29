@@ -1,0 +1,19 @@
+{
+  "prior_repository_ref": "761f0ef14a9d205444e854f0586047907303ab88",
+  "prior_path": "research/ns01/radial-stretch/lean/NS128-physical-l2-20261130/Candidate.lean",
+  "prior_actual_task_id": "lean_6dbb9111ec334e7f8616091877cc21e8",
+  "prior_public_candidate_matches_actual_formal_source_sha256": true,
+  "prior_actual_candidate_sha256": "311f3eca719738a6ed72b9e225deb14dacc1b2277231c6297b84eb5ee70c10a8",
+  "N_definition_identical": true,
+  "N_definition": "let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)",
+  "q_definition_identical": true,
+  "q_definition": "let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s : ℂ)+(z : ℂ)*Complex.I)^2)).re",
+  "Y_definition_identical": true,
+  "Y_definition": "let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)",
+  "L5_definition_identical": true,
+  "L5_definition": "let L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun f r z =>\niteratedDeriv 2 (fun t : ℝ => f t z) r +\n(3/r)*deriv (fun t : ℝ => f t z) r + iteratedDeriv 2 (f r) z",
+  "y_definition_identical": true,
+  "y_definition": "let y : ℝ → ℝ → ℝ := fun r z => ρ r*Y r z",
+  "Ω_definition_identical": true,
+  "Ω_definition": "let Ω : ℝ → ℝ → ℝ := fun r z => -L5 y r z"
+}
