@@ -1,0 +1,17 @@
+{
+  "source": "Exact original definitions compared with prior actual accepted Candidate bytes.",
+  "actual_cylindrical_velocity": [
+    "ur = -r*deriv (y r) z",
+    "uz = 2*y r z+r*deriv (fun t => y t z) r"
+  ],
+  "actual_cartesian_velocity": [
+    "b1 = -a*deriv (y (sqrt(a^2+b^2))) z",
+    "b2 = -b*deriv (y (sqrt(a^2+b^2))) z",
+    "b3 = 2*y R z+R*deriv (fun t => y t z) R"
+  ],
+  "domain": "Every r>0, or Cartesian R=sqrt(a^2+b^2)>0",
+  "differential_operators": "Actual deriv; pure second partials use iteratedDeriv 2",
+  "candidate_executed_on_host": false,
+  "frozen_C2_y_is_conclusion_not_new_hypothesis": true,
+  "axis_Cartesian_extension_claimed": false
+}
