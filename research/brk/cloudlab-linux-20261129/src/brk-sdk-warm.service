@@ -1,0 +1,20 @@
+[Unit]
+Description=BRK pinned SDK read-only page cache
+After=local-fs.target
+
+[Service]
+Type=notify
+NotifyAccess=main
+User=lvtao
+Group=NYU-NetSec
+ExecStart=/local/brk/venv/bin/python /local/brk/build/warm_sdk.py
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=1800
+MemoryMax=24G
+Nice=5
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
