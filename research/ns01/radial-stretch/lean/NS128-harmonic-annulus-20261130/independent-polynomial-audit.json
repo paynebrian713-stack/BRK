@@ -1,0 +1,45 @@
+{
+  "evidence_type": "independent exact polynomial/rational calculation; not a certificate",
+  "representation": "exp(s^2-z^2)*(P(s,z)*cos(2sz)+Q(s,z)*sin(2sz)); arrays list P then Q",
+  "q_s": [
+    {
+      "s^1 z^0": "2"
+    },
+    {
+      "s^0 z^1": "-2"
+    }
+  ],
+  "q_z": [
+    {
+      "s^0 z^1": "-2"
+    },
+    {
+      "s^1 z^0": "-2"
+    }
+  ],
+  "q_ss": [
+    {
+      "s^0 z^0": "2",
+      "s^0 z^2": "-4",
+      "s^2 z^0": "4"
+    },
+    {
+      "s^1 z^1": "-8"
+    }
+  ],
+  "q_zz": [
+    {
+      "s^0 z^0": "-2",
+      "s^0 z^2": "4",
+      "s^2 z^0": "-4"
+    },
+    {
+      "s^1 z^1": "8"
+    }
+  ],
+  "q_ss_plus_q_zz": "identically zero",
+  "weighted_cos_squared_moment": "1/4",
+  "Yr_lower_in_units_of_r": "1/2",
+  "Omega_lower_in_units_of_minus_r_rho_prime": "1",
+  "angular_integration_by_parts": "d_theta[sin(theta)^3*q_s(r*cos(theta),z)] = 3*sin(theta)^2*cos(theta)*q_s - r*sin(theta)^4*q_ss; endpoints vanish"
+}

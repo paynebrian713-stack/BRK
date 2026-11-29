@@ -1,0 +1,12 @@
+{
+  "prior_repository_ref": "8cda6396dfd6162f8149b60be0e44b9ab5356715",
+  "prior_path": "research/ns01/radial-stretch/lean/NS128-P03-axis-jet-20261129/Candidate.lean",
+  "prior_actual_task_id": "lean_f84b1855b0a7402f9c0ec6bec7ec04ee",
+  "prior_actual_candidate_expected_sha256": "4f24ad193d503509a3415cd3df1dd31d499869e8ffb7efe48ec6d504ab16d471",
+  "q_definition_identical": true,
+  "Y_definition_identical": true,
+  "q_definition": "let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s : ℂ)+(z : ℂ)*Complex.I)^2)).re",
+  "Y_definition": "let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)",
+  "prior_public_candidate_matches_actual_formal_source_sha256": true,
+  "prior_actual_candidate_sha256": "4f24ad193d503509a3415cd3df1dd31d499869e8ffb7efe48ec6d504ab16d471"
+}
