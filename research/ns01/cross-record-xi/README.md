@@ -1873,4 +1873,3 @@ D_*:=\min_{t\in Z}D(t)
 \]
 
 这是 exact reformulation + direct-source quotient typing + fixed-extraction conservativity + full-history owner section + source-provenance lift + NS-151 scale/Hall adapter + first-hit physical pullback + scoped source-only no-go + localized matched balance + finite-history off-diagonal separators + separated-threshold source-core sign audit + frozen far-column dominance + double-empty weak-gap NS separator + fixed-ratio affine large-core pressure-Hessian scale audit + remote Hessian point-reachability/(D^5)-cost theorem + first-time-jet point reachability + fixed-scale compact-root reduction + large-core origin-trajectory/inviscid transfer，不是 Ξ 墙已经关闭，不是 uniform-ratio separated-threshold separator，也不是 finite-strain Euler core 已通过，更不是同父 first-singular NS 反例。
-
