@@ -49,6 +49,18 @@ V_0(x)=Ax
 \text{于 }B_\rho.
 \]
 
+这类 baseline 非空：取一个关于 \(z\) 偶、在 \(B_\rho\) 恒为 \(1\) 的轴对称紧支撑 cutoff \(\chi\)，令
+
+\[
+\psi_0(r,z)=\alpha z\chi(r,z),
+\qquad
+V_0^r=-r\partial_z\psi_0,
+\qquad
+V_0^z=2\psi_0+r\partial_r\psi_0.
+\]
+
+则 \(V_0\) 具有上述对称与散度条件，并在 \(\chi=1\) 的核心精确等于 \(Ax\)。
+
 给定任意 \(D>\operatorname{rad}(\operatorname{supp}V_0)\)，存在同类 corrector
 
 \[
