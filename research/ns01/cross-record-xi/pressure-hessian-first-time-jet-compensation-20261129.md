@@ -557,7 +557,7 @@ T_m\|\nabla V\|_\infty\le C_m
 
 未逐篇核查全部 pressure-Hessian、restricted-Euler、compact Euler flow 或 axisymmetric growth 文献，故本工件不声称新颖性已经确定。
 
-本轮开始时实际核对的同日最近在线状态仍为：research `NS_INTERACTION_DEV_V01`，contract `4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5`，head `945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9`；scope 仍为 normalized periodic smooth instantaneous fields，consumers、payments、verified results 为空，五项根义务未单独认证。写作本工件时再次刷新连接返回 429，故不把旧快照冒充新的服务端变更确认。
+本轮开始时实际核对的同日最近在线状态仍为：research `NS_INTERACTION_DEV_V01`，contract `4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5`，head `945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9`；scope 仍为 normalized periodic smooth instantaneous fields，consumers、payments、verified results 为空，五项根义务未单独认证。写作中间两次刷新连接曾返回 429；合并后再次刷新成功，确认上述 contract/head、空 consumers/payments/verified results 与五项开放根义务均未变化。
 
 该生产契约不覆盖本文的全空间 finite-energy Euler 初值、远场 packet、真实时间 jet 或 infinite history。本文因此是 scoped 手工解析结果，不是 BRK debt migration、formal certificate 或同父 NS 历史结论。
 
