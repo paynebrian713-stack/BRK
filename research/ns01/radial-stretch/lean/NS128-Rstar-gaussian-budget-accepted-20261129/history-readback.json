@@ -1,0 +1,99 @@
+{
+  "explorations": [
+    {
+      "task_id": "lean_4787434c35b74940a4e7fd624df74f3e",
+      "state": "unverified",
+      "revision_hash": "02afd6e465cdfc9aeef4f1a4c58e0c8c6070d633a9372ef731edc161afcf2c91",
+      "reason": "stage failed: candidate-build",
+      "wall": 29.625,
+      "cpu": 17.53125,
+      "diagnostics": [
+        {
+          "column": 43,
+          "file": "Candidate.lean",
+          "line": 3,
+          "message": "unsolved goals",
+          "severity": "error"
+        },
+        {
+          "column": 2,
+          "file": "Candidate.lean",
+          "line": 4,
+          "message": "unexpected token 'by'; expected command",
+          "severity": "error"
+        }
+      ],
+      "correction": "Duplicate leading by in proof_body input; remove it only.",
+      "raw_log_sha256": "07ac70df1b1ac12c4cbd99c1ec36b81cbd865c037f4b68262ef73adba255e379",
+      "published_normalized_log_sha256": "99f0e58381b49c3646faa7fefef81ea3c2fcad5dfc360794aa0ec7d96e4db7dc"
+    },
+    {
+      "task_id": "lean_a6ad5f44747a420d8a7137315d4129c9",
+      "state": "unverified",
+      "revision_hash": "340fe03579f32d4f593fffcedd878539eb4b0037cb769bc4dabe3e1cae435b61",
+      "reason": "stage failed: candidate-build",
+      "wall": 39.09400000000005,
+      "cpu": 23.5,
+      "diagnostics": [
+        {
+          "column": 10,
+          "file": "Candidate.lean",
+          "line": 54,
+          "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+          "severity": "error"
+        }
+      ],
+      "correction": "Explicit pointwise types added to the five partial-sum integrability declarations.",
+      "raw_log_sha256": "457e3a9fc3ad7bdea63dee3327476faccc14f107ca5b1bb1197a92edd3649919",
+      "published_normalized_log_sha256": "186d927c5558b45c2c367c771cf104092fc2d240fecf22358fbb6d80bda352fb"
+    },
+    {
+      "task_id": "lean_ad9d728174f64b8ca4b1f5e8435ceaa5",
+      "state": "exploration-compiled",
+      "revision_hash": "5fdd075011d6e8f24f6b94a75b027b49648b90a3df514dfcedc6dea386dcc00e",
+      "reason": null,
+      "wall": 39.35999999999967,
+      "cpu": 24.25,
+      "diagnostics": [
+        {
+          "column": 119,
+          "file": "Candidate.lean",
+          "line": 21,
+          "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+          "severity": "warning"
+        },
+        {
+          "column": 140,
+          "file": "Candidate.lean",
+          "line": 22,
+          "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+          "severity": "warning"
+        },
+        {
+          "column": 119,
+          "file": "Candidate.lean",
+          "line": 21,
+          "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+          "severity": "warning"
+        },
+        {
+          "column": 140,
+          "file": "Candidate.lean",
+          "line": 22,
+          "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+          "severity": "warning"
+        }
+      ],
+      "correction": "Exploration compiled; same revision subsequently submitted to formal checks.",
+      "raw_log_sha256": "55cbcd898b118a183d9374e2cca1c208b80457e0aec1867c090f83f36585285c",
+      "published_normalized_log_sha256": "f0b3ff3ffb1cb0a0f4957dc4e49022e7d7a1a508a38fac7676922c710b519ec3"
+    }
+  ],
+  "preparation": {
+    "task_id": "lean_3a546018bad84ed6ac6002a047992a39",
+    "state": "goal-prepared",
+    "wall": 195.92200000000048,
+    "cpu": 62.921875
+  },
+  "diagnostic_read_note": "One premature artifact read while preparation was still running returned no artifact. It was retried only after goal-prepared; this was not a proof attempt."
+}

@@ -1,0 +1,77 @@
+Candidate.lean:54:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : ℝ),
+    ((((((fun x => 400 * (x ^ 0 * Real.exp (-2 * x ^ 2))) + fun x => 1440 * (x ^ 2 * Real.exp (-2 * x ^ 2))) + fun x =>
+                2256 * (x ^ 4 * Real.exp (-2 * x ^ 2))) +
+              fun x => 2048 * (x ^ 6 * Real.exp (-2 * x ^ 2))) +
+            fun x => 1152 * (x ^ 8 * Real.exp (-2 * x ^ 2))) +
+          fun x => 384 * (x ^ 10 * Real.exp (-2 * x ^ 2)))
+        a +
+      ?m.2303 * (a ^ 12 * Real.exp (-2 * a ^ 2))
+in the target expression
+  ∫ (z : ℝ),
+      400 * (z ^ 0 * Real.exp (-2 * z ^ 2)) + 1440 * (z ^ 2 * Real.exp (-2 * z ^ 2)) +
+                2256 * (z ^ 4 * Real.exp (-2 * z ^ 2)) +
+              2048 * (z ^ 6 * Real.exp (-2 * z ^ 2)) +
+            1152 * (z ^ 8 * Real.exp (-2 * z ^ 2)) +
+          384 * (z ^ 10 * Real.exp (-2 * z ^ 2)) +
+        64 * (z ^ 12 * Real.exp (-2 * z ^ 2)) =
+    400 * I 0 + 1440 * I 2 + 2256 * I 4 + 2048 * I 6 + 1152 * I 8 + 384 * I 10 + 64 * I 12
+
+R : ℝ → ℝ := fun z => Real.exp (1 / 4 - z ^ 2) * (12 * (1 + z ^ 2) + 8 * (1 + z ^ 2) ^ 3)
+hi : ∀ (n : ℕ), MeasureTheory.Integrable (fun z => z ^ n * Real.exp (-2 * z ^ 2)) MeasureTheory.volume
+I : ℕ → ℝ := fun n => ∫ (z : ℝ), z ^ n * Real.exp (-2 * z ^ 2)
+hr : ∀ (n : ℕ), 4 * I (n + 2) = ↑(n + 1) * I n
+h0 : I 0 = √(Real.pi / 2)
+h2 : 4 * I 2 = I 0
+h4 : 4 * I 4 = 3 * I 2
+h6 : 4 * I 6 = 5 * I 4
+h8 : 4 * I 8 = 7 * I 6
+h10 : 4 * I 10 = 9 * I 8
+h12 : 4 * I 12 = 11 * I 10
+P : ℝ → ℝ :=
+  fun z =>
+    400 * (z ^ 0 * Real.exp (-2 * z ^ 2)) + 1440 * (z ^ 2 * Real.exp (-2 * z ^ 2)) +
+              2256 * (z ^ 4 * Real.exp (-2 * z ^ 2)) +
+            2048 * (z ^ 6 * Real.exp (-2 * z ^ 2)) +
+          1152 * (z ^ 8 * Real.exp (-2 * z ^ 2)) +
+        384 * (z ^ 10 * Real.exp (-2 * z ^ 2)) +
+      64 * (z ^ 12 * Real.exp (-2 * z ^ 2))
+i02 :
+  MeasureTheory.Integrable
+    ((fun x => 400 * (x ^ 0 * Real.exp (-2 * x ^ 2))) + fun x => 1440 * (x ^ 2 * Real.exp (-2 * x ^ 2)))
+    MeasureTheory.volume
+i04 :
+  MeasureTheory.Integrable
+    (((fun x => 400 * (x ^ 0 * Real.exp (-2 * x ^ 2))) + fun x => 1440 * (x ^ 2 * Real.exp (-2 * x ^ 2))) + fun x =>
+      2256 * (x ^ 4 * Real.exp (-2 * x ^ 2)))
+    MeasureTheory.volume
+i06 :
+  MeasureTheory.Integrable
+    ((((fun x => 400 * (x ^ 0 * Real.exp (-2 * x ^ 2))) + fun x => 1440 * (x ^ 2 * Real.exp (-2 * x ^ 2))) + fun x =>
+        2256 * (x ^ 4 * Real.exp (-2 * x ^ 2))) +
+      fun x => 2048 * (x ^ 6 * Real.exp (-2 * x ^ 2)))
+    MeasureTheory.volume
+i08 :
+  MeasureTheory.Integrable
+    (((((fun x => 400 * (x ^ 0 * Real.exp (-2 * x ^ 2))) + fun x => 1440 * (x ^ 2 * Real.exp (-2 * x ^ 2))) + fun x =>
+          2256 * (x ^ 4 * Real.exp (-2 * x ^ 2))) +
+        fun x => 2048 * (x ^ 6 * Real.exp (-2 * x ^ 2))) +
+      fun x => 1152 * (x ^ 8 * Real.exp (-2 * x ^ 2)))
+    MeasureTheory.volume
+i010 :
+  MeasureTheory.Integrable
+    ((((((fun x => 400 * (x ^ 0 * Real.exp (-2 * x ^ 2))) + fun x => 1440 * (x ^ 2 * Real.exp (-2 * x ^ 2))) + fun x =>
+            2256 * (x ^ 4 * Real.exp (-2 * x ^ 2))) +
+          fun x => 2048 * (x ^ 6 * Real.exp (-2 * x ^ 2))) +
+        fun x => 1152 * (x ^ 8 * Real.exp (-2 * x ^ 2))) +
+      fun x => 384 * (x ^ 10 * Real.exp (-2 * x ^ 2)))
+    MeasureTheory.volume
+iP : MeasureTheory.Integrable P MeasureTheory.volume
+⊢ ∫ (z : ℝ),
+      400 * (z ^ 0 * Real.exp (-2 * z ^ 2)) + 1440 * (z ^ 2 * Real.exp (-2 * z ^ 2)) +
+                2256 * (z ^ 4 * Real.exp (-2 * z ^ 2)) +
+              2048 * (z ^ 6 * Real.exp (-2 * z ^ 2)) +
+            1152 * (z ^ 8 * Real.exp (-2 * z ^ 2)) +
+          384 * (z ^ 10 * Real.exp (-2 * z ^ 2)) +
+        64 * (z ^ 12 * Real.exp (-2 * z ^ 2)) =
+    400 * I 0 + 1440 * I 2 + 2256 * I 4 + 2048 * I 6 + 1152 * I 8 + 384 * I 10 + 64 * I 12
