@@ -1,0 +1,50 @@
+Candidate.lean:59:14: error: Type mismatch
+  fun t => (P1 (t + ↑z * Complex.I) * Complex.I).re
+has type
+  ℂ → ℝ
+but is expected to have type
+  ℝ → ℝ
+Candidate.lean:68:14: error: Type mismatch
+  fun t => (P2 (t + ↑z * Complex.I) * Complex.I).re
+has type
+  ℂ → ℝ
+but is expected to have type
+  ℝ → ℝ
+Candidate.lean:79:14: error: Type mismatch
+  fun t => (P1 (↑s + t * Complex.I)).re
+has type
+  ℂ → ℝ
+but is expected to have type
+  ℝ → ℝ
+Candidate.lean:127:32: error: Application type mismatch: The argument
+  HasDerivAt.const_mul s (hasDerivAt_id t)
+has type
+  HasDerivAt (fun y => s * id y) (s * 1) t
+but is expected to have type
+  HasDerivAt (HMul.hMul s) s t
+in the application
+  HasDerivAt.comp t (dQ (s * t) z) (HasDerivAt.const_mul s (hasDerivAt_id t))
+Candidate.lean:162:18: warning: `ext` did not consume the patterns `t`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+Candidate.lean:164:16: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Candidate.lean:164:48: warning: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+Candidate.lean:220:14: error: Type mismatch: After simplification, term
+  HasDerivAt.const_mul (Real.sin θ ^ 2)
+    (HasDerivAt.comp r (dB (r * Real.cos θ) z) (HasDerivAt.mul_const (hasDerivAt_id r) (Real.cos θ)))
+ has type
+  HasDerivAt (fun y => Real.sin θ ^ 2 * B (y * Real.cos θ) z)
+    (1 * (Real.cos θ * ((Complex.I * P2 (↑(r * Real.cos θ) + Complex.I * ↑z)).re * Real.sin θ ^ 2))) r
+but is expected to have type
+  HasDerivAt (fun t => Real.sin θ ^ 2 * B (t * Real.cos θ) z)
+    (Real.cos θ * ((Complex.I * P2 (↑(r * Real.cos θ) + Complex.I * ↑z)).re * Real.sin θ ^ 2)) r

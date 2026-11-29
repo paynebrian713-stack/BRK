@@ -1,0 +1,244 @@
+{
+  "initial_parse_failure": {
+    "task_id": "lean_52b5f5ef782c41749d907b5f07813ca5",
+    "state": "unverified",
+    "reason": "stage failed: frozen-base-build",
+    "wall": 32.3130000000001,
+    "cpu": 18.65625,
+    "artifacts": [
+      {
+        "label": "frozen-base-build.log",
+        "sha256": "849eb26bee315c8af06f6b4cbd1193e2434eb2399d28c77f0ca8d6df74a5e3c9",
+        "bytes": 477,
+        "artifact_id": "artifact_46dbba62fd6eb526d78d7a6d1866091a",
+        "attempt_id": "attempt_15bfa2d4a5c24e68a385b74611106bd1",
+        "task_id": "lean_52b5f5ef782c41749d907b5f07813ca5"
+      }
+    ],
+    "correction": "Add whitespace between the closing absolute-value bar and multiplication. The first target was never kernel-frozen."
+  },
+  "explorations": [
+    {
+      "task_id": "lean_032139b27eb94d6781637686d53d7c16",
+      "state": "unverified",
+      "current": false,
+      "revision_hash": "fbec29fbf01f06d692d54cf75e77774259878ef2f9d1647b7f8e6e398d3db62b",
+      "reason": "stage failed: candidate-build",
+      "wall": 63.10899999999947,
+      "cpu": 51.265625,
+      "diagnostics": [
+        {
+          "column": 14,
+          "file": "Candidate.lean",
+          "line": 59,
+          "message": "Type mismatch",
+          "severity": "error"
+        },
+        {
+          "column": 14,
+          "file": "Candidate.lean",
+          "line": 68,
+          "message": "Type mismatch",
+          "severity": "error"
+        },
+        {
+          "column": 14,
+          "file": "Candidate.lean",
+          "line": 79,
+          "message": "Type mismatch",
+          "severity": "error"
+        },
+        {
+          "column": 32,
+          "file": "Candidate.lean",
+          "line": 127,
+          "message": "Application type mismatch: The argument",
+          "severity": "error"
+        },
+        {
+          "column": 18,
+          "file": "Candidate.lean",
+          "line": 162,
+          "message": "`ext` did not consume the patterns `t`",
+          "severity": "warning"
+        },
+        {
+          "column": 16,
+          "file": "Candidate.lean",
+          "line": 164,
+          "message": "`ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead",
+          "severity": "warning"
+        },
+        {
+          "column": 48,
+          "file": "Candidate.lean",
+          "line": 164,
+          "message": "`ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead",
+          "severity": "warning"
+        },
+        {
+          "column": 14,
+          "file": "Candidate.lean",
+          "line": 220,
+          "message": "Type mismatch: After simplification, term",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_c28c36dfd1d047debeba1db6821b9004",
+      "state": "unverified",
+      "current": false,
+      "revision_hash": "d3a8fcce9ce53123161c2a743e7ff775bdaf11b7b37266e23715d9d3915626cb",
+      "reason": "stage failed: candidate-build",
+      "wall": 56.17200000000048,
+      "cpu": 47.921875,
+      "diagnostics": [
+        {
+          "column": 34,
+          "file": "Candidate.lean",
+          "line": 132,
+          "message": "Application type mismatch: The argument",
+          "severity": "error"
+        },
+        {
+          "column": 18,
+          "file": "Candidate.lean",
+          "line": 167,
+          "message": "`ext` did not consume the patterns `t`",
+          "severity": "warning"
+        },
+        {
+          "column": 16,
+          "file": "Candidate.lean",
+          "line": 169,
+          "message": "`ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead",
+          "severity": "warning"
+        },
+        {
+          "column": 48,
+          "file": "Candidate.lean",
+          "line": 169,
+          "message": "`ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "task_id": "lean_0a64d8b32d944c50aad601271b679382",
+      "state": "exploration-compiled",
+      "current": false,
+      "revision_hash": "78d78af4da22f3e717375a8cf3fbabacb03be52eb5755787431b8afa5149d816",
+      "reason": null,
+      "wall": 55.29699999999957,
+      "cpu": 46.265625,
+      "diagnostics": [
+        {
+          "column": 18,
+          "file": "Candidate.lean",
+          "line": 168,
+          "message": "`ext` did not consume the patterns `t`",
+          "severity": "warning"
+        },
+        {
+          "column": 16,
+          "file": "Candidate.lean",
+          "line": 170,
+          "message": "`ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead",
+          "severity": "warning"
+        },
+        {
+          "column": 48,
+          "file": "Candidate.lean",
+          "line": 170,
+          "message": "`ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead",
+          "severity": "warning"
+        },
+        {
+          "column": 76,
+          "file": "Candidate.lean",
+          "line": 27,
+          "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+          "severity": "warning"
+        },
+        {
+          "column": 73,
+          "file": "Candidate.lean",
+          "line": 31,
+          "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+          "severity": "warning"
+        },
+        {
+          "column": 67,
+          "file": "Candidate.lean",
+          "line": 92,
+          "message": "Unused tactic linter: `<;>` can be removed.",
+          "severity": "warning"
+        },
+        {
+          "column": 71,
+          "file": "Candidate.lean",
+          "line": 92,
+          "message": "Unused tactic linter: `ring` is never executed.",
+          "severity": "warning"
+        },
+        {
+          "column": 62,
+          "file": "Candidate.lean",
+          "line": 102,
+          "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+          "severity": "warning"
+        },
+        {
+          "column": 64,
+          "file": "Candidate.lean",
+          "line": 109,
+          "message": "Unused tactic linter: `<;>` can be removed.",
+          "severity": "warning"
+        },
+        {
+          "column": 68,
+          "file": "Candidate.lean",
+          "line": 109,
+          "message": "Unused tactic linter: `ring` is never executed.",
+          "severity": "warning"
+        },
+        {
+          "column": 71,
+          "file": "Candidate.lean",
+          "line": 92,
+          "message": "this tactic is never executed",
+          "severity": "warning"
+        },
+        {
+          "column": 68,
+          "file": "Candidate.lean",
+          "line": 109,
+          "message": "this tactic is never executed",
+          "severity": "warning"
+        },
+        {
+          "column": 76,
+          "file": "Candidate.lean",
+          "line": 27,
+          "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+          "severity": "warning"
+        },
+        {
+          "column": 73,
+          "file": "Candidate.lean",
+          "line": 31,
+          "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+          "severity": "warning"
+        },
+        {
+          "column": 62,
+          "file": "Candidate.lean",
+          "line": 102,
+          "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+          "severity": "warning"
+        }
+      ]
+    }
+  ]
+}
