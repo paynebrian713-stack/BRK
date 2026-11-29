@@ -1,0 +1,395 @@
+{
+  "task_id": "lean_9321663fd32e47569048b310dd0787f5",
+  "attempts": [
+    {
+      "id": "attempt_40fa722a23e84969a6207a43beb1dfdd",
+      "ordinal": 1,
+      "state": "verified-lemma",
+      "started": 1795956030.375378,
+      "lease_until": 1795956233.116548,
+      "ended": 1795956214.1661692,
+      "reserved_wall": 240.0,
+      "reserved_cpu": 180.0,
+      "charged_wall": 183.78099999999995,
+      "charged_cpu": 68.734375,
+      "measurement_complete": 1,
+      "result_summary": {
+        "acceptance_committed": true,
+        "proposition_identity": "8cd847fcf9d8badaba1a75aca4cb933d9eb196e73bbc3f756564006d783a2088",
+        "proof_build_identity": "ef47e0eca9ffe91907dcaebc7f0d204f5f3604199ddfbd23ff853145eed2d2bf",
+        "acceptance_evidence_identity": "9b59d16deab068720d87c49a36c81affecd54746f41fb7a82cfca5a819b05d3f",
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e"
+      },
+      "stages": [
+        {
+          "sequence": 1,
+          "name": "candidate-build",
+          "state": "finished",
+          "started": 1795956031.240057,
+          "record": {
+            "log_sha256": "86edba8042e36bea09377c28aea0dd9748f6c701aff6b01679322ee8973cf1bb",
+            "run": {
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "032088dc21e9f501cd01ac7aeace52214326169673bb9efa532c78862c1ec082",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "cpu_seconds_limit": 60,
+              "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+              "disk_watchdog_reason": null,
+              "disk_watchdog_triggered": false,
+              "exit_code": 0,
+              "isolated_stage": "candidate-build",
+              "isolation": {
+                "integrity_rid": 4096,
+                "is_appcontainer": true,
+                "network_capabilities": []
+              },
+              "job_limits_enforced": true,
+              "kernel_cpu_seconds": 7.4375,
+              "memory_limit_mb": 8192,
+              "peak_private_commit_bytes": 4598976512,
+              "peak_working_set_bytes": 1968889856,
+              "process_limit": 1,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 45.859375,
+              "wall_seconds": 53.830165399999714
+            },
+            "stage": "candidate-build"
+          }
+        },
+        {
+          "sequence": 2,
+          "name": "candidate-kernel-recheck",
+          "state": "finished",
+          "started": 1795956086.0064802,
+          "record": {
+            "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+            "run": {
+              "cpu_seconds_limit": 60,
+              "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+              "disk_watchdog_reason": null,
+              "disk_watchdog_triggered": false,
+              "exit_code": 0,
+              "isolated_stage": "candidate-kernel-recheck",
+              "isolation": {
+                "integrity_rid": 4096,
+                "is_appcontainer": true,
+                "network_capabilities": []
+              },
+              "job_limits_enforced": true,
+              "kernel_cpu_seconds": 35.953125,
+              "memory_limit_mb": 8192,
+              "peak_private_commit_bytes": 4448169984,
+              "peak_working_set_bytes": 1520906240,
+              "process_limit": 1,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 4.390625,
+              "wall_seconds": 41.52953239999988
+            },
+            "stage": "candidate-kernel-recheck"
+          }
+        },
+        {
+          "sequence": 3,
+          "name": "candidate-data-extract-untrusted",
+          "state": "finished",
+          "started": 1795956128.4443822,
+          "record": {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "cpu_seconds_limit": 60,
+              "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+              "disk_watchdog_reason": null,
+              "disk_watchdog_triggered": false,
+              "exit_code": 0,
+              "isolated_stage": "candidate-data-extract-untrusted",
+              "isolation": {
+                "integrity_rid": 4096,
+                "is_appcontainer": true,
+                "network_capabilities": []
+              },
+              "job_limits_enforced": true,
+              "kernel_cpu_seconds": 2.078125,
+              "memory_limit_mb": 8192,
+              "peak_private_commit_bytes": 2277441536,
+              "peak_working_set_bytes": 915423232,
+              "process_limit": 1,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 1.8125,
+              "wall_seconds": 3.677211399999578
+            },
+            "stage": "candidate-data-extract-untrusted"
+          }
+        },
+        {
+          "sequence": 4,
+          "name": "independent-environment-audit",
+          "state": "finished",
+          "started": 1795956133.0272036,
+          "record": {
+            "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+            "run": {
+              "cpu_seconds_limit": 60,
+              "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+              "disk_watchdog_reason": null,
+              "disk_watchdog_triggered": false,
+              "exit_code": 0,
+              "isolated_stage": "independent-environment-audit",
+              "isolation": {
+                "integrity_rid": 4096,
+                "is_appcontainer": true,
+                "network_capabilities": []
+              },
+              "job_limits_enforced": true,
+              "kernel_cpu_seconds": 14.78125,
+              "memory_limit_mb": 8192,
+              "peak_private_commit_bytes": 6680719360,
+              "peak_working_set_bytes": 4144668672,
+              "process_limit": 1,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 12.21875,
+              "wall_seconds": 27.820285499999954
+            },
+            "stage": "independent-environment-audit"
+          }
+        },
+        {
+          "sequence": 5,
+          "name": "trusted-artifact-kernel-recheck",
+          "state": "finished",
+          "started": 1795956161.7970665,
+          "record": {
+            "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+            "run": {
+              "cpu_seconds_limit": 60,
+              "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+              "disk_watchdog_reason": null,
+              "disk_watchdog_triggered": false,
+              "exit_code": 0,
+              "isolated_stage": "trusted-artifact-kernel-recheck",
+              "isolation": {
+                "integrity_rid": 4096,
+                "is_appcontainer": true,
+                "network_capabilities": []
+              },
+              "job_limits_enforced": true,
+              "kernel_cpu_seconds": 38.703125,
+              "memory_limit_mb": 8192,
+              "peak_private_commit_bytes": 4448481280,
+              "peak_working_set_bytes": 1521025024,
+              "process_limit": 1,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 4.453125,
+              "wall_seconds": 44.67805469999985
+            },
+            "stage": "trusted-artifact-kernel-recheck"
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_1d24459c0ea5066ee027810d21b525df",
+          "size_bytes": 5616067,
+          "sha256": "ffc8af749e7f3ec5ad796d9b78b3fe11eaacbc013e3c6d085ccb8cfbd2656732",
+          "chunk_bytes": 65536,
+          "label": "audit-bc45b90c1a3346269e143de7b3ac5850.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_1d965968fa1e18faad25e97057a036a8",
+          "size_bytes": 26936,
+          "sha256": "13e305c815e4994a73e2519c0758cb6fd9c906f56ca97a0da2edacb2cfda6025",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 5307,
+          "sha256": "86edba8042e36bea09377c28aea0dd9748f6c701aff6b01679322ee8973cf1bb",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 15963,
+          "sha256": "314c93600e9363a46a5c6ab3a127f49b7f5014596c6bf9b967e03aa7c697af7a",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_49c665f81d18d34ce0a53eba8096db81",
+          "size_bytes": 28,
+          "sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+          "chunk_bytes": 65536,
+          "label": "trusted-artifact-kernel-recheck.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_4a2c2110ddc5c2da94f831f0dab23cd4",
+          "size_bytes": 425070,
+          "sha256": "dbff971bb2d527347de8f89be921d76570e6ae8c0bff31b2abaccb4a478b9a9f",
+          "chunk_bytes": 65536,
+          "label": "verification-result.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_78e369f2dec738a598fd1d251d24ecd8",
+          "size_bytes": 6770,
+          "sha256": "74a8d7a0b0bfa5cdeafcbe443c7228117da37988f7604aaabe7d4cf803360bc6",
+          "chunk_bytes": 65536,
+          "label": "progress.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_78eb55857ac5fc99f5f30362b4c31634",
+          "size_bytes": 793344,
+          "sha256": "c5546732a713ff0a9ab92027028d8601611dae401b3867f818d3ce75bdbc0387",
+          "chunk_bytes": 65536,
+          "label": "audit-bc45b90c1a3346269e143de7b3ac5850.json.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_8053b863897a65bde24f3f8731d386a6",
+          "size_bytes": 817400,
+          "sha256": "b907437a9348534ccb13f1f14de95fc4bcbb9c6c9924a0a71a20ebdf7819c5d8",
+          "chunk_bytes": 65536,
+          "label": "Candidate.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_89194247902b6ade437274408ee65742",
+          "size_bytes": 793344,
+          "sha256": "c5546732a713ff0a9ab92027028d8601611dae401b3867f818d3ce75bdbc0387",
+          "chunk_bytes": 65536,
+          "label": "VerifiedCandidate.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_8f6b6be71fa4796a8cad57c7fb66a776",
+          "size_bytes": 254,
+          "sha256": "b8ba93126371015a87cf4d74908b81c6dffd4a8f790d9aa7fa476c66c3cbcd01",
+          "chunk_bytes": 65536,
+          "label": "extract-proof-request.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_92ad8ba1500e69ac0508ea53b82c7c99",
+          "size_bytes": 16574,
+          "sha256": "6f5058b65ca4d769e0ed2d21851d222d41601db0b6464cd5cde62d5caec1db69",
+          "chunk_bytes": 65536,
+          "label": "extract-proof.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 2521,
+          "sha256": "e6f0853a51e5595e5823a29623af79ce81a333a9c23a8107743d654de28c31ac",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_a08bbcdc26513326bd4d06a951c80d9b",
+          "size_bytes": 418285,
+          "sha256": "59a053eadc74b3a99a6974f7b3dad74a1b82760d00aa3d36c90da679e41ae996",
+          "chunk_bytes": 65536,
+          "label": "untrusted-proof-data.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_a4bde701bf05df1d5b05976ec2cddbd9",
+          "size_bytes": 3168,
+          "sha256": "bd0fcdfa86468f1f7b9cbe7540ce1daa1d48c82ab04de308a055098d398976d2",
+          "chunk_bytes": 65536,
+          "label": "Statements.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_b0fe4e3829842d1f27fa923a8c8d6bb8",
+          "size_bytes": 443,
+          "sha256": "7397c7c0a1561a3c9207eeebbc309aab9b2c5b4fef6d7e185d1b9c4ab1f5de07",
+          "chunk_bytes": 65536,
+          "label": "complete.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_c1e623a197ca7694647cdc8e011645e2",
+          "size_bytes": 24873,
+          "sha256": "a08333ce479cb8860eec917609e1ea26296611da11822e7365aa51033133d1a3",
+          "chunk_bytes": 65536,
+          "label": "audit-bc45b90c1a3346269e143de7b3ac5850.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_cb779a1ef85573516f2960fb0acea12e",
+          "size_bytes": 307,
+          "sha256": "132ed175aa5fd59edc99636d2122c0cca4bf527d5405523408971cb47d461fb2",
+          "chunk_bytes": 65536,
+          "label": "audit-bc45b90c1a3346269e143de7b3ac5850.request.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_cbfd233366ac16145f2c7383409eacb3",
+          "size_bytes": 20,
+          "sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+          "chunk_bytes": 65536,
+          "label": "candidate-kernel-recheck.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_d13e5501e3fdea867f31d5e69bf1c339",
+          "size_bytes": 57,
+          "sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+          "chunk_bytes": 65536,
+          "label": "independent-environment-audit.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_dc8e7a72f597a11f511e4a2bfadaf211",
+          "size_bytes": 817400,
+          "sha256": "b907437a9348534ccb13f1f14de95fc4bcbb9c6c9924a0a71a20ebdf7819c5d8",
+          "chunk_bytes": 65536,
+          "label": "Candidate.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_dd108ece2796a060d3262a01475e9574",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "candidate-data-extract-untrusted.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_df9551fd455034c1deb59d62c2db6752",
+          "size_bytes": 424518,
+          "sha256": "ff72b59e573dfb3f9b3793e576677a628d0e7fe1c956020f0111052a59895338",
+          "chunk_bytes": 65536,
+          "label": "receipt.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_fe9505fc95016257fb54cb61b316cf10",
+          "size_bytes": 70,
+          "sha256": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b",
+          "chunk_bytes": 65536,
+          "label": "Statements.lean",
+          "encoding": "base64"
+        }
+      ]
+    }
+  ],
+  "next_cursor": null,
+  "unknown_cost_rule": "incomplete measurement is charged at full reservation",
+  "debt_settlement": false
+}
