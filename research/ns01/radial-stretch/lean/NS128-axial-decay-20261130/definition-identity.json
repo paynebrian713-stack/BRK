@@ -1,0 +1,10 @@
+{
+  "prior_actual_task_id": "lean_19229ef9c86f46ca804fa204728d1abb",
+  "prior_actual_candidate_expected_sha256": "247d12f2c23265218cfb8c4cf99586b12e1d8cc68d4d99187b15f35da554cf10",
+  "prior_repository_ref": "a5e0650e11f6a1a2b38b0f52fc0dbd90ffcd893a",
+  "q_definition_identical": true,
+  "Y_definition_identical": true,
+  "L5_definition_identical": true,
+  "L5_definition": "let L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun f r z =>\niteratedDeriv 2 (fun t : ℝ => f t z) r +\n(3/r)*deriv (fun t : ℝ => f t z) r + iteratedDeriv 2 (f r) z",
+  "candidate_executed_on_host": false
+}

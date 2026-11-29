@@ -1,0 +1,23 @@
+{
+  "request_id": "NS128-AXIAL-DECAY-20261130-prepare1",
+  "result": {
+    "error_code": "INVALID_ARGUMENT"
+  },
+  "target": {
+    "kind": "lean_goal",
+    "imports": [
+      "Mathlib.Analysis.Complex.RealDeriv",
+      "Mathlib.Analysis.Complex.Trigonometric",
+      "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+      "Mathlib.Analysis.Calculus.LocalExtr.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Exp"
+    ],
+    "term": "let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)\nlet q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s : ℂ)+(z : ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun f r z =>\n iteratedDeriv 2 (fun t : ℝ => f t z) r +\n (3/r)*deriv (fun t : ℝ => f t z) r + iteratedDeriv 2 (f r) z\n(∀ r : ℝ,\n Filter.Tendsto (Y r) Filter.atTop (nhds (0 : ℝ)) ∧\n Filter.Tendsto (fun z : ℝ => deriv (fun t : ℝ => Y t z) r) Filter.atTop (nhds (0 : ℝ))) ∧\n(∀ ρ : ℝ → ℝ, ContDiff ℝ N ρ → Function.Even ρ →\n (∀ r : ℝ, |r| ≤ 1 → ρ r = 1) →\n (∀ r : ℝ, 2 ≤ |r| → ρ r = 0) →\n let y : ℝ → ℝ → ℝ := fun r z => ρ r*Y r z\n let Ω : ℝ → ℝ → ℝ := fun r z => -L5 y r z\n (∀ r : ℝ, 0 < r →\n  Filter.Tendsto (Ω r) Filter.atTop (nhds (0 : ℝ)) ∧ Differentiable ℝ (Ω r)) ∧\n ∃ r : ℝ, 1 ≤ r ∧ r ≤ 2 ∧ deriv ρ r < 0 ∧\n r*deriv (deriv ρ) r+3*deriv ρ r = 0 ∧\n -r*deriv ρ r ≤ Ω r 0 ∧ 0 < Ω r 0 ∧\n ∃ Z : ℝ, 0 < Z ∧ Ω r Z < Ω r 0/2 ∧\n ∃ z : ℝ, 0 < z ∧ z < Z ∧\n deriv (Ω r) z = (Ω r Z-Ω r 0)/Z ∧\n deriv (Ω r) z < -Ω r 0/(2*Z) ∧ deriv (Ω r) z < 0)"
+  },
+  "mathematical_counterexample": false,
+  "note": "No task ID was returned. The ninth redundant import was removed for the next request; the mathematical term is unchanged."
+}
