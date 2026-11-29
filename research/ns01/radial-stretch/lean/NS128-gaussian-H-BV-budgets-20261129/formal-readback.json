@@ -1,0 +1,106 @@
+{
+  "evidence_type": "structured-tool-response-excerpt-not-original-receipt",
+  "research_id": "NS_INTERACTION_DEV_V01",
+  "task_id": "lean_9bc6c9fa763b49898656ed57e8de3bdf",
+  "state": "verified-lemma",
+  "current": true,
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "validity": {
+    "proof_record": "accepted-at-recorded-policy",
+    "policy_recognition": "same-policy",
+    "package_and_target_current": true,
+    "context_current": true,
+    "evidence_integrity": true,
+    "consumer_binding": "not-established"
+  },
+  "workspace_id": "ws_c378c70a75e143fdb3848ad972146716",
+  "revision_hash": "c90ca623d387db9fda0ac3881bc85295f7c34ad5d21f0ce72e385b636875c084",
+  "result": {
+    "acceptance_committed": true,
+    "acceptance_evidence_identity": "d32a9aeeac981820505045deb26c099247b0e2bd91cb9836bffda20d46574362",
+    "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+    "consumer_binding_status": "not-established",
+    "debt_settlement": false,
+    "actual_axiom_dependencies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "verifier_fingerprint": "79db2a2c18e419176db2f4b09806b35162f8f4192ebd0e205b6e91709d66d6f5",
+    "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "target_bundle_digest": "4d3c63d7b35e7b40ccdae82c8853210016a9168dbf5f1d2a9e0ff65e7cd31ae0",
+    "generated_source_sha256": "6b19896849a0be3386731c546bc2c83aeb492e68f72bd9ad0d591c41f069bdac",
+    "audit_artifact_sha256": "142ecb603fbec181c3ab467177b7e27dd04c8e156fec8d6aeb5d5cf97f74f1d3",
+    "dependency_manifest_sha256": "aa016d366e89243c89fa827b782e4b9996ddd51c04a1257ecf9b1c33b1b96a8b",
+    "checked_statement": {
+      "format": "lean-expression-dag-v1",
+      "level_params": [],
+      "nodes": {
+        "0": [
+          "const",
+          "BRKWorkspace.target",
+          []
+        ]
+      },
+      "root": 0
+    },
+    "leanchecker_scope": "candidate and frozen-base modules replayed against trusted installed imports; not a fresh recheck of all mathlib",
+    "verification_wall_seconds": 141.82800000000043,
+    "measured_user_cpu_seconds": 42.234375
+  },
+  "stages": [
+    {
+      "stage": "candidate-build",
+      "exit_code": 0,
+      "log_sha256": "14a4850d625217c2d9d942ccac46a4dcdea272224ba601f270e8f72b8aa6c539"
+    },
+    {
+      "stage": "candidate-kernel-recheck",
+      "exit_code": 0,
+      "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399"
+    },
+    {
+      "stage": "candidate-data-extract-untrusted",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "independent-environment-audit",
+      "exit_code": 0,
+      "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc"
+    },
+    {
+      "stage": "trusted-artifact-kernel-recheck",
+      "exit_code": 0,
+      "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+      "size_bytes": 6272,
+      "sha256": "6b19896849a0be3386731c546bc2c83aeb492e68f72bd9ad0d591c41f069bdac",
+      "chunk_bytes": 65536,
+      "label": "Candidate.lean",
+      "encoding": "base64"
+    },
+    {
+      "artifact_id": "artifact_49c665f81d18d34ce0a53eba8096db81",
+      "size_bytes": 28,
+      "sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+      "chunk_bytes": 65536,
+      "label": "trusted-artifact-kernel-recheck.log",
+      "encoding": "base64"
+    },
+    {
+      "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+      "size_bytes": 2024,
+      "sha256": "d79cd3f7f211f670d6ea5196f9a68d12d248c17f509bd4ccc9af2936dba4c24e",
+      "chunk_bytes": 65536,
+      "label": "FrozenBase.lean",
+      "encoding": "base64"
+    }
+  ]
+}
