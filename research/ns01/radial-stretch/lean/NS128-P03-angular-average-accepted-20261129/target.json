@@ -1,0 +1,12 @@
+{
+  "kind": "lean_goal",
+  "term": "let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s : ℂ)+(z : ℂ)*Complex.I)^2)).re\nlet F : ℝ → ℝ → ℝ := fun s z => iteratedDeriv 2 (q s) z\nlet H : ℝ → ℝ := fun z => (2-4*z^2)*Real.exp (-(z^2))\nlet Vs : ℝ → ℝ := fun z => Real.exp (1/4-z^2)*(2+4*(1/4+z^2))\nlet D : ℝ → ℝ := fun z => (1/2 : ℝ)*Real.exp (1/4-z^2)*(12+48*(1/4+z^2)+16*(1/4+z^2)^2)\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet V : ℝ → ℝ → ℝ := fun r z => -iteratedDeriv 2 (Y r) z\n(∀ θ : ℝ, 0 ≤ (2/Real.pi)*(Real.sin θ)^2) ∧\n(∫ θ in (0:ℝ)..Real.pi, (2/Real.pi)*(Real.sin θ)^2) = 1 ∧\n(∀ r z : ℝ, iteratedDeriv 2 (Y r) z = (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*F (r*Real.cos θ) z)) ∧\n(∀ r z : ℝ, 0 ≤ r → r ≤ (1/2:ℝ) →\n |V r z-H z| ≤ r^2*D z ∧ |V r z| ≤ Vs z)",
+  "imports": [
+    "Mathlib.Analysis.Complex.RealDeriv",
+    "Mathlib.Analysis.Calculus.MeanValue",
+    "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+    "Mathlib.Analysis.Complex.Trigonometric",
+    "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+  ]
+}
