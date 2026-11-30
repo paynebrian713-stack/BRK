@@ -1,0 +1,131 @@
+{
+  "schema": "brk-offline-release-audit-freeze-v1",
+  "date": "2026-11-30 Asia/Shanghai",
+  "scope": "controlled-propagation-test; no real agent benchmark or production release approval",
+  "approved_plan_pr": 129,
+  "plan_commit": "04ad29d02b21c3dea773736a96246b992ee606a6",
+  "plan_review_commit": "17811fbe4d4b00cfed0e303efa6f80cb4f98db43",
+  "tau2_revision": "989d3285ae669e49503324bdb9981bf14fccedeb",
+  "pr580_revision": "c60c8c12c5289bf8667e05b571cb6a3996e386fa",
+  "pr580_component": "src/tau2/evaluator/evaluator_env.py",
+  "migration_revision": "9266a0936603b42d0d4ad1591bddddbdecbbe82a",
+  "migration_path": "research/brk/eval-evidence-migration-20261130/migration.py",
+  "benchmark": "text-v1",
+  "data_revision": "regional-release-data-v16",
+  "mode": "text",
+  "language": "en",
+  "domain": "retail",
+  "trials": [
+    0
+  ],
+  "en_binding": "e73f190f6820db05b0baa8472505f4676d3c40114bae0fe93f5fbd56d8321bf3",
+  "canonical_tasks": [
+    "17",
+    "64",
+    "105"
+  ],
+  "raw_frame_expected": 900,
+  "requested_expected": 3,
+  "baselines": [
+    {
+      "id": "native",
+      "method": "v2 evaluator and unmodified real export",
+      "expected": {
+        "passed": 3,
+        "scored": 3,
+        "unscored": 0
+      }
+    },
+    {
+      "id": "component580",
+      "method": "only pinned #580 EnvironmentEvaluator plus scoped mutating-tool alias",
+      "expected": {
+        "passed": 3,
+        "scored": 3,
+        "unscored": 0
+      }
+    },
+    {
+      "id": "minimal_guard",
+      "method": "component580 + DB-required/db_check-missing guard; infra and whole-reward absence preserved",
+      "expected": {
+        "passed": 1,
+        "scored": 1,
+        "unscored": 2
+      }
+    },
+    {
+      "id": "direct_evidence",
+      "method": "same independently validated criterion facts as BRK, direct conjunction without migration.py",
+      "expected": {
+        "passed": 2,
+        "scored": 2,
+        "unscored": 1
+      }
+    },
+    {
+      "id": "brk",
+      "method": "same component580 saved runs + pinned migration.py and evidence-scoped adapter",
+      "expected": {
+        "passed": 2,
+        "scored": 2,
+        "unscored": 1
+      }
+    }
+  ],
+  "policy": {
+    "required": "authoritative task.evaluation_criteria.reward_basis, no AI-selected removal",
+    "criteria": "DB and NL_ASSERTION only; unsupported required kinds hold",
+    "conjunction": "verified required false => fail, otherwise unknown => hold, otherwise all required true => pass; empty required set never auto-pass",
+    "raw": "preserve Results, rewards, messages, component diagnostics, code identities; never promote an original nonpassing scalar to pass without explicit regrading",
+    "unknown_projection": "UNSCORED, reward=null, sidecar reason",
+    "false_projection": "SCORED, reward=0, with verified evidence",
+    "infrastructure": "ERROR takes priority",
+    "reference": "strict native replay; collect all errors and both DB hashes; only mutating reference errors invalidate target",
+    "recovery64": "remove only 64_6 from copied reference; require no remaining mutating failure and identical agent/user target hashes; never mutate published task",
+    "provenance": "same actual run, authoritative loaded task and versioned evaluator; no caller asserted verified=true admitted",
+    "previous": "only reuse earlier rows consistent with freshly validated facts and dependency identities; reject forged status or foreign scope",
+    "binding": "editing registry task105 visible input alone must not be claimed active if same-ID published replacement is still loaded; changed effective tasks/wrong language binding reject",
+    "nl_stub": "only nonempty NL assertions use marked passing fixture; valid for propagation lab only, never real NL evidence",
+    "pass_tolerance": 0.000001,
+    "unscored_not_zero": true,
+    "official_denominator_unchanged": true
+  },
+  "controls": [
+    "native and component580 actual scoring/save/read/export/reload of same 17,64,105 fixtures",
+    "105 noop invalid reference => no audited pass, original 1.0 retained",
+    "64 legal repair same target keeps valid successful DB result; same noop trace stays valid fail",
+    "64 deleting actual successful write changes target; previous equivalence must be withdrawn",
+    "17 clean successful native write retained",
+    "68 nonmutating reference failure alone does not invalidate DB",
+    "required false plus another missing criterion => fail with unresolved reason retained",
+    "optional missing diagnostic does not block validated mandatory criteria",
+    "missing whole reward => UNSCORED, infrastructure error => ERROR, duplicate task/trial rejected",
+    "registry-only task105 visible-input edit vs effective published English edit and wrong-language binding",
+    "shared balance17-to25 on registry task44 changes DB target, outside official retail50 counts",
+    "same verified inputs can reuse earlier per-criterion rows; forged/foreign previous records cannot upgrade state",
+    "native complete-publication packaging must refuse the partial900 frame"
+  ],
+  "budget": {
+    "max_person_days": 2,
+    "model_api_calls": 0,
+    "cloud_workers": 1,
+    "container_cpu": 2,
+    "container_memory_gib": 8,
+    "run_wall_seconds": 1200,
+    "setup_separate_from_execution": true
+  },
+  "enforcement": "after dependency preparation, run in network-none container without model credentials; trap model calls and socket connections, retain counters and runtime image/dependency identities",
+  "deliverables": [
+    "single offline replay command after pinned dependency preparation",
+    "unaltered native Results and native submission",
+    "release-audit.json and human report",
+    "positive/negative and strong-baseline report",
+    "all attempts and source/log hashes"
+  ],
+  "stopping": "known negative false release count zero; supported positives retained; same frozen samples for all lanes. If direct-evidence baseline matches BRK decisions without demonstrated reduction in retest/manual cost, report no demonstrated incremental BRK benefit and stop framework expansion.",
+  "known_before_freeze": [
+    "PR129 source inspection only",
+    "older c7 #499 DB-component results and #788 reward-level report exist; new export/audit results unknown"
+  ]
+}
