@@ -1,0 +1,40 @@
+{
+  "method": "standard-library exact integer and Fraction algebra; independent of Lean tactics",
+  "scope": "finite cross-checks plus analytic axis/normalization derivation; not independent peer review",
+  "script_sha256": "462db4f68d5ae8a7c84afd701a0647f9dbf60b73b552b979411a892d5c303415",
+  "checks": [
+    {
+      "check": "real sin/cos differentiation versus independent complex closed formula; both mixed orders",
+      "range": "0 <= i,j <= 8",
+      "cases": 81,
+      "result": "exact integer polynomial equality"
+    },
+    {
+      "check": "axis Cartesian coefficients from radial Taylor versus beta integral with t Jacobian",
+      "range": "u,v >= 0; u+v <= 10",
+      "cases": 66,
+      "result": "exact rational equality",
+      "odd_cases": "odd total order: kernel parity vanishes; odd p and v with even total: angular reflection vanishes"
+    },
+    {
+      "check": "normalized disk budget moment",
+      "range": "0 <= h <= 100",
+      "cases": 101,
+      "result": "2/(h+2); h=0 is 1; denominator never vanishes"
+    },
+    {
+      "check": "axis sign and second derivative",
+      "result": "Y_rr(0,z)=YC_aa(0,0,z)=(1/2-z²)e^-z²; q_ss(0,z)=-q_zz(0,z)"
+    },
+    {
+      "check": "disk strip geometry",
+      "result": "exact orthogonal identity; t in [0,1] gives abs(t projection) <= sqrt(a²+b²), including axis and L=0"
+    },
+    {
+      "check": "Gaussian absorption sign",
+      "result": "1+2u²-u=2(u-1/4)²+7/8 >= 0 for u=abs(z); exp remainder is -z²/2"
+    }
+  ],
+  "all_exact_checks_passed": true,
+  "kernel_certificate_required_for_all_orders": true
+}
