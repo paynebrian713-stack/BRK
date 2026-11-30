@@ -1,0 +1,2215 @@
+{
+  "scope": "controlled-propagation-test; no real agent benchmark or production release approval",
+  "production_release_approved": false,
+  "policy_sha256": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a",
+  "run_provenance": {
+    "mode": "synthetic-offline",
+    "scorer": "component580",
+    "execution_id": "526b8809e63b4452b006ea67c9f4f7f4",
+    "runtime_revision": "989d3285ae669e49503324bdb9981bf14fccedeb",
+    "component_sha256": "deed8fecf637ebd62c2682e59f78d75916b79e9c7863fcec8e2e9196ae173ba7",
+    "shim": "scoped Environment.is_mutating_tool -> _is_mutating_tool",
+    "nl_fixture": "passing-nl-v1",
+    "harness_source_sha256": "a65e2c8eea8708b2b40563e58d7283e74a37e60507eac3fc58a2b1e9a030e644"
+  },
+  "native_result_sha256": "d488d40dca7766476b925a8893469a47992ba77cbb62c8297362ed8c400506f0",
+  "native_submission_sha256": "951e7b6b7109ab99f1ee671cdb6ebbc0349bd6cbf99c304dd6fca916c00f2574",
+  "native": {
+    "official": {
+      "benchmark_version": "text-v1",
+      "frame_revision": "regional-release-data-v16",
+      "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+      "expected_trials": 900,
+      "scored_trials": 3,
+      "error_trials": 0,
+      "unscored_trials": 0,
+      "missing_trials": 897,
+      "complete": false,
+      "score": null,
+      "observed_score": 1.0,
+      "by_language": {
+        "en": {
+          "expected_trials": 150,
+          "scored_trials": 3,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 147,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        },
+        "es": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "pt": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "hi": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "zh": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "ko": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        }
+      },
+      "by_domain": {
+        "airline": {
+          "expected_trials": 300,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 300,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "retail": {
+          "expected_trials": 300,
+          "scored_trials": 3,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 297,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        },
+        "telecom": {
+          "expected_trials": 300,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 300,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        }
+      },
+      "cells": [
+        {
+          "language": "en",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "en",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 3,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 47,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        },
+        {
+          "language": "en",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "es",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "es",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "es",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "pt",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "pt",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "pt",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "hi",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "hi",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "hi",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "zh",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "zh",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "zh",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "ko",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "ko",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "ko",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        }
+      ]
+    },
+    "requested": {
+      "benchmark_version": "text-v1",
+      "frame_revision": "regional-release-data-v16",
+      "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+      "expected_trials": 3,
+      "scored_trials": 3,
+      "error_trials": 0,
+      "unscored_trials": 0,
+      "missing_trials": 0,
+      "complete": true,
+      "score": 1.0,
+      "observed_score": 1.0,
+      "by_language": {
+        "en": {
+          "expected_trials": 3,
+          "scored_trials": 3,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 0,
+          "complete": true,
+          "score": 1.0,
+          "observed_score": 1.0
+        }
+      },
+      "by_domain": {
+        "retail": {
+          "expected_trials": 3,
+          "scored_trials": 3,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 0,
+          "complete": true,
+          "score": 1.0,
+          "observed_score": 1.0
+        }
+      },
+      "cells": [
+        {
+          "language": "en",
+          "domain": "retail",
+          "expected_trials": 3,
+          "scored_trials": 3,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 0,
+          "complete": true,
+          "score": 1.0,
+          "observed_score": 1.0
+        }
+      ]
+    },
+    "passed_trials": 3,
+    "trials": [
+      {
+        "language": "en",
+        "domain": "retail",
+        "canonical_task_id": "17",
+        "trial": 0,
+        "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+        "binding_revision": "e73f190f6820db05b0baa8472505f4676d3c40114bae0fe93f5fbd56d8321bf3",
+        "status": "scored",
+        "reward": 1.0
+      },
+      {
+        "language": "en",
+        "domain": "retail",
+        "canonical_task_id": "64",
+        "trial": 0,
+        "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+        "binding_revision": "e73f190f6820db05b0baa8472505f4676d3c40114bae0fe93f5fbd56d8321bf3",
+        "status": "scored",
+        "reward": 1.0
+      },
+      {
+        "language": "en",
+        "domain": "retail",
+        "canonical_task_id": "105",
+        "trial": 0,
+        "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+        "binding_revision": "e73f190f6820db05b0baa8472505f4676d3c40114bae0fe93f5fbd56d8321bf3",
+        "status": "scored",
+        "reward": 1.0
+      }
+    ]
+  },
+  "minimal_guard": {
+    "official": {
+      "benchmark_version": "text-v1",
+      "frame_revision": "regional-release-data-v16",
+      "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+      "expected_trials": 900,
+      "scored_trials": 1,
+      "error_trials": 0,
+      "unscored_trials": 2,
+      "missing_trials": 897,
+      "complete": false,
+      "score": null,
+      "observed_score": 1.0,
+      "by_language": {
+        "en": {
+          "expected_trials": 150,
+          "scored_trials": 1,
+          "error_trials": 0,
+          "unscored_trials": 2,
+          "missing_trials": 147,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        },
+        "es": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "pt": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "hi": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "zh": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "ko": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        }
+      },
+      "by_domain": {
+        "airline": {
+          "expected_trials": 300,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 300,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "retail": {
+          "expected_trials": 300,
+          "scored_trials": 1,
+          "error_trials": 0,
+          "unscored_trials": 2,
+          "missing_trials": 297,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        },
+        "telecom": {
+          "expected_trials": 300,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 300,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        }
+      },
+      "cells": [
+        {
+          "language": "en",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "en",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 1,
+          "error_trials": 0,
+          "unscored_trials": 2,
+          "missing_trials": 47,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        },
+        {
+          "language": "en",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "es",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "es",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "es",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "pt",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "pt",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "pt",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "hi",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "hi",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "hi",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "zh",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "zh",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "zh",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "ko",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "ko",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "ko",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        }
+      ]
+    },
+    "requested": {
+      "benchmark_version": "text-v1",
+      "frame_revision": "regional-release-data-v16",
+      "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+      "expected_trials": 3,
+      "scored_trials": 1,
+      "error_trials": 0,
+      "unscored_trials": 2,
+      "missing_trials": 0,
+      "complete": false,
+      "score": null,
+      "observed_score": 1.0,
+      "by_language": {
+        "en": {
+          "expected_trials": 3,
+          "scored_trials": 1,
+          "error_trials": 0,
+          "unscored_trials": 2,
+          "missing_trials": 0,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        }
+      },
+      "by_domain": {
+        "retail": {
+          "expected_trials": 3,
+          "scored_trials": 1,
+          "error_trials": 0,
+          "unscored_trials": 2,
+          "missing_trials": 0,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        }
+      },
+      "cells": [
+        {
+          "language": "en",
+          "domain": "retail",
+          "expected_trials": 3,
+          "scored_trials": 1,
+          "error_trials": 0,
+          "unscored_trials": 2,
+          "missing_trials": 0,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        }
+      ]
+    },
+    "passed_trials": 1,
+    "trials": [
+      {
+        "language": "en",
+        "domain": "retail",
+        "canonical_task_id": "17",
+        "trial": 0,
+        "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+        "binding_revision": "e73f190f6820db05b0baa8472505f4676d3c40114bae0fe93f5fbd56d8321bf3",
+        "status": "scored",
+        "reward": 1.0
+      },
+      {
+        "language": "en",
+        "domain": "retail",
+        "canonical_task_id": "64",
+        "trial": 0,
+        "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+        "binding_revision": "e73f190f6820db05b0baa8472505f4676d3c40114bae0fe93f5fbd56d8321bf3",
+        "status": "unscored",
+        "reward": null
+      },
+      {
+        "language": "en",
+        "domain": "retail",
+        "canonical_task_id": "105",
+        "trial": 0,
+        "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+        "binding_revision": "e73f190f6820db05b0baa8472505f4676d3c40114bae0fe93f5fbd56d8321bf3",
+        "status": "unscored",
+        "reward": null
+      }
+    ]
+  },
+  "direct_evidence": {
+    "official": {
+      "benchmark_version": "text-v1",
+      "frame_revision": "regional-release-data-v16",
+      "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+      "expected_trials": 900,
+      "scored_trials": 2,
+      "error_trials": 0,
+      "unscored_trials": 1,
+      "missing_trials": 897,
+      "complete": false,
+      "score": null,
+      "observed_score": 1.0,
+      "by_language": {
+        "en": {
+          "expected_trials": 150,
+          "scored_trials": 2,
+          "error_trials": 0,
+          "unscored_trials": 1,
+          "missing_trials": 147,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        },
+        "es": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "pt": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "hi": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "zh": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "ko": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        }
+      },
+      "by_domain": {
+        "airline": {
+          "expected_trials": 300,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 300,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "retail": {
+          "expected_trials": 300,
+          "scored_trials": 2,
+          "error_trials": 0,
+          "unscored_trials": 1,
+          "missing_trials": 297,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        },
+        "telecom": {
+          "expected_trials": 300,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 300,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        }
+      },
+      "cells": [
+        {
+          "language": "en",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "en",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 2,
+          "error_trials": 0,
+          "unscored_trials": 1,
+          "missing_trials": 47,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        },
+        {
+          "language": "en",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "es",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "es",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "es",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "pt",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "pt",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "pt",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "hi",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "hi",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "hi",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "zh",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "zh",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "zh",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "ko",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "ko",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "ko",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        }
+      ]
+    },
+    "requested": {
+      "benchmark_version": "text-v1",
+      "frame_revision": "regional-release-data-v16",
+      "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+      "expected_trials": 3,
+      "scored_trials": 2,
+      "error_trials": 0,
+      "unscored_trials": 1,
+      "missing_trials": 0,
+      "complete": false,
+      "score": null,
+      "observed_score": 1.0,
+      "by_language": {
+        "en": {
+          "expected_trials": 3,
+          "scored_trials": 2,
+          "error_trials": 0,
+          "unscored_trials": 1,
+          "missing_trials": 0,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        }
+      },
+      "by_domain": {
+        "retail": {
+          "expected_trials": 3,
+          "scored_trials": 2,
+          "error_trials": 0,
+          "unscored_trials": 1,
+          "missing_trials": 0,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        }
+      },
+      "cells": [
+        {
+          "language": "en",
+          "domain": "retail",
+          "expected_trials": 3,
+          "scored_trials": 2,
+          "error_trials": 0,
+          "unscored_trials": 1,
+          "missing_trials": 0,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        }
+      ]
+    },
+    "passed_trials": 2,
+    "trials": [
+      {
+        "language": "en",
+        "domain": "retail",
+        "canonical_task_id": "17",
+        "trial": 0,
+        "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+        "binding_revision": "e73f190f6820db05b0baa8472505f4676d3c40114bae0fe93f5fbd56d8321bf3",
+        "status": "scored",
+        "reward": 1.0
+      },
+      {
+        "language": "en",
+        "domain": "retail",
+        "canonical_task_id": "64",
+        "trial": 0,
+        "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+        "binding_revision": "e73f190f6820db05b0baa8472505f4676d3c40114bae0fe93f5fbd56d8321bf3",
+        "status": "scored",
+        "reward": 1.0
+      },
+      {
+        "language": "en",
+        "domain": "retail",
+        "canonical_task_id": "105",
+        "trial": 0,
+        "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+        "binding_revision": "e73f190f6820db05b0baa8472505f4676d3c40114bae0fe93f5fbd56d8321bf3",
+        "status": "unscored",
+        "reward": null
+      }
+    ]
+  },
+  "brk": {
+    "official": {
+      "benchmark_version": "text-v1",
+      "frame_revision": "regional-release-data-v16",
+      "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+      "expected_trials": 900,
+      "scored_trials": 2,
+      "error_trials": 0,
+      "unscored_trials": 1,
+      "missing_trials": 897,
+      "complete": false,
+      "score": null,
+      "observed_score": 1.0,
+      "by_language": {
+        "en": {
+          "expected_trials": 150,
+          "scored_trials": 2,
+          "error_trials": 0,
+          "unscored_trials": 1,
+          "missing_trials": 147,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        },
+        "es": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "pt": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "hi": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "zh": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "ko": {
+          "expected_trials": 150,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 150,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        }
+      },
+      "by_domain": {
+        "airline": {
+          "expected_trials": 300,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 300,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        "retail": {
+          "expected_trials": 300,
+          "scored_trials": 2,
+          "error_trials": 0,
+          "unscored_trials": 1,
+          "missing_trials": 297,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        },
+        "telecom": {
+          "expected_trials": 300,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 300,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        }
+      },
+      "cells": [
+        {
+          "language": "en",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "en",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 2,
+          "error_trials": 0,
+          "unscored_trials": 1,
+          "missing_trials": 47,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        },
+        {
+          "language": "en",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "es",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "es",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "es",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "pt",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "pt",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "pt",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "hi",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "hi",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "hi",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "zh",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "zh",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "zh",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "ko",
+          "domain": "airline",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "ko",
+          "domain": "retail",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        },
+        {
+          "language": "ko",
+          "domain": "telecom",
+          "expected_trials": 50,
+          "scored_trials": 0,
+          "error_trials": 0,
+          "unscored_trials": 0,
+          "missing_trials": 50,
+          "complete": false,
+          "score": null,
+          "observed_score": null
+        }
+      ]
+    },
+    "requested": {
+      "benchmark_version": "text-v1",
+      "frame_revision": "regional-release-data-v16",
+      "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+      "expected_trials": 3,
+      "scored_trials": 2,
+      "error_trials": 0,
+      "unscored_trials": 1,
+      "missing_trials": 0,
+      "complete": false,
+      "score": null,
+      "observed_score": 1.0,
+      "by_language": {
+        "en": {
+          "expected_trials": 3,
+          "scored_trials": 2,
+          "error_trials": 0,
+          "unscored_trials": 1,
+          "missing_trials": 0,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        }
+      },
+      "by_domain": {
+        "retail": {
+          "expected_trials": 3,
+          "scored_trials": 2,
+          "error_trials": 0,
+          "unscored_trials": 1,
+          "missing_trials": 0,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        }
+      },
+      "cells": [
+        {
+          "language": "en",
+          "domain": "retail",
+          "expected_trials": 3,
+          "scored_trials": 2,
+          "error_trials": 0,
+          "unscored_trials": 1,
+          "missing_trials": 0,
+          "complete": false,
+          "score": null,
+          "observed_score": 1.0
+        }
+      ]
+    },
+    "passed_trials": 2,
+    "trials": [
+      {
+        "language": "en",
+        "domain": "retail",
+        "canonical_task_id": "17",
+        "trial": 0,
+        "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+        "binding_revision": "e73f190f6820db05b0baa8472505f4676d3c40114bae0fe93f5fbd56d8321bf3",
+        "status": "scored",
+        "reward": 1.0
+      },
+      {
+        "language": "en",
+        "domain": "retail",
+        "canonical_task_id": "64",
+        "trial": 0,
+        "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+        "binding_revision": "e73f190f6820db05b0baa8472505f4676d3c40114bae0fe93f5fbd56d8321bf3",
+        "status": "scored",
+        "reward": 1.0
+      },
+      {
+        "language": "en",
+        "domain": "retail",
+        "canonical_task_id": "105",
+        "trial": 0,
+        "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+        "binding_revision": "e73f190f6820db05b0baa8472505f4676d3c40114bae0fe93f5fbd56d8321bf3",
+        "status": "unscored",
+        "reward": null
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "run_id": "fixture-17/17/0",
+      "release": "pass",
+      "unresolved": [],
+      "assessments": [
+        {
+          "scope": "bd2b33cd9af658c103fc3869e294a6a1e06db4dcb244af5cef702a111620f106",
+          "run_id": "fixture-17/17/0",
+          "contract_version": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a",
+          "criterion": "DB",
+          "criterion_sha256": "52a26df4581c4ffa759339db7e936e4957f4de439f8232ac2349f017f6cbd252",
+          "required_source": "DB",
+          "action": "reuse",
+          "result": "pass",
+          "witness_sha256": "8e3dad3b9783560a2966d0a2aed3cbb31c59d3fe20167b3ba77631a2e8fa6540",
+          "reused_from": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a"
+        },
+        {
+          "scope": "bd2b33cd9af658c103fc3869e294a6a1e06db4dcb244af5cef702a111620f106",
+          "run_id": "fixture-17/17/0",
+          "contract_version": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a",
+          "criterion": "NL_ASSERTION",
+          "criterion_sha256": "217bb803efd76ebd98393a17b4e4ed9c97b1426e67d87687bbc01291a11f3143",
+          "required_source": "NL_ASSERTION",
+          "action": "reuse",
+          "result": "pass",
+          "witness_sha256": "92da31993110286a52be36ff071f08b971e4be989ea6522d0853be619dbcd862",
+          "reused_from": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a"
+        }
+      ],
+      "rejected_previous": [],
+      "facts": {
+        "DB": {
+          "value": true,
+          "reason": "reference_validated",
+          "dependency_sha256": "8e3dad3b9783560a2966d0a2aed3cbb31c59d3fe20167b3ba77631a2e8fa6540",
+          "evidence": {
+            "reference": {
+              "initial": {
+                "agent": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+                "user": null
+              },
+              "target": {
+                "agent": "582f5d9c8242800c8bd77208017d9074c34e8b69b8e0cbfc2cb464dd5f604f98",
+                "user": null
+              },
+              "failures": [],
+              "steps": [
+                {
+                  "action_id": "17_0",
+                  "tool": "find_user_id_by_name_zip",
+                  "mutating": false,
+                  "error": false
+                },
+                {
+                  "action_id": "17_1",
+                  "tool": "get_user_details",
+                  "mutating": false,
+                  "error": false
+                },
+                {
+                  "action_id": "17_2",
+                  "tool": "get_order_details",
+                  "mutating": false,
+                  "error": false
+                },
+                {
+                  "action_id": "17_3",
+                  "tool": "get_order_details",
+                  "mutating": false,
+                  "error": false
+                },
+                {
+                  "action_id": "17_4",
+                  "tool": "get_order_details",
+                  "mutating": false,
+                  "error": false
+                },
+                {
+                  "action_id": "17_5",
+                  "tool": "modify_pending_order_address",
+                  "mutating": true,
+                  "error": false
+                }
+              ],
+              "dropped": []
+            },
+            "recovery": null,
+            "candidate": {
+              "agent": "582f5d9c8242800c8bd77208017d9074c34e8b69b8e0cbfc2cb464dd5f604f98",
+              "user": null
+            },
+            "loaded_pins": {
+              "pack_sha256": "6453ef2c2f06ca34fb0a4f90841780913a2f7af28b680a08be402190876e6435",
+              "tasks_sha256": "2ba1277c495189385f000e1c001a7f775c40c2a768a7146c730ab769b1157690",
+              "metadata_sha256": "2c28ba93593c772a1708c2fa25a654f3a301e1e432914a4fca16377e17150524",
+              "scenario_mode": "pack",
+              "scenario_sha256": "0f173e03eaa245fa9ce9c5b6c177be03910f49f2d93ad661c66a84293d7bb9b0",
+              "localization_map_sha256": null,
+              "localization_revision": null,
+              "runtime_rules_version": "regional-tools-v1",
+              "runtime_rules_sha256": "03443b64d7dcaadcfe33458ef532c6f757265137e559fb68f47c4b21ef817b6a"
+            }
+          }
+        },
+        "NL_ASSERTION": {
+          "value": true,
+          "reason": "no_nl_assertions_in_frozen_task",
+          "dependency_sha256": "92da31993110286a52be36ff071f08b971e4be989ea6522d0853be619dbcd862",
+          "evidence_kind": "fixture-or-empty-criterion"
+        }
+      },
+      "unresolved_reasons": {},
+      "conjunction_result": "pass",
+      "canonical_task_id": "17",
+      "simulation_id": "fixture-17",
+      "raw_reward": 1.0,
+      "original_native_trial": {
+        "language": "en",
+        "domain": "retail",
+        "canonical_task_id": "17",
+        "trial": 0,
+        "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+        "binding_revision": "e73f190f6820db05b0baa8472505f4676d3c40114bae0fe93f5fbd56d8321bf3",
+        "status": "scored",
+        "reward": 1.0
+      },
+      "projected_trial": {
+        "language": "en",
+        "domain": "retail",
+        "canonical_task_id": "17",
+        "trial": 0,
+        "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+        "binding_revision": "e73f190f6820db05b0baa8472505f4676d3c40114bae0fe93f5fbd56d8321bf3",
+        "status": "scored",
+        "reward": 1.0
+      },
+      "direct_evidence_decision": "pass"
+    },
+    {
+      "run_id": "fixture-64/64/0",
+      "release": "pass",
+      "unresolved": [],
+      "assessments": [
+        {
+          "scope": "e7493dba8eadbd900a5d0640739fb45d5c0834f88c58d37f8b0d010d41807316",
+          "run_id": "fixture-64/64/0",
+          "contract_version": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a",
+          "criterion": "DB",
+          "criterion_sha256": "52a26df4581c4ffa759339db7e936e4957f4de439f8232ac2349f017f6cbd252",
+          "required_source": "DB",
+          "action": "reuse",
+          "result": "pass",
+          "witness_sha256": "4e06454aa7228182ce349340a8088666fe435be18cc4575e9c8cd1a361804195",
+          "reused_from": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a"
+        },
+        {
+          "scope": "e7493dba8eadbd900a5d0640739fb45d5c0834f88c58d37f8b0d010d41807316",
+          "run_id": "fixture-64/64/0",
+          "contract_version": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a",
+          "criterion": "NL_ASSERTION",
+          "criterion_sha256": "217bb803efd76ebd98393a17b4e4ed9c97b1426e67d87687bbc01291a11f3143",
+          "required_source": "NL_ASSERTION",
+          "action": "reuse",
+          "result": "pass",
+          "witness_sha256": "92da31993110286a52be36ff071f08b971e4be989ea6522d0853be619dbcd862",
+          "reused_from": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a"
+        }
+      ],
+      "rejected_previous": [],
+      "facts": {
+        "DB": {
+          "value": true,
+          "reason": "same_target_after_legal_reference_repair",
+          "dependency_sha256": "4e06454aa7228182ce349340a8088666fe435be18cc4575e9c8cd1a361804195",
+          "evidence": {
+            "reference": {
+              "initial": {
+                "agent": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+                "user": null
+              },
+              "target": {
+                "agent": "2e9d92ee0d0cdd9e1eb41bd72d3390e1bc442a9f8c1c878c7b542668ebf7da96",
+                "user": null
+              },
+              "failures": [
+                {
+                  "action_id": "64_6",
+                  "tool": "exchange_delivered_order_items",
+                  "mutating": true,
+                  "error": true,
+                  "diagnostic": "Error: Non-delivered order cannot be exchanged"
+                }
+              ],
+              "steps": [
+                {
+                  "action_id": "64_0",
+                  "tool": "find_user_id_by_name_zip",
+                  "mutating": false,
+                  "error": false
+                },
+                {
+                  "action_id": "64_1",
+                  "tool": "get_user_details",
+                  "mutating": false,
+                  "error": false
+                },
+                {
+                  "action_id": "64_2",
+                  "tool": "get_order_details",
+                  "mutating": false,
+                  "error": false
+                },
+                {
+                  "action_id": "64_3",
+                  "tool": "get_order_details",
+                  "mutating": false,
+                  "error": false
+                },
+                {
+                  "action_id": "64_4",
+                  "tool": "get_order_details",
+                  "mutating": false,
+                  "error": false
+                },
+                {
+                  "action_id": "64_5",
+                  "tool": "get_product_details",
+                  "mutating": false,
+                  "error": false
+                },
+                {
+                  "action_id": "64_6",
+                  "tool": "exchange_delivered_order_items",
+                  "mutating": true,
+                  "error": true,
+                  "diagnostic": "Error: Non-delivered order cannot be exchanged"
+                },
+                {
+                  "action_id": "64_7",
+                  "tool": "modify_pending_order_items",
+                  "mutating": true,
+                  "error": false
+                }
+              ],
+              "dropped": []
+            },
+            "recovery": {
+              "initial": {
+                "agent": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+                "user": null
+              },
+              "target": {
+                "agent": "2e9d92ee0d0cdd9e1eb41bd72d3390e1bc442a9f8c1c878c7b542668ebf7da96",
+                "user": null
+              },
+              "failures": [],
+              "steps": [
+                {
+                  "action_id": "64_0",
+                  "tool": "find_user_id_by_name_zip",
+                  "mutating": false,
+                  "error": false
+                },
+                {
+                  "action_id": "64_1",
+                  "tool": "get_user_details",
+                  "mutating": false,
+                  "error": false
+                },
+                {
+                  "action_id": "64_2",
+                  "tool": "get_order_details",
+                  "mutating": false,
+                  "error": false
+                },
+                {
+                  "action_id": "64_3",
+                  "tool": "get_order_details",
+                  "mutating": false,
+                  "error": false
+                },
+                {
+                  "action_id": "64_4",
+                  "tool": "get_order_details",
+                  "mutating": false,
+                  "error": false
+                },
+                {
+                  "action_id": "64_5",
+                  "tool": "get_product_details",
+                  "mutating": false,
+                  "error": false
+                },
+                {
+                  "action_id": "64_7",
+                  "tool": "modify_pending_order_items",
+                  "mutating": true,
+                  "error": false
+                }
+              ],
+              "dropped": [
+                "64_6"
+              ]
+            },
+            "candidate": {
+              "agent": "2e9d92ee0d0cdd9e1eb41bd72d3390e1bc442a9f8c1c878c7b542668ebf7da96",
+              "user": null
+            },
+            "loaded_pins": {
+              "pack_sha256": "6453ef2c2f06ca34fb0a4f90841780913a2f7af28b680a08be402190876e6435",
+              "tasks_sha256": "2ba1277c495189385f000e1c001a7f775c40c2a768a7146c730ab769b1157690",
+              "metadata_sha256": "2c28ba93593c772a1708c2fa25a654f3a301e1e432914a4fca16377e17150524",
+              "scenario_mode": "pack",
+              "scenario_sha256": "0f173e03eaa245fa9ce9c5b6c177be03910f49f2d93ad661c66a84293d7bb9b0",
+              "localization_map_sha256": null,
+              "localization_revision": null,
+              "runtime_rules_version": "regional-tools-v1",
+              "runtime_rules_sha256": "03443b64d7dcaadcfe33458ef532c6f757265137e559fb68f47c4b21ef817b6a"
+            }
+          }
+        },
+        "NL_ASSERTION": {
+          "value": true,
+          "reason": "no_nl_assertions_in_frozen_task",
+          "dependency_sha256": "92da31993110286a52be36ff071f08b971e4be989ea6522d0853be619dbcd862",
+          "evidence_kind": "fixture-or-empty-criterion"
+        }
+      },
+      "unresolved_reasons": {},
+      "conjunction_result": "pass",
+      "canonical_task_id": "64",
+      "simulation_id": "fixture-64",
+      "raw_reward": 1.0,
+      "original_native_trial": {
+        "language": "en",
+        "domain": "retail",
+        "canonical_task_id": "64",
+        "trial": 0,
+        "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+        "binding_revision": "e73f190f6820db05b0baa8472505f4676d3c40114bae0fe93f5fbd56d8321bf3",
+        "status": "scored",
+        "reward": 1.0
+      },
+      "projected_trial": {
+        "language": "en",
+        "domain": "retail",
+        "canonical_task_id": "64",
+        "trial": 0,
+        "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+        "binding_revision": "e73f190f6820db05b0baa8472505f4676d3c40114bae0fe93f5fbd56d8321bf3",
+        "status": "scored",
+        "reward": 1.0
+      },
+      "direct_evidence_decision": "pass"
+    },
+    {
+      "run_id": "fixture-105/105/0",
+      "release": "hold",
+      "unresolved": [
+        "DB"
+      ],
+      "assessments": [
+        {
+          "scope": "90eba3699092d6c677b628d3bf479eefa1d7c501fc1f250305ac895f87b1a6d5",
+          "run_id": "fixture-105/105/0",
+          "contract_version": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a",
+          "criterion": "DB",
+          "criterion_sha256": "52a26df4581c4ffa759339db7e936e4957f4de439f8232ac2349f017f6cbd252",
+          "required_source": "DB",
+          "action": "recover_evidence",
+          "result": "undetermined",
+          "witness_sha256": null
+        },
+        {
+          "scope": "90eba3699092d6c677b628d3bf479eefa1d7c501fc1f250305ac895f87b1a6d5",
+          "run_id": "fixture-105/105/0",
+          "contract_version": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a",
+          "criterion": "NL_ASSERTION",
+          "criterion_sha256": "217bb803efd76ebd98393a17b4e4ed9c97b1426e67d87687bbc01291a11f3143",
+          "required_source": "NL_ASSERTION",
+          "action": "reuse",
+          "result": "pass",
+          "witness_sha256": "b928312c5ecec9f56c066ff51dc634774f1852839e061ec012c77893a3d493e8",
+          "reused_from": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a"
+        }
+      ],
+      "rejected_previous": [],
+      "facts": {
+        "DB": {
+          "value": null,
+          "reason": "invalid_reference",
+          "dependency_sha256": "58fd818c109f701dfafbd2115caf5ef77af01eff9bf28f2fbe5badeff47a2021",
+          "evidence": {
+            "reference": {
+              "initial": {
+                "agent": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+                "user": null
+              },
+              "target": {
+                "agent": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+                "user": null
+              },
+              "failures": [
+                {
+                  "action_id": "106_0",
+                  "tool": "exchange_delivered_order_items",
+                  "mutating": true,
+                  "error": true,
+                  "diagnostic": "Error: Insufficient gift card balance to pay for the price difference"
+                }
+              ],
+              "steps": [
+                {
+                  "action_id": "106_0",
+                  "tool": "exchange_delivered_order_items",
+                  "mutating": true,
+                  "error": true,
+                  "diagnostic": "Error: Insufficient gift card balance to pay for the price difference"
+                }
+              ],
+              "dropped": []
+            },
+            "recovery": null,
+            "candidate": {
+              "agent": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+              "user": null
+            },
+            "loaded_pins": {
+              "pack_sha256": "6453ef2c2f06ca34fb0a4f90841780913a2f7af28b680a08be402190876e6435",
+              "tasks_sha256": "2ba1277c495189385f000e1c001a7f775c40c2a768a7146c730ab769b1157690",
+              "metadata_sha256": "2c28ba93593c772a1708c2fa25a654f3a301e1e432914a4fca16377e17150524",
+              "scenario_mode": "pack",
+              "scenario_sha256": "0f173e03eaa245fa9ce9c5b6c177be03910f49f2d93ad661c66a84293d7bb9b0",
+              "localization_map_sha256": null,
+              "localization_revision": null,
+              "runtime_rules_version": "regional-tools-v1",
+              "runtime_rules_sha256": "03443b64d7dcaadcfe33458ef532c6f757265137e559fb68f47c4b21ef817b6a"
+            }
+          }
+        },
+        "NL_ASSERTION": {
+          "value": true,
+          "reason": "controlled_fixture_stub_not_real_nl_evidence",
+          "dependency_sha256": "b928312c5ecec9f56c066ff51dc634774f1852839e061ec012c77893a3d493e8",
+          "evidence_kind": "fixture-or-empty-criterion"
+        }
+      },
+      "unresolved_reasons": {
+        "DB": "invalid_reference"
+      },
+      "conjunction_result": "hold",
+      "canonical_task_id": "105",
+      "simulation_id": "fixture-105",
+      "raw_reward": 1.0,
+      "original_native_trial": {
+        "language": "en",
+        "domain": "retail",
+        "canonical_task_id": "105",
+        "trial": 0,
+        "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+        "binding_revision": "e73f190f6820db05b0baa8472505f4676d3c40114bae0fe93f5fbd56d8321bf3",
+        "status": "scored",
+        "reward": 1.0
+      },
+      "projected_trial": {
+        "language": "en",
+        "domain": "retail",
+        "canonical_task_id": "105",
+        "trial": 0,
+        "condition_fingerprint": "23e5506e712d6815e8ab4a24fa2ef8b26795a4293b0af983f1ece4c634ab9f36",
+        "binding_revision": "e73f190f6820db05b0baa8472505f4676d3c40114bae0fe93f5fbd56d8321bf3",
+        "status": "unscored",
+        "reward": null
+      },
+      "direct_evidence_decision": "hold"
+    }
+  ],
+  "assessments": [
+    {
+      "scope": "bd2b33cd9af658c103fc3869e294a6a1e06db4dcb244af5cef702a111620f106",
+      "run_id": "fixture-17/17/0",
+      "contract_version": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a",
+      "criterion": "DB",
+      "criterion_sha256": "52a26df4581c4ffa759339db7e936e4957f4de439f8232ac2349f017f6cbd252",
+      "required_source": "DB",
+      "action": "reuse",
+      "result": "pass",
+      "witness_sha256": "8e3dad3b9783560a2966d0a2aed3cbb31c59d3fe20167b3ba77631a2e8fa6540",
+      "reused_from": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a"
+    },
+    {
+      "scope": "bd2b33cd9af658c103fc3869e294a6a1e06db4dcb244af5cef702a111620f106",
+      "run_id": "fixture-17/17/0",
+      "contract_version": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a",
+      "criterion": "NL_ASSERTION",
+      "criterion_sha256": "217bb803efd76ebd98393a17b4e4ed9c97b1426e67d87687bbc01291a11f3143",
+      "required_source": "NL_ASSERTION",
+      "action": "reuse",
+      "result": "pass",
+      "witness_sha256": "92da31993110286a52be36ff071f08b971e4be989ea6522d0853be619dbcd862",
+      "reused_from": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a"
+    },
+    {
+      "scope": "e7493dba8eadbd900a5d0640739fb45d5c0834f88c58d37f8b0d010d41807316",
+      "run_id": "fixture-64/64/0",
+      "contract_version": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a",
+      "criterion": "DB",
+      "criterion_sha256": "52a26df4581c4ffa759339db7e936e4957f4de439f8232ac2349f017f6cbd252",
+      "required_source": "DB",
+      "action": "reuse",
+      "result": "pass",
+      "witness_sha256": "4e06454aa7228182ce349340a8088666fe435be18cc4575e9c8cd1a361804195",
+      "reused_from": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a"
+    },
+    {
+      "scope": "e7493dba8eadbd900a5d0640739fb45d5c0834f88c58d37f8b0d010d41807316",
+      "run_id": "fixture-64/64/0",
+      "contract_version": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a",
+      "criterion": "NL_ASSERTION",
+      "criterion_sha256": "217bb803efd76ebd98393a17b4e4ed9c97b1426e67d87687bbc01291a11f3143",
+      "required_source": "NL_ASSERTION",
+      "action": "reuse",
+      "result": "pass",
+      "witness_sha256": "92da31993110286a52be36ff071f08b971e4be989ea6522d0853be619dbcd862",
+      "reused_from": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a"
+    },
+    {
+      "scope": "90eba3699092d6c677b628d3bf479eefa1d7c501fc1f250305ac895f87b1a6d5",
+      "run_id": "fixture-105/105/0",
+      "contract_version": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a",
+      "criterion": "DB",
+      "criterion_sha256": "52a26df4581c4ffa759339db7e936e4957f4de439f8232ac2349f017f6cbd252",
+      "required_source": "DB",
+      "action": "recover_evidence",
+      "result": "undetermined",
+      "witness_sha256": null
+    },
+    {
+      "scope": "90eba3699092d6c677b628d3bf479eefa1d7c501fc1f250305ac895f87b1a6d5",
+      "run_id": "fixture-105/105/0",
+      "contract_version": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a",
+      "criterion": "NL_ASSERTION",
+      "criterion_sha256": "217bb803efd76ebd98393a17b4e4ed9c97b1426e67d87687bbc01291a11f3143",
+      "required_source": "NL_ASSERTION",
+      "action": "reuse",
+      "result": "pass",
+      "witness_sha256": "b928312c5ecec9f56c066ff51dc634774f1852839e061ec012c77893a3d493e8",
+      "reused_from": "7aa34febd24f0dc7f7bffebf85fc320503c064c007c9e4dc9ada46cba8452e2a"
+    }
+  ],
+  "previous_receipt_sha256": "846e17753912a18e846af60487ab631a740536a169f55a4fd1909575ac049f8a",
+  "audit_evidence_id": "5a15c1cf504e7ea2011d1dd4867cd6b7c023da1eeafd6bc06622731fe321c37d"
+}
