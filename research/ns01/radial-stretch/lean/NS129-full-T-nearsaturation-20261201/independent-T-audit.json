@@ -1,0 +1,248 @@
+{
+  "method": "Separate exact symbolic derivation and bounded actual-field quadrature, by the same AI session. Not external peer review or a kernel certificate.",
+  "exact_check_count": 38,
+  "exact_checks": [
+    {
+      "name": "B second derivative polynomial",
+      "passed": true
+    },
+    {
+      "name": "B second derivative squared integral 15I",
+      "passed": true
+    },
+    {
+      "name": "actual Al derivative norm order 0",
+      "passed": true
+    },
+    {
+      "name": "actual Al derivative norm order 1",
+      "passed": true
+    },
+    {
+      "name": "actual Al derivative norm order 2",
+      "passed": true
+    },
+    {
+      "name": "Al double derivative even",
+      "passed": true
+    },
+    {
+      "name": "B double derivative odd",
+      "passed": true
+    },
+    {
+      "name": "actual Jz signs sigma -1",
+      "passed": true
+    },
+    {
+      "name": "parity orthogonal square F sigma -1",
+      "passed": true
+    },
+    {
+      "name": "parity orthogonal square J sigma -1",
+      "passed": true
+    },
+    {
+      "name": "parity orthogonal square Jz sigma -1",
+      "passed": true
+    },
+    {
+      "name": "actual Jz signs sigma 1",
+      "passed": true
+    },
+    {
+      "name": "parity orthogonal square F sigma 1",
+      "passed": true
+    },
+    {
+      "name": "parity orthogonal square J sigma 1",
+      "passed": true
+    },
+    {
+      "name": "parity orthogonal square Jz sigma 1",
+      "passed": true
+    },
+    {
+      "name": "Jz background exponent delta10",
+      "passed": true
+    },
+    {
+      "name": "J background exponent delta2",
+      "passed": true
+    },
+    {
+      "name": "F background exponent delta-6",
+      "passed": true
+    },
+    {
+      "name": "f kernel primitive",
+      "passed": true
+    },
+    {
+      "name": "g kernel primitive",
+      "passed": true
+    },
+    {
+      "name": "original Lg equals endpoint expression",
+      "passed": true
+    },
+    {
+      "name": "log polynomial monotonic factor",
+      "passed": true
+    },
+    {
+      "name": "subadditivity exact weighted comparison",
+      "passed": true
+    },
+    {
+      "name": "elliptic exact divergence identity",
+      "passed": true
+    },
+    {
+      "name": "actual L5U equals Omega_z",
+      "passed": true
+    },
+    {
+      "name": "axis flux has negative inward sign",
+      "passed": true
+    },
+    {
+      "name": "elliptic Gaussian A norm 15I/4",
+      "passed": true
+    },
+    {
+      "name": "elliptic Gaussian L5 norm 55I/4",
+      "passed": true
+    },
+    {
+      "name": "elliptic Gaussian full positive axis term",
+      "passed": true
+    },
+    {
+      "name": "full T retains signed remainder",
+      "passed": true
+    },
+    {
+      "name": "original S0 sign numerator",
+      "passed": true
+    },
+    {
+      "name": "near saturation AMGM",
+      "passed": true
+    },
+    {
+      "name": "eta threshold multiplication",
+      "passed": true
+    },
+    {
+      "name": "denominator sqrt S budget",
+      "passed": true
+    },
+    {
+      "name": "uniform K scaling identity",
+      "passed": true
+    },
+    {
+      "name": "Cstar logarithmic branch",
+      "passed": true
+    },
+    {
+      "name": "S lower comparison with log K",
+      "passed": true
+    },
+    {
+      "name": "uniform lower coefficient sqrt3",
+      "passed": true
+    }
+  ],
+  "actual_field_elliptic_diagnostic": {
+    "Omega_z_norm_squared": 1409.1105366182428,
+    "Ur_over_r_norm_squared": 9.2296281758298,
+    "A3U_norm_squared": 1327.7536263877173,
+    "axis_trace_squared": 3.7599424119465006,
+    "identity_residual": -5.9046101341664325e-12,
+    "relative_identity_residual": -4.190310114589764e-15,
+    "O_squared_ge_2m": true
+  },
+  "actual_full_T_diagnostics": [
+    {
+      "delta": 0.25,
+      "S": 1.3862943611198906,
+      "E_plus": -0.1527183956056849,
+      "E_minus": 0.15271839560568498,
+      "E_reflection_sum": 8.326672684688674e-17,
+      "minus_inner": 2.052153341749342,
+      "complete_T_plus": 1.899434946143657,
+      "T_minus_mS": -3.3129520176732976,
+      "Jz_norm_squared": 1.4172710404125288,
+      "j_norm_squared": 23.800880203740963,
+      "h_norm_squared": 0.9675615218798246,
+      "residual_norm_squared": 20.664135042122105,
+      "near_saturation_ratio": 0.42763575074467913,
+      "E_is_nonzero_diagnostic": true
+    },
+    {
+      "delta": 0.125,
+      "S": 2.0794415416798357,
+      "E_plus": -0.3036195490334008,
+      "E_minus": 0.30361954903340077,
+      "E_reflection_sum": -5.551115123125783e-17,
+      "minus_inner": 4.403085685677086,
+      "complete_T_plus": 4.099466136643684,
+      "T_minus_mS": -3.719114309081747,
+      "Jz_norm_squared": 2.301631090118245,
+      "j_norm_squared": 32.593371170736994,
+      "h_norm_squared": 2.775327161675538,
+      "residual_norm_squared": 26.562526961058364,
+      "near_saturation_ratio": 0.4629514011476488,
+      "E_is_nonzero_diagnostic": true
+    },
+    {
+      "delta": 0.0625,
+      "S": 2.772588722239781,
+      "E_plus": -0.4085844787724968,
+      "E_minus": 0.4085844787724967,
+      "E_reflection_sum": -1.1102230246251565e-16,
+      "minus_inner": 6.980809142284277,
+      "complete_T_plus": 6.57222466351178,
+      "T_minus_mS": -3.8525492641221293,
+      "Jz_norm_squared": 2.8100822730362394,
+      "j_norm_squared": 37.475820167643505,
+      "h_norm_squared": 5.167379292705545,
+      "residual_norm_squared": 28.6815811757805,
+      "near_saturation_ratio": 0.5016433056297677,
+      "E_is_nonzero_diagnostic": true
+    },
+    {
+      "delta": 0.03125,
+      "S": 3.4657359027997265,
+      "E_plus": -0.45993526973206367,
+      "E_minus": 0.45993526973206383,
+      "E_reflection_sum": 1.6653345369377348e-16,
+      "minus_inner": 9.589853191318895,
+      "complete_T_plus": 9.12991792158683,
+      "T_minus_mS": -3.9010494879555555,
+      "Jz_norm_squared": 3.038683614066393,
+      "j_norm_squared": 40.72116824320497,
+      "h_norm_squared": 7.731574511408429,
+      "residual_norm_squared": 29.273036371975607,
+      "near_saturation_ratio": 0.5404653692646325,
+      "E_is_nonzero_diagnostic": true
+    }
+  ],
+  "numeric_scope": {
+    "rho": "fixed smooth even cutoff, one on |r|<=1 and zero on |r|>=2",
+    "chi": "fixed smooth even cutoff, one on |r|<=1/4 and zero on |r|>=1/2",
+    "gamma": 1,
+    "two_sigma_signs": true,
+    "axial_truncation": [
+      -8,
+      8
+    ],
+    "axial_nodes": 112,
+    "angular_nodes": 40,
+    "strict_error_interval": false,
+    "wide_Al_derivative_norms": "exact Gaussian formulas; not a truncated axial integral"
+  },
+  "script_sha256": "1131d1ce234bc57d7a4c07e02b7b4894fc8ab32479fd6bde0708e6faf5703f02"
+}
