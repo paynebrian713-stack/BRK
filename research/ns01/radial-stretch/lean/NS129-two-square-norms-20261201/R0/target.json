@@ -1,0 +1,9 @@
+{
+  "kind": "lean_goal",
+  "imports": [
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+    "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+    "Mathlib.MeasureTheory.Function.L2Space"
+  ],
+  "term": "let K (a d : ℝ) : ℝ := ∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2\nlet R (x : ℝ) : ℝ := (Real.log (1+x)+x/(1+x))/2\n(∀ a d : ℝ, 0 < a → 0 < d →\n K a d = Real.log a-Real.log d-1/2+R (d^2/a^2)) ∧\n(∀ x : ℝ, 0 ≤ x → 0 ≤ R x ∧ R x ≤ x) ∧\n(∀ d : ℝ, 0 < d → d ≤ (1/4:ℝ) →\n |K (1/4) d-(-Real.log d)| ≤ Real.log 4+3/2)\n"
+}
