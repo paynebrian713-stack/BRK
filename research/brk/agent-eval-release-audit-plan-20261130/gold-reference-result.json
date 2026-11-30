@@ -1,0 +1,109 @@
+{
+  "upstream_revision": "c7f66b2b1530ab22f58ec6b23ec111fefb977379",
+  "tasks_git_blob": "e95a9f898b2d1f6568ea8faec78edc3767ce747d",
+  "scope": "DB component only; changes are local controls, not published task updates",
+  "105": {
+    "original": {
+      "start": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+      "target": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+      "reference_failures": [
+        {
+          "action": "106_0",
+          "tool": "exchange_delivered_order_items",
+          "diagnostic": "Error: Insufficient gift card balance to pay for the price difference"
+        }
+      ],
+      "empty_db_reward": 1.0,
+      "reference_db_reward": null,
+      "final_card_balance": 17.0
+    },
+    "task105_local_balance25_control": {
+      "start": "d8be1690460b34568e6b3b9857ff4be1735dcb8d1d5355caf054145244f1cef2",
+      "target": "218295be0e58a130cd9d93ae0ff8ee4120f5ecc5938bdd133aafbfb5191ec514",
+      "reference_failures": [],
+      "empty_db_reward": 0.0,
+      "reference_db_reward": 1.0,
+      "final_card_balance": 25.0
+    },
+    "gate": {
+      "run_id": "105",
+      "release": "hold",
+      "unresolved": [
+        "db_match"
+      ],
+      "assessments": [
+        {
+          "scope": "45eda5e8a7b81960c592c2bff77a7e316692a13cf5950dbc12fc0ca225ee95cc",
+          "run_id": "105",
+          "contract_version": "gold-reference-checked-v1",
+          "criterion": "db_match",
+          "criterion_sha256": "b3c15ef3b435b413897fde6574d293a7d3025471481a9391e0ac4b9a7ff54856",
+          "required_source": "native-retail/validated-reference-db-comparison",
+          "action": "recover_evidence",
+          "result": "undetermined",
+          "witness_sha256": null
+        }
+      ]
+    }
+  },
+  "64": {
+    "original": {
+      "start": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+      "target": "2e9d92ee0d0cdd9e1eb41bd72d3390e1bc442a9f8c1c878c7b542668ebf7da96",
+      "reference_failures": [
+        {
+          "action": "64_6",
+          "tool": "exchange_delivered_order_items",
+          "diagnostic": "Error: Non-delivered order cannot be exchanged"
+        }
+      ],
+      "empty_db_reward": 0.0,
+      "reference_db_reward": null,
+      "final_card_balance": 17.0
+    },
+    "drop_rejected_duplicate": {
+      "start": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+      "target": "2e9d92ee0d0cdd9e1eb41bd72d3390e1bc442a9f8c1c878c7b542668ebf7da96",
+      "reference_failures": [],
+      "empty_db_reward": 0.0,
+      "reference_db_reward": 1.0,
+      "final_card_balance": 17.0
+    },
+    "gate": {
+      "run_id": "64",
+      "release": "fail",
+      "unresolved": [],
+      "assessments": [
+        {
+          "scope": "45eda5e8a7b81960c592c2bff77a7e316692a13cf5950dbc12fc0ca225ee95cc",
+          "run_id": "64",
+          "contract_version": "gold-reference-checked-v1",
+          "criterion": "db_match",
+          "criterion_sha256": "b3c15ef3b435b413897fde6574d293a7d3025471481a9391e0ac4b9a7ff54856",
+          "required_source": "native-retail/validated-reference-db-comparison",
+          "action": "regrade",
+          "result": "fail",
+          "witness_sha256": "411b74c92c65c7e21d37b0d4e937cb24baace5400de2f33162fe5209f992c77a"
+        }
+      ]
+    }
+  },
+  "44": {
+    "original": {
+      "start": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+      "target": "7261dbb2b5feffa798d080a3e2b2b4c3bf5c32c7a281bc94205bc1b3015a7e5f",
+      "reference_failures": [],
+      "empty_db_reward": 0.0,
+      "reference_db_reward": 1.0,
+      "final_card_balance": 34.99
+    },
+    "shared_balance25_control": {
+      "start": "d8be1690460b34568e6b3b9857ff4be1735dcb8d1d5355caf054145244f1cef2",
+      "target": "07219838ebdfac77336f941208f644168431c6ad3899f3a997c43f3571b88ffd",
+      "reference_failures": [],
+      "empty_db_reward": 0.0,
+      "reference_db_reward": 1.0,
+      "final_card_balance": 42.99
+    }
+  }
+}
