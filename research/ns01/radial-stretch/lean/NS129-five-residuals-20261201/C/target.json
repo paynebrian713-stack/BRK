@@ -1,0 +1,14 @@
+{
+  "kind": "lean_goal",
+  "imports": [
+    "Mathlib.Analysis.Complex.Trigonometric",
+    "Mathlib.Analysis.Complex.RealDeriv",
+    "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+    "Mathlib.MeasureTheory.Function.L2Space",
+    "Mathlib.MeasureTheory.Integral.Prod",
+    "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap"
+  ],
+  "term": "let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\nlet mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\n∀ p v : Fin 5 → ℝ → ℝ, ∀ G : ℝ×ℝ → ℝ, ∀ alpha beta : Fin 5 → ℝ,\n(∀ i, MeasureTheory.MemLp (p i) 2 radial) →\n(∀ i, MeasureTheory.MemLp (v i) 2 MeasureTheory.volume) →\n(∀ i r, 0 ≤ p i r) → (∀ i z, 0 ≤ v i z) →\nMeasureTheory.AEStronglyMeasurable G mu →\n(∀ᵐ x ∂mu, |G x| ≤ ∑ i : Fin 5, p i x.1*v i x.2) →\n(∀ i, (∫ r : ℝ, (p i r)^2 ∂radial) ≤ alpha i) →\n(∀ i, (∫ z : ℝ, (v i z)^2)=beta i) → (∀ i, 0 ≤ beta i) →\n∀ gamma : ℝ, ∀ R : ℝ×ℝ → ℝ, (∀ x, R x=gamma*G x) →\nlet C : ℝ := 5*∑ i : Fin 5, alpha i*beta i\n∃ mG : MeasureTheory.MemLp G 2 mu, ∃ mR : MeasureTheory.MemLp R 2 mu,\n  (∫ x : ℝ×ℝ, (G x)^2 ∂mu) ≤ C ∧ ‖mG.toLp G‖^2 ≤ C ∧ ‖mR.toLp R‖^2 ≤ gamma^2*C\n"
+}

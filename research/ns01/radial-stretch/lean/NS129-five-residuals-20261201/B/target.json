@@ -1,0 +1,14 @@
+{
+  "kind": "lean_goal",
+  "imports": [
+    "Mathlib.Analysis.Complex.Trigonometric",
+    "Mathlib.Analysis.Complex.RealDeriv",
+    "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+    "Mathlib.MeasureTheory.Function.L2Space",
+    "Mathlib.MeasureTheory.Integral.Prod",
+    "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap"
+  ],
+  "term": "let A : ℝ → ℝ := fun z => Real.exp (-(z^2))\nlet B : ℝ → ℝ := fun z => -2*z*Real.exp (-(z^2))\nlet H : ℝ → ℝ := fun z => (2-4*z^2)*Real.exp (-(z^2))\nlet Vs : ℝ → ℝ := fun z => Real.exp (1/4-z^2)*(2+4*(1/4+z^2))\nlet Ds : ℝ → ℝ := fun z => (1/2:ℝ)*Real.exp (1/4-z^2)*(12+48*(1/4+z^2)+16*(1/4+z^2)^2)\n∀ d : ℝ, 0 < d → d ≤ (1/4:ℝ) →\nlet l : ℝ := (d^4)⁻¹\nlet Al : ℝ → ℝ := fun z => A (z/l)\nlet v : Fin 5 → ℝ → ℝ := ![fun z => (d^2)⁻¹*|deriv Al z|,fun z => |H z|,\n  Ds,fun z => z^2*|H z|,fun z => |B z| *Vs z]\nlet beta : Fin 5 → ℝ := ![(∫ z : ℝ, (deriv A z)^2),(∫ z : ℝ, (H z)^2),\n  (∫ z : ℝ, (Ds z)^2),(∫ z : ℝ, (z^2*H z)^2),(∫ z : ℝ, (B z*Vs z)^2)]\n∀ i : Fin 5, (∀ z : ℝ, 0 ≤ v i z) ∧\n  MeasureTheory.MemLp (v i) 2 MeasureTheory.volume ∧\n  (∫ z : ℝ, (v i z)^2)=beta i ∧ 0 ≤ beta i\n"
+}
