@@ -1,0 +1,78 @@
+/local/brk/data/artifacts/attempt_a61630c5991c4c1ba1e69b02511bf136/Candidate.lean:181:6: error: linarith failed to find a contradiction
+case h1
+B : ℝ → ℝ := fun z => -2 * z * Real.exp (-z ^ 2)
+H : ℝ → ℝ := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2)
+I0 : ℝ := √(Real.pi / 2)
+old :
+  (∀ (b : ℝ),
+      0 < b →
+        ∀ (n : ℕ),
+          MeasureTheory.Integrable (fun z => z ^ n * Real.exp (-b * z ^ 2)) MeasureTheory.volume ∧
+            2 * b * ∫ (z : ℝ), z ^ (n + 2) * Real.exp (-b * z ^ 2) =
+              ↑(n + 1) * ∫ (z : ℝ), z ^ n * Real.exp (-b * z ^ 2)) ∧
+    let H := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2);
+    let Q := fun z => -2 * z * Real.exp (-z ^ 2) * (Real.exp (1 / 4 - z ^ 2) * (2 + 4 * (1 / 4 + z ^ 2)));
+    (MeasureTheory.Integrable (fun z => (z ^ 2 * H z) ^ 2) MeasureTheory.volume ∧
+        ∫ (z : ℝ), (z ^ 2 * H z) ^ 2 = 57 / 16 * √(Real.pi / 2)) ∧
+      (MeasureTheory.Integrable (fun z => z ^ 2 * H z ^ 2) MeasureTheory.volume ∧
+          ∫ (z : ℝ), z ^ 2 * H z ^ 2 = 7 / 4 * √(Real.pi / 2)) ∧
+        MeasureTheory.Integrable (fun z => Q z ^ 2) MeasureTheory.volume ∧
+          ∫ (z : ℝ), Q z ^ 2 = 87 / 8 * Real.exp (1 / 2) * √(Real.pi / 4)
+hi : ∀ (n : ℕ), MeasureTheory.Integrable (fun z => z ^ n * Real.exp (-2 * z ^ 2)) MeasureTheory.volume
+r2 : 4 * ∫ (z : ℝ), z ^ 2 * Real.exp (-(2 * z ^ 2)) = ∫ (z : ℝ), Real.exp (-(2 * z ^ 2))
+r4 : 4 * ∫ (z : ℝ), z ^ 4 * Real.exp (-(2 * z ^ 2)) = 3 * ∫ (z : ℝ), z ^ 2 * Real.exp (-(2 * z ^ 2))
+i0 : ∫ (z : ℝ), z ^ 0 * Real.exp (-2 * z ^ 2) = I0
+expSq : ∀ (z : ℝ), Real.exp (-z ^ 2) ^ 2 = Real.exp (-2 * z ^ 2)
+heB : (fun z => B z ^ 2) = fun z => 4 * (z ^ 2 * Real.exp (-2 * z ^ 2))
+heH :
+  (fun z => H z ^ 2) = fun z =>
+    4 * (z ^ 0 * Real.exp (-2 * z ^ 2)) - 16 * (z ^ 2 * Real.exp (-2 * z ^ 2)) + 16 * (z ^ 4 * Real.exp (-2 * z ^ 2))
+mB : MeasureTheory.Integrable (fun z => B z ^ 2) MeasureTheory.volume
+mH : MeasureTheory.Integrable (fun z => H z ^ 2) MeasureTheory.volume
+a✝ : 4 * ∫ (a : ℝ), a ^ 2 * Real.exp (-2 * a ^ 2) < I0
+⊢ False
+failed
+/local/brk/data/artifacts/attempt_a61630c5991c4c1ba1e69b02511bf136/Candidate.lean:183:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : ℝ),
+    ((fun x => 4 * (x ^ 0 * Real.exp (-2 * x ^ 2))) - fun x => 16 * (x ^ 2 * Real.exp (-2 * x ^ 2))) a +
+      16 * (a ^ 4 * Real.exp (-2 * a ^ 2))
+in the target expression
+  ∫ (z : ℝ),
+      4 * (z ^ 0 * Real.exp (-2 * z ^ 2)) - 16 * (z ^ 2 * Real.exp (-2 * z ^ 2)) +
+        16 * (z ^ 4 * Real.exp (-2 * z ^ 2)) =
+    3 * I0
+
+B : ℝ → ℝ := fun z => -2 * z * Real.exp (-z ^ 2)
+H : ℝ → ℝ := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2)
+I0 : ℝ := √(Real.pi / 2)
+old :
+  (∀ (b : ℝ),
+      0 < b →
+        ∀ (n : ℕ),
+          MeasureTheory.Integrable (fun z => z ^ n * Real.exp (-b * z ^ 2)) MeasureTheory.volume ∧
+            2 * b * ∫ (z : ℝ), z ^ (n + 2) * Real.exp (-b * z ^ 2) =
+              ↑(n + 1) * ∫ (z : ℝ), z ^ n * Real.exp (-b * z ^ 2)) ∧
+    let H := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2);
+    let Q := fun z => -2 * z * Real.exp (-z ^ 2) * (Real.exp (1 / 4 - z ^ 2) * (2 + 4 * (1 / 4 + z ^ 2)));
+    (MeasureTheory.Integrable (fun z => (z ^ 2 * H z) ^ 2) MeasureTheory.volume ∧
+        ∫ (z : ℝ), (z ^ 2 * H z) ^ 2 = 57 / 16 * √(Real.pi / 2)) ∧
+      (MeasureTheory.Integrable (fun z => z ^ 2 * H z ^ 2) MeasureTheory.volume ∧
+          ∫ (z : ℝ), z ^ 2 * H z ^ 2 = 7 / 4 * √(Real.pi / 2)) ∧
+        MeasureTheory.Integrable (fun z => Q z ^ 2) MeasureTheory.volume ∧
+          ∫ (z : ℝ), Q z ^ 2 = 87 / 8 * Real.exp (1 / 2) * √(Real.pi / 4)
+hi : ∀ (n : ℕ), MeasureTheory.Integrable (fun z => z ^ n * Real.exp (-2 * z ^ 2)) MeasureTheory.volume
+r2 : 4 * ∫ (z : ℝ), z ^ 2 * Real.exp (-(2 * z ^ 2)) = ∫ (z : ℝ), Real.exp (-(2 * z ^ 2))
+r4 : 4 * ∫ (z : ℝ), z ^ 4 * Real.exp (-(2 * z ^ 2)) = 3 * ∫ (z : ℝ), z ^ 2 * Real.exp (-(2 * z ^ 2))
+i0 : ∫ (z : ℝ), z ^ 0 * Real.exp (-2 * z ^ 2) = I0
+expSq : ∀ (z : ℝ), Real.exp (-z ^ 2) ^ 2 = Real.exp (-2 * z ^ 2)
+heB : (fun z => B z ^ 2) = fun z => 4 * (z ^ 2 * Real.exp (-2 * z ^ 2))
+heH :
+  (fun z => H z ^ 2) = fun z =>
+    4 * (z ^ 0 * Real.exp (-2 * z ^ 2)) - 16 * (z ^ 2 * Real.exp (-2 * z ^ 2)) + 16 * (z ^ 4 * Real.exp (-2 * z ^ 2))
+mB : MeasureTheory.Integrable (fun z => B z ^ 2) MeasureTheory.volume
+mH : MeasureTheory.Integrable (fun z => H z ^ 2) MeasureTheory.volume
+bval : ∫ (z : ℝ), B z ^ 2 = I0
+⊢ ∫ (z : ℝ),
+      4 * (z ^ 0 * Real.exp (-2 * z ^ 2)) - 16 * (z ^ 2 * Real.exp (-2 * z ^ 2)) +
+        16 * (z ^ 4 * Real.exp (-2 * z ^ 2)) =
+    3 * I0

@@ -1,0 +1,66 @@
+/local/brk/data/artifacts/attempt_0e3d4bd434fb4b65a305525f7c80a4ef/Candidate.lean:75:50: error: unsolved goals
+case hx
+radialIntegral : ℝ → ℝ → ℝ := fun a d => ∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+primitive : ℝ → ℝ → ℝ := fun d r => (Real.log (r ^ 2 + d ^ 2) + d ^ 2 / (r ^ 2 + d ^ 2)) / 2
+remainder : ℝ → ℝ := fun x => (Real.log (1 + x) + x / (1 + x)) / 2
+denominator_pos : ∀ {d : ℝ}, 0 < d → ∀ (r : ℝ), 0 < r ^ 2 + d ^ 2
+primitive_derivative : ∀ {d : ℝ}, 0 < d → ∀ (r : ℝ), HasDerivAt (primitive d) (r ^ 3 / (r ^ 2 + d ^ 2) ^ 2) r
+integrand_continuous : ∀ {d : ℝ}, 0 < d → Continuous fun r => r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+integral_endpoints : ∀ (a d : ℝ), 0 < d → radialIntegral a d = primitive d a - primitive d 0
+integral_formula :
+  ∀ (a d : ℝ), 0 < a → 0 < d → radialIntegral a d = Real.log a - Real.log d - 1 / 2 + remainder (d ^ 2 / a ^ 2)
+remainder_bounds : ∀ {x : ℝ}, 0 ≤ x → 0 ≤ remainder x ∧ remainder x ≤ x
+d : ℝ
+hd : 0 < d
+hda : d ≤ 1 / 4
+hx0 : 0 ≤ d ^ 2 / (1 / 4) ^ 2
+hx1 : d ^ 2 / (1 / 4) ^ 2 ≤ 1
+hr : 0 ≤ remainder (d ^ 2 / (1 / 4) ^ 2) ∧ remainder (d ^ 2 / (1 / 4) ^ 2) ≤ d ^ 2 / (1 / 4) ^ 2
+he : radialIntegral (1 / 4) d = Real.log (1 / 4) - Real.log d - 1 / 2 + remainder (d ^ 2 / (1 / 4) ^ 2)
+⊢ 1 ≠ 0
+
+case hy
+radialIntegral : ℝ → ℝ → ℝ := fun a d => ∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+primitive : ℝ → ℝ → ℝ := fun d r => (Real.log (r ^ 2 + d ^ 2) + d ^ 2 / (r ^ 2 + d ^ 2)) / 2
+remainder : ℝ → ℝ := fun x => (Real.log (1 + x) + x / (1 + x)) / 2
+denominator_pos : ∀ {d : ℝ}, 0 < d → ∀ (r : ℝ), 0 < r ^ 2 + d ^ 2
+primitive_derivative : ∀ {d : ℝ}, 0 < d → ∀ (r : ℝ), HasDerivAt (primitive d) (r ^ 3 / (r ^ 2 + d ^ 2) ^ 2) r
+integrand_continuous : ∀ {d : ℝ}, 0 < d → Continuous fun r => r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+integral_endpoints : ∀ (a d : ℝ), 0 < d → radialIntegral a d = primitive d a - primitive d 0
+integral_formula :
+  ∀ (a d : ℝ), 0 < a → 0 < d → radialIntegral a d = Real.log a - Real.log d - 1 / 2 + remainder (d ^ 2 / a ^ 2)
+remainder_bounds : ∀ {x : ℝ}, 0 ≤ x → 0 ≤ remainder x ∧ remainder x ≤ x
+d : ℝ
+hd : 0 < d
+hda : d ≤ 1 / 4
+hx0 : 0 ≤ d ^ 2 / (1 / 4) ^ 2
+hx1 : d ^ 2 / (1 / 4) ^ 2 ≤ 1
+hr : 0 ≤ remainder (d ^ 2 / (1 / 4) ^ 2) ∧ remainder (d ^ 2 / (1 / 4) ^ 2) ≤ d ^ 2 / (1 / 4) ^ 2
+he : radialIntegral (1 / 4) d = Real.log (1 / 4) - Real.log d - 1 / 2 + remainder (d ^ 2 / (1 / 4) ^ 2)
+⊢ 4 ≠ 0
+/local/brk/data/artifacts/attempt_0e3d4bd434fb4b65a305525f7c80a4ef/Candidate.lean:77:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  radialIntegral (1 / 4) d
+in the target expression
+  |(fun a d => ∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2) (1 / 4) d - -Real.log d| ≤ Real.log 4 + 3 / 2
+
+case refine_2
+radialIntegral : ℝ → ℝ → ℝ := fun a d => ∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+primitive : ℝ → ℝ → ℝ := fun d r => (Real.log (r ^ 2 + d ^ 2) + d ^ 2 / (r ^ 2 + d ^ 2)) / 2
+remainder : ℝ → ℝ := fun x => (Real.log (1 + x) + x / (1 + x)) / 2
+denominator_pos : ∀ {d : ℝ}, 0 < d → ∀ (r : ℝ), 0 < r ^ 2 + d ^ 2
+primitive_derivative : ∀ {d : ℝ}, 0 < d → ∀ (r : ℝ), HasDerivAt (primitive d) (r ^ 3 / (r ^ 2 + d ^ 2) ^ 2) r
+integrand_continuous : ∀ {d : ℝ}, 0 < d → Continuous fun r => r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+integral_endpoints : ∀ (a d : ℝ), 0 < d → radialIntegral a d = primitive d a - primitive d 0
+integral_formula :
+  ∀ (a d : ℝ), 0 < a → 0 < d → radialIntegral a d = Real.log a - Real.log d - 1 / 2 + remainder (d ^ 2 / a ^ 2)
+remainder_bounds : ∀ {x : ℝ}, 0 ≤ x → 0 ≤ remainder x ∧ remainder x ≤ x
+d : ℝ
+hd : 0 < d
+hda : d ≤ 1 / 4
+hx0 : 0 ≤ d ^ 2 / (1 / 4) ^ 2
+hx1 : d ^ 2 / (1 / 4) ^ 2 ≤ 1
+hr : 0 ≤ remainder (d ^ 2 / (1 / 4) ^ 2) ∧ remainder (d ^ 2 / (1 / 4) ^ 2) ≤ d ^ 2 / (1 / 4) ^ 2
+he : radialIntegral (1 / 4) d = Real.log (1 / 4) - Real.log d - 1 / 2 + remainder (d ^ 2 / (1 / 4) ^ 2)
+hl : Real.log (1 / 4) = -Real.log 4
+hl0 : 0 ≤ Real.log 4
+⊢ |(fun a d => ∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2) (1 / 4) d - -Real.log d| ≤ Real.log 4 + 3 / 2
