@@ -1,0 +1,13 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_80976cf269b344589bee668f6080aa66/Candidate.lean:142:64: error(lean.unknownIdentifier): Unknown identifier `abs_ofNat`
+/local/brk/data/artifacts/attempt_80976cf269b344589bee668f6080aa66/Candidate.lean:142:6: error: Type mismatch: After simplification, term
+  hm
+ has type
+  @LE.le ℝ Real.instPreorder.toLE (2 * |z| * Real.exp (-z ^ 2)) 1
+but is expected to have type
+  @LE.le ℝ Real.instLE (|2| * |z| * Real.exp (-z ^ 2)) 1

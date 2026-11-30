@@ -1,0 +1,215 @@
+/local/brk/data/artifacts/attempt_ae31bff39d5f4b12b0a131343495254e/Candidate.lean:21:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_ae31bff39d5f4b12b0a131343495254e/Candidate.lean:138:86: error: failed to prove positivity/nonnegativity/nonzeroness
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_ae31bff39d5f4b12b0a131343495254e/Candidate.lean:137:104: error: unsolved goals
+case e'_3
+a : ℝ := 1 / 4
+b : ℝ := 1 / 2
+Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+  fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+ff : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => chi r / (r ^ 2 + d ^ 2)
+gg : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2
+radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r
+Lg : ℝ → ℝ := fun C0 => C0 ^ 2 * b ^ 2 / 2 * (Real.log b ^ 2 - Real.log b + 1 / 2)
+denpos : ∀ {d : ℝ}, 0 < d → ∀ (r : ℝ), 0 < r ^ 2 + d ^ 2
+this : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal id
+cc_f_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (ff chi d)
+cc_log_cont : ∀ {d : ℝ}, 0 < d → Continuous fun r => Real.log (r ^ 2 + d ^ 2)
+cc_f_bound : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → ∀ {r : ℝ}, 0 ≤ r → r ^ 2 * |ff chi d r| ≤ C0
+bb_f_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → ff chi d r = 0
+bb_g_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (gg chi d)
+bb_g_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → gg chi d r = 0
+bb_compact_memLp : ∀ {p : ℝ → ℝ}, Continuous p → (∀ (r : ℝ), b ≤ r → p r = 0) → MeasureTheory.MemLp p 2 radial
+bb_compact_sq :
+  ∀ {p : ℝ → ℝ}, (∀ (r : ℝ), b ≤ r → p r = 0) → ∫ (r : ℝ), p r ^ 2 ∂radial = ∫ (r : ℝ) in 0..b, r * p r ^ 2
+bb_compact_bound :
+  ∀ {p v : ℝ → ℝ},
+    Continuous p →
+      Continuous v →
+        (∀ (r : ℝ), b ≤ r → p r = 0) →
+          (∀ r ∈ Set.Icc 0 b, r * p r ^ 2 ≤ v r) → ∫ (r : ℝ), p r ^ 2 ∂radial ≤ ∫ (r : ℝ) in 0..b, v r
+bb_log_weighted : ∀ {d : ℝ}, 0 < d → d ≤ a → ∀ {r : ℝ}, 0 < r → r ≤ b → r * |Real.log (r ^ 2 + d ^ 2)| ≤ 2
+bb_g_abs_le_inv :
+  ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → d ≤ a → ∀ {r : ℝ}, 0 < r → r ≤ b → |gg chi d r| ≤ C0 / r
+chi : ℝ → ℝ
+C0 C1 : ℝ
+h : Hyp chi C0 C1
+d : ℝ
+hd : 0 < d
+hdmax : d ≤ a
+cf : Continuous (ff chi d)
+cg : Continuous (gg chi d)
+zf : ∀ (r : ℝ), b ≤ r → ff chi d r = 0
+zg : ∀ (r : ℝ), b ≤ r → gg chi d r = 0
+mf : MeasureTheory.MemLp (ff chi d) 2 radial
+mg : MeasureTheory.MemLp (gg chi d) 2 radial
+chiSq : ∀ {r : ℝ}, 0 ≤ r → chi r ^ 2 ≤ C0 ^ 2
+hq : ∀ (r : ℝ), HasDerivAt (fun x => x ^ 2 + d ^ 2) (2 * r) r
+kf : ℝ → ℝ := fun r => r / (r ^ 2 + d ^ 2) ^ 2
+pf : ℝ → ℝ := fun r => -(1 / 2) / (r ^ 2 + d ^ 2)
+ckf : Continuous kf
+dpf : ∀ (r : ℝ), HasDerivAt pf (kf r) r
+kfVal : ∫ (r : ℝ) in 0..b, kf r = 1 / 2 / d ^ 2 - 1 / 2 / (b ^ 2 + d ^ 2)
+r : ℝ
+hr : r ∈ Set.Icc 0 b
+hm : chi r ^ 2 * (r / (r ^ 2 + d ^ 2) ^ 2) ≤ C0 ^ 2 * (r / (r ^ 2 + d ^ 2) ^ 2)
+⊢ r * chi r ^ 2 * (r ^ 2 + d ^ 2)⁻¹ ^ 2 = r * chi r ^ 2 * (r ^ 2 * d ^ 2 * 2 + r ^ 4 + d ^ 4)⁻¹
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_ae31bff39d5f4b12b0a131343495254e/Candidate.lean:150:49: error: unsolved goals
+case e'_9
+a : ℝ := 1 / 4
+b : ℝ := 1 / 2
+Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+  fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+ff : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => chi r / (r ^ 2 + d ^ 2)
+gg : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2
+radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r
+Lg : ℝ → ℝ := fun C0 => C0 ^ 2 * b ^ 2 / 2 * (Real.log b ^ 2 - Real.log b + 1 / 2)
+denpos : ∀ {d : ℝ}, 0 < d → ∀ (r : ℝ), 0 < r ^ 2 + d ^ 2
+this : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal id
+cc_f_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (ff chi d)
+cc_log_cont : ∀ {d : ℝ}, 0 < d → Continuous fun r => Real.log (r ^ 2 + d ^ 2)
+cc_f_bound : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → ∀ {r : ℝ}, 0 ≤ r → r ^ 2 * |ff chi d r| ≤ C0
+bb_f_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → ff chi d r = 0
+bb_g_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (gg chi d)
+bb_g_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → gg chi d r = 0
+bb_compact_memLp : ∀ {p : ℝ → ℝ}, Continuous p → (∀ (r : ℝ), b ≤ r → p r = 0) → MeasureTheory.MemLp p 2 radial
+bb_compact_sq :
+  ∀ {p : ℝ → ℝ}, (∀ (r : ℝ), b ≤ r → p r = 0) → ∫ (r : ℝ), p r ^ 2 ∂radial = ∫ (r : ℝ) in 0..b, r * p r ^ 2
+bb_compact_bound :
+  ∀ {p v : ℝ → ℝ},
+    Continuous p →
+      Continuous v →
+        (∀ (r : ℝ), b ≤ r → p r = 0) →
+          (∀ r ∈ Set.Icc 0 b, r * p r ^ 2 ≤ v r) → ∫ (r : ℝ), p r ^ 2 ∂radial ≤ ∫ (r : ℝ) in 0..b, v r
+bb_log_weighted : ∀ {d : ℝ}, 0 < d → d ≤ a → ∀ {r : ℝ}, 0 < r → r ≤ b → r * |Real.log (r ^ 2 + d ^ 2)| ≤ 2
+bb_g_abs_le_inv :
+  ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → d ≤ a → ∀ {r : ℝ}, 0 < r → r ≤ b → |gg chi d r| ≤ C0 / r
+chi : ℝ → ℝ
+C0 C1 : ℝ
+h : Hyp chi C0 C1
+d : ℝ
+hd : 0 < d
+hdmax : d ≤ a
+cf : Continuous (ff chi d)
+cg : Continuous (gg chi d)
+zf : ∀ (r : ℝ), b ≤ r → ff chi d r = 0
+zg : ∀ (r : ℝ), b ≤ r → gg chi d r = 0
+mf : MeasureTheory.MemLp (ff chi d) 2 radial
+mg : MeasureTheory.MemLp (gg chi d) 2 radial
+chiSq : ∀ {r : ℝ}, 0 ≤ r → chi r ^ 2 ≤ C0 ^ 2
+hq : ∀ (r : ℝ), HasDerivAt (fun x => x ^ 2 + d ^ 2) (2 * r) r
+kf : ℝ → ℝ := fun r => r / (r ^ 2 + d ^ 2) ^ 2
+pf : ℝ → ℝ := fun r => -(1 / 2) / (r ^ 2 + d ^ 2)
+ckf : Continuous kf
+dpf : ∀ (r : ℝ), HasDerivAt pf (kf r) r
+kfVal : ∫ (r : ℝ) in 0..b, kf r = 1 / 2 / d ^ 2 - 1 / 2 / (b ^ 2 + d ^ 2)
+fBound : ∫ (r : ℝ), ff chi d r ^ 2 ∂radial ≤ C0 ^ 2 / (2 * d ^ 2)
+P : ℝ → ℝ := fun x => x * (Real.log x ^ 2 - 2 * Real.log x + 2)
+kg : ℝ → ℝ := fun r => r * Real.log (r ^ 2 + d ^ 2) ^ 2 / 4
+pg : ℝ → ℝ := fun r => P (r ^ 2 + d ^ 2) / 8
+ckg : Continuous kg
+r : ℝ
+hl : HasDerivAt (fun y => Real.log (y ^ 2 + d ^ 2)) (2 * r / (r ^ 2 + d ^ 2)) r
+hh :
+  HasDerivAt
+    (fun x =>
+      ((fun x => x ^ 2 + d ^ 2) * fun x =>
+            ((fun y => Real.log (y ^ 2 + d ^ 2)) ^ 2 - fun y => 2 * Real.log (y ^ 2 + d ^ 2)) x + 2)
+          x /
+        8)
+    ((2 * r * (((fun y => Real.log (y ^ 2 + d ^ 2)) ^ 2 - fun y => 2 * Real.log (y ^ 2 + d ^ 2)) r + 2) +
+        (r ^ 2 + d ^ 2) *
+          (↑2 * Real.log (r ^ 2 + d ^ 2) ^ (2 - 1) * (2 * r / (r ^ 2 + d ^ 2)) - 2 * (2 * r / (r ^ 2 + d ^ 2)))) /
+      8)
+    r
+⊢ r * Real.log (r ^ 2 + d ^ 2) ^ 2 * 8 =
+    r * Real.log (r ^ 2 + d ^ 2) * 16 +
+      r * ((fun y => Real.log (d ^ 2 + y ^ 2)) ^ 2 - fun y => Real.log (d ^ 2 + y ^ 2) * 2) r * 8
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_ae31bff39d5f4b12b0a131343495254e/Candidate.lean:187:99: error: failed to prove positivity/nonnegativity/nonzeroness
+/local/brk/data/artifacts/attempt_ae31bff39d5f4b12b0a131343495254e/Candidate.lean:199:6: error: Type mismatch
+  h.right.right.right.left
+has type
+  0 ≤ C0
+but is expected to have type
+  0 ^ 2 * |gg chi d 0| ≤ C0
+/local/brk/data/artifacts/attempt_ae31bff39d5f4b12b0a131343495254e/Candidate.lean:135:43: warning: This simp argument is unused:
+  zero_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pf, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_ae31bff39d5f4b12b0a131343495254e/Candidate.lean:135:52: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pf, zero_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_ae31bff39d5f4b12b0a131343495254e/Candidate.lean:139:65: warning: This simp argument is unused:
+  div_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_ae31bff39d5f4b12b0a131343495254e/Candidate.lean:158:43: warning: This simp argument is unused:
+  zero_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pg, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_ae31bff39d5f4b12b0a131343495254e/Candidate.lean:158:52: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pg, zero_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_ae31bff39d5f4b12b0a131343495254e/Candidate.lean:198:20: warning: This simp argument is unused:
+  zero_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hz, zero_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_ae31bff39d5f4b12b0a131343495254e/Candidate.lean:198:29: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hz, zero_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
