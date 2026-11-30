@@ -1,0 +1,29 @@
+{
+  "actual_source_sha256": "c8892ffaceae93f0243579f8788762103df511201ade2ba6eca3f91af0cac692",
+  "prior_sources": [
+    {
+      "source": "kernel",
+      "task_id": "lean_82d5668549ee4e6a95297c99eb0a8eb9",
+      "actual_source_sha256": "058b96ef2fada8f010774ac27e79c9b56ad51f00d8e12f793555773d9869cbd8",
+      "definitions_exact": [
+        "q"
+      ]
+    },
+    {
+      "source": "lift",
+      "task_id": "lean_1e8b60110a4a4dcf82c3321827b7a5e3",
+      "actual_source_sha256": "cea7e5a32baa43a99e284b752836062675f84e4dc9f8a9b442affb6fae2dc35c",
+      "definitions_exact": [
+        "N",
+        "q",
+        "Y",
+        "R"
+      ]
+    }
+  ],
+  "YC_is_curried_original_Yc": true,
+  "old_Yc_definition": "let Yc : (ℝ × ℝ) × ℝ → ℝ := fun p => Y (R p.1.1 p.1.2) p.2",
+  "new_YC_definition": "let YC : ℝ → ℝ → ℝ → ℝ := fun a b z => Y (R a b) z",
+  "exact_target_in_actual_frozen_source": true,
+  "prior_task_IDs_are_not_theorem_imports": true
+}
