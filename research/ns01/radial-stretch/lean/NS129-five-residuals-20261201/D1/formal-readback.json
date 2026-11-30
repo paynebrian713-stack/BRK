@@ -1,0 +1,145 @@
+{
+  "transport": "actual connected BRK MCP, isolated Linux worker",
+  "record": {
+    "task_id": "lean_f89027e95f194557b3a7c17040353292",
+    "state": "verified-lemma",
+    "current": true,
+    "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+    "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+    "candidate": {
+      "kind": "workspace_revision",
+      "mode": "formal",
+      "research_id": "NS_INTERACTION_DEV_V01",
+      "revision_hash": "03f1264ed60b16ed150d61205654e3c8c5428d2ffebb97fcef7606c625a05f15",
+      "workspace_id": "ws_2c17f79336924575be4b63f1edfb37c2"
+    },
+    "validity": {
+      "proof_record": "accepted-at-recorded-policy",
+      "policy_recognition": "same-policy",
+      "package_and_target_current": true,
+      "context_current": true,
+      "evidence_integrity": true,
+      "consumer_binding": "not-established"
+    },
+    "result": {
+      "acceptance_committed": true,
+      "acceptance_evidence_identity": "bb9ab3fdfcaccdb77c6cdbdeb3f782520e773795b7a438e06c4b1068af030ca7",
+      "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+      "actual_axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checked_statement": {
+        "format": "lean-expression-dag-v1",
+        "level_params": [],
+        "nodes": {
+          "0": [
+            "const",
+            "BRKWorkspace.target",
+            []
+          ]
+        },
+        "root": 0
+      },
+      "consumer_binding_status": "not-established",
+      "debt_settlement": false,
+      "dependency_manifest_sha256": "aa016d366e89243c89fa827b782e4b9996ddd51c04a1257ecf9b1c33b1b96a8b",
+      "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+      "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+      "generated_source_sha256": "8b476cf524a0529c42b492480e6cccd23278306d83702272df1ca3173abd3237",
+      "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "leanchecker_scope": "candidate and frozen-base modules replayed against trusted installed imports; not a fresh recheck of all mathlib",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "measured_completed_stage_user_cpu_seconds": 60.506778,
+      "measured_user_cpu_seconds": 60.506778,
+      "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+      "model_tokens": null,
+      "package_binding": {
+        "mode": "formal",
+        "revision_hash": "03f1264ed60b16ed150d61205654e3c8c5428d2ffebb97fcef7606c625a05f15",
+        "target_digest": "4faa40beab28510b456e55859b68a8394d1aed87c1492c61fc981ad7368ee28a",
+        "underlying_package": null,
+        "workspace_id": "ws_2c17f79336924575be4b63f1edfb37c2"
+      },
+      "parent_cpu_seconds": null,
+      "proof_build_identity": "a80c6af1fb95ebfe76685dd087a470cde7c277d1787c375542692bdb1493d946",
+      "proof_dependency_basis": "pure JSON expressions reconstructed and kernel checked in a fixed program; extraction is untrusted; not a minimized proof DAG",
+      "proposition_identity": "aea7b8425db5d9db9fc1e466d7f97e804a66890f4bfab8ad81098a067ac92b82",
+      "pure_proof_data_sha256": "e8785c81b465071c90f58605eefc4bba9b7e0bddb582233bebde83ee6916b015",
+      "statement_audit_level": "actual Lean constants and frozen definition closure, wrapper theorem checked by kernel addDeclCore",
+      "target_bundle_digest": "4faa40beab28510b456e55859b68a8394d1aed87c1492c61fc981ad7368ee28a",
+      "verification_wall_seconds": 95.87882910500048,
+      "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+      "audit_artifact_sha256": "c9c0e0cb29146bf36736ce14fc22b9fa60d73c69776287962f614667b3a7be1c",
+      "stages": [
+        {
+          "stage": "candidate-build",
+          "log_sha256": "73259c7f1565b0651b6d232e5351e58a9269efe56e398a1ea67f089c3c69c5a0",
+          "run": {
+            "exit_code": 0,
+            "user_cpu_seconds": 39.582342,
+            "kernel_cpu_seconds": 2.526638,
+            "wall_seconds": 41.95393935099128,
+            "measurement_complete": true,
+            "resource_limited": false,
+            "timed_out": false
+          }
+        },
+        {
+          "stage": "candidate-kernel-recheck",
+          "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+          "run": {
+            "exit_code": 0,
+            "user_cpu_seconds": 2.434848,
+            "kernel_cpu_seconds": 4.372158,
+            "wall_seconds": 6.841931808012305,
+            "measurement_complete": true,
+            "resource_limited": false,
+            "timed_out": false
+          }
+        },
+        {
+          "stage": "candidate-data-extract-untrusted",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "run": {
+            "exit_code": 0,
+            "user_cpu_seconds": 3.666141,
+            "kernel_cpu_seconds": 0.851729,
+            "wall_seconds": 3.7470813800027827,
+            "measurement_complete": true,
+            "resource_limited": false,
+            "timed_out": false
+          }
+        },
+        {
+          "stage": "independent-environment-audit",
+          "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+          "run": {
+            "exit_code": 0,
+            "user_cpu_seconds": 12.557668,
+            "kernel_cpu_seconds": 4.312542,
+            "wall_seconds": 16.121903141000075,
+            "measurement_complete": true,
+            "resource_limited": false,
+            "timed_out": false
+          }
+        },
+        {
+          "stage": "trusted-artifact-kernel-recheck",
+          "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+          "run": {
+            "exit_code": 0,
+            "user_cpu_seconds": 2.265779,
+            "kernel_cpu_seconds": 4.176689,
+            "wall_seconds": 6.479340443009278,
+            "measurement_complete": true,
+            "resource_limited": false,
+            "timed_out": false
+          }
+        }
+      ]
+    }
+  },
+  "note": "Bounded structured readback, not original signed receipt bytes. Full dependency graph remains in the hash-addressed audit artifact; not a minimized proof DAG."
+}
