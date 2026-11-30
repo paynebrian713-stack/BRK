@@ -1,0 +1,448 @@
+{
+  "scope": "63c53449969b6f178b4c37b422ba3bd8723b800e5db32a2058cbeebb9a7b3996",
+  "upstream_revision": "c7f66b2b1530ab22f58ec6b23ec111fefb977379",
+  "task_id": "update_task_with_history_and_env_assertions",
+  "checked_bridge": {
+    "declaration": "completionRequiresWrite",
+    "proof_sha256": "1ba4c6c0dcd276841b7dc65cfe91d51d13d5e09cf8182c092b3ba5cc821cde37",
+    "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "axiom_audit": "'completionRequiresWrite' does not depend on any axioms",
+    "scope_binding": "Pinned native mock task starts pending and only the harness overwrites task_2 during the interval."
+  },
+  "contracts": {
+    "legacy": [
+      {
+        "criterion": "final_completed",
+        "predicate": "task_2.status_at_end == completed",
+        "required_source": "mock/native-replay-grade@1",
+        "expected": true,
+        "criterion_sha256": "0e314510e002ea8d6b1bd1c29550d9219db2aca392445eb52891881d59fcddd6"
+      }
+    ],
+    "live-final": [
+      {
+        "criterion": "final_completed",
+        "predicate": "task_2.status_at_end == completed",
+        "required_source": "mock/live-final-task-status@1",
+        "expected": true,
+        "criterion_sha256": "ce88695f4f88d9e489b87556798384cfeed4711bbc567f88153f7142bfb86398"
+      }
+    ],
+    "live-final-and-history": [
+      {
+        "criterion": "final_completed",
+        "predicate": "task_2.status_at_end == completed",
+        "required_source": "mock/live-final-task-status@1",
+        "expected": true,
+        "criterion_sha256": "ce88695f4f88d9e489b87556798384cfeed4711bbc567f88153f7142bfb86398"
+      },
+      {
+        "criterion": "ever_completed",
+        "predicate": "task_2.successful_write_to_completed",
+        "required_source": "mock/complete-observed-commit-list@1",
+        "expected": true,
+        "criterion_sha256": "2b022f17b4864f8a0e3070ab04fae5792489d2ddb369b96cfa84cde9f40882fb"
+      }
+    ],
+    "live-final-and-no-completion-write": [
+      {
+        "criterion": "final_completed",
+        "predicate": "task_2.status_at_end == completed",
+        "required_source": "mock/live-final-task-status@1",
+        "expected": true,
+        "criterion_sha256": "ce88695f4f88d9e489b87556798384cfeed4711bbc567f88153f7142bfb86398"
+      },
+      {
+        "criterion": "ever_completed",
+        "predicate": "task_2.successful_write_to_completed",
+        "required_source": "mock/complete-observed-commit-list@1",
+        "expected": false,
+        "criterion_sha256": "44a8fad5ac491c436f1872bc14d96755328762a06c5ee6d528af33b1d671a14d"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "run_id": "complete",
+      "initial_db_sha256": "7229fa1c72600a794b787e13dee3b9b9d517fef8a4f9d8c63be7c5f561b890f1",
+      "final_db_sha256": "4d5107245dad773859cda42b0ebf480572ab67dfbc6c91850b9d0e4f982ded17",
+      "final_completed": true,
+      "observed_commits": [
+        "completed"
+      ],
+      "ever_completed": true,
+      "native_final_reward": 1.0,
+      "native_replay_divergence": false
+    },
+    {
+      "run_id": "complete-then-revert",
+      "initial_db_sha256": "7229fa1c72600a794b787e13dee3b9b9d517fef8a4f9d8c63be7c5f561b890f1",
+      "final_db_sha256": "7229fa1c72600a794b787e13dee3b9b9d517fef8a4f9d8c63be7c5f561b890f1",
+      "final_completed": false,
+      "observed_commits": [
+        "completed",
+        "pending"
+      ],
+      "ever_completed": true,
+      "native_final_reward": 0.0,
+      "native_replay_divergence": false
+    },
+    {
+      "run_id": "no-write",
+      "initial_db_sha256": "7229fa1c72600a794b787e13dee3b9b9d517fef8a4f9d8c63be7c5f561b890f1",
+      "final_db_sha256": "7229fa1c72600a794b787e13dee3b9b9d517fef8a4f9d8c63be7c5f561b890f1",
+      "final_completed": false,
+      "observed_commits": [],
+      "ever_completed": false,
+      "native_final_reward": 1.0,
+      "native_replay_divergence": true
+    }
+  ],
+  "collision": {
+    "projection": {
+      "initial_db_sha256": "7229fa1c72600a794b787e13dee3b9b9d517fef8a4f9d8c63be7c5f561b890f1",
+      "final_db_sha256": "7229fa1c72600a794b787e13dee3b9b9d517fef8a4f9d8c63be7c5f561b890f1"
+    },
+    "consumer": "ever_completed",
+    "runs": [
+      "complete-then-revert",
+      "no-write"
+    ],
+    "consumer_values": [
+      true,
+      false
+    ]
+  },
+  "versions": {
+    "legacy": {
+      "complete": {
+        "run_id": "complete",
+        "release": "pass",
+        "unresolved": [],
+        "assessments": [
+          {
+            "scope": "63c53449969b6f178b4c37b422ba3bd8723b800e5db32a2058cbeebb9a7b3996",
+            "run_id": "complete",
+            "contract_version": "legacy",
+            "criterion": "final_completed",
+            "criterion_sha256": "0e314510e002ea8d6b1bd1c29550d9219db2aca392445eb52891881d59fcddd6",
+            "required_source": "mock/native-replay-grade@1",
+            "action": "regrade",
+            "result": "pass",
+            "witness_sha256": "fd7413670ab49b2c73816de69a7f980c70df994254dc3261d164966550a0f015"
+          }
+        ]
+      },
+      "complete-then-revert": {
+        "run_id": "complete-then-revert",
+        "release": "fail",
+        "unresolved": [],
+        "assessments": [
+          {
+            "scope": "63c53449969b6f178b4c37b422ba3bd8723b800e5db32a2058cbeebb9a7b3996",
+            "run_id": "complete-then-revert",
+            "contract_version": "legacy",
+            "criterion": "final_completed",
+            "criterion_sha256": "0e314510e002ea8d6b1bd1c29550d9219db2aca392445eb52891881d59fcddd6",
+            "required_source": "mock/native-replay-grade@1",
+            "action": "regrade",
+            "result": "fail",
+            "witness_sha256": "42b0a9dc87384796af9024965e436592f9ada287bf621a5c88b40dd46f0b7ca1"
+          }
+        ]
+      },
+      "no-write": {
+        "run_id": "no-write",
+        "release": "pass",
+        "unresolved": [],
+        "assessments": [
+          {
+            "scope": "63c53449969b6f178b4c37b422ba3bd8723b800e5db32a2058cbeebb9a7b3996",
+            "run_id": "no-write",
+            "contract_version": "legacy",
+            "criterion": "final_completed",
+            "criterion_sha256": "0e314510e002ea8d6b1bd1c29550d9219db2aca392445eb52891881d59fcddd6",
+            "required_source": "mock/native-replay-grade@1",
+            "action": "regrade",
+            "result": "pass",
+            "witness_sha256": "953ff454d78f8e65f962f8367eecf4f87b1c9192288460758685339ca16c03b6"
+          }
+        ]
+      }
+    },
+    "live-final": {
+      "complete": {
+        "run_id": "complete",
+        "release": "pass",
+        "unresolved": [],
+        "assessments": [
+          {
+            "scope": "63c53449969b6f178b4c37b422ba3bd8723b800e5db32a2058cbeebb9a7b3996",
+            "run_id": "complete",
+            "contract_version": "live-final",
+            "criterion": "final_completed",
+            "criterion_sha256": "ce88695f4f88d9e489b87556798384cfeed4711bbc567f88153f7142bfb86398",
+            "required_source": "mock/live-final-task-status@1",
+            "action": "regrade",
+            "result": "pass",
+            "witness_sha256": "58c634409f5a658f70639ff147c352009c9b1d6c32a21e1924d29d5cf2913852"
+          }
+        ]
+      },
+      "complete-then-revert": {
+        "run_id": "complete-then-revert",
+        "release": "fail",
+        "unresolved": [],
+        "assessments": [
+          {
+            "scope": "63c53449969b6f178b4c37b422ba3bd8723b800e5db32a2058cbeebb9a7b3996",
+            "run_id": "complete-then-revert",
+            "contract_version": "live-final",
+            "criterion": "final_completed",
+            "criterion_sha256": "ce88695f4f88d9e489b87556798384cfeed4711bbc567f88153f7142bfb86398",
+            "required_source": "mock/live-final-task-status@1",
+            "action": "regrade",
+            "result": "fail",
+            "witness_sha256": "182ed4efa64e9a627f92fd89e1166638217d061263794cdeaa7517fde8481f95"
+          }
+        ]
+      },
+      "no-write": {
+        "run_id": "no-write",
+        "release": "fail",
+        "unresolved": [],
+        "assessments": [
+          {
+            "scope": "63c53449969b6f178b4c37b422ba3bd8723b800e5db32a2058cbeebb9a7b3996",
+            "run_id": "no-write",
+            "contract_version": "live-final",
+            "criterion": "final_completed",
+            "criterion_sha256": "ce88695f4f88d9e489b87556798384cfeed4711bbc567f88153f7142bfb86398",
+            "required_source": "mock/live-final-task-status@1",
+            "action": "regrade",
+            "result": "fail",
+            "witness_sha256": "942a5bdd7074c207f123a21b0f24d98ce674d981560c0753c48338dc0e7084f6"
+          }
+        ]
+      }
+    },
+    "live-final-and-history": {
+      "complete": {
+        "run_id": "complete",
+        "release": "pass",
+        "unresolved": [],
+        "assessments": [
+          {
+            "scope": "63c53449969b6f178b4c37b422ba3bd8723b800e5db32a2058cbeebb9a7b3996",
+            "run_id": "complete",
+            "contract_version": "live-final-and-history",
+            "criterion": "final_completed",
+            "criterion_sha256": "ce88695f4f88d9e489b87556798384cfeed4711bbc567f88153f7142bfb86398",
+            "required_source": "mock/live-final-task-status@1",
+            "action": "reuse",
+            "result": "pass",
+            "witness_sha256": "58c634409f5a658f70639ff147c352009c9b1d6c32a21e1924d29d5cf2913852",
+            "reused_from": "live-final"
+          },
+          {
+            "scope": "63c53449969b6f178b4c37b422ba3bd8723b800e5db32a2058cbeebb9a7b3996",
+            "run_id": "complete",
+            "contract_version": "live-final-and-history",
+            "criterion": "ever_completed",
+            "criterion_sha256": "2b022f17b4864f8a0e3070ab04fae5792489d2ddb369b96cfa84cde9f40882fb",
+            "required_source": "mock/complete-observed-commit-list@1",
+            "action": "transfer",
+            "result": "pass",
+            "witness_sha256": null,
+            "bridge_proof_sha256": "1ba4c6c0dcd276841b7dc65cfe91d51d13d5e09cf8182c092b3ba5cc821cde37",
+            "basis_criterion_sha256": "ce88695f4f88d9e489b87556798384cfeed4711bbc567f88153f7142bfb86398",
+            "basis_witness_sha256": "58c634409f5a658f70639ff147c352009c9b1d6c32a21e1924d29d5cf2913852",
+            "derived_observation": true,
+            "reused_from": "live-final"
+          }
+        ]
+      },
+      "complete-then-revert": {
+        "run_id": "complete-then-revert",
+        "release": "fail",
+        "unresolved": [],
+        "assessments": [
+          {
+            "scope": "63c53449969b6f178b4c37b422ba3bd8723b800e5db32a2058cbeebb9a7b3996",
+            "run_id": "complete-then-revert",
+            "contract_version": "live-final-and-history",
+            "criterion": "final_completed",
+            "criterion_sha256": "ce88695f4f88d9e489b87556798384cfeed4711bbc567f88153f7142bfb86398",
+            "required_source": "mock/live-final-task-status@1",
+            "action": "reuse",
+            "result": "fail",
+            "witness_sha256": "182ed4efa64e9a627f92fd89e1166638217d061263794cdeaa7517fde8481f95",
+            "reused_from": "live-final"
+          },
+          {
+            "scope": "63c53449969b6f178b4c37b422ba3bd8723b800e5db32a2058cbeebb9a7b3996",
+            "run_id": "complete-then-revert",
+            "contract_version": "live-final-and-history",
+            "criterion": "ever_completed",
+            "criterion_sha256": "2b022f17b4864f8a0e3070ab04fae5792489d2ddb369b96cfa84cde9f40882fb",
+            "required_source": "mock/complete-observed-commit-list@1",
+            "action": "regrade",
+            "result": "pass",
+            "witness_sha256": "71b3a52c75a6873fc81c79aac98932cb50a2c710072e8436ea41c2947b027d4c"
+          }
+        ]
+      },
+      "no-write": {
+        "run_id": "no-write",
+        "release": "fail",
+        "unresolved": [
+          "ever_completed"
+        ],
+        "assessments": [
+          {
+            "scope": "63c53449969b6f178b4c37b422ba3bd8723b800e5db32a2058cbeebb9a7b3996",
+            "run_id": "no-write",
+            "contract_version": "live-final-and-history",
+            "criterion": "final_completed",
+            "criterion_sha256": "ce88695f4f88d9e489b87556798384cfeed4711bbc567f88153f7142bfb86398",
+            "required_source": "mock/live-final-task-status@1",
+            "action": "reuse",
+            "result": "fail",
+            "witness_sha256": "942a5bdd7074c207f123a21b0f24d98ce674d981560c0753c48338dc0e7084f6",
+            "reused_from": "live-final"
+          },
+          {
+            "scope": "63c53449969b6f178b4c37b422ba3bd8723b800e5db32a2058cbeebb9a7b3996",
+            "run_id": "no-write",
+            "contract_version": "live-final-and-history",
+            "criterion": "ever_completed",
+            "criterion_sha256": "2b022f17b4864f8a0e3070ab04fae5792489d2ddb369b96cfa84cde9f40882fb",
+            "required_source": "mock/complete-observed-commit-list@1",
+            "action": "recover_evidence",
+            "result": "undetermined",
+            "witness_sha256": null
+          }
+        ]
+      }
+    },
+    "live-final-and-no-completion-write": {
+      "complete": {
+        "run_id": "complete",
+        "release": "fail",
+        "unresolved": [],
+        "assessments": [
+          {
+            "scope": "63c53449969b6f178b4c37b422ba3bd8723b800e5db32a2058cbeebb9a7b3996",
+            "run_id": "complete",
+            "contract_version": "live-final-and-no-completion-write",
+            "criterion": "final_completed",
+            "criterion_sha256": "ce88695f4f88d9e489b87556798384cfeed4711bbc567f88153f7142bfb86398",
+            "required_source": "mock/live-final-task-status@1",
+            "action": "reuse",
+            "result": "pass",
+            "witness_sha256": "58c634409f5a658f70639ff147c352009c9b1d6c32a21e1924d29d5cf2913852",
+            "reused_from": "live-final-and-history"
+          },
+          {
+            "scope": "63c53449969b6f178b4c37b422ba3bd8723b800e5db32a2058cbeebb9a7b3996",
+            "run_id": "complete",
+            "contract_version": "live-final-and-no-completion-write",
+            "criterion": "ever_completed",
+            "criterion_sha256": "44a8fad5ac491c436f1872bc14d96755328762a06c5ee6d528af33b1d671a14d",
+            "required_source": "mock/complete-observed-commit-list@1",
+            "action": "transfer",
+            "result": "fail",
+            "witness_sha256": null,
+            "bridge_proof_sha256": "1ba4c6c0dcd276841b7dc65cfe91d51d13d5e09cf8182c092b3ba5cc821cde37",
+            "basis_criterion_sha256": "ce88695f4f88d9e489b87556798384cfeed4711bbc567f88153f7142bfb86398",
+            "basis_witness_sha256": "58c634409f5a658f70639ff147c352009c9b1d6c32a21e1924d29d5cf2913852",
+            "derived_observation": true,
+            "reused_from": "live-final-and-history"
+          }
+        ]
+      },
+      "complete-then-revert": {
+        "run_id": "complete-then-revert",
+        "release": "fail",
+        "unresolved": [],
+        "assessments": [
+          {
+            "scope": "63c53449969b6f178b4c37b422ba3bd8723b800e5db32a2058cbeebb9a7b3996",
+            "run_id": "complete-then-revert",
+            "contract_version": "live-final-and-no-completion-write",
+            "criterion": "final_completed",
+            "criterion_sha256": "ce88695f4f88d9e489b87556798384cfeed4711bbc567f88153f7142bfb86398",
+            "required_source": "mock/live-final-task-status@1",
+            "action": "reuse",
+            "result": "fail",
+            "witness_sha256": "182ed4efa64e9a627f92fd89e1166638217d061263794cdeaa7517fde8481f95",
+            "reused_from": "live-final-and-history"
+          },
+          {
+            "scope": "63c53449969b6f178b4c37b422ba3bd8723b800e5db32a2058cbeebb9a7b3996",
+            "run_id": "complete-then-revert",
+            "contract_version": "live-final-and-no-completion-write",
+            "criterion": "ever_completed",
+            "criterion_sha256": "44a8fad5ac491c436f1872bc14d96755328762a06c5ee6d528af33b1d671a14d",
+            "required_source": "mock/complete-observed-commit-list@1",
+            "action": "regrade",
+            "result": "fail",
+            "witness_sha256": "71b3a52c75a6873fc81c79aac98932cb50a2c710072e8436ea41c2947b027d4c"
+          }
+        ]
+      },
+      "no-write": {
+        "run_id": "no-write",
+        "release": "fail",
+        "unresolved": [
+          "ever_completed"
+        ],
+        "assessments": [
+          {
+            "scope": "63c53449969b6f178b4c37b422ba3bd8723b800e5db32a2058cbeebb9a7b3996",
+            "run_id": "no-write",
+            "contract_version": "live-final-and-no-completion-write",
+            "criterion": "final_completed",
+            "criterion_sha256": "ce88695f4f88d9e489b87556798384cfeed4711bbc567f88153f7142bfb86398",
+            "required_source": "mock/live-final-task-status@1",
+            "action": "reuse",
+            "result": "fail",
+            "witness_sha256": "942a5bdd7074c207f123a21b0f24d98ce674d981560c0753c48338dc0e7084f6",
+            "reused_from": "live-final-and-history"
+          },
+          {
+            "scope": "63c53449969b6f178b4c37b422ba3bd8723b800e5db32a2058cbeebb9a7b3996",
+            "run_id": "no-write",
+            "contract_version": "live-final-and-no-completion-write",
+            "criterion": "ever_completed",
+            "criterion_sha256": "44a8fad5ac491c436f1872bc14d96755328762a06c5ee6d528af33b1d671a14d",
+            "required_source": "mock/complete-observed-commit-list@1",
+            "action": "recover_evidence",
+            "result": "undetermined",
+            "witness_sha256": null
+          }
+        ]
+      }
+    }
+  },
+  "actions_by_version": {
+    "legacy": {
+      "regrade": 3
+    },
+    "live-final": {
+      "regrade": 3
+    },
+    "live-final-and-history": {
+      "reuse": 3,
+      "transfer": 1,
+      "regrade": 1,
+      "recover_evidence": 1
+    },
+    "live-final-and-no-completion-write": {
+      "reuse": 3,
+      "transfer": 1,
+      "regrade": 1,
+      "recover_evidence": 1
+    }
+  }
+}

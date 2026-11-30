@@ -1,0 +1,76 @@
+meta:
+  id: RR-20261130-brk-tau2-assertion-evidence-r0
+  protocol_version: "0.1"
+  semantic_type: brk.consumer_binding.audit.v1
+  recorded_at: "2026-11-30"
+  timing: retrospective
+  owner_role: brk
+  revision_of: null
+
+contract:
+  target: 复跑 τ²-Bench 零售超时的数据库评分，并对上游原生环境断言检查真实状态与重放状态。
+  consumer: 按最终数据库判定的确定性断言，以及读取其回执的评测维护者。
+  scope: 两个固定版本、两个任务配置、单次写入前后超时和成功对照。
+  assumptions:
+    - 上游调用、任务和数据来自指定的 Git revision。超时为脚本注入。
+    - 断言只读取同一编码下的最终数据库。证据来源可信且覆盖该断言的输入。
+  forbidden_inferences:
+    - 推广到依赖历史、外部状态、多库或非确定性输入的断言。
+    - 将指定测试当作完整上游验收、独立人工复跑、BRK 服务端证书或 NS 结论。
+
+origin:
+  human_contribution: 用户提出选择真实公开案例、交付能力证据并回馈 BRK 的目标。
+  ai_extension: Codex 及其协作 agent 设计和执行环境断言对照、证据判定器和复跑器。
+  tool_verification: Python 3.12.14 在 Windows 调用固定上游工具和 EnvironmentEvaluator，成功运行两个版本。
+  external_sources:
+    - https://github.com/sierra-research/tau2-bench/issues/608
+    - https://github.com/sierra-research/tau2-bench/pull/609
+    - https://github.com/sierra-research/tau2-bench/blob/4ce7c0397c1eb65c9bbe59aeacfe1ca44a1cd699/data/tau2/domains/mock/tasks.json#L259-L315
+
+proposal:
+  claim: 零售超时日志无法推出实际订单是否取消。PR 609 的终态哈希修复覆盖数据库评分，指定原生环境断言仍可能在分歧时误通过。
+  prediction_before_result: null
+  falsification_condition: 固定版本运行时，零售两种超时得到相同真实状态，或原生环境断言在写入前超时时与真实假值一致，即推翻对应的案例主张。
+  planned_budget: null
+  frozen_ref: null
+
+trace:
+  start_state_ref: issue-base.json 和 pr-609.json 的 upstream_sha256 与初始数据库记录。
+  operations_and_order: 读取固定任务和数据，运行正常路径、写入前超时、写入后超时，对照真实库和严格及宽松重放，执行判定并验证缺失和不匹配的负对照。
+  versions_and_seed:
+    original: 4ce7c0397c1eb65c9bbe59aeacfe1ca44a1cd699
+    pull_request_609: c7f66b2b1530ab22f58ec6b23ec111fefb977379
+    runtime: 各结果 JSON 中的 Python 与运行依赖版本。
+    seed: null
+  actual_cost:
+    model_api_calls: 0
+    pr_replay_wall_seconds_approx: 2
+    cost_scope: 本机依赖就绪后的 PR 单次回归程序运行，初始获取、人工时间和总成本未计。
+
+outcome:
+  observations:
+    - 原始宽松零售评分两条超时均为 1。PR 有真实哈希时给出 0 和 1。
+    - 写入前超时的原生环境断言实时为假，PR 严格及宽松评估均给 1 并报告分歧。
+    - 证据判定对分歧输出 undetermined，对真实假断言输出 fail，对摘要一致的真断言输出 pass。
+  evidence_level: computed_example
+  artifact_refs:
+    - README.md
+    - issue-base.json
+    - pr-609.json
+    - run_audit.py
+    - evidence_gate.py
+  discarded_information: 无关时钟戳、未使用原始对话和订单数据库全量副本。
+
+decision:
+  status: adopt
+  reason: 作为 BRK 仓库内外部状态证据回归样例，限本收据所列消费者和范围。
+  reopen_when: 评分器或数据库编码改变，或消费者新增历史、跨库或外部状态依赖。
+
+bridge:
+  source_context: 固定的 τ²-Bench 零售真实与重放终态，以及原生 mock 任务的环境断言。
+  target_context: BRK 仓库内对数据库终态断言判断的工程回归。
+  property_to_preserve: 可信断言结果绑定到完整且匹配实际终态的数据库输入。缺证时保持不可判定。
+  checked_conditions: 固定版本、成功与超时对照、摘要匹配及缺失负对照。
+  unchecked_conditions: 独立人工复演、来源认证实现、跨数据库／跨快照消费者。
+  known_losses: 最终数据库摘要无法保留已被后续操作抹去的历史。
+  stop_using_when: 断言超出终态数据库输入、来源不可信，或者读到不同版本的输入。

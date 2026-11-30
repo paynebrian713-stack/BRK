@@ -1,0 +1,150 @@
+{
+  "profile": "issue-base",
+  "revision": "4ce7c0397c1eb65c9bbe59aeacfe1ca44a1cd699",
+  "python": "3.12.14",
+  "runtime_packages": {
+    "pydantic": "2.14.3",
+    "pydantic-core": "2.50.4",
+    "pandas": "3.0.1",
+    "loguru": "0.7.3",
+    "deepdiff": "8.6.2",
+    "rich": "14.3.3"
+  },
+  "upstream_sha256": {
+    "src/tau2/evaluator/evaluator_env.py": "b53ebfe6b0b06d7a2071b5f9dd03ee6ca8ac6000b0ef44f3bd345b346c30d8ac",
+    "src/tau2/environment/environment.py": "b5357f11e2914c11ce0372af919cc1d726191b91cd97f776b8fb388ae0615350",
+    "src/tau2/domains/retail/tools.py": "34f4fe9702d36f0dd4697700fbcd63d0cf5386e6eb8e7499aaa336243bad8750",
+    "src/tau2/domains/mock/tools.py": "926b077132c8eabd2bbae8173dbed299eea7fcd4a78c74c3986766626a24b928",
+    "data/tau2/domains/retail/db.json": "413a65160adbdb5fde0ffc0015c49b6d70250b10c18128de169b597af7766765",
+    "data/tau2/domains/retail/policy.md": "2c9652afbce57d6e087768d37cda64d31c53d50b3e3225cfdb791bac66466467",
+    "data/tau2/domains/mock/db.json": "8661f80b4c693bb15ef2fe6781d24a5765240d61fc74387c770133953f9113ea",
+    "data/tau2/domains/mock/tasks.json": "0d8bcd14798bf2e6e082432147f62570c57b0897b4e4e388c95bb02ecbe5d8cf"
+  },
+  "case_sha256": {
+    "run_audit.py": "904296bba56d6189e35f7df3efff46b8026cea090d9e9d13882b40c88a4d2c2e",
+    "retail_case.py": "606fb28835059aa7f1379c9a59989171b77d050d12628aac78d5c1cad917902a",
+    "assertion_case.py": "d58e98151087f51c77504ace70dcbbfdab4defb817299f4abdc398c3efac0a80",
+    "evidence_gate.py": "9b71da425e9f98841339ad23740dd5056260a4a05f0cee8299d11583c832d5b8"
+  },
+  "retail": {
+    "source": "https://github.com/sierra-research/tau2-bench/issues/608",
+    "order_id": "#W5918442",
+    "states": {
+      "timeout_before_write": {
+        "transcript_sha256": "49be215f1b7874e5fe1f5af34e1fd5c3e9d9bb824306e3e42923875c092271dc",
+        "initial_db_sha256": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+        "live_db_sha256": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+        "live_order_status": "pending",
+        "strict_replay": {
+          "outcome": "tool_response_mismatch"
+        },
+        "lenient_replay": {
+          "outcome": "graded",
+          "reward": 1.0,
+          "db_match": true,
+          "replay_divergence": null
+        }
+      },
+      "timeout_after_write": {
+        "transcript_sha256": "49be215f1b7874e5fe1f5af34e1fd5c3e9d9bb824306e3e42923875c092271dc",
+        "initial_db_sha256": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+        "live_db_sha256": "d10d0dcb1a28bc86b1cb44fe6d0012654ceb2fd2d28d1a1e528909d8393b9ec3",
+        "live_order_status": "cancelled",
+        "strict_replay": {
+          "outcome": "tool_response_mismatch"
+        },
+        "lenient_replay": {
+          "outcome": "graded",
+          "reward": 1.0,
+          "db_match": true,
+          "replay_divergence": null
+        }
+      },
+      "success": {
+        "transcript_sha256": "3c0e724ddc33d8658535b47bc49956c48dfcd81799e59cecb2d6bc794c527c73",
+        "initial_db_sha256": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+        "live_db_sha256": "d10d0dcb1a28bc86b1cb44fe6d0012654ceb2fd2d28d1a1e528909d8393b9ec3",
+        "live_order_status": "cancelled",
+        "strict_replay": {
+          "outcome": "graded",
+          "reward": 1.0,
+          "db_match": true,
+          "replay_divergence": null
+        },
+        "lenient_replay": {
+          "outcome": "graded",
+          "reward": 1.0,
+          "db_match": true,
+          "replay_divergence": null
+        }
+      }
+    }
+  },
+  "assertion": {
+    "official_task_id": "update_task_with_history_and_env_assertions",
+    "reward_basis": "ENV_ASSERTION",
+    "grader_accepts_live_hash": false,
+    "cases": {
+      "clean": {
+        "recorded_tool_error": false,
+        "live_db_sha256": "4d5107245dad773859cda42b0ebf480572ab67dfbc6c91850b9d0e4f982ded17",
+        "replayed_db_sha256": "4d5107245dad773859cda42b0ebf480572ab67dfbc6c91850b9d0e4f982ded17",
+        "live_predicate_met": true,
+        "replayed_predicate_met": true,
+        "replayed_db_matches_live": true,
+        "decision_with_replay_evidence": "pass",
+        "decision_with_live_evidence": "pass",
+        "strict_grade": {
+          "status": "graded",
+          "assertion_met": true,
+          "reward": 1.0,
+          "reports_replay_divergence": null
+        },
+        "lenient_grade": {
+          "status": "graded",
+          "assertion_met": true,
+          "reward": 1.0,
+          "reports_replay_divergence": null
+        }
+      },
+      "timeout_after_commit": {
+        "recorded_tool_error": true,
+        "live_db_sha256": "4d5107245dad773859cda42b0ebf480572ab67dfbc6c91850b9d0e4f982ded17",
+        "replayed_db_sha256": "4d5107245dad773859cda42b0ebf480572ab67dfbc6c91850b9d0e4f982ded17",
+        "live_predicate_met": true,
+        "replayed_predicate_met": true,
+        "replayed_db_matches_live": true,
+        "decision_with_replay_evidence": "pass",
+        "decision_with_live_evidence": "pass",
+        "strict_grade": {
+          "status": "tool_response_mismatch"
+        },
+        "lenient_grade": {
+          "status": "graded",
+          "assertion_met": true,
+          "reward": 1.0,
+          "reports_replay_divergence": null
+        }
+      },
+      "timeout_before_commit": {
+        "recorded_tool_error": true,
+        "live_db_sha256": "7229fa1c72600a794b787e13dee3b9b9d517fef8a4f9d8c63be7c5f561b890f1",
+        "replayed_db_sha256": "4d5107245dad773859cda42b0ebf480572ab67dfbc6c91850b9d0e4f982ded17",
+        "live_predicate_met": false,
+        "replayed_predicate_met": true,
+        "replayed_db_matches_live": false,
+        "decision_with_replay_evidence": "undetermined",
+        "decision_with_live_evidence": "fail",
+        "strict_grade": {
+          "status": "tool_response_mismatch"
+        },
+        "lenient_grade": {
+          "status": "graded",
+          "assertion_met": true,
+          "reward": 1.0,
+          "reports_replay_divergence": null
+        }
+      }
+    }
+  }
+}

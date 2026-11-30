@@ -1,0 +1,72 @@
+meta:
+  id: RR-20261130-brk-eval-evidence-migration-r0
+  protocol_version: "0.1"
+  semantic_type: brk.consumer_binding.audit.v1
+  recorded_at: "2026-11-30"
+  timing: retrospective
+  owner_role: brk
+  revision_of: ../tau2-assertion-evidence-20261130/RR-20261130-brk-tau2-assertion-evidence-r0.yaml
+
+contract:
+  target: 在四个明确的验收版本之间，逐项核对结论和证据的可迁移性。
+  consumer: 有副作用的 Agent 评测中读取每条业务验收结果的上线责任人。
+  scope: 固定 PR 609 的原生 mock 任务与三条受控执行，验收对象为最终状态和指定成功写入历史。
+  assumptions:
+    - 固定任务的初始状态为 pending，受控区间内只有脚本能成功覆盖该任务状态。
+    - 在本地流程中，准入观察和上次收据来自同一个受控执行及判断器。
+  forbidden_inferences:
+    - 将受控模型绑定推广到真实第三方生产系统或将本机 Lean 核验登记为 BRK 服务端验收。
+    - 将沿用计数视为实测模型节省或对现有评测平台的总体优势。
+
+origin:
+  human_contribution: 用户提出把公开复跑转化为 BRK 在评测行业中的长期能力。
+  ai_extension: Codex 与协作 agent 实现外部取证、有限迁移、方向规则和对照。
+  tool_verification: 固定 τ²-Bench 原生工具和评分器复跑两次，本机 Lean 4.36.0 检查 completionRequiresWrite。
+  external_sources:
+    - https://github.com/sierra-research/tau2-bench/pull/609
+    - https://github.com/paynebrian713-stack/BRK/commit/c1bed4d2a4c8a24d4b6e360ae252d555a3f89420
+
+proposal:
+  claim: 同起止状态不能确定历史写入；在指定覆盖模型和已满足前提下，待处理到已完成蕴含至少一次指定写入。
+  prediction_before_result: null
+  falsification_condition: 正反对照缺少预期的状态碰撞、定向证明未通过，或缺证控制被沿用。
+  planned_budget: null
+  frozen_ref: null
+
+trace:
+  start_state_ref: result.json 中记录同一初始数据库摘要。
+  operations_and_order: 捕捉三条原生路径；检查定向规则；运行四版契约并检查反例、跨次运行和陈旧范围控制。
+  versions_and_seed:
+    source: c7f66b2b1530ab22f58ec6b23ec111fefb977379
+    prior_case: c1bed4d2a4c8a24d4b6e360ae252d555a3f89420
+    seed: null
+  actual_cost:
+    model_api_calls: 0
+    production_savings: null
+
+outcome:
+  observations:
+    - 旧评分来源更改后，写入前超时从通过修订为失败。
+    - 新增历史条件时三个终态沿用，三个历史判断分别为迁移、重评和缺证不可判定。
+    - 同起止状态的两条执行具有不同的历史真值。
+  evidence_level: computed_example
+  artifact_refs:
+    - README.md
+    - result.json
+    - CompletionBridge.lean
+    - run_migration.py
+  discarded_information: 模拟归档对两次运行不提供完整写入历史给迁移器。
+
+decision:
+  status: adopt
+  reason: 归档为外部 Agent 评测条件迁移的有界回归例。
+  reopen_when: 第二个来源接入、取证信任边界改变或状态变化机制改变时重新验收。
+
+bridge:
+  source_context: 受控范围内成功覆盖状态，已核验初态为 pending 且实时终态为 completed。
+  target_context: 同一执行区间至少有一次成功写入 completed 的事实。
+  property_to_preserve: 单向的历史存在性。
+  checked_conditions: 固定任务受控观测，Lean 状态覆盖引理，实际迁移正负对照。
+  unchecked_conditions: 任意源系统的真实性、捕获完整性、多个来源一致性、未来工作负载。
+  known_losses: 起止状态无法区分中间写入后撤销和从未写入。
+  stop_using_when: 状态可被未记录或区间外的机制改变，或旧收据失去可信绑定。
