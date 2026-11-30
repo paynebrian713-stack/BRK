@@ -1,0 +1,71 @@
+{
+  "prior_ref": "10711b0a792f6c159fb4ed12383cad67d2431a30",
+  "prior_offaxis_actual_sha256": "f6c7d8efa3709923eabfc90b337afb6c6905d721ca88e6c9cc4af6b15392a7c6",
+  "current_actual_sha256": "215257622b6aebc0cab9e075c28bd7a347d58bce520537f4d88dfab1fab6c2fd",
+  "definitions": {
+    "N": {
+      "exact": true,
+      "lines": [
+        "let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)"
+      ]
+    },
+    "q": {
+      "exact": true,
+      "lines": [
+        "let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s : ℂ)+(z : ℂ)*Complex.I)^2)).re"
+      ]
+    },
+    "Y": {
+      "exact": true,
+      "lines": [
+        "let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)"
+      ]
+    },
+    "L5": {
+      "exact": true,
+      "lines": [
+        "let L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun f r z =>",
+        "iteratedDeriv 2 (fun t : ℝ => f t z) r +",
+        "3/r)*deriv (fun t : ℝ => f t z) r + iteratedDeriv 2 (f r) z"
+      ]
+    },
+    "R": {
+      "exact": true,
+      "lines": [
+        "let R : ℝ → ℝ → ℝ := fun a b => Real.sqrt (a^2+b^2)"
+      ]
+    },
+    "y": {
+      "exact": true,
+      "lines": [
+        "let y : ℝ → ℝ → ℝ := fun r z => ρ r*Y r z"
+      ]
+    },
+    "Ω": {
+      "exact": true,
+      "lines": [
+        "let Ω : ℝ → ℝ → ℝ := fun r z => -L5 y r z"
+      ]
+    }
+  },
+  "all_three_prior_public_sources": [
+    {
+      "key": "lift",
+      "task_id": "lean_1e8b60110a4a4dcf82c3321827b7a5e3",
+      "ref": "10711b0a792f6c159fb4ed12383cad67d2431a30",
+      "expected_sha256": "cea7e5a32baa43a99e284b752836062675f84e4dc9f8a9b442affb6fae2dc35c"
+    },
+    {
+      "key": "offaxis",
+      "task_id": "lean_441fb44b28af407d8f95c6d21b99b602",
+      "ref": "10711b0a792f6c159fb4ed12383cad67d2431a30",
+      "expected_sha256": "f6c7d8efa3709923eabfc90b337afb6c6905d721ca88e6c9cc4af6b15392a7c6"
+    },
+    {
+      "key": "harmonic",
+      "task_id": "lean_19229ef9c86f46ca804fa204728d1abb",
+      "ref": "10711b0a792f6c159fb4ed12383cad67d2431a30",
+      "expected_sha256": "247d12f2c23265218cfb8c4cf99586b12e1d8cc68d4d99187b15f35da554cf10"
+    }
+  ]
+}
