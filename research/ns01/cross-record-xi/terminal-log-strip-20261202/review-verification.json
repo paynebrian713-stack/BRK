@@ -1,0 +1,129 @@
+{
+  "kind": "Internal analytic self-review and exact diagnostics",
+  "date": "2026-12-02 Asia/Shanghai",
+  "analysis_base": "91a2f7fd10cfdea782b5666971b2e4d919c453dd",
+  "integration_base": "21d7f5ec13cc09d4b5e8f4bde472c5b3381eb9fe",
+  "checks_passed": 41,
+  "finite_linear_diagnostics": {
+    "allowed_masks": 2800,
+    "prefixes": 43414
+  },
+  "reviewed_claims": [
+    {
+      "claim": "S.2",
+      "method": "Actual past mild smoothing and axis-regular radial integral",
+      "scope": "Uses original max(a^-1/2, running peak); no independent high-order prior added"
+    },
+    {
+      "claim": "S.3-S.5",
+      "method": "Full same-parent endpoint identity before norms and scalar Linfinity contraction",
+      "scope": "At most one interval per original source band; current subtraction retained; no label-velocity contraction claim"
+    },
+    {
+      "claim": "S.6",
+      "method": "Uniform p-near-one constant plus actual velocity L2/Linfinity interpolation",
+      "scope": "Any chosen upper B; final-strip use repeats interpolation with B=m(t), not an invalid monotonicity assumption"
+    },
+    {
+      "claim": "S.7-S.9",
+      "method": "Birth-gap support, exact log integral, receiver-factor cancellation",
+      "scope": "Original full-space Pc; width adapts instead of assuming the receiver ratio bounded"
+    },
+    {
+      "claim": "S.10-S.11",
+      "method": "Exact complementary transport-time split and prior fixed-cutoff payments",
+      "scope": "Near layer can reserve Pc/96; heat plus middle layer remains unproved"
+    }
+  ],
+  "diagnostic_correction": "First diagnostic run compared the time-scaling exponent -2 with zero; corrected the expected exponent to -2 without changing the mathematical layer formula",
+  "audited_limits": [
+    "Strong L1 endpoint still fails; only p>1 is used",
+    "No arbitrary oscillating within-band time gate extension",
+    "No uniform constant transfer from fixed rho to moving delta(t)",
+    "No replacement of full vorticity by a reset label",
+    "No direct insertion of birth-space weights or path events into the time gate",
+    "No inferred smallness of the earlier positive G_infinity reading proxy"
+  ],
+  "local_publication_checks": {
+    "relative_links": [
+      {
+        "link": "weighted-heat-endpoint-and-old-source-payment-20261202.md",
+        "resolved": "research/ns01/cross-record-xi/weighted-heat-endpoint-and-old-source-payment-20261202.md"
+      },
+      {
+        "link": "xi-v054-long-lag-signed-endpoints-transport-20261201.md",
+        "resolved": "research/ns01/cross-record-xi/xi-v054-long-lag-signed-endpoints-transport-20261201.md"
+      },
+      {
+        "link": "long-lag-terminal-transport-reduction-20261201.md",
+        "resolved": "research/ns01/cross-record-xi/long-lag-terminal-transport-reduction-20261201.md"
+      },
+      {
+        "link": "xi-v058-ultralong-path-clock-and-displacement-20261202.md",
+        "resolved": "research/ns01/cross-record-xi/xi-v058-ultralong-path-clock-and-displacement-20261202.md"
+      },
+      {
+        "link": "terminal-log-strip-20261202/exact-terminal-strip-checks.py",
+        "resolved": "research/ns01/cross-record-xi/terminal-log-strip-20261202/exact-terminal-strip-checks.py"
+      },
+      {
+        "link": "terminal-log-strip-20261202/exact-terminal-strip-checks.json",
+        "resolved": "research/ns01/cross-record-xi/terminal-log-strip-20261202/exact-terminal-strip-checks.json"
+      },
+      {
+        "link": "terminal-log-strip-20261202/evidence-binding.json",
+        "resolved": "research/ns01/cross-record-xi/terminal-log-strip-20261202/evidence-binding.json"
+      },
+      {
+        "link": "terminal-log-strip-20261202/review-verification.json",
+        "resolved": "research/ns01/cross-record-xi/terminal-log-strip-20261202/review-verification.json"
+      },
+      {
+        "link": "xi-v050-age-cut-removal-and-peak-band-budget-20261130.md",
+        "resolved": "research/ns01/cross-record-xi/xi-v050-age-cut-removal-and-peak-band-budget-20261130.md"
+      },
+      {
+        "link": "../radial-stretch/NS-152-high-amplitude-source-20261129.md",
+        "resolved": "research/ns01/radial-stretch/NS-152-high-amplitude-source-20261129.md"
+      }
+    ],
+    "math_delimiters_balanced": true,
+    "only_NS01_row_appended": true,
+    "Xi_README_unchanged": true,
+    "artifact_hashes": {
+      "research/ns01/cross-record-xi/terminal-gap-log-strip-payment-20261202.md": {
+        "git_blob_sha": "c7f18e1a00b44f5c8f4e6ee51f23082400280344",
+        "sha256_utf8": "1ac6cfcb34c3c79e490d49f6d990b23182c53a323ea5277e67c66d92da3174d2"
+      },
+      "research/ns01/cross-record-xi/terminal-log-strip-20261202/exact-terminal-strip-checks.py": {
+        "git_blob_sha": "705fda7b3d891f03b4f9dbb62b6dbfa798c77aa9",
+        "sha256_utf8": "39452e8fb3d3ee81870e3fda1cc5c7df73fdb50a2dbb3e21222289048686fdb4"
+      },
+      "research/ns01/cross-record-xi/terminal-log-strip-20261202/exact-terminal-strip-checks.json": {
+        "git_blob_sha": "7c1f1d89f35c10f6a3ca4c30fe7df8860b848a85",
+        "sha256_utf8": "370aa216c922294555b092a3d5892959863e5043c4e889a2d3723ff340600a6d"
+      },
+      "research/ns01/cross-record-xi/terminal-log-strip-20261202/evidence-binding.json": {
+        "git_blob_sha": "21bf52fdf571981a165720550d198ea17ac7ff82",
+        "sha256_utf8": "28b2fb0c40af9a4c7145114d3e00ac0506ba90af653d106f48bb8000c3a3e410"
+      },
+      "STATUS.md": {
+        "git_blob_sha": "686c1439b88c8e06b9eee53f4f4521ad711c6f76",
+        "sha256_utf8": "a09692ffd59209cc3f3904df902d6aa1e9c794759347181355606d4227e28912"
+      }
+    }
+  },
+  "remaining": [
+    "Full-space heat plus middle transport Pc/96 bound",
+    "Original total Pc/48 bound",
+    "Path/space interface when combining Xi v0.58",
+    "First-singular common carrier and root obligations"
+  ],
+  "publication_phase": "Pre-publication review; remote PR/merge/readback checked separately",
+  "new_lean_submissions": 0,
+  "ns_simulations": 0,
+  "independent_peer_review": false,
+  "confirmed_originality": false,
+  "complete_lean_certification": false,
+  "root_debt_settlement": false
+}
