@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "task": "BRK-CLEAN-NODE-RECOVERY-20261202",
+  "classification": "prospective clean-node recovery; existing node/API/version inventory already observed",
+  "baseline_main_commit": "3d7ed11feb609cca66f4283faf1c180e18206e49",
+  "prior_sdk_freeze": "11947e0fd150c0b0fdf8e9491afd8fef869406a6",
+  "prior_backend_correction": "77ac953d6770c1c9750cae7122f3b401f6db53b4",
+  "consumer": "same original radial integral/L2 workspace and unchanged independent formal verifier; restored snapshot only",
+  "cloudlab": {
+    "project": "NYU-NetSec",
+    "profile_name": "mn-linux-isolated-1129",
+    "profile_project": "NYU-NetSec",
+    "profile_version_id": "c02c29f0-840c-4b92-9ad0-9f4d9257ea5b",
+    "profile_script": "raw exclusive node0; UBUNTU24-64-STD; no application startup script",
+    "image_urn": "urn:publicid:IDN+emulab.net+image+emulab-ops//UBUNTU24-64-STD",
+    "name": "brk-recovery-1202",
+    "duration_hours": 4,
+    "max_concurrent_new_nodes": 1,
+    "existing_experiments_untouched": true,
+    "teardown": "terminate only this new experimental node after private evidence archived and verified; lease expiry as crash fallback"
+  },
+  "system_runtime_packages": {
+    "docker.io": "29.1.3-0ubuntu3~24.04.2",
+    "containerd": "2.2.1-0ubuntu1~24.04.4",
+    "runc": "1.3.4-0ubuntu1~24.04.1",
+    "python3-venv": "3.12.3-0ubuntu2.1",
+    "zstd": "1.5.5+dfsg2-2build1.1",
+    "git": "1:2.43.0-1ubuntu7.4"
+  },
+  "package_policy": "Ubuntu 24.04 base image, observed baseline recorded before install; exact required runtime versions or stop; record package/download hashes and actual system manifest; no silent version update",
+  "proof_inputs": {
+    "research_id": "NS_INTERACTION_DEV_V01",
+    "workspace_id": "ws_6392368190f34ca78cdd2d18175744ed",
+    "original_task_id": "lean_84c6c7bd5e79457e86e42b19c6c34c12",
+    "revision_hash": "c18b9d4ea5c13443885efe063198bf88758f3281d5b7b051a1bcb2a90cfb8dcf",
+    "source_sha256": "f5bd665881e57b80e8c24ffa1562c5de23b854507210945316b845c66a3907f7",
+    "target_digest": "615124bec749fd68b2ebe7af86da22123cdf23039b36f75a091aba9df55e247e",
+    "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+  },
+  "tests": [
+    "provider-assigned physical node differs from production; fresh boot/profile and preinstall inventory recorded; no existing BRK/Lean/mathlib/venv/container images reused",
+    "restore exact existing NFS snapshot/runtime/frozen context; fresh SDK4.36.0, fixed mathlib and 35-package venv",
+    "private Docker AND containerd roots/sockets explicitly separate; original archived OCI image loaded from empty store",
+    "same original proof formal accepted; remove GaussianIntegral.olean -> specific compiler rejection; restore exact bytes -> formal accepted again",
+    "source/target/axioms/fingerprints unchanged; old production service and receipt checked read-only",
+    "archive actual evidence with hashes before this new node terminated"
+  ],
+  "budgets": {
+    "provision_wait_minutes": 20,
+    "operator_wall_minutes": 100,
+    "root_disk_budget_gib": 20,
+    "min_free_disk_gib_before": 25,
+    "min_memory_gib": 10,
+    "min_cpus": 4,
+    "model_api_calls": 0,
+    "stage_limits": "original 90s/60 total CPU/8GiB/2CPU unchanged",
+    "cumulative_attempt_caps": "original continuous-research policy unchanged and not enforced; report actual usage"
+  },
+  "stop_conditions": [
+    "insufficient resources or unavailable exact package versions: retain blocker, do not substitute another result",
+    "source/target/policy mismatch: fail closed",
+    "production impact: stop new-node work and diagnose without changing existing services"
+  ],
+  "not_claimed": [
+    "bit-for-bit reproducible OS image/kernel; standard image URN may resolve a refreshed image, record actual image/OS",
+    "full mathlib source compilation or fresh proof of all imported mathlib",
+    "all workspace recovery; production failover; new PDE/NS theorem; debt settlement"
+  ]
+}
