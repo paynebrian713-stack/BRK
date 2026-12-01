@@ -1,0 +1,130 @@
+{
+  "kind": "Internal analytic self-review and exact diagnostics",
+  "date": "2026-12-02 Asia/Shanghai",
+  "analysis_base": "f981527eb82c10d4a50512765b5d62e172b32c83",
+  "integration_base": "281bbc0fe4fc6f1c633842668a2f8118638793c9",
+  "checks_passed": 43,
+  "finite_diagnostics": {
+    "hybrid_gates": 2024,
+    "source_pairings": 14360,
+    "source_split_checks": 2024,
+    "wrong_order_negative_controls": 1936,
+    "full_drift_negative_controls": 1980,
+    "hardy_profiles": 9830,
+    "hardy_prefixes": 73774,
+    "weighted_budget_cases": 61
+  },
+  "claim_review": [
+    {
+      "claims": "R.3-R.7",
+      "method": "Curl/Hodge pairing, angular heat/radius conjugacy and physical adjoint product",
+      "limit": "Hybrid test coefficient is not a new NS parent, or a common semigroup across terminals"
+    },
+    {
+      "claims": "R.8-R.12",
+      "method": "Zero-axis Dirichlet dual energies, contractions, Nash, weak-potential layer cake and exact source Young bound",
+      "limit": "Scalar kernel estimate; no velocity-tag energy monotonicity or strong weighted-heat L1 endpoint"
+    },
+    {
+      "claims": "R.13-R.17",
+      "method": "Actual receiver physical moment budget, absolute-continuous square-root substitution and fixed-source geometric future sum",
+      "limit": "Receiver block totals are offline same-parent inputs; no duplicated whole Pc per future band"
+    },
+    {
+      "claims": "R.18-R.21",
+      "method": "Exact time-pair split, original birth lower bound and four budget fractions",
+      "limit": "Only paid component established; complementary signed Pc/192+C still open"
+    },
+    {
+      "claims": "R.22-R.23",
+      "method": "Smooth scalar peak schedule and exact midpoint/band computations",
+      "limit": "Finite receiver mass does not force coverage; full original gates/NS are not realized"
+    }
+  ],
+  "diagnostic_correction": "The first scalar-limit check could not resolve the sign of 2^g-1 symbolically. Replaced it by its exact positive-coefficient identity and 16 fixed-gap limit checks; the general analytic argument and theorem were unchanged.",
+  "sensitive_negative_controls": [
+    "Reversing heat/formation order fails in 1936 finite cases",
+    "Retaining original drift after the cut fails in 1980 finite cases",
+    "Replacing sqrt(BQ) by Q yields a logarithm at zero mass",
+    "Removing 2^g loses the bounded geometric future-read weight"
+  ],
+  "local_publication_checks": {
+    "relative_links": [
+      {
+        "link": "cut-time-reader-and-generated-label-energy-audit-20261202.md",
+        "resolved": "research/ns01/cross-record-xi/cut-time-reader-and-generated-label-energy-audit-20261202.md"
+      },
+      {
+        "link": "xi-v061-ultralong-actual-arrival-and-axial-slabs-20261202.md",
+        "resolved": "research/ns01/cross-record-xi/xi-v061-ultralong-actual-arrival-and-axial-slabs-20261202.md"
+      },
+      {
+        "link": "xi-v049-adjoint-velocity-and-physical-time-budget-20261130.md",
+        "resolved": "research/ns01/cross-record-xi/xi-v049-adjoint-velocity-and-physical-time-budget-20261130.md"
+      },
+      {
+        "link": "xi-v051-aggregate-adjoint-and-physical-axial-localization-20261130.md",
+        "resolved": "research/ns01/cross-record-xi/xi-v051-aggregate-adjoint-and-physical-axial-localization-20261130.md"
+      },
+      {
+        "link": "../radial-stretch/NS-152-high-amplitude-source-20261129.md",
+        "resolved": "research/ns01/radial-stretch/NS-152-high-amplitude-source-20261129.md"
+      },
+      {
+        "link": "hybrid-reader-physical-mass-20261202/exact-hybrid-reader-mass-checks.json",
+        "resolved": "research/ns01/cross-record-xi/hybrid-reader-physical-mass-20261202/exact-hybrid-reader-mass-checks.json"
+      },
+      {
+        "link": "hybrid-reader-physical-mass-20261202/exact-hybrid-reader-mass-checks.py",
+        "resolved": "research/ns01/cross-record-xi/hybrid-reader-physical-mass-20261202/exact-hybrid-reader-mass-checks.py"
+      },
+      {
+        "link": "hybrid-reader-physical-mass-20261202/evidence-binding.json",
+        "resolved": "research/ns01/cross-record-xi/hybrid-reader-physical-mass-20261202/evidence-binding.json"
+      },
+      {
+        "link": "hybrid-reader-physical-mass-20261202/review-verification.json",
+        "resolved": "research/ns01/cross-record-xi/hybrid-reader-physical-mass-20261202/review-verification.json"
+      }
+    ],
+    "math_delimiters_balanced": true,
+    "source_bindings_exact": 14,
+    "only_NS01_row_appended": true,
+    "Xi_README_unchanged": true,
+    "artifact_hashes": {
+      "research/ns01/cross-record-xi/hybrid-cut-reader-and-fullspace-receiver-mass-payment-20261202.md": {
+        "git_blob_sha": "778416157d432d5b0de899d3ff0e961d22efb326",
+        "sha256_utf8": "6300374d55e7c908e0f78d3e1c88cf543cb4d6ca5512263d44800572d813cb1b"
+      },
+      "research/ns01/cross-record-xi/hybrid-reader-physical-mass-20261202/exact-hybrid-reader-mass-checks.py": {
+        "git_blob_sha": "a42bd50c1652419a89c01018ec318343781f2d42",
+        "sha256_utf8": "e8b8bf2eb4945ede0d15eee3978ce5e5fc584b6e2a3a31575cdc7bc89c2c31e4"
+      },
+      "research/ns01/cross-record-xi/hybrid-reader-physical-mass-20261202/exact-hybrid-reader-mass-checks.json": {
+        "git_blob_sha": "32114929dd092a7e8f51989631a88c98478807b5",
+        "sha256_utf8": "c614432a260b32c1c4451dd07c09152ad152209e4d99186c132ec574dcc483ad"
+      },
+      "research/ns01/cross-record-xi/hybrid-reader-physical-mass-20261202/evidence-binding.json": {
+        "git_blob_sha": "1369e2f59c5380c3c2426f46d39fa41a4e7b3f55",
+        "sha256_utf8": "9d4b0e33c1fb6d8b82ce3d4574732300029127121ad71cd6b49d031ff9f0b645"
+      },
+      "STATUS.md": {
+        "git_blob_sha": "10ceccc17ed9799e7f89226f69da9d6dfe997a0c",
+        "sha256_utf8": "0bde35d5bab6df25f85516be91f2497474bc9f5f048885cd6a1ab7755244d0a8"
+      }
+    }
+  },
+  "remaining": [
+    "Complementary signed reader Pc/192+C",
+    "Whole original Pc/24 target",
+    "Signed source-derivative/strain coupling and cross-route interface",
+    "First-singular common carrier, five roots, production consumer binding"
+  ],
+  "publication_phase": "Pre-publication review; PR/merge/readback verified separately",
+  "new_lean_submissions": 0,
+  "ns_simulations": 0,
+  "independent_peer_review": false,
+  "confirmed_originality": false,
+  "complete_lean_certification": false,
+  "root_debt_settlement": false
+}
