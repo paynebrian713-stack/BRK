@@ -1,0 +1,133 @@
+{
+  "kind": "Internal analytic self-review and exact diagnostics",
+  "date": "2026-12-02 Asia/Shanghai",
+  "analysis_base": "83fc472fe255a008cf703277d0fe4a4bfb2f5799",
+  "integration_base": "3d7ed11feb609cca66f4283faf1c180e18206e49",
+  "checks_passed": 40,
+  "finite_linear_diagnostics": {
+    "masks": 254,
+    "cuts": 1792,
+    "prefixes": 11260
+  },
+  "reviewed_claims": [
+    {
+      "claim": "L.3-L.4",
+      "method": "Circle mean-zero before absolute values; small/large circle split; Lp tail integrals",
+      "scope": "Radial axisymmetric L1 terminals with finite radial first moment; p>1, and infinity"
+    },
+    {
+      "claim": "L.5-L.6",
+      "method": "First-moment tensor, divergence-free kernel and Newton multipole expansion",
+      "scope": "Fixed positive heat time; nonzero compact nonnegative radial terminal; cone logarithmic lower bound"
+    },
+    {
+      "claim": "Actual receiver endpoint witness",
+      "method": "Smooth compact off-axis swirl data and local NS continuity",
+      "scope": "Finite regular history; endpoint failure of the free-reference norm only"
+    },
+    {
+      "claim": "L.8-L.10",
+      "method": "Frozen time-gate maximum principle, physical Sobolev/time Cauchy, finite early endpoints",
+      "scope": "Fixed regular source cutoff; includes original initial vorticity; constants not uniform in late cutoff"
+    },
+    {
+      "claim": "L.11",
+      "method": "Exact additive gate split and common endpoint cancellation; prior fixed-gap transport bound",
+      "scope": "Original time-only query; one full current subtraction and actual parent drift retained"
+    },
+    {
+      "claim": "L.12-L.14",
+      "method": "Frozen-gate Linfinity source bound and nonnegative Tonelli",
+      "scope": "Sufficient repeated-reading diagnostic; late source coupling is not paid"
+    }
+  ],
+  "correction_review": "Old T.8 remains a true upper bound; its no-removal wording is narrowed by the new angular proof",
+  "audited_traps": [
+    "Commuting radial weight with Leray projection",
+    "Ignoring the p=1 projection tail",
+    "Confusing finite early net work with separately bounded heat and transport",
+    "Replacing full current vorticity by a reset label after the cutoff",
+    "Charging the current subtraction twice after splitting gates",
+    "Moving the fixed source cutoff with the terminal limit",
+    "Equating source Linfinity with the original variation budget",
+    "Importing a birth-space gate into a time-only identity"
+  ],
+  "local_publication_checks": {
+    "relative_links": [
+      {
+        "link": "xi-v054-long-lag-signed-endpoints-transport-20261201.md",
+        "resolved": "research/ns01/cross-record-xi/xi-v054-long-lag-signed-endpoints-transport-20261201.md"
+      },
+      {
+        "link": "long-lag-terminal-transport-reduction-20261201.md",
+        "resolved": "research/ns01/cross-record-xi/long-lag-terminal-transport-reduction-20261201.md"
+      },
+      {
+        "link": "xi-v056-outward-radial-cancellation-20261202.md",
+        "resolved": "research/ns01/cross-record-xi/xi-v056-outward-radial-cancellation-20261202.md"
+      },
+      {
+        "link": "xi-v057-comparable-radial-shell-survival-20261202.md",
+        "resolved": "research/ns01/cross-record-xi/xi-v057-comparable-radial-shell-survival-20261202.md"
+      },
+      {
+        "link": "weighted-heat-old-source-20261202/exact-weighted-heat-checks.py",
+        "resolved": "research/ns01/cross-record-xi/weighted-heat-old-source-20261202/exact-weighted-heat-checks.py"
+      },
+      {
+        "link": "weighted-heat-old-source-20261202/exact-weighted-heat-checks.json",
+        "resolved": "research/ns01/cross-record-xi/weighted-heat-old-source-20261202/exact-weighted-heat-checks.json"
+      },
+      {
+        "link": "weighted-heat-old-source-20261202/evidence-binding.json",
+        "resolved": "research/ns01/cross-record-xi/weighted-heat-old-source-20261202/evidence-binding.json"
+      },
+      {
+        "link": "weighted-heat-old-source-20261202/review-verification.json",
+        "resolved": "research/ns01/cross-record-xi/weighted-heat-old-source-20261202/review-verification.json"
+      },
+      {
+        "link": "../radial-stretch/NS-152-high-amplitude-source-20261129.md",
+        "resolved": "research/ns01/radial-stretch/NS-152-high-amplitude-source-20261129.md"
+      }
+    ],
+    "math_delimiters_balanced": true,
+    "only_NS01_row_appended": true,
+    "Xi_README_unchanged": true,
+    "artifact_hashes": {
+      "research/ns01/cross-record-xi/weighted-heat-endpoint-and-old-source-payment-20261202.md": {
+        "git_blob_sha": "316815e43a7eaddef7ecf79954fcd9cb06a2d80c",
+        "sha256_utf8": "4b4155ecd4e4824c8e4973d63bf4b85b7b1fb54911bfe5911798fe760107ee66"
+      },
+      "research/ns01/cross-record-xi/weighted-heat-old-source-20261202/exact-weighted-heat-checks.py": {
+        "git_blob_sha": "6dcdc1c53785be76e0c0091245e9e2af0ea306f2",
+        "sha256_utf8": "c88f311d247d126e59a0d3981042bfad77138030558578e299a60317ce80ffcf"
+      },
+      "research/ns01/cross-record-xi/weighted-heat-old-source-20261202/exact-weighted-heat-checks.json": {
+        "git_blob_sha": "e2c457951bd7987e90034a5573b7c93ff037d311",
+        "sha256_utf8": "6a7c996cc4d6bcb0d61d696123e4b33a9765985780cddfcd377eba6c10cb0c4c"
+      },
+      "research/ns01/cross-record-xi/weighted-heat-old-source-20261202/evidence-binding.json": {
+        "git_blob_sha": "b5cec25fd8140f36950abea672988c54140ee277",
+        "sha256_utf8": "437a6db45d1b94b4c611f5491018628ae2ac5253a09b169507cdb9bda6c8ad44"
+      },
+      "STATUS.md": {
+        "git_blob_sha": "e7358c3ae36199dcfd04e41407991e2797d5149e",
+        "sha256_utf8": "c405b7d4fa4f92469e414787f0dc7ba9e28f37492b2dd617f1df68c36d11ed14"
+      }
+    }
+  },
+  "remaining": [
+    "Combined late-source heat and near-terminal signed transport Pc/48 bound",
+    "Repeated-reading weight paid in original budgets",
+    "Xi v0.57 shell interface and superlong lag",
+    "First-singular common carrier and root obligations"
+  ],
+  "publication_phase": "Pre-publication review; remote PR/merge/readback checked separately",
+  "new_lean_submissions": 0,
+  "ns_simulations": 0,
+  "independent_peer_review": false,
+  "confirmed_originality": false,
+  "complete_lean_certification": false,
+  "root_debt_settlement": false
+}
