@@ -27,7 +27,7 @@ for den in (8,16,32,64):
         q=r*ratio
         s=q*ratio
         D=check(r,s,q)
-        G=check(q,r,r)  # A=Z, B=Y1, T=Y3
+        G=check(r,r,q)  # A=Z, B=Y1, T=Y3
         g2=check(r,q,r)
         assert D<r*r/60
         assert G-D>F(59,60)*r*r
@@ -47,4 +47,5 @@ out={'evidence':'exact rational algebra; illustrative parameter grid, not physic
 Path(__file__).with_name('u1-fixed-capacity-update-check-20261202.json').write_text(
     json.dumps(out,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(out,indent=2))
+
 
