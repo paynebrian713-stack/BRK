@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "task": "BRK-SDK-REBUILD-20261201",
+  "classification": "prospective environment rebuild and positive/negative formal rechecks; inventory already observed",
+  "repository_input": "c45df18a6574070121b28fcfaafcd4b8859b27a6",
+  "restore_input": {
+    "schema_version": 1,
+    "task": "BRK-ONE-WORKSPACE-RECOVERY-20261201",
+    "classification": "prospective restore-and-reverify test; initial inventory already observed",
+    "repository_input": "17a09b80ceae8ce310f20e6b249ef84c3490634a",
+    "snapshot": "snapshot-20261201T152644Z",
+    "snapshot_manifest_sha256": "5174d3b04059460cdfd3999f5032795c6d118ed904c0518e131840672f73430f",
+    "source_archive": "deployment/node-source-final.tar.gz",
+    "source_archive_sha256": "6bd9a110973f39d43dc7f5c90a2a29d490b5555c603b21d373da1ca71c129790",
+    "research_id": "NS_INTERACTION_DEV_V01",
+    "workspace_id": "ws_6392368190f34ca78cdd2d18175744ed",
+    "original_task_id": "lean_84c6c7bd5e79457e86e42b19c6c34c12",
+    "revision_hash": "c18b9d4ea5c13443885efe063198bf88758f3281d5b7b051a1bcb2a90cfb8dcf",
+    "original_generated_source_sha256": "f5bd665881e57b80e8c24ffa1562c5de23b854507210945316b845c66a3907f7",
+    "original_target_digest": "615124bec749fd68b2ebe7af86da22123cdf23039b36f75a091aba9df55e247e",
+    "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+    "expected": "A hash-checked backup plus archived frozen context restores the selected workspace and exact source; the unchanged independent verifier can accept a new formal attempt with production data inaccessible.",
+    "known_negative_control": "Old prepared_context.directory points to production data. Empty restored context-cache must fail closed while production data is masked; it must not fall back to host compilation or silently inherit old acceptance.",
+    "success": [
+      "three database hashes and integrity checks match snapshot",
+      "selected workspace goal/revision chain/old receipts and needed evidence restored without mutation",
+      "archived runtime source and execution profiles match accepted fingerprint",
+      "production data masked in private mount namespace; no second MCP/tunnel/service writer",
+      "new formal receipt with exact source and target identities, actual stages/axioms/costs",
+      "old failed and accepted records retained; new currentness scoped to restored snapshot"
+    ],
+    "limits": {
+      "workspace_count": 1,
+      "no_production_cutover": true,
+      "no_model_api_calls": true,
+      "stage_limits": "unchanged 90s/60 total CPU/8GiB",
+      "attempt_limits": "unchanged 240s/180 user CPU",
+      "operator_wall_budget_minutes": 45,
+      "operational_disk_budget_gib": 8
+    },
+    "explicit_reuse": [
+      "same host kernel and Docker daemon",
+      "existing immutable Docker image",
+      "existing pinned Lean/mathlib SDK and Python environment as declared read-only dependencies"
+    ],
+    "not_claimed": [
+      "clean-machine or full-node disaster recovery",
+      "all workspaces restored",
+      "production currentness or production receipt publication",
+      "new NS/PDE mathematical scope or debt settlement",
+      "cross-database atomic snapshot"
+    ],
+    "public_data": "Plan, scripts, selected identity summaries, hash/cost/results only; no raw databases, signing key, service tokens or private proof bulk upload."
+  },
+  "lean_version": "4.36.0",
+  "lean_archive_sha256": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "python_bootstrap": "Python 3.12.3",
+  "python_requirements": [
+    "annotated-types==0.8.0",
+    "anyio==4.16.0",
+    "attrs==26.1.0",
+    "certifi==2026.11.20",
+    "cffi==2.1.1",
+    "click==8.5.1",
+    "cryptography==50.0.2",
+    "h11==0.16.0",
+    "httpcore==1.0.9",
+    "httpx==0.29.0",
+    "httpx-sse==0.4.3",
+    "idna==3.20",
+    "iniconfig==2.3.1",
+    "jsonschema==4.26.0",
+    "jsonschema-specifications==2025.9.1",
+    "mcp==1.30.0",
+    "packaging==26.4",
+    "pip==24.0",
+    "pluggy==1.7.0",
+    "pycparser==3.12",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.3",
+    "pydantic_core==2.50.5",
+    "Pygments==2.21.0",
+    "PyJWT==2.15.1",
+    "pytest==9.2.0",
+    "python-dotenv==1.2.4",
+    "python-multipart==0.0.34",
+    "referencing==0.37.0",
+    "rpds-py==2026.9.1",
+    "sse-starlette==3.7.1",
+    "starlette==1.10.0",
+    "typing-inspection==0.4.5",
+    "typing_extensions==4.16.0",
+    "uvicorn==0.55.0"
+  ],
+  "container_image_archive_sha256": "9d09f2bb0dc09f7f8b8504b0ebae510fca8ab9cb5adca045560f0bef03fb23b6",
+  "imports": [
+    "Mathlib.Analysis.Complex.Trigonometric",
+    "Mathlib.Analysis.Complex.RealDeriv",
+    "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+    "Mathlib.MeasureTheory.Function.L2Space",
+    "Mathlib.MeasureTheory.Integral.Prod",
+    "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap"
+  ],
+  "sources": {
+    "lean": "verified fixed installer from existing deployment archive",
+    "mathlib": "official GitHub repository exact commit and its lock manifest; cache.mathlib.org standard fixed-source cache",
+    "python": "PyPI exact package versions installed in a newly created venv; new wheelhouse, no old site-packages",
+    "image": "existing verified deployment image archive loaded into an empty independent Docker data root"
+  },
+  "isolation": [
+    "private mount namespace masks production data/src/sdk/venv during bootstrap",
+    "verification namespace mounts only rebuilt SDK at canonical SDK path, read-only",
+    "separate dockerd socket/data/exec roots, no bridge or iptables changes, archived image only",
+    "fresh venv from system Python; no original venv path or package copying",
+    "candidate stages retain original nonroot/no-network/readonly/resource checks"
+  ],
+  "tests": [
+    "fresh SDK and venv identities and source revisions match frozen inputs",
+    "baseline actual workspace original proof gets independent acceptance",
+    "remove GaussianIntegral.olean from rebuilt SDK only: original proof must fail, no old-SDK fallback",
+    "restore exactly the removed bytes and recheck original proof successfully",
+    "production service online and original production receipt still current"
+  ],
+  "success": "same original source, target, axioms and pinned versions; actual independent formal receipts scoped only to isolated rebuilt snapshot",
+  "limits": {
+    "operator_wall_minutes": 90,
+    "disk_gib": 16,
+    "workspace_count": 1,
+    "stage_limits": "unchanged 90s/60 total CPU/8GiB",
+    "attempt_limits": "unchanged 240s/180 user CPU",
+    "model_api_calls": 0
+  },
+  "not_claimed": [
+    "fresh operating system or separate machine",
+    "absence of shared host kernel and system bootstrap tools",
+    "full mathlib rebuilt from source",
+    "all research workspaces or production cutover",
+    "new NS/PDE theorem or debt settlement"
+  ]
+}
