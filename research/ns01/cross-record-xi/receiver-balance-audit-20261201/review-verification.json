@@ -1,0 +1,131 @@
+{
+  "kind": "Internal analytic self-review and exact diagnostics",
+  "date": "2026-12-01 Asia/Shanghai",
+  "analysis_base": "758356fa3e8437c44b91118894f00a3926ff2ecf",
+  "integration_base": "7d0171438ced0d250098f2e9bd95d68e210ea005",
+  "diagnostics": {
+    "passed": 37,
+    "failed": 0,
+    "ns_simulations": 0,
+    "new_lean_submissions": 0,
+    "complete_pde_proof_checked_by_program": false
+  },
+  "reviewed_claims": [
+    {
+      "claim": "R.3 threshold dissipation measure",
+      "method": "convex smoothing proof; exact slope jumps",
+      "scope": "arbitrary fixed k uses a Radon defect; surface formula only on regular spatial levels"
+    },
+    {
+      "claim": "R.5-R.6 weighted receiver balance",
+      "method": "independent adjoint, transport and boundary derivation",
+      "scope": "same actual smooth NS parent and original integration regularity"
+    },
+    {
+      "claim": "R.7 threshold remainder",
+      "method": "pointwise high-region inequality plus physical Cauchy-Schwarz",
+      "scope": "one normalized test; no automatic reuse after source summation"
+    },
+    {
+      "claim": "R.8-R.9 smooth axial profiles",
+      "method": "exact derivative slack identities and analytic Gronwall",
+      "scope": "regular prefixes, no uniform smallness conclusion"
+    },
+    {
+      "claim": "R.11 receiver growth",
+      "method": "actual compact smooth divergence-free NS initial field and initial derivative",
+      "scope": "finite regular history; energy not uniform as lambda varies; no singularity witness"
+    },
+    {
+      "claim": "R.12-R.13 masks and aggregate budget",
+      "method": "product rule and nonnegative Tonelli rearrangement",
+      "scope": "actual measurable mask derivatives and total occupation weight still unpaid"
+    }
+  ],
+  "corrections_during_review": [
+    "Do not migrate the C1 matched-entropy no-atom rule to the non-C1 receiver Hk",
+    "A zero spatial gradient does not imply zero L5 diffusion; constant open cores are required for that shortcut",
+    "Do not differentiate K_L classically across its kink without its negative delta or justified inequality"
+  ],
+  "regressions_not_asserted": [
+    "v0.53 first derivative source-variation estimate",
+    "v0.18 matched first-crossing payment boundary"
+  ],
+  "local_publication_checks": {
+    "relative_links": [
+      {
+        "link": "xi-v053-source-sum-and-receiver-tail-budget-20261201.md",
+        "resolved": "research/ns01/cross-record-xi/xi-v053-source-sum-and-receiver-tail-budget-20261201.md"
+      },
+      {
+        "link": "xi-v054-long-lag-signed-endpoints-transport-20261201.md",
+        "resolved": "research/ns01/cross-record-xi/xi-v054-long-lag-signed-endpoints-transport-20261201.md"
+      },
+      {
+        "link": "../../stability-capacity-construction-20261201.md",
+        "resolved": "research/stability-capacity-construction-20261201.md"
+      },
+      {
+        "link": "receiver-balance-audit-20261201/exact-receiver-checks.py",
+        "resolved": "research/ns01/cross-record-xi/receiver-balance-audit-20261201/exact-receiver-checks.py"
+      },
+      {
+        "link": "receiver-balance-audit-20261201/exact-receiver-checks.json",
+        "resolved": "research/ns01/cross-record-xi/receiver-balance-audit-20261201/exact-receiver-checks.json"
+      },
+      {
+        "link": "receiver-balance-audit-20261201/evidence-binding.json",
+        "resolved": "research/ns01/cross-record-xi/receiver-balance-audit-20261201/evidence-binding.json"
+      },
+      {
+        "link": "receiver-balance-audit-20261201/review-verification.json",
+        "resolved": "research/ns01/cross-record-xi/receiver-balance-audit-20261201/review-verification.json"
+      },
+      {
+        "link": "../radial-stretch/NS-154-matched-threshold-memory-20261129.md",
+        "resolved": "research/ns01/radial-stretch/NS-154-matched-threshold-memory-20261129.md"
+      },
+      {
+        "link": "xi-v049-adjoint-velocity-and-physical-time-budget-20261130.md",
+        "resolved": "research/ns01/cross-record-xi/xi-v049-adjoint-velocity-and-physical-time-budget-20261130.md"
+      }
+    ],
+    "math_delimiters_balanced": true,
+    "status_change_only_appends_one_NS01_row": true,
+    "xi_main_readme_unchanged": true,
+    "artifact_hashes": {
+      "research/ns01/cross-record-xi/receiver-balance-threshold-flux-audit-20261201.md": {
+        "sha256_utf8": "92b2e3706bebc7ed46a8fc8862035b22df530077f3a785af6a37bb2e1b220a74",
+        "git_blob_sha": "7b0bfa30e8deaec4c4601f8b74c759460be41fb8"
+      },
+      "research/ns01/cross-record-xi/receiver-balance-audit-20261201/exact-receiver-checks.py": {
+        "sha256_utf8": "4c2ce774b2680f4dd50582aac0fcb22e187a3be49ec4530f29e1bf55a996435e",
+        "git_blob_sha": "df29e8fac2e6eae2faca99411ab7a86543835e08"
+      },
+      "research/ns01/cross-record-xi/receiver-balance-audit-20261201/exact-receiver-checks.json": {
+        "sha256_utf8": "43cc63a969e41fad5f934ccc98941b20727e8e3737e6969b8bdd43c4204603b3",
+        "git_blob_sha": "5e6eac4507fe344b6025074d47d65bfb3c1d8a74"
+      },
+      "research/ns01/cross-record-xi/receiver-balance-audit-20261201/evidence-binding.json": {
+        "sha256_utf8": "78b2f7adc0d6931ad6abca28d95813f0d841b4554fbb75b4f6c3e3ec7beb77f1",
+        "git_blob_sha": "49d5035ed7ca7c363f829acf0d35f74b042ceba5"
+      },
+      "STATUS.md": {
+        "sha256_utf8": "1aa968347067a7f7202c3cc39fa3717075e8fbd5826d359198b7db55a0940d65",
+        "git_blob_sha": "056c87bbfadebba10966bd7f75bf5d5fa5589509"
+      }
+    }
+  },
+  "publication_phase": "Pre-publication self-review; remote PR/merge/readback checked separately",
+  "remaining": [
+    "Original Pc/48+CJ complementary bound",
+    "Actual mask/interface estimates",
+    "Aggregate source-weight budget",
+    "v0.54 signed relative-transport bound",
+    "First singularity common carrier and root obligations"
+  ],
+  "independent_peer_review": false,
+  "originality_confirmed": false,
+  "complete_lean_certification": false,
+  "root_debt_settlement": false
+}
