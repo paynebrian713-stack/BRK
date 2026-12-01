@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "task": "BRK-ONE-WORKSPACE-RECOVERY-20261201",
+  "classification": "prospective restore-and-reverify test; initial inventory already observed",
+  "repository_input": "17a09b80ceae8ce310f20e6b249ef84c3490634a",
+  "snapshot": "snapshot-20261201T152644Z",
+  "snapshot_manifest_sha256": "5174d3b04059460cdfd3999f5032795c6d118ed904c0518e131840672f73430f",
+  "source_archive": "deployment/node-source-final.tar.gz",
+  "source_archive_sha256": "6bd9a110973f39d43dc7f5c90a2a29d490b5555c603b21d373da1ca71c129790",
+  "research_id": "NS_INTERACTION_DEV_V01",
+  "workspace_id": "ws_6392368190f34ca78cdd2d18175744ed",
+  "original_task_id": "lean_84c6c7bd5e79457e86e42b19c6c34c12",
+  "revision_hash": "c18b9d4ea5c13443885efe063198bf88758f3281d5b7b051a1bcb2a90cfb8dcf",
+  "original_generated_source_sha256": "f5bd665881e57b80e8c24ffa1562c5de23b854507210945316b845c66a3907f7",
+  "original_target_digest": "615124bec749fd68b2ebe7af86da22123cdf23039b36f75a091aba9df55e247e",
+  "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+  "expected": "A hash-checked backup plus archived frozen context restores the selected workspace and exact source; the unchanged independent verifier can accept a new formal attempt with production data inaccessible.",
+  "known_negative_control": "Old prepared_context.directory points to production data. Empty restored context-cache must fail closed while production data is masked; it must not fall back to host compilation or silently inherit old acceptance.",
+  "success": [
+    "three database hashes and integrity checks match snapshot",
+    "selected workspace goal/revision chain/old receipts and needed evidence restored without mutation",
+    "archived runtime source and execution profiles match accepted fingerprint",
+    "production data masked in private mount namespace; no second MCP/tunnel/service writer",
+    "new formal receipt with exact source and target identities, actual stages/axioms/costs",
+    "old failed and accepted records retained; new currentness scoped to restored snapshot"
+  ],
+  "limits": {
+    "workspace_count": 1,
+    "no_production_cutover": true,
+    "no_model_api_calls": true,
+    "stage_limits": "unchanged 90s/60 total CPU/8GiB",
+    "attempt_limits": "unchanged 240s/180 user CPU",
+    "operator_wall_budget_minutes": 45,
+    "operational_disk_budget_gib": 8
+  },
+  "explicit_reuse": [
+    "same host kernel and Docker daemon",
+    "existing immutable Docker image",
+    "existing pinned Lean/mathlib SDK and Python environment as declared read-only dependencies"
+  ],
+  "not_claimed": [
+    "clean-machine or full-node disaster recovery",
+    "all workspaces restored",
+    "production currentness or production receipt publication",
+    "new NS/PDE mathematical scope or debt settlement",
+    "cross-database atomic snapshot"
+  ],
+  "public_data": "Plan, scripts, selected identity summaries, hash/cost/results only; no raw databases, signing key, service tokens or private proof bulk upload."
+}
