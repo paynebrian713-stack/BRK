@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "task": "BRK-CLEAN-NODE-RECOVERY-20261202",
+  "parent_freeze": "b75d32b3ccd47d5eafe3aa6655224a8ed08de62d",
+  "classification": "old invalid-name requests and source validation observed; valid-name provisioning not yet attempted",
+  "known_input_defect": {
+    "old_name": "brk-recovery-1202",
+    "old_length": 17,
+    "backend_max_length": 16,
+    "backend_source_commit": "7bda55390c5061cbff99f8d26ebd4cf47c69394d",
+    "backend_source_path": "www/aptui/instantiate.ajax",
+    "line": 896,
+    "sha256": "2c7bd69b673d6e71b071ed0c5eb4048d390e47949cf6bd9e7b6f9d4234c0b923",
+    "source_url": "https://gitlab.flux.utah.edu/emulab/emulab-devel/-/blob/7bda55390c5061cbff99f8d26ebd4cf47c69394d/www/aptui/instantiate.ajax#L896",
+    "served_openapi_omits_max_length": true
+  },
+  "override": {
+    "cloudlab": {
+      "name": "brk-dr-1202"
+    }
+  },
+  "unchanged": [
+    "profile c02c29f0-840c-4b92-9ad0-9f4d9257ea5b",
+    "one four-hour new node at most",
+    "runtime and mathematical versions",
+    "source/target/verifier fingerprints",
+    "production and other experiments untouched",
+    "private evidence archive and new-node teardown"
+  ],
+  "validation": "actual local 16/17 length boundary, safe name and invalid character controls; no adapter or network loaded for validate-only",
+  "new_prediction": "a valid name eliminates this input defect; creation still must be observed before diagnosing the generic HTTP 500 as resolved",
+  "success": "fresh node and original frozen controls, no substitute mathematical goal"
+}
