@@ -1,0 +1,35 @@
+// Operator only. Query before/after one POST; never repeat an ambiguous create automatically.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const args=process.argv.slice(2);
+function option(name,fallback){const n=args.indexOf(name);return n>=0?args[n+1]:fallback;}
+const adapter=option('--adapter-root','E:/cloudlab/cloudlab-mcp');
+const out=option('--out','outputs/brk-clean-node-request');
+const queryOnly=args.includes('--query-only');
+const {cloudlabRequest}=await import(pathToFileURL(path.resolve(adapter,'dist/api.js')).href);
+await fs.mkdir(path.dirname(path.resolve(out)),{recursive:true});
+await fs.mkdir(out); // A new output directory prevents overwriting a previous attempt.
+async function list(label){
+ const r=await cloudlabRequest('/experiments/');
+ await fs.writeFile(path.join(out,label+'.json'),JSON.stringify(r,null,2));
+ return (r.experiments??[]).filter(e=>e.name==='brk-recovery-1202'&&e.project==='NYU-NetSec');
+}
+const existing=await list('before-private');
+if(existing.length>1)throw Error('Multiple matching experiments; manual reconciliation required');
+if(existing.length||queryOnly){
+ console.log(JSON.stringify({created:false,experiments:existing.map(e=>({id:e.id,status:e.status,name:e.name}))}));
+}else{
+ const body={name:'brk-recovery-1202',project:'NYU-NetSec',profile_name:'mn-linux-isolated-1129',profile_project:'NYU-NetSec',duration:4,bindings:{}};
+ await fs.writeFile(path.join(out,'request.json'),JSON.stringify(body,null,2));
+ let result,error;
+ try{result=await cloudlabRequest('/experiments/','POST',body);}
+ catch(e){error=String(e);await fs.writeFile(path.join(out,'create-error.log'),error);}
+ if(result)await fs.writeFile(path.join(out,'response-private.json'),JSON.stringify(result,null,2));
+ const after=await list('after-private');
+ console.log(JSON.stringify({created:!!result,id:result?.id,status:result?.status,
+   error:error?.slice(0,800),reconciled:after.map(e=>({id:e.id,name:e.name,status:e.status})),
+   next:'read state by returned ID; on error query again before any explicit retry'}));
+ if(error)process.exitCode=1;
+}

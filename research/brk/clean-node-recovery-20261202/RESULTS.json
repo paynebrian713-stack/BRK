@@ -1,0 +1,201 @@
+{
+  "task": "BRK-CLEAN-NODE-RECOVERY-20261202",
+  "freeze_main_commit": "b75d32b3ccd47d5eafe3aa6655224a8ed08de62d",
+  "state": "blocked-before-provisioning",
+  "root_cause": "unknown; create endpoint returns HTTP 500; no experiment id obtained",
+  "api_endpoint": "https://www.emulab.net:43794",
+  "requests": [
+    {
+      "attempt": 1,
+      "request": {
+        "project": "NYU-NetSec",
+        "profile_name": "mn-linux-isolated-1129",
+        "profile_project": "NYU-NetSec",
+        "name": "brk-recovery-1202",
+        "duration": 4
+      },
+      "adapter_input_confirm": true,
+      "request_file_sha256": "63a4e748817221f48d62ea4818545d9c7c7513c86c6ad3804f68967d0d77e34f",
+      "http_status": 500,
+      "error": "Internal server error",
+      "error_file_sha256": "720381ef55206d5febb387cf121d54c0cf8ac02721c13235389a0e1444d0594d"
+    },
+    {
+      "attempt": 2,
+      "request": {
+        "name": "brk-recovery-1202",
+        "project": "NYU-NetSec",
+        "group": "NYU-NetSec",
+        "profile_name": "mn-linux-isolated-1129",
+        "profile_project": "NYU-NetSec",
+        "duration": 4,
+        "bindings": {}
+      },
+      "adapter_input_confirm": null,
+      "request_file_sha256": "7b7f8521c93e4748b6aab03137442673756258b1eaf36363ebb1388595a77a8a",
+      "http_status": 500,
+      "error": "Internal server error",
+      "error_file_sha256": "720381ef55206d5febb387cf121d54c0cf8ac02721c13235389a0e1444d0594d"
+    },
+    {
+      "attempt": 3,
+      "request": {
+        "name": "brk-recovery-1202",
+        "project": "NYU-NetSec",
+        "profile_name": "mn-linux-isolated-1129",
+        "profile_project": "NYU-NetSec",
+        "duration": 4,
+        "bindings": {}
+      },
+      "adapter_input_confirm": null,
+      "request_file_sha256": "fb5082ef6f3564a2bcb7cdd2c955a2da9265972052ca5db3ac623602bdd51938",
+      "http_status": 500,
+      "error": "Internal server error",
+      "error_file_sha256": "720381ef55206d5febb387cf121d54c0cf8ac02721c13235389a0e1444d0594d"
+    },
+    {
+      "attempt": 4,
+      "request": {
+        "name": "brk-recovery-1202",
+        "project": "NYU-NetSec",
+        "group": "NYU-NetSec",
+        "profile_name": "mn-linux-isolated-1129",
+        "profile_project": "NYU-NetSec",
+        "stop_at": "2026-12-01T20:48:01.939Z"
+      },
+      "adapter_input_confirm": null,
+      "request_file_sha256": "02e9eea93eca06bc341fdec1f612638052ff2263fc45b3f03fbe44207ec95fc2",
+      "http_status": 500,
+      "error": "Internal server error",
+      "error_file_sha256": "720381ef55206d5febb387cf121d54c0cf8ac02721c13235389a0e1444d0594d"
+    },
+    {
+      "attempt": 5,
+      "request": {
+        "name": "brk-recovery-1202",
+        "project": "NYU-NetSec",
+        "profile_name": "c02c29f0-840c-4b92-9ad0-9f4d9257ea5b",
+        "profile_project": "NYU-NetSec",
+        "duration": 4,
+        "bindings": {}
+      },
+      "adapter_input_confirm": null,
+      "request_file_sha256": "55a1f9331fd8082d23d0a010e09b1b5ccc0d5e09fe6520ce666df94c219cdfd5",
+      "http_status": 500,
+      "error": "Internal server error",
+      "error_file_sha256": "720381ef55206d5febb387cf121d54c0cf8ac02721c13235389a0e1444d0594d"
+    }
+  ],
+  "final_lookup": {
+    "matching_experiments": [],
+    "existing_experiments": [
+      {
+        "id": "85409aca-30bf-47c4-a02b-a01c1afaf9c0",
+        "name": "mn-cam-pair1201",
+        "status": "ready"
+      },
+      {
+        "id": "052a534f-751a-42f1-a99a-496af30a1cff",
+        "name": "mn-camera-1129b",
+        "status": "ready"
+      },
+      {
+        "id": "85bcb32f-f8f3-4de7-a713-4a8b65cbd63e",
+        "name": "mn-green-1129",
+        "status": "ready"
+      },
+      {
+        "id": "81fae710-d169-4d62-81ba-c77a979c84df",
+        "name": "brk-linux-1129",
+        "status": "ready"
+      }
+    ],
+    "raw_response_sha256": "f23db8e627b34ed038ab5300eb77a4ab5e119e7f55c9672fa0eace769dcedd34"
+  },
+  "read_api_checks": [
+    "experiment listing",
+    "current experiment metadata",
+    "profile exact version",
+    "profile listing",
+    "server OpenAPI"
+  ],
+  "read_api_note": "name filter did not filter the response; operator filtered exact name/project locally",
+  "profile_version_id": "c02c29f0-840c-4b92-9ad0-9f4d9257ea5b",
+  "request_schema_sha256": "e804e57e734540b496557e171c5fc8c2d9dd76b5a6bf8499cb24c43c52aef1b2",
+  "operator_errors": [
+    "system default Node16 lacks fetch; switched to existing modern Node runtime",
+    "profile name,project lookup rejected; exact version UUID lookup succeeded",
+    "alternate www.cloudlab.us:43794 read failed; no write attempted there"
+  ],
+  "production_negative_control": {
+    "actual_execution": true,
+    "passed": true,
+    "read_only": true,
+    "expected_exit_code": 2,
+    "actual_exit_code": 2,
+    "reasons": [
+      "different_physical_host",
+      "expected_experiment_identity",
+      "no_existing_brk_paths",
+      "empty_local_image_store"
+    ],
+    "upload_performed": false,
+    "installation_performed": false,
+    "formal_performed": false,
+    "raw_preflight_sha256": "5cf3686e56c76d0e4823b726593529b64547c4920938f2e8aaf78200d71ef990"
+  },
+  "not_run": [
+    "new-node fresh admission positive",
+    "system package download/install",
+    "clean-node SDK/venv rebuild",
+    "three clean-node formal controls",
+    "new-node private evidence archive and teardown"
+  ],
+  "new_lean_tasks": 0,
+  "model_api_calls": 0,
+  "production_cutover": false,
+  "debt_settlement": false,
+  "code_validation": {
+    "python_syntax": "passed",
+    "node_syntax": "passed",
+    "cli_help": "passed",
+    "fresh-node_end_to_end": "not-run",
+    "provision_query_only": "actually executed successfully; created=false, matching experiment list empty"
+  },
+  "sources": {
+    "preflight.py": "c9c58106eef0adba382647da6fa791a3692891871d6f828666471dd7d47373fe",
+    "install_system.py": "1d263cedb681472100936f0415ad5416a785dec90ee6ef8fd63a687f13dea3cf",
+    "run_clean_node.py": "b2155dc618fe6fec47154b7c92bd25ae2da5e8e4a36a6b7deff46be6ad2d80e5",
+    "provision_once.mjs": "543524f6591ecbf05dd2d5fd4a1f352aa035a3c16396a6b9a4305b1f6f898f1e"
+  },
+  "follow_up": "when creation succeeds, reconcile the returned experiment ID/profile/physical node, then resume unchanged frozen proof; do not count these API errors as mathematical failures",
+  "production_receipt_check": {
+    "id": "lean_84c6c7bd5e79457e86e42b19c6c34c12",
+    "state": "verified-lemma",
+    "current": true,
+    "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+    "source_sha256": "f5bd665881e57b80e8c24ffa1562c5de23b854507210945316b845c66a3907f7",
+    "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+  },
+  "production_services": {
+    "brk-broker.service": {
+      "active": true,
+      "pid": 105876,
+      "restarts": 0
+    },
+    "brk-tunnel.service": {
+      "active": true,
+      "pid": 105878,
+      "restarts": 0
+    },
+    "brk-backup.timer": {
+      "active": true
+    },
+    "lean_version": "4.36.0",
+    "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "last_read_confirmation": {
+    "raw_sha256": "f23db8e627b34ed038ab5300eb77a4ab5e119e7f55c9672fa0eace769dcedd34",
+    "matching_experiment_count": 0
+  }
+}
