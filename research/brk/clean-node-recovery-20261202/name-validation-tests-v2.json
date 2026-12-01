@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "actual_execution": true,
+  "checks": [
+    {
+      "name": "brk-recovery-1202",
+      "length": 17,
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "name": "abcdefghijklmnop",
+      "length": 16,
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "name": "brk-dr-1202",
+      "length": 11,
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "name": "bad name",
+      "length": 8,
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "name": "bad/name",
+      "length": 8,
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "name": null,
+      "accepted": false,
+      "expected": false
+    }
+  ],
+  "request": {
+    "name": "brk-dr-1202",
+    "project": "NYU-NetSec",
+    "profile_name": "mn-linux-isolated-1129",
+    "profile_project": "NYU-NetSec",
+    "duration": 4
+  },
+  "no_adapter_or_network_loaded": true
+}

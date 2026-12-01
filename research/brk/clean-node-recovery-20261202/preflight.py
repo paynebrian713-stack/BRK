@@ -4,7 +4,7 @@ from pathlib import Path
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--expected-experiment",default="brk-recovery-1202")
+    p.add_argument("--expected-experiment",default="brk-dr-1202")
     a=p.parse_args()
     hostname=socket.getfqdn()
     names={str(x):x.read_text().strip() for x in (Path('/etc/emulab/nickname'),Path('/var/emulab/boot/nickname')) if x.is_file()}

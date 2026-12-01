@@ -10,8 +10,11 @@ const out=option('--out','outputs/brk-clean-node-request');
 const name=option('--name','brk-dr-1202');
 const queryOnly=args.includes('--query-only');
 // CloudLab's backend enforces <=16 even though the served OpenAPI omits maxLength.
-if(!/^[A-Za-z0-9][A-Za-z0-9_-]{1,15}$/.test(name))throw Error('Experiment name must be 2..16 ASCII letters/digits, hyphens or underscores');
+if(typeof name!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_-]{1,15}$/.test(name))throw Error('Experiment name must be 2..16 ASCII letters/digits, hyphens or underscores');
 if(args.includes('--validate-only')){console.log(JSON.stringify({valid:true,name,length:name.length}));process.exit(0);}
+// A fixed, non-parameterized profile must use the no-arguments creation path.
+const body={name,project:'NYU-NetSec',profile_name:'mn-linux-isolated-1129',profile_project:'NYU-NetSec',duration:4};
+if(args.includes('--request-only')){console.log(JSON.stringify({valid:true,request:body}));process.exit(0);}
 const {cloudlabRequest}=await import(pathToFileURL(path.resolve(adapter,'dist/api.js')).href);
 await fs.mkdir(path.dirname(path.resolve(out)),{recursive:true});
 await fs.mkdir(out); // A new output directory prevents overwriting a previous attempt.
@@ -25,7 +28,7 @@ if(existing.length>1)throw Error('Multiple matching experiments; manual reconcil
 if(existing.length||queryOnly){
  console.log(JSON.stringify({created:false,experiments:existing.map(e=>({id:e.id,status:e.status,name:e.name}))}));
 }else{
- const body={name,project:'NYU-NetSec',profile_name:'mn-linux-isolated-1129',profile_project:'NYU-NetSec',duration:4,bindings:{}};
+ // Omitted bindings is distinct from an empty AnyObject in the server implementation.
  await fs.writeFile(path.join(out,'request.json'),JSON.stringify(body,null,2));
  let result,error;
  try{result=await cloudlabRequest('/experiments/','POST',body);}
