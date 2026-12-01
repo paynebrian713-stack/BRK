@@ -1,0 +1,389 @@
+{
+  "freeze_main_commit": "4af7b3a36169171abf004f7eca1ca163dbe783ab",
+  "workspace_id": "ws_6392368190f34ca78cdd2d18175744ed",
+  "original_task_id": "lean_84c6c7bd5e79457e86e42b19c6c34c12",
+  "snapshot": "snapshot-20261201T152644Z",
+  "scope": "one restored workspace on shared host/SDK; isolated snapshot acceptance, not production acceptance",
+  "passed": true,
+  "production_paths_masked": {
+    "/local/brk/data/tasks.db": true,
+    "/local/brk/src/brk_arch_m5_20261128/broker.py": true
+  },
+  "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+  "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+  "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+  "compiler_policy_fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+  "negative_control": "failed-closed on unavailable original pinned context",
+  "frozen_context_restored": {
+    "cache_key": "0544855fc4077d36e1ad6ecf57beb577330f038ec5c4084e100f2b29b5acbb88",
+    "files": {
+      "FrozenBase.lean": "a8377b31c0462174a953fe19238723d70a03f4b4a3a097d6e2e4ee021323d27c",
+      "FrozenBase.olean": "e791a0a7398a7387447d03b0fcab87f2bc39d0aa868ed5e72a8040c543f3c922",
+      "Statements.lean": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b",
+      "Statements.olean": "4a878947ba5667e486884d027fad68810fe3d93cdd1ba3f1f6c9d06d1c828180"
+    },
+    "original_receipt_rewritten": false
+  },
+  "new_task_id": "lean_69cce8e7b6d541b7ad41cf5536c159d5",
+  "new_attempt_id": "attempt_ed58d81e66414bdc91896077daedc1e6",
+  "original_receipt_preserved": true,
+  "currentness_scope": "restored snapshot only",
+  "source_unchanged": true,
+  "target_unchanged": true,
+  "axioms_unchanged": true,
+  "operator_recheck_wall_seconds": 75.27278175501851,
+  "model_api_calls": 0,
+  "debt_settlement": false,
+  "restore": {
+    "manifest_sha256": "5174d3b04059460cdfd3999f5032795c6d118ed904c0518e131840672f73430f",
+    "source_archive_sha256": "6bd9a110973f39d43dc7f5c90a2a29d490b5555c603b21d373da1ca71c129790",
+    "database_checks": {
+      "research.sqlite3": {
+        "sha256": "35c409efcffb756786c3884572ebf07f6e6459ee51fb05875b39d55991d67fff",
+        "bytes": 425984,
+        "integrity": "ok"
+      },
+      "tasks.db": {
+        "sha256": "4519ebef0ebbd0a99cbdd9dff97a0349b46ee6da3b4609423fb6faea1606665f",
+        "bytes": 42070016,
+        "integrity": "ok"
+      },
+      "legacy.sqlite3": {
+        "sha256": "ccd3f21ebf9e8207d105e913d841f366cf7d986ba7e99d3551281709825ef2dc",
+        "bytes": 237568,
+        "integrity": "ok"
+      }
+    },
+    "profiles": {
+      "linux-policy.json": {
+        "file_sha256": "cc4ae823e5bfd97a436448790036bc0e4208b99ae48eabe0a00d9fefcf93f66b"
+      },
+      "execution-profile-linux.json": {
+        "file_sha256": "e7bfbf6718f2a59c065a1734ee3bd6b6122a028365c873fa39a2f782a5e69271"
+      },
+      "compiler-profile-linux.json": {
+        "file_sha256": "ea9c31ac72c4da4fa823363838c8a02c48378c4c91f9fc133df76e6446a1729d"
+      }
+    },
+    "original_source_sha256": "f5bd665881e57b80e8c24ffa1562c5de23b854507210945316b845c66a3907f7",
+    "original_target_digest": "615124bec749fd68b2ebe7af86da22123cdf23039b36f75a091aba9df55e247e",
+    "revision": "c18b9d4ea5c13443885efe063198bf88758f3281d5b7b051a1bcb2a90cfb8dcf",
+    "revisions": [
+      {
+        "hash": "91fb145e47cb3d0cbe83ed3fea93067c75d20a2222c0ee46031dec3eb3a14d34",
+        "parent": null,
+        "format": "proof_body",
+        "source_bytes": 11385
+      },
+      {
+        "hash": "c18b9d4ea5c13443885efe063198bf88758f3281d5b7b051a1bcb2a90cfb8dcf",
+        "parent": "91fb145e47cb3d0cbe83ed3fea93067c75d20a2222c0ee46031dec3eb3a14d34",
+        "format": "proof_body",
+        "source_bytes": 11460
+      }
+    ],
+    "selected_attempts": [
+      {
+        "id": "attempt_cd2a61a357ff41019d231f6a544b805f",
+        "state": "goal-prepared"
+      },
+      {
+        "id": "attempt_ae31bff39d5f4b12b0a131343495254e",
+        "state": "unverified"
+      },
+      {
+        "id": "attempt_5aeacc15ad564e6cb5311d929eb27b84",
+        "state": "exploration-compiled"
+      },
+      {
+        "id": "attempt_0bde42a2329146e5a5071e044a6cc91a",
+        "state": "verified-lemma"
+      }
+    ],
+    "evidence_files_restored": 72,
+    "evidence_bytes_restored": 13492191,
+    "snapshot_queue": {},
+    "operator_restore_wall_seconds": 1.4423746440152172,
+    "credential_files_copied": false,
+    "cross_database_atomicity_claimed": false
+  },
+  "fresh_isolation_probe": {
+    "passed": true,
+    "runner_sha256": "27d6bbf033e9eea68e01a3f70b47c104bb60a6701ce52de83d1c44bbaebafb8f",
+    "image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+    "checks": {
+      "host_file_not_visible": true,
+      "nonroot": true,
+      "readonly": true,
+      "sdk_readonly": true,
+      "metrics_private": true,
+      "network": true,
+      "fork": true,
+      "threads_allowed": true
+    }
+  },
+  "attempts": [
+    {
+      "id": "lean_2b545d5333ac4b7a9df08e0b523532ca",
+      "state": "unverified",
+      "current": false,
+      "current_attempt": "attempt_0240c3a6d1f541fbacd9a31b8806f15b",
+      "result": {
+        "acceptance_committed": false,
+        "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+        "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+        "actual_axiom_dependencies": null,
+        "consumer_binding_status": "not-established",
+        "generated_source_sha256": "f5bd665881e57b80e8c24ffa1562c5de23b854507210945316b845c66a3907f7",
+        "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+        "package_binding": {
+          "mode": "formal",
+          "revision_hash": "c18b9d4ea5c13443885efe063198bf88758f3281d5b7b051a1bcb2a90cfb8dcf",
+          "target_digest": "615124bec749fd68b2ebe7af86da22123cdf23039b36f75a091aba9df55e247e",
+          "underlying_package": null,
+          "workspace_id": "ws_6392368190f34ca78cdd2d18175744ed"
+        },
+        "verification_wall_seconds": 0.001545873994473368,
+        "measured_user_cpu_seconds": 0,
+        "measured_completed_stage_user_cpu_seconds": 0,
+        "parent_cpu_seconds": null,
+        "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+        "reason": "verification unavailable: PermissionError: [Errno 13] Permission denied: '/local/brk/data/artifacts/attempt_cd2a61a357ff41019d231f6a544b805f/frozen/FrozenBase.lean'",
+        "is_mathematical_counterexample": false,
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      "stages": []
+    },
+    {
+      "id": "lean_69cce8e7b6d541b7ad41cf5536c159d5",
+      "state": "verified-lemma",
+      "current": true,
+      "current_attempt": "attempt_ed58d81e66414bdc91896077daedc1e6",
+      "result": {
+        "acceptance_committed": true,
+        "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+        "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+        "actual_axiom_dependencies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "actual_axiom_dependencies_by_declaration": {
+          "BRKWorkspace.candidate": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "consumer_binding_status": "not-established",
+        "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+        "generated_source_sha256": "f5bd665881e57b80e8c24ffa1562c5de23b854507210945316b845c66a3907f7",
+        "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+        "package_binding": {
+          "mode": "formal",
+          "revision_hash": "c18b9d4ea5c13443885efe063198bf88758f3281d5b7b051a1bcb2a90cfb8dcf",
+          "target_digest": "615124bec749fd68b2ebe7af86da22123cdf23039b36f75a091aba9df55e247e",
+          "underlying_package": null,
+          "workspace_id": "ws_6392368190f34ca78cdd2d18175744ed"
+        },
+        "verification_wall_seconds": 69.75299266801449,
+        "measured_user_cpu_seconds": 33.859083,
+        "measured_completed_stage_user_cpu_seconds": 33.859083,
+        "parent_cpu_seconds": null,
+        "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+        "acceptance_evidence_identity": "46df90a390f5a9fa3961c110b0c0bec034599c138c3625dc97b0f550673e395b",
+        "proposition_identity": "89353b48c472ff36d7972a3087b3ba170b257630b538a325da548b39d208879c",
+        "proof_build_identity": "2e3a06dbbe2d7d25fbfe4042ecdcd0d8fcf8dec49fa0a89a0e93ed31675335ac",
+        "frozen_definition_identity": "17b4db88804e8ffe9ed784ca449ae8456fdb6aaa36a416379dda14591895b320",
+        "proof_dependency_basis": "pure JSON expressions reconstructed and kernel checked in a fixed program; extraction is untrusted; not a minimized proof DAG",
+        "dependency_manifest_sha256": "aa016d366e89243c89fa827b782e4b9996ddd51c04a1257ecf9b1c33b1b96a8b",
+        "pure_proof_data_sha256": "08a8528b394902e3486e7dfb31187e663cc410eb68eb4df555fd7c2bb8117083",
+        "audit_artifact_sha256": "e16db68b1cfb71b88bbf7166b7117603ff1e4326e052cd5c7c9367f5c6ad5e89",
+        "is_mathematical_counterexample": false,
+        "checked_statement": {
+          "format": "lean-expression-dag-v1",
+          "level_params": [],
+          "nodes": {
+            "0": [
+              "const",
+              "BRKWorkspace.target",
+              []
+            ]
+          },
+          "root": 0
+        },
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "context_cache_reused": true
+      },
+      "stages": [
+        {
+          "stage": "candidate-build",
+          "log_sha256": "c36a5786eafe449e317b2c0995465d4302d6b65bb705fad60504e9cffb7a6ed5",
+          "run": {
+            "exit_code": 0,
+            "wall_seconds": 14.949950490990886,
+            "user_cpu_seconds": 12.994324,
+            "kernel_cpu_seconds": 1.9915889999999998,
+            "timed_out": false,
+            "resource_limited": false,
+            "measurement_complete": true,
+            "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+            "isolation": "linux-docker-seccomp-v1",
+            "container_security": {
+              "child_capabilities": "none",
+              "cpus": 2,
+              "memory_mb": 8192,
+              "network": "none",
+              "no_new_privileges": true,
+              "pids_including_threads": 128,
+              "rootfs_readonly": true,
+              "untrusted_processes": 1
+            }
+          }
+        },
+        {
+          "stage": "candidate-kernel-recheck",
+          "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+          "run": {
+            "exit_code": 0,
+            "wall_seconds": 6.901525591005338,
+            "user_cpu_seconds": 2.46011,
+            "kernel_cpu_seconds": 4.411061,
+            "timed_out": false,
+            "resource_limited": false,
+            "measurement_complete": true,
+            "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+            "isolation": "linux-docker-seccomp-v1",
+            "container_security": {
+              "child_capabilities": "none",
+              "cpus": 2,
+              "memory_mb": 8192,
+              "network": "none",
+              "no_new_privileges": true,
+              "pids_including_threads": 128,
+              "rootfs_readonly": true,
+              "untrusted_processes": 1
+            }
+          }
+        },
+        {
+          "stage": "candidate-data-extract-untrusted",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "run": {
+            "exit_code": 0,
+            "wall_seconds": 3.5080644670233596,
+            "user_cpu_seconds": 3.573462,
+            "kernel_cpu_seconds": 0.688051,
+            "timed_out": false,
+            "resource_limited": false,
+            "measurement_complete": true,
+            "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+            "isolation": "linux-docker-seccomp-v1",
+            "container_security": {
+              "child_capabilities": "none",
+              "cpus": 2,
+              "memory_mb": 8192,
+              "network": "none",
+              "no_new_privileges": true,
+              "pids_including_threads": 128,
+              "rootfs_readonly": true,
+              "untrusted_processes": 1
+            }
+          }
+        },
+        {
+          "stage": "independent-environment-audit",
+          "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+          "run": {
+            "exit_code": 0,
+            "wall_seconds": 16.206385502999183,
+            "user_cpu_seconds": 12.524618,
+            "kernel_cpu_seconds": 4.457152,
+            "timed_out": false,
+            "resource_limited": false,
+            "measurement_complete": true,
+            "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+            "isolation": "linux-docker-seccomp-v1",
+            "container_security": {
+              "child_capabilities": "none",
+              "cpus": 2,
+              "memory_mb": 8192,
+              "network": "none",
+              "no_new_privileges": true,
+              "pids_including_threads": 128,
+              "rootfs_readonly": true,
+              "untrusted_processes": 1
+            }
+          }
+        },
+        {
+          "stage": "trusted-artifact-kernel-recheck",
+          "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+          "run": {
+            "exit_code": 0,
+            "wall_seconds": 6.67962122199242,
+            "user_cpu_seconds": 2.306569,
+            "kernel_cpu_seconds": 4.340018,
+            "timed_out": false,
+            "resource_limited": false,
+            "measurement_complete": true,
+            "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+            "isolation": "linux-docker-seccomp-v1",
+            "container_security": {
+              "child_capabilities": "none",
+              "cpus": 2,
+              "memory_mb": 8192,
+              "network": "none",
+              "no_new_privileges": true,
+              "pids_including_threads": 128,
+              "rootfs_readonly": true,
+              "untrusted_processes": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "operator_failures": [
+    {
+      "phase": "initial inventory",
+      "reason": "Task result was queried from task row instead of attempt row; corrected before frozen trial.",
+      "formal_task_created": false
+    },
+    {
+      "phase": "initial recovery operator preflight",
+      "reason": "KeyError: 'source' from using bounded task summary instead of exact archived ledger task; corrected; retained private operator-initial-failure.json.",
+      "formal_task_created": false
+    }
+  ],
+  "cost_scope": "Reported proof CPU and wall are verifier measurements; preparation/SSH/human costs are separate and not inferred. No clean-machine RTO or efficiency gain claimed.",
+  "original_production_receipt_after": {
+    "task_id": "lean_84c6c7bd5e79457e86e42b19c6c34c12",
+    "state": "verified-lemma",
+    "current": true,
+    "generated_source_sha256": "f5bd665881e57b80e8c24ffa1562c5de23b854507210945316b845c66a3907f7",
+    "basis": "actual connected get_lean_task reread after recovery"
+  },
+  "operator_script_sha256": {
+    "prepare_restore.py": "2bebb7fd04ffbc1f6bf81055b39518261bf12880b655794e360546aeff6dea0a",
+    "run_recheck.py": "b9f8acc1f0c935d7c16ca702470b79b21ee94ffe1e0e9e348c9a8b539677f87c",
+    "run-isolated.sh": "839073cdae7413c271e2f9eabebdf4e8a976ee00aeb5123e26f7ded0c10eb36a",
+    "run_recovery.py": "75cd95a8dad94498067379eedd1aa6c9dab01e861cf94530b115b18c797fd6f8"
+  },
+  "production_query_for_isolated_task": {
+    "task_id": "lean_69cce8e7b6d541b7ad41cf5536c159d5",
+    "result": "unknown task in this research",
+    "error_code": "INVALID_ARGUMENT",
+    "expected": true,
+    "basis": "actual production plugin get_lean_task after isolated acceptance"
+  },
+  "private_preservation": {
+    "archive_bytes": 33932193,
+    "archive_sha256": "3c7b5b8f10ea5031f4fa09ccc08d15f37139e968be5c9f3a8cce803cac1eb9bd",
+    "private_project_storage": true,
+    "not_a_complete_machine_image": true,
+    "task_database_contains_pagination_signing_state": true
+  }
+}
