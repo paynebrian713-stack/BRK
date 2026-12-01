@@ -1,0 +1,1112 @@
+{
+  "passed": true,
+  "freeze_main_commit": "11947e0fd150c0b0fdf8e9491afd8fef869406a6",
+  "image_backend_freeze_commit": "77ac953d6770c1c9750cae7122f3b401f6db53b4",
+  "workspace_id": "ws_6392368190f34ca78cdd2d18175744ed",
+  "original_task_id": "lean_84c6c7bd5e79457e86e42b19c6c34c12",
+  "scope": "rebuilt SDK/venv/private Docker store on shared host; restored snapshot only",
+  "production_paths_masked": {
+    "/local/brk/data/tasks.db": true,
+    "/local/brk/src/brk_arch_m5_20261128/broker.py": true,
+    "/local/brk/venv/bin/python": true
+  },
+  "docker": {
+    "endpoint": "unix:///local/brk/experiments/sdk-rebuild-20261201-a/control-d/docker.sock",
+    "root": "/local/brk/experiments/sdk-rebuild-20261201-a/docker-data-d",
+    "driver": "overlayfs",
+    "server_version": "29.1.3"
+  },
+  "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+  "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+  "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+  "compiler_policy_fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+  "negative_control": {
+    "dependency": "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+    "sha256": "f4cbd7062b3eb2a82ac19ad69443808a0d6dfdaf17041412d1d0e279ba6ee57a",
+    "state": "unverified",
+    "diagnostic_logs": {
+      "data/artifacts/attempt_89c56076f10a4fc1a5b158299e486597/candidate-build.log": "8311fc2dcfd828b07447702cbe854f743c0348697dab241a2920b91273e51dad"
+    },
+    "no_old_sdk_fallback": true
+  },
+  "frozen_context_restored": {
+    "cache_key": "0544855fc4077d36e1ad6ecf57beb577330f038ec5c4084e100f2b29b5acbb88",
+    "files": {
+      "FrozenBase.lean": "a8377b31c0462174a953fe19238723d70a03f4b4a3a097d6e2e4ee021323d27c",
+      "FrozenBase.olean": "e791a0a7398a7387447d03b0fcab87f2bc39d0aa868ed5e72a8040c543f3c922",
+      "Statements.lean": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b",
+      "Statements.olean": "4a878947ba5667e486884d027fad68810fe3d93cdd1ba3f1f6c9d06d1c828180"
+    },
+    "original_receipt_rewritten": false
+  },
+  "source_unchanged": true,
+  "target_unchanged": true,
+  "axioms_unchanged": true,
+  "original_receipt_preserved": true,
+  "currentness_scope": "restored snapshot only",
+  "operator_recheck_wall_seconds": 143.69995971699245,
+  "model_api_calls": 0,
+  "debt_settlement": false,
+  "classification": "actual runtime observations; prospective input freezes linked; three startup failures and superseded diagnosis retained",
+  "plan_conformance": {
+    "sdk_rebuild_and_three_formal_controls": "passed",
+    "production_versions_services_and_original_receipt": "passed at observed checks; no continuous availability SLA measured",
+    "original_archive_usable": "passed using matching independent containerd backend; repair export not used",
+    "cumulative_attempt_limit": "not enforced by unchanged continuous-research policy; every observed attempt below 240s/180 user CPU; enforcement not claimed",
+    "fresh_machine_disaster_recovery": "not tested",
+    "one_command_wrapper": "syntax/help checked, not separately replayed end-to-end; underlying phases actually executed"
+  },
+  "bootstrap": {
+    "passed": true,
+    "freeze_main_commit": "11947e0fd150c0b0fdf8e9491afd8fef869406a6",
+    "stages": [
+      {
+        "phase": "lean-extract",
+        "exit_code": 0,
+        "wall_seconds": 12.413815868989332,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "phase": "lean-version",
+        "exit_code": 0,
+        "wall_seconds": 0.11572178101050667,
+        "log_sha256": "01f8629898949bce2261924a9749745e5434241a5957e710f418ad7aff6dc7a2"
+      },
+      {
+        "phase": "venv-create",
+        "exit_code": 0,
+        "wall_seconds": 44.69746825398761,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "phase": "python-wheel-download",
+        "exit_code": 0,
+        "wall_seconds": 19.57675748699694,
+        "log_sha256": "7a00ea903506414cc166d3b07f9cb26db056173f7ab671482bcd530720757924"
+      },
+      {
+        "phase": "python-install",
+        "exit_code": 0,
+        "wall_seconds": 12.948125591006828,
+        "log_sha256": "6ba18347d2705b7a2118c204470a7d6e87365bb2cdb5a48d82261a79b4e88a6a"
+      },
+      {
+        "phase": "python-versions",
+        "exit_code": 0,
+        "wall_seconds": 0.6169750610133633,
+        "log_sha256": "386a23eb2c3dad6a4525cd6cce861d6675bec670b3195be9d6d614a031d6bdc9"
+      },
+      {
+        "phase": "mathlib-init",
+        "exit_code": 0,
+        "wall_seconds": 0.008833746978780255,
+        "log_sha256": "3dc9397582ad52b2b185447ef799ebf7b6cfee78fcadedc741700f7094f4de46"
+      },
+      {
+        "phase": "mathlib-remote",
+        "exit_code": 0,
+        "wall_seconds": 0.003938139008823782,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "phase": "mathlib-fetch",
+        "exit_code": 0,
+        "wall_seconds": 11.349658321007155,
+        "log_sha256": "7128efc855cbec90fe5c8748596b909923270be052b5a70340ce3cd799e25537"
+      },
+      {
+        "phase": "mathlib-checkout",
+        "exit_code": 0,
+        "wall_seconds": 1.6685378109978046,
+        "log_sha256": "ae0ddc147a40ea6c5ea7253281afba2693d9637504eb2b8956d6a7fe6a54d90c"
+      },
+      {
+        "phase": "mathlib-module-cache",
+        "exit_code": 0,
+        "wall_seconds": 79.01095199401607,
+        "log_sha256": "5385a75efd835572e6bbc71bbdf7dc0b1d2c05583a5936d76b1dac0d4ec5a4c4"
+      }
+    ],
+    "original_paths_unavailable": {
+      "/local/brk/data/tasks.db": true,
+      "/local/brk/src/brk_arch_m5_20261128/broker.py": true,
+      "/local/brk/sdk/lean/bin/lean": true,
+      "/local/brk/venv/bin/python": true
+    },
+    "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "python_packages": [
+      "PyJWT==2.15.1",
+      "Pygments==2.21.0",
+      "annotated-types==0.8.0",
+      "anyio==4.16.0",
+      "attrs==26.1.0",
+      "certifi==2026.11.20",
+      "cffi==2.1.1",
+      "click==8.5.1",
+      "cryptography==50.0.2",
+      "h11==0.16.0",
+      "httpcore==1.0.9",
+      "httpx-sse==0.4.3",
+      "httpx==0.29.0",
+      "idna==3.20",
+      "iniconfig==2.3.1",
+      "jsonschema-specifications==2025.9.1",
+      "jsonschema==4.26.0",
+      "mcp==1.30.0",
+      "packaging==26.4",
+      "pip==24.0",
+      "pluggy==1.7.0",
+      "pycparser==3.12",
+      "pydantic-settings==2.16.3",
+      "pydantic==2.14.4",
+      "pydantic_core==2.50.5",
+      "pytest==9.2.0",
+      "python-dotenv==1.2.4",
+      "python-multipart==0.0.34",
+      "referencing==0.37.0",
+      "rpds-py==2026.9.1",
+      "sse-starlette==3.7.1",
+      "starlette==1.10.0",
+      "typing-inspection==0.4.5",
+      "typing_extensions==4.16.0",
+      "uvicorn==0.55.0"
+    ],
+    "python_runtime": "{\"version\": \"3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]\", \"prefix\": \"/local/brk/experiments/sdk-rebuild-20261201-a/venv\", \"path\": [\"\", \"/usr/lib/python312.zip\", \"/usr/lib/python3.12\", \"/usr/lib/python3.12/lib-dynload\", \"/local/brk/experiments/sdk-rebuild-20261201-a/venv/lib/python3.12/site-packages\"]}",
+    "wheel_artifacts": {
+      "httpx_sse-0.4.3-py3-none-any.whl": {
+        "sha256": "0ac1c9fe3c0afad2e0ebb25a934a59f4c7823b60792691f779fad2c5568830fc",
+        "bytes": 8960
+      },
+      "annotated_types-0.8.0-py3-none-any.whl": {
+        "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+        "bytes": 13427
+      },
+      "jsonschema-4.26.0-py3-none-any.whl": {
+        "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+        "bytes": 90630
+      },
+      "pycparser-3.12-py3-none-any.whl": {
+        "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+        "bytes": 62600
+      },
+      "anyio-4.16.0-py3-none-any.whl": {
+        "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+        "bytes": 134521
+      },
+      "iniconfig-2.3.1-py3-none-any.whl": {
+        "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7",
+        "bytes": 7552
+      },
+      "pytest-9.2.0-py3-none-any.whl": {
+        "sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588",
+        "bytes": 411776
+      },
+      "python_dotenv-1.2.4-py3-none-any.whl": {
+        "sha256": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+        "bytes": 23266
+      },
+      "httpx-0.29.0-py3-none-any.whl": {
+        "sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+        "bytes": 73532
+      },
+      "mcp-1.30.0-py3-none-any.whl": {
+        "sha256": "666edb5009503e1047c9d60346a756f94b261f05cc2625f23d41c728ffc484d0",
+        "bytes": 234581
+      },
+      "click-8.5.1-py3-none-any.whl": {
+        "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+        "bytes": 126163
+      },
+      "attrs-26.1.0-py3-none-any.whl": {
+        "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+        "bytes": 67548
+      },
+      "referencing-0.37.0-py3-none-any.whl": {
+        "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+        "bytes": 26766
+      },
+      "typing_inspection-0.4.5-py3-none-any.whl": {
+        "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+        "bytes": 14874
+      },
+      "sse_starlette-3.7.1-py3-none-any.whl": {
+        "sha256": "c1bb3af0508c6c24cd4ab6257047654bbec01456a424bed36b36e8020cd7a37f",
+        "bytes": 18969
+      },
+      "rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+        "sha256": "addeda51556dac7c1a2f14cda62db8b621cd12afba3091d03a96c72932387eab",
+        "bytes": 371261
+      },
+      "pluggy-1.7.0-py3-none-any.whl": {
+        "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+        "bytes": 27082
+      },
+      "jsonschema_specifications-2025.9.1-py3-none-any.whl": {
+        "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+        "bytes": 18437
+      },
+      "certifi-2026.11.20-py3-none-any.whl": {
+        "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+        "bytes": 127913
+      },
+      "pydantic_settings-2.16.3-py3-none-any.whl": {
+        "sha256": "d1db16a2d34006323a1b42c0640898da58adfbad7ec30baaa9e2b18aafc08999",
+        "bytes": 82679
+      },
+      "packaging-26.4-py3-none-any.whl": {
+        "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+        "bytes": 140049
+      },
+      "starlette-1.10.0-py3-none-any.whl": {
+        "sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+        "bytes": 80571
+      },
+      "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": {
+        "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+        "bytes": 221822
+      },
+      "cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl": {
+        "sha256": "9dab55f57c74c3cad24c323bacbbd04be4705ba6eb0d92e920b1fc4837ed5079",
+        "bytes": 4752576
+      },
+      "pygments-2.21.0-py3-none-any.whl": {
+        "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+        "bytes": 1250147
+      },
+      "pyjwt-2.15.1-py3-none-any.whl": {
+        "sha256": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193",
+        "bytes": 33860
+      },
+      "idna-3.20-py3-none-any.whl": {
+        "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+        "bytes": 69583
+      },
+      "pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": {
+        "sha256": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d",
+        "bytes": 2264846
+      },
+      "uvicorn-0.55.0-py3-none-any.whl": {
+        "sha256": "bee604c5af6e15fb0584913c632b222c09db1048c26fc05053203207c4b9e37d",
+        "bytes": 87457
+      },
+      "pip-24.0-py3-none-any.whl": {
+        "sha256": "ba0d021a166865d2265246961bec0152ff124de910c5cc39f1156ce3fa7c69dc",
+        "bytes": 2110226
+      },
+      "python_multipart-0.0.34-py3-none-any.whl": {
+        "sha256": "ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91",
+        "bytes": 32585
+      },
+      "typing_extensions-4.16.0-py3-none-any.whl": {
+        "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+        "bytes": 45571
+      },
+      "h11-0.16.0-py3-none-any.whl": {
+        "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+        "bytes": 37515
+      },
+      "pydantic-2.14.4-py3-none-any.whl": {
+        "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+        "bytes": 494865
+      },
+      "httpcore-1.0.9-py3-none-any.whl": {
+        "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+        "bytes": 78784
+      }
+    },
+    "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "mathlib_lake_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5",
+    "requested_modules": {
+      "Mathlib.Analysis.Complex.Trigonometric": {
+        "sha256": "4dd77007b9d00891af0945ea325c8955097497312f826f118d261f9601f74c3f",
+        "bytes": 227032
+      },
+      "Mathlib.Analysis.Complex.RealDeriv": {
+        "sha256": "b34245e1a6eb1c3b35eb6d5ed7ed1edd7bf0508195c9d9fd4b90e1d50481f32a",
+        "bytes": 103536
+      },
+      "Mathlib.Analysis.Calculus.ParametricIntervalIntegral": {
+        "sha256": "894f498a148e5499d9e475dd2416e5d3cdec7c2fe5e48b2f856dd1570662d148",
+        "bytes": 108368
+      },
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic": {
+        "sha256": "c21c4601e5bc3e6b758fc4cf9382b7a92a9e2ce2741f1e3e75213d087227d2d5",
+        "bytes": 95880
+      },
+      "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral": {
+        "sha256": "f4cbd7062b3eb2a82ac19ad69443808a0d6dfdaf17041412d1d0e279ba6ee57a",
+        "bytes": 41920
+      },
+      "Mathlib.MeasureTheory.Function.L2Space": {
+        "sha256": "216197de77ededfc8663101a1a247a63e007105f08b306ca89a90bb6eb9c8a9d",
+        "bytes": 253488
+      },
+      "Mathlib.MeasureTheory.Integral.Prod": {
+        "sha256": "34f5719d2e53d62fa4595ca68a5c975e5e45b1a4abcace1d73b06315090ba2b7",
+        "bytes": 284712
+      },
+      "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap": {
+        "sha256": "44e022e3886c8a482f1de646bc14436f4545a22c14f4e801ef6915f725f186e0",
+        "bytes": 259160
+      }
+    },
+    "pinned_binaries": {
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2"
+    },
+    "sdk_marker_sha256": "d28dd81a8e13c7f39fd790080d65fe5cc40fd5d51513e9732d6c4a2a9d9caad2",
+    "wall_seconds": 185.71599151199916
+  },
+  "production_checks": {
+    "host": {
+      "brk-broker.service": {
+        "MainPID": "105876",
+        "NRestarts": "0",
+        "ActiveState": "active",
+        "ActiveEnterTimestampMonotonic": "4616315567"
+      },
+      "brk-tunnel.service": {
+        "MainPID": "105878",
+        "NRestarts": "0",
+        "ActiveState": "active",
+        "ActiveEnterTimestampMonotonic": "4616319551"
+      },
+      "brk-backup.timer": {
+        "ActiveState": "active",
+        "ActiveEnterTimestampMonotonic": "3906734398"
+      },
+      "production_lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "production_mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "production_lean_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "private_daemons_stopped": true,
+      "experiment_disk_bytes": 7635889169
+    },
+    "mcp": {
+      "source": "actual read-only BRK MCP calls after isolated formal tests",
+      "original_receipt": {
+        "id": "lean_84c6c7bd5e79457e86e42b19c6c34c12",
+        "state": "verified-lemma",
+        "current": true,
+        "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+        "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+        "generated_source_sha256": "f5bd665881e57b80e8c24ffa1562c5de23b854507210945316b845c66a3907f7",
+        "validity": {
+          "proof_record": "accepted-at-recorded-policy",
+          "policy_recognition": "same-policy",
+          "package_and_target_current": true,
+          "context_current": true,
+          "evidence_integrity": true,
+          "consumer_binding": "not-established"
+        }
+      },
+      "production_state": {
+        "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+        "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+        "revision": 1,
+        "candidate_count": 19,
+        "verified_results": [],
+        "debts": [
+          {
+            "goal": "ActualConsumerInteractionEstimate",
+            "history": false,
+            "name": "consumer-control",
+            "recoveries": [],
+            "status": "not-individually-certified"
+          },
+          {
+            "goal": "CommutatorControl",
+            "history": false,
+            "name": "commutator",
+            "recoveries": [],
+            "status": "not-individually-certified"
+          },
+          {
+            "goal": "NonDuplicatedJointPayment",
+            "history": false,
+            "name": "joint-budget",
+            "recoveries": [],
+            "status": "not-individually-certified"
+          },
+          {
+            "goal": "UniformScaleBound",
+            "history": false,
+            "name": "scale-uniformity",
+            "recoveries": [],
+            "status": "not-individually-certified"
+          },
+          {
+            "goal": "TypedAnalyticCertificateBinding",
+            "history": false,
+            "name": "formal-binding",
+            "recoveries": [],
+            "status": "not-individually-certified"
+          }
+        ],
+        "consumers": [],
+        "payments": []
+      },
+      "isolated_task_probe": {
+        "task_id": "lean_fa2d3d153aa94d108ebad59d0163e1cf",
+        "response": {
+          "error_code": "INVALID_ARGUMENT"
+        }
+      }
+    }
+  },
+  "attempts": [
+    {
+      "control": "positive-baseline",
+      "id": "lean_fa2d3d153aa94d108ebad59d0163e1cf",
+      "state": "verified-lemma",
+      "current": true,
+      "current_attempt": "attempt_5fec1cd2c94a4249b0feae11e38844ac",
+      "result": {
+        "acceptance_committed": true,
+        "acceptance_evidence_identity": "9922b12f1d9e25a36398b1f6e41ea785f435dc4fd535647d06ea55ee0dde2016",
+        "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+        "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+        "actual_axiom_dependencies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "actual_axiom_dependencies_by_declaration": {
+          "BRKWorkspace.candidate": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "checked_statement": {
+          "format": "lean-expression-dag-v1",
+          "level_params": [],
+          "nodes": {
+            "0": [
+              "const",
+              "BRKWorkspace.target",
+              []
+            ]
+          },
+          "root": 0
+        },
+        "consumer_binding_status": "not-established",
+        "cumulative_limits_enforced": false,
+        "execution_mode": "continuous-research",
+        "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+        "generated_source_sha256": "f5bd665881e57b80e8c24ffa1562c5de23b854507210945316b845c66a3907f7",
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "measured_user_cpu_seconds": 34.183166,
+        "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+        "package_binding": {
+          "mode": "formal",
+          "revision_hash": "c18b9d4ea5c13443885efe063198bf88758f3281d5b7b051a1bcb2a90cfb8dcf",
+          "target_digest": "615124bec749fd68b2ebe7af86da22123cdf23039b36f75a091aba9df55e247e",
+          "underlying_package": null,
+          "workspace_id": "ws_6392368190f34ca78cdd2d18175744ed"
+        },
+        "proof_build_identity": "6a03b7ff70114047ba407c172bb7af039737c482f608612f977b1eb0799ad102",
+        "proof_dependency_basis": "pure JSON expressions reconstructed and kernel checked in a fixed program; extraction is untrusted; not a minimized proof DAG",
+        "proposition_identity": "89353b48c472ff36d7972a3087b3ba170b257630b538a325da548b39d208879c",
+        "target_bundle_digest": "615124bec749fd68b2ebe7af86da22123cdf23039b36f75a091aba9df55e247e",
+        "verification_wall_seconds": 66.65397759198095,
+        "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+        "reason": null,
+        "stages": [
+          {
+            "log_sha256": "91f74b6e8dbe95e46e593bc2bd5c27f888fb04784cc3083aaab9bac474b7cd7d",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 2.055377,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3914215424,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 12.985069,
+              "wall_seconds": 15.013628779997816,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          },
+          {
+            "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-kernel-recheck",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 3.469906,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3409391616,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.208938,
+              "wall_seconds": 5.702819355996326,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-kernel-recheck"
+          },
+          {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-data-extract-untrusted",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 0.9029919999999999,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 1707450368,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 3.8882719999999997,
+              "wall_seconds": 3.975336896983208,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-data-extract-untrusted"
+          },
+          {
+            "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "independent-environment-audit",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.694665,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 5856968704,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 12.914079,
+              "wall_seconds": 16.853628996002953,
+              "watchdog_violation": null
+            },
+            "stage": "independent-environment-audit"
+          },
+          {
+            "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "trusted-artifact-kernel-recheck",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 3.3150969999999997,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3410636800,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.186808,
+              "wall_seconds": 5.526165641989792,
+              "watchdog_violation": null
+            },
+            "stage": "trusted-artifact-kernel-recheck"
+          }
+        ],
+        "leanchecker_scope": "candidate and frozen-base modules replayed against trusted installed imports; not a fresh recheck of all mathlib"
+      },
+      "summed_completed_stage_kernel_cpu_seconds": 14.438037
+    },
+    {
+      "control": "negative-missing-gaussian",
+      "id": "lean_c41434259cfb4e1cb34b71e9561cb921",
+      "state": "unverified",
+      "current": false,
+      "current_attempt": "attempt_89c56076f10a4fc1a5b158299e486597",
+      "result": {
+        "acceptance_committed": false,
+        "acceptance_evidence_identity": null,
+        "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+        "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+        "actual_axiom_dependencies": null,
+        "actual_axiom_dependencies_by_declaration": null,
+        "checked_statement": null,
+        "consumer_binding_status": "not-established",
+        "cumulative_limits_enforced": false,
+        "execution_mode": "continuous-research",
+        "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+        "generated_source_sha256": "f5bd665881e57b80e8c24ffa1562c5de23b854507210945316b845c66a3907f7",
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "measured_user_cpu_seconds": 0.40666399999999997,
+        "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+        "package_binding": {
+          "mode": "formal",
+          "revision_hash": "c18b9d4ea5c13443885efe063198bf88758f3281d5b7b051a1bcb2a90cfb8dcf",
+          "target_digest": "615124bec749fd68b2ebe7af86da22123cdf23039b36f75a091aba9df55e247e",
+          "underlying_package": null,
+          "workspace_id": "ws_6392368190f34ca78cdd2d18175744ed"
+        },
+        "proof_build_identity": null,
+        "proof_dependency_basis": null,
+        "proposition_identity": null,
+        "target_bundle_digest": null,
+        "verification_wall_seconds": 3.912342883006204,
+        "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+        "reason": "stage failed: candidate-build",
+        "stages": [
+          {
+            "log_sha256": "8311fc2dcfd828b07447702cbe854f743c0348697dab241a2920b91273e51dad",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 1,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 1.105369,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 1222455296,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 0.40666399999999997,
+              "wall_seconds": 1.5346045139885973,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          }
+        ],
+        "leanchecker_scope": null
+      },
+      "summed_completed_stage_kernel_cpu_seconds": 1.105369
+    },
+    {
+      "control": "positive-restored",
+      "id": "lean_6a23faa7f51f444d85e6ca6d3fd59ff3",
+      "state": "verified-lemma",
+      "current": true,
+      "current_attempt": "attempt_a268b0d97e744173b37e6403105aa452",
+      "result": {
+        "acceptance_committed": true,
+        "acceptance_evidence_identity": "7802c7c3ae55aa191e2f743423f984bf3ef6f032695e6e35c72ec591117c41ea",
+        "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+        "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+        "actual_axiom_dependencies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "actual_axiom_dependencies_by_declaration": {
+          "BRKWorkspace.candidate": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "checked_statement": {
+          "format": "lean-expression-dag-v1",
+          "level_params": [],
+          "nodes": {
+            "0": [
+              "const",
+              "BRKWorkspace.target",
+              []
+            ]
+          },
+          "root": 0
+        },
+        "consumer_binding_status": "not-established",
+        "cumulative_limits_enforced": false,
+        "execution_mode": "continuous-research",
+        "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+        "generated_source_sha256": "f5bd665881e57b80e8c24ffa1562c5de23b854507210945316b845c66a3907f7",
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "measured_user_cpu_seconds": 34.402615,
+        "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+        "package_binding": {
+          "mode": "formal",
+          "revision_hash": "c18b9d4ea5c13443885efe063198bf88758f3281d5b7b051a1bcb2a90cfb8dcf",
+          "target_digest": "615124bec749fd68b2ebe7af86da22123cdf23039b36f75a091aba9df55e247e",
+          "underlying_package": null,
+          "workspace_id": "ws_6392368190f34ca78cdd2d18175744ed"
+        },
+        "proof_build_identity": "9acbc86b851d27794eca60f9b0afc9bfbd4fb5fb72b1aa303f7ba3e3f9c49fc0",
+        "proof_dependency_basis": "pure JSON expressions reconstructed and kernel checked in a fixed program; extraction is untrusted; not a minimized proof DAG",
+        "proposition_identity": "89353b48c472ff36d7972a3087b3ba170b257630b538a325da548b39d208879c",
+        "target_bundle_digest": "615124bec749fd68b2ebe7af86da22123cdf23039b36f75a091aba9df55e247e",
+        "verification_wall_seconds": 66.12108455901034,
+        "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+        "reason": null,
+        "stages": [
+          {
+            "log_sha256": "1e19de4e427cc144d15a6551b4f365ddc2890b6eab7276127a903d752913521f",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 1.836423,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3916525568,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 13.090891,
+              "wall_seconds": 14.899593120004283,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          },
+          {
+            "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-kernel-recheck",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 3.170044,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3409342464,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.00381,
+              "wall_seconds": 5.206197618012084,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-kernel-recheck"
+          },
+          {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-data-extract-untrusted",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 0.764397,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 1708462080,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 3.777965,
+              "wall_seconds": 3.729728806996718,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-data-extract-untrusted"
+          },
+          {
+            "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "independent-environment-audit",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.834081,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 5856493568,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 13.513023,
+              "wall_seconds": 17.578905488015153,
+              "watchdog_violation": null
+            },
+            "stage": "independent-environment-audit"
+          },
+          {
+            "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "trusted-artifact-kernel-recheck",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 3.389114,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3411357696,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.016926,
+              "wall_seconds": 5.445784431009088,
+              "watchdog_violation": null
+            },
+            "stage": "trusted-artifact-kernel-recheck"
+          }
+        ],
+        "leanchecker_scope": "candidate and frozen-base modules replayed against trusted installed imports; not a fresh recheck of all mathlib"
+      },
+      "summed_completed_stage_kernel_cpu_seconds": 13.994059
+    }
+  ],
+  "startup_failures": [
+    {
+      "attempt": "a",
+      "phase": "load/inspect immutable image",
+      "cause": "legacy vfs store exposes config digest; fixed verifier expects OCI manifest digest",
+      "proof_tasks_started": 0
+    },
+    {
+      "attempt": "b",
+      "phase": "load/inspect immutable image",
+      "cause": "same store type; new export did not resolve different digest types",
+      "proof_tasks_started": 0
+    },
+    {
+      "attempt": "c",
+      "phase": "assert private image store initially empty",
+      "cause": "containerd backend auto-connected to host socket; empty-store guard rejected before load/proof",
+      "proof_tasks_started": 0
+    }
+  ],
+  "operator_errors_retained": [
+    "first image-missing diagnosis in PR159 was superseded by PR160 after actual OCI index inspection",
+    "initial disk-accounting query needed sudo for private daemon directories; retried read-only; not a proof failure"
+  ],
+  "raw_reports": {
+    "bootstrap-result.json": "a409ba0bcefd13739a2410d82535ae160a394b47ceecbabb2ed4e400c52f3250",
+    "recheck-result.json": "12dc937d84bfe2993832a5a3851bc958254645d41bc3ad8a51891e0be7f00b6c",
+    "restore-summary.json": "789d37ed9bacb875299819c5225bd355772168718cea63643f2b94d05e9322da",
+    "production-check.json": "ad2d04c3815601d4ab5542def6d71fea0c4c6f8576ca0ec4ee32f9e3130aefe2"
+  },
+  "replay_sources": {
+    "bootstrap.py": "d017c3539c66f7996ce03ee8dd4651cd278c55ee6224b0853bce6015609a1bab",
+    "bootstrap-namespace.sh": "397bf633331c416e0ec30edc869b1bf8b69b2383f39297b1128e5f0c1de9f3b3",
+    "run_rebuild.py": "8d57c074796da44753217c29781781647d2894c16fa2816684541e07e28b29bb",
+    "run-isolated.sh": "f1458c993323333d54ee3491942e9cf579da74f1ddd09252825dc985a5da4178",
+    "run_drill.py": "38a93fe56745a45b63b5d0766581ede791c15f5f348b167c16da860962c59d3b"
+  },
+  "private_evidence_archive": {
+    "path": "/proj/NYU-NetSec/lvtao-brk/20261129/recovery-drills/sdk-rebuild-20261201-a/selected-workspace-and-rebuild-evidence.tar.gz",
+    "sha256": "5d3fc351cecd99a133691234a1a6d73d5bbf94cab33cbb2871f41e9396483389",
+    "bytes": 53553168,
+    "checked_critical_members": 17,
+    "critical_report_stage_log_audit_hashes_match": true,
+    "privacy": "authorized private NFS archive only; raw databases are not public",
+    "socket_warning": "stopped daemon ttrpc socket intentionally not archived by tar"
+  }
+}
