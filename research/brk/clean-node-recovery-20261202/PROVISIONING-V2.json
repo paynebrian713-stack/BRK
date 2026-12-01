@@ -1,0 +1,62 @@
+{
+  "report_version": 2,
+  "old_report_immutable": "RESULTS.json",
+  "old_invalid_name_attempts": 6,
+  "short_name_empty_bindings_attempts": 1,
+  "short_name_omitted_bindings_successes": 1,
+  "name_limit": {
+    "maximum": 16,
+    "old_name_length": 17,
+    "new_name": "brk-dr-1202",
+    "new_name_length": 11
+  },
+  "profile_parameters": null,
+  "empty_bindings_request": {
+    "name": "brk-dr-1202",
+    "project": "NYU-NetSec",
+    "profile_name": "mn-linux-isolated-1129",
+    "profile_project": "NYU-NetSec",
+    "duration": 4,
+    "bindings": {}
+  },
+  "successful_request": {
+    "name": "brk-dr-1202",
+    "project": "NYU-NetSec",
+    "profile_name": "mn-linux-isolated-1129",
+    "profile_project": "NYU-NetSec",
+    "duration": 4
+  },
+  "created_experiment_id": "ee0ee2a3-2abf-4fbf-9706-579f51c3f769",
+  "source_inspection": [
+    {
+      "path": "apt/start-experiment.in",
+      "commit": "7bda55390c5061cbff99f8d26ebd4cf47c69394d",
+      "sha256": "e60123aeb102d752d76f1984b3bd6685d796bf68246626ec908fabfd3aed5c8b",
+      "bytes": 19836,
+      "url": "https://gitlab.flux.utah.edu/emulab/emulab-devel/-/raw/7bda55390c5061cbff99f8d26ebd4cf47c69394d/apt/start-experiment.in"
+    },
+    {
+      "path": "apt/portal-rest/routers/experiments.py",
+      "commit": "7bda55390c5061cbff99f8d26ebd4cf47c69394d",
+      "sha256": "8a5b8f0ef9e1c099b02d54cb26743fdf446787b58199ebaf46c21a36e464bf2c",
+      "bytes": 35050,
+      "url": "https://gitlab.flux.utah.edu/emulab/emulab-devel/-/raw/7bda55390c5061cbff99f8d26ebd4cf47c69394d/apt/portal-rest/routers/experiments.py"
+    },
+    {
+      "path": "apt/portal-rest/dependencies.py",
+      "commit": "7bda55390c5061cbff99f8d26ebd4cf47c69394d",
+      "sha256": "cc90020b8210d71cbcea457c135f2f06e10653184013ccb5ec1ca720e1295d23",
+      "bytes": 8211,
+      "url": "https://gitlab.flux.utah.edu/emulab/emulab-devel/-/raw/7bda55390c5061cbff99f8d26ebd4cf47c69394d/apt/portal-rest/dependencies.py"
+    }
+  ],
+  "inference": "upstream source rejects >16 names and bindings for a nonparameterized profile; fatal(-1) is mapped to generic 500. Corrected request actually succeeded. Deployed API commit and internal server logs were not independently inspected",
+  "files": {
+    "retry-06\\request.json": "fb5082ef6f3564a2bcb7cdd2c955a2da9265972052ca5db3ac623602bdd51938",
+    "retry-06\\create-error.log": "720381ef55206d5febb387cf121d54c0cf8ac02721c13235389a0e1444d0594d",
+    "name-v2-create-01\\request.json": "7873c6422eb81623414d4a88cbb9397d7b6c9fd098a708c5cc927b1a2d261144",
+    "name-v2-create-01\\create-error.log": "720381ef55206d5febb387cf121d54c0cf8ac02721c13235389a0e1444d0594d",
+    "name-v2-no-bindings-create-02\\request.json": "7b7e28ef636cf2f3b90cc756b1bac3199a83de85eaefdb728030465d1faa89cb",
+    "name-v2-no-bindings-create-02\\response-private.json": "612fc7f8f68864b1870e7d5014d4113691da8dfacabd1d7ba47a75ae130ab85c"
+  }
+}
