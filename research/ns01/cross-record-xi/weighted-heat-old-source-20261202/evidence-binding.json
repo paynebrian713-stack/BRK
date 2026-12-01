@@ -1,0 +1,119 @@
+{
+  "task": "NS-01 / angular weighted heat endpoint and fixed early-source payment",
+  "date": "2026-12-02 Asia/Shanghai",
+  "analysis_base": "83fc472fe255a008cf703277d0fe4a4bfb2f5799",
+  "integration_base": "3d7ed11feb609cca66f4283faf1c180e18206e49",
+  "public_sources": [
+    {
+      "path": "README.md",
+      "commit": "3d7ed11feb609cca66f4283faf1c180e18206e49",
+      "git_blob_sha": "d4c239462de3fc95f3e32f34d34c421a9b9465ac",
+      "sha256_utf8": "e4f5399a233059a2caf6b94e73a17abec1ce1b0225f502515560fcc52ad98662"
+    },
+    {
+      "path": "AGENTS.md",
+      "commit": "3d7ed11feb609cca66f4283faf1c180e18206e49",
+      "git_blob_sha": "c86b2a4be46939869df7e5998f075b83ba7372be",
+      "sha256_utf8": "99533b1aca5ab3cfb8b26f9882820bde06fd554c0babf6e579c4333a346d431f"
+    },
+    {
+      "path": "STATUS.md",
+      "commit": "3d7ed11feb609cca66f4283faf1c180e18206e49",
+      "git_blob_sha": "beed97da38f32db898aa14b60f07c6e8156b282a",
+      "sha256_utf8": "4483a692490f1026d7ad7d6ddc1d92c7d97118dcfbf2fbc95aba83b0f809f048"
+    },
+    {
+      "path": "research/ns01/cross-record-xi/README.md",
+      "commit": "3d7ed11feb609cca66f4283faf1c180e18206e49",
+      "git_blob_sha": "85cca8c6ace09ca0719bbba1deaf7492aa10bc58",
+      "sha256_utf8": "34acbb6288a1269c8d51b418b1b5614bd54c99a428d0df0caed5aa20dbcadae9"
+    },
+    {
+      "path": "research/ns01/cross-record-xi/xi-v056-outward-radial-cancellation-20261202.md",
+      "commit": "3d7ed11feb609cca66f4283faf1c180e18206e49",
+      "git_blob_sha": "63a48037e1e013f93c4b6320fd73bb0928d6c0b0",
+      "sha256_utf8": "021c84545091d394fe1fbc10e7ee0be9860938e12beb7e946daaeee0f025d534"
+    },
+    {
+      "path": "research/ns01/cross-record-xi/long-lag-terminal-transport-reduction-20261201.md",
+      "commit": "3d7ed11feb609cca66f4283faf1c180e18206e49",
+      "git_blob_sha": "37d196803a31d069e7df4023208f1639fea10c0e",
+      "sha256_utf8": "751109e3df85990d12bf37d51c113ba0f2915d164f77fac651a3bdf5831069b4"
+    },
+    {
+      "path": "research/ns01/cross-record-xi/xi-v054-long-lag-signed-endpoints-transport-20261201.md",
+      "commit": "3d7ed11feb609cca66f4283faf1c180e18206e49",
+      "git_blob_sha": "80e5b805ff455d289940dbad5b78690bfa2f293a",
+      "sha256_utf8": "a6c39a0a9fd672b486d9e9905722bd728c7f5216464c64a35a80e041e7da9ae2"
+    },
+    {
+      "path": "research/ns01/cross-record-xi/xi-v051-aggregate-adjoint-and-physical-axial-localization-20261130.md",
+      "commit": "3d7ed11feb609cca66f4283faf1c180e18206e49",
+      "git_blob_sha": "aa710ee85f7062780fe348a0b167f4397d1d64b3",
+      "sha256_utf8": "831f5d5228504cbc162d549f3ba501649ea252c694f9212b27fd6e3ca9d751c4"
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-152-high-amplitude-source-20261129.md",
+      "commit": "3d7ed11feb609cca66f4283faf1c180e18206e49",
+      "git_blob_sha": "8e5d9b7a838e7fd6bbfc58b9b859fd835320550b",
+      "sha256_utf8": "dda6318ecd946e983461836bb33a504b70523bc1cf2a7da19807b52e1da570f6"
+    },
+    {
+      "path": "research/ns01/cross-record-xi/xi-v049-adjoint-velocity-and-physical-time-budget-20261130.md",
+      "commit": "3d7ed11feb609cca66f4283faf1c180e18206e49",
+      "git_blob_sha": "5feb3883c9752d3adfefc5c1e84dd28393e86252",
+      "sha256_utf8": "0e38cbb6f7d5390260cdcfc20fd078b59c9d07d46071c66995fab090831d63ca"
+    },
+    {
+      "path": "research/ns01/cross-record-xi/xi-v057-comparable-radial-shell-survival-20261202.md",
+      "commit": "3d7ed11feb609cca66f4283faf1c180e18206e49",
+      "git_blob_sha": "22a21e2cba1e1d7b044692524411c6ea14510da1",
+      "sha256_utf8": "4e86a83ae4bfa8de46bdf88a6831cb382d520364bebcce34d9e373994617ed4f"
+    }
+  ],
+  "external_primary_source": {
+    "url": "https://arxiv.org/html/0709.3599v1",
+    "sections": "Section 3 (3.7), (3.9)-(3.10); section 4 local mild background",
+    "use": "Free heat-Leray kernel and local strong-solution background"
+  },
+  "correction": {
+    "path": "research/ns01/cross-record-xi/long-lag-terminal-transport-reduction-20261201.md",
+    "original_merge": "f6a26d47c8839ba9088831b5847884d8bbf3e95e",
+    "original_blob": "37d196803a31d069e7df4023208f1639fea10c0e",
+    "target": "The unqualified statement after T.8 that its second term cannot be removed",
+    "change": "Angular mean-zero gives a single-moment Lp bound; the old upper bound and consequences stay valid",
+    "old_files_rewritten": false
+  },
+  "brk": {
+    "research_id": "NS_INTERACTION_DEV_V01",
+    "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+    "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+    "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported",
+    "consumers": [],
+    "payments": [],
+    "verified_results": [],
+    "root_obligations": "five, not individually certified",
+    "full_NS_history_imported": false,
+    "new_lean_submissions": 0,
+    "root_debt_settlement": false
+  },
+  "advisory_scope": "Historical periodic-probe model opinions, not Xi proof evidence",
+  "unknown_total_costs": {
+    "tokens": null,
+    "elapsed_time": null
+  },
+  "preserved": [
+    "Concurrent Xi v0.56 and v0.57",
+    "Independent SDK repair/correction freezes",
+    "NS127 policy and immutable Gaussian history",
+    "Static minimax quantifiers and nonuniform energy"
+  ],
+  "claims_not_made": [
+    "Original Pc/48 bound closed",
+    "Complete NS theorem",
+    "Independent peer review",
+    "Confirmed originality",
+    "Full Lean certification",
+    "Autonomous history handoff"
+  ]
+}
