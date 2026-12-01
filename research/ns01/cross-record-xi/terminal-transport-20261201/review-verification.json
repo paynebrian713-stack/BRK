@@ -1,0 +1,125 @@
+{
+  "kind": "Internal analytic self-review and exact diagnostics",
+  "date": "2026-12-02 Asia/Shanghai",
+  "analysis_base": "1ade9814bdfdb4e48696317b9708bd47e4897e67",
+  "integration_base": "11947e0fd150c0b0fdf8e9491afd8fef869406a6",
+  "checks_passed": 34,
+  "finite_linear_masks": 510,
+  "finite_linear_prefixes": 3586,
+  "reviewed": [
+    {
+      "claim": "T.3-T.5",
+      "method": "Same-parent linear subtraction, frozen gate, physical L2 energy and positive axis trace",
+      "scope": "Actual time-only gate; retains initial slice; no interval-count factor"
+    },
+    {
+      "claim": "T.6",
+      "method": "Distributional product rule and endpoint sign audit",
+      "scope": "Variable-gate field has jumps; it is not the frozen-gate evolution"
+    },
+    {
+      "claim": "T.7-T.8",
+      "method": "Fourier kernel sign, radial integral and weighted Minkowski estimates",
+      "scope": "Free heat-Leray kernel; L1 terminal and radial moment; no radial weight commutation with P"
+    },
+    {
+      "claim": "T.9-T.11",
+      "method": "Actual compensated-field norm, integrable time powers and original physical receiver moments",
+      "scope": "Fixed rho before terminal limit; prefix constants may diverge as rho tends to zero"
+    },
+    {
+      "claim": "T.12",
+      "method": "Physical nonlinear stress, Sobolev and derivative-kernel norm",
+      "scope": "Exactly one actual-current subtraction; only fixed-gap part paid"
+    },
+    {
+      "claim": "T.13-T.14",
+      "method": "Exact complementary transport-time split and original low-source O(1) estimate",
+      "scope": "Keeps full-space heat endpoints; transport time differs from source-birth time"
+    }
+  ],
+  "audited_traps": [
+    "Omitting gate jump or initial slice",
+    "Subtracting current vorticity more than once",
+    "Replacing full source by a threshold source in the exact subtraction",
+    "Dropping the radial displacement term in the heat bound",
+    "Mistaking a per-query energy bound for nonduplicated global payment",
+    "Letting rho shrink with the peak after using a fixed-prefix constant",
+    "Treating the terminal vector phi e_r as axis-smooth",
+    "Importing a birth-position gate into a time-only source equation"
+  ],
+  "remaining": [
+    "Combined full-space heat endpoint and late transport Pc/48 bound",
+    "Actual source quartic repeated-reading weight",
+    "v0.55 peak-scale radial exterior",
+    "First-singular common carrier and root obligations"
+  ],
+  "local_publication_checks": {
+    "relative_links": [
+      {
+        "link": "xi-v054-long-lag-signed-endpoints-transport-20261201.md",
+        "resolved": "research/ns01/cross-record-xi/xi-v054-long-lag-signed-endpoints-transport-20261201.md"
+      },
+      {
+        "link": "receiver-balance-threshold-flux-audit-20261201.md",
+        "resolved": "research/ns01/cross-record-xi/receiver-balance-threshold-flux-audit-20261201.md"
+      },
+      {
+        "link": "xi-v055-radial-exterior-swirl-budget-20261201.md",
+        "resolved": "research/ns01/cross-record-xi/xi-v055-radial-exterior-swirl-budget-20261201.md"
+      },
+      {
+        "link": "terminal-transport-20261201/exact-transport-checks.py",
+        "resolved": "research/ns01/cross-record-xi/terminal-transport-20261201/exact-transport-checks.py"
+      },
+      {
+        "link": "terminal-transport-20261201/exact-transport-checks.json",
+        "resolved": "research/ns01/cross-record-xi/terminal-transport-20261201/exact-transport-checks.json"
+      },
+      {
+        "link": "terminal-transport-20261201/evidence-binding.json",
+        "resolved": "research/ns01/cross-record-xi/terminal-transport-20261201/evidence-binding.json"
+      },
+      {
+        "link": "terminal-transport-20261201/review-verification.json",
+        "resolved": "research/ns01/cross-record-xi/terminal-transport-20261201/review-verification.json"
+      },
+      {
+        "link": "../radial-stretch/NS-152-high-amplitude-source-20261129.md",
+        "resolved": "research/ns01/radial-stretch/NS-152-high-amplitude-source-20261129.md"
+      }
+    ],
+    "math_delimiters_balanced": true,
+    "only_one_NS01_status_row_appended": true,
+    "Xi_README_unchanged": true,
+    "artifact_hashes": {
+      "research/ns01/cross-record-xi/long-lag-terminal-transport-reduction-20261201.md": {
+        "sha256_utf8": "751109e3df85990d12bf37d51c113ba0f2915d164f77fac651a3bdf5831069b4",
+        "git_blob_sha": "37d196803a31d069e7df4023208f1639fea10c0e"
+      },
+      "research/ns01/cross-record-xi/terminal-transport-20261201/exact-transport-checks.py": {
+        "sha256_utf8": "951931d5c725511f84ae38342a3ea5fcac683bd571966431f002825f56bdf1eb",
+        "git_blob_sha": "13dcb4c9a4b834b5699453fc844870a5cef945ba"
+      },
+      "research/ns01/cross-record-xi/terminal-transport-20261201/exact-transport-checks.json": {
+        "sha256_utf8": "c100e6576af7cc2de729ede748e46519a2e23b62e50ad261ed216cb3c47ba105",
+        "git_blob_sha": "2702cd1f4d5439f458015d653f88e39866b8b376"
+      },
+      "research/ns01/cross-record-xi/terminal-transport-20261201/evidence-binding.json": {
+        "sha256_utf8": "dce39332c5189102d27ce26aedf9f3e0fce0e4c53ae719b4ead02b95329f7b05",
+        "git_blob_sha": "389a2a5109cde1509b0c5dc486cfe17cb46da82d"
+      },
+      "STATUS.md": {
+        "sha256_utf8": "657c2b74378c51aeeb5879ce86524980342227adf4e2a5e51b36c98d2abaad54",
+        "git_blob_sha": "7a8a45d94c3afb1b06c89e7161d95a2fb94f2683"
+      }
+    }
+  },
+  "publication_phase": "Pre-publication internal review; remote PR/merge/readback checked separately",
+  "new_lean_submissions": 0,
+  "ns_simulations": 0,
+  "independent_peer_review": false,
+  "confirmed_originality": false,
+  "complete_lean_certification": false,
+  "root_debt_settlement": false
+}
