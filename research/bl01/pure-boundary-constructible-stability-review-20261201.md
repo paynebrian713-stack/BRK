@@ -56,7 +56,7 @@ v0.12 §5.4 给出
 
 ### 命题 1：协变局部窗的条件覆盖
 
-设 \(A_t=\alpha_t(A)\)，并有
+设 \(\alpha_t\) 为 \(M\) 上的一参数自同构群，\(A_t=\alpha_t(A)\)，并有
 
 \[
 A_t\in N\qquad(|t|\le a).
@@ -65,7 +65,7 @@ A_t\in N\qquad(|t|\le a).
 置
 
 \[
-N_j=\alpha_{jh}(N),\qquad
+N_j=\alpha_{jh}(N)\quad(j\in\mathbb Z),\qquad
 I_j=[jh-a,jh+a],\qquad0<h<2a.
 \]
 
@@ -314,8 +314,8 @@ A_t=2\,1_{[0,\infty)}(j(f_t))-1.
 在有限完全可观测状态、有限行动和明确扰动转移模型中，令 \(K\) 为安全域、\(G\subseteq K\) 为建设目标，并设
 
 \[
-\operatorname{Pre}(S)=\{x\in K:\exists a\in\mathcal A(x),\
-\varnothing\ne F(x,a)\subseteq S\},
+\operatorname{Pre}(S)=\{x\in K:\exists a\in\mathcal A(x),
+\ \varnothing\ne F(x,a)\subseteq S\},
 \quad R_0=G,\quad R_{n+1}=R_n\cup\operatorname{Pre}(R_n).
 \]
 
