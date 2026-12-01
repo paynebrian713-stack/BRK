@@ -1,0 +1,72 @@
+{
+  "evidence": "illustrative deterministic numerical/algebraic check; not a formal certificate",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0"
+  },
+  "parameters": {
+    "beta": 6.283185307179586,
+    "spacing": 2.0,
+    "nu": 0.5,
+    "lambda": 3.3276949062206946,
+    "bump": "unnormalized smooth bump on [-1/2,1/2]"
+  },
+  "fine_quadrature": {
+    "bump_integral": 0.22199690808404257,
+    "variance": 0.09030524935234864,
+    "covariance_spectral": [
+      -0.0015478192133650379,
+      -0.00015579950235197903
+    ],
+    "covariance_off_diagonal": [
+      -0.0015478192133649969,
+      -0.0001557995023519517
+    ]
+  },
+  "coefficients": {
+    "r": -0.0015764275927949954,
+    "q": -0.00015867145792833817
+  },
+  "exact_formula_risks": {
+    "first_baseline": 1.0,
+    "first_memory": 0.9999975148760447,
+    "second_baseline": 0.9999975148760447,
+    "second_memory": 0.9999974889045363
+  },
+  "strict_gains": {
+    "first": 2.485123955325424e-06,
+    "second": 2.5971508426843716e-08
+  },
+  "posterior_fiber_minimax_absolute_errors_without_M": {
+    "first": 0.0015764275927949954,
+    "second": 0.00016115698237874107
+  },
+  "checks": {
+    "symbolic_risk_residuals": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "variance_resolution_difference": 6.826227083589487e-11,
+    "fourier_vs_real_kernel_difference": 4.098284211995207e-17,
+    "gaussian_quadrature_vs_closed_law_difference": 6.938893903907228e-17,
+    "minimum_output_probability": 0.12458605916956021,
+    "normalized_covariance_minimum_eigenvalue": 0.9748826076900355
+  },
+  "finite_control": {
+    "N": 24,
+    "polynomial_degree": 49,
+    "per_pulse_norm_error_bound": 2.9605947323337506e-16,
+    "risk_gap_loss_bound": 7.105427357601002e-15,
+    "analytic_common_gain_lower_bound": 6.301696268831048e-13,
+    "combined_prep_radius_bound": 2.3671401850312518e-14
+  },
+  "limitations": [
+    "Numerical integration is not interval arithmetic.",
+    "Analytic inequalities in the companion note prove positivity.",
+    "Risk gain is an absolute squared-loss reduction, not a success rate."
+  ]
+}
