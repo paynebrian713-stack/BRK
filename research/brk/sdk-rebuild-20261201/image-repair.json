@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "task": "BRK-SDK-REBUILD-IMAGE-REPAIR-20261201",
+  "classification": "original archive mismatch observed; new independent-daemon formal tests not yet run",
+  "original_freeze_main_commit": "11947e0fd150c0b0fdf8e9491afd8fef869406a6",
+  "failure": {
+    "phase": "private-daemon-image-load-and-identity",
+    "proof_attempts": 0,
+    "original_archive_sha256": "9d09f2bb0dc09f7f8b8504b0ebae510fca8ab9cb5adca045560f0bef03fb23b6",
+    "actual_archived_image": "sha256:7361125f0aae0fcb5fd388ec749551d9d8c1f7257b9ae0a72f1fe311a11c5581",
+    "required_by_unchanged_verifier": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6"
+  },
+  "archive": "deployment/runner-image-0ed2e4090167.tar.zst",
+  "archive_sha256": "7a74b945f02bdd1fbdb38153dd010019ba2774a0b8c30481842807c1a0de24b6",
+  "archive_bytes": 43516705,
+  "image_id": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+  "provenance": "read-only docker image save of exact already-accepted image from production store into new NFS archive; original archive not replaced",
+  "scope": "new formal tests depend on this repair archive loaded into a new empty private image store; not original-backup-only recovery",
+  "versions": "Lean/mathlib/Python and original verifier gates/source/fingerprint/target unchanged",
+  "success": "all original positive/missing-Gaussian-negative/restored-positive controls with exact source, target and axioms; original failure preserved"
+}
