@@ -1,0 +1,492 @@
+{
+  "observed_on_beijing": "2026-12-02",
+  "evidence_kind": "retrospective read-only operational observation; not a Lean acceptance receipt",
+  "repository_base": "2648379db8a4e4cc4f60dd84afe744b66c9ddcff",
+  "research_id": "NS_INTERACTION_DEV_V01",
+  "contract_key": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract_revision": 1,
+  "research_candidate_count": 19,
+  "root_debt_count": 5,
+  "task_listing": {
+    "revision": "1261",
+    "pages": 9,
+    "count": 411,
+    "has_more": false,
+    "counts": {
+      "verified-lemma": 46,
+      "goal-prepared": 79,
+      "exploration-compiled": 44,
+      "unverified": 163,
+      "resource-limit": 79
+    },
+    "interpretation": "task states mix preparation, exploration and formal; not theorem success rate or effective-certificate count"
+  },
+  "brk_tools_loaded": 33,
+  "capabilities": {
+    "policy": "m5-linux-container-frozen-workspace-v1",
+    "isolation_available": true,
+    "isolation_status": "actual nonroot, no-capability, no-network, readonly and process probes passed; root-protected wait4 metrics",
+    "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+    "source_bytes": 65536,
+    "goal_term_bytes": 32768,
+    "no_host_fallback": true,
+    "goal_forms": [
+      "lean_goal term with trusted imports",
+      "reviewed package_task"
+    ],
+    "formats": [
+      "proof_body for new proposition",
+      "module_fragment for reviewed package"
+    ],
+    "explore_success": "exploration-compiled, never mathematical acceptance",
+    "formal_success": "verified-lemma after fresh independent checks",
+    "consumer_binding": "not-established",
+    "debt_settlement": false,
+    "deployment": "m5-linux-cloudlab-20261129",
+    "stage": "M5 Linux production broker; independent kernel acceptance; no debt settlement",
+    "persistent_broker": true,
+    "policy_migration": "Windows receipts preserved; new Linux independent checks required",
+    "execution_policy": {
+      "mode": "continuous-research",
+      "fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+      "cumulative_limits_enforced": false,
+      "unlimited_sentinel": null,
+      "lifetime_tasks": null,
+      "workspaces": null,
+      "revisions_per_workspace": null,
+      "active_queue": 16,
+      "worker_concurrency": 1,
+      "automatic_retries": false,
+      "usage_accounting": "retained; never reset"
+    },
+    "proof_verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+    "execution_limit_scope": "null cumulative limits mean no ceiling; per-attempt/queue/source/isolation limits remain enforced; get_lean_execution_budget retains actual usage",
+    "compiler_execution_policy": {
+      "mode": "candidate-command-heartbeats-v1",
+      "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+      "candidate_max_heartbeats": 2000000,
+      "applied_stage": "candidate-build",
+      "kernel_rechecks_modified": false,
+      "os_limits_modified": false,
+      "proof_verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+    }
+  },
+  "services": {
+    "observed_at_utc": "2026-12-01T17:52:15.214005+00:00",
+    "broker": {
+      "active": true,
+      "main_pid": 105876,
+      "restarts": 0
+    },
+    "tunnel": {
+      "active": true,
+      "main_pid": 105878,
+      "restarts": 0
+    },
+    "backup_timer": {
+      "active": true
+    }
+  },
+  "backup": {
+    "observed_at_utc": "2026-12-01T17:54:07.908290+00:00",
+    "result": "success",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-01T17:51:41Z",
+    "exited_at_utc": "2026-12-01T17:52:06Z",
+    "scope": "last systemd run; this observation did not audit every file in this latest backup"
+  },
+  "lease": {
+    "experiment_id": "81fae710-d169-4d62-81ba-c77a979c84df",
+    "state": "ready",
+    "expires_at_utc": "2026-12-06T12:29:28Z",
+    "expires_at_beijing": "2026-12-06T20:29:28+08:00"
+  },
+  "reference_certificate": {
+    "task_id": "lean_84c6c7bd5e79457e86e42b19c6c34c12",
+    "state": "verified-lemma",
+    "current": true,
+    "validity": {
+      "proof_record": "accepted-at-recorded-policy",
+      "policy_recognition": "same-policy",
+      "package_and_target_current": true,
+      "context_current": true,
+      "evidence_integrity": true,
+      "consumer_binding": "not-established"
+    }
+  },
+  "selected_task_summaries": [
+    {
+      "task_id": "lean_4859c9914f2242d9b8606081f28d3cfb",
+      "request_id": "ns129-full-record-reflection-formal1-20261201",
+      "state": "verified-lemma",
+      "current": true,
+      "current_attempt": "attempt_b0c83dd7cb664bf48a573b8a6d898cae",
+      "workspace_id": "ws_f95f21d86fcb4f3298670a04e12502c9",
+      "revision_hash": "40211114b7da20a184c7a71fe62d4d20bc44750490c83b12a4581ede41aeee02",
+      "generated_source_sha256": "bcad54b67a6015d1722badff73a1326ef5af68a81a048a1b7f3d268235c5419d",
+      "target_digest": "b66f1de210925e187dea596a13c158dac3c708e779090e68a7ab4497e893c32f",
+      "acceptance_evidence_identity": "4b518bcc556822e95410f6d1fd008763e3c655ee2139dbdd543fd725d364e30d",
+      "audit_artifact_sha256": "ed2bd2ca5b1ca0b8b08c00af434716b43c97caf32b31d64e858ae09f2e1c0364",
+      "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+      "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+      "actual_axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "verification_wall_seconds": 67.82535467899288,
+      "measured_user_cpu_seconds": 32.521395,
+      "validity": {
+        "proof_record": "accepted-at-recorded-policy",
+        "policy_recognition": "same-policy",
+        "package_and_target_current": true,
+        "context_current": true,
+        "evidence_integrity": true,
+        "consumer_binding": "not-established"
+      },
+      "consumer_binding": "not-established",
+      "debt_settlement": false,
+      "stages": [
+        {
+          "stage": "candidate-build",
+          "log_sha256": "a6a108f2dfe99317b4f62db23a7b680451a427f22e0a681e806a29753a928cb4",
+          "exit_code": 0,
+          "timed_out": false,
+          "resource_limited": false,
+          "measurement_complete": true,
+          "user_cpu_seconds": 11.237558,
+          "kernel_cpu_seconds": 2.111789,
+          "wall_seconds": 13.04640661002486,
+          "peak_memory_bytes": 3859091456
+        },
+        {
+          "stage": "candidate-kernel-recheck",
+          "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+          "exit_code": 0,
+          "timed_out": false,
+          "resource_limited": false,
+          "measurement_complete": true,
+          "user_cpu_seconds": 2.571732,
+          "kernel_cpu_seconds": 4.641469,
+          "wall_seconds": 7.259749716002261,
+          "peak_memory_bytes": 3347787776
+        },
+        {
+          "stage": "candidate-data-extract-untrusted",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exit_code": 0,
+          "timed_out": false,
+          "resource_limited": false,
+          "measurement_complete": true,
+          "user_cpu_seconds": 3.637172,
+          "kernel_cpu_seconds": 0.818488,
+          "wall_seconds": 3.7124799320008606,
+          "peak_memory_bytes": 1705259008
+        },
+        {
+          "stage": "independent-environment-audit",
+          "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+          "exit_code": 0,
+          "timed_out": false,
+          "resource_limited": false,
+          "measurement_complete": true,
+          "user_cpu_seconds": 12.426796,
+          "kernel_cpu_seconds": 4.569718,
+          "wall_seconds": 16.1969764509995,
+          "peak_memory_bytes": 5807464448
+        },
+        {
+          "stage": "trusted-artifact-kernel-recheck",
+          "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+          "exit_code": 0,
+          "timed_out": false,
+          "resource_limited": false,
+          "measurement_complete": true,
+          "user_cpu_seconds": 2.648137,
+          "kernel_cpu_seconds": 4.485376,
+          "wall_seconds": 7.158708451985149,
+          "peak_memory_bytes": 3353669632
+        }
+      ]
+    },
+    {
+      "task_id": "lean_c90a26e881494f23bb86bdf42fa427c6",
+      "request_id": "ns129-actual-inputs-B-formal1-20261201",
+      "state": "verified-lemma",
+      "current": true,
+      "current_attempt": "attempt_536b08b3730845188c9f23e3b4292023",
+      "workspace_id": "ws_299bd6d31a6f42c8ba8465107df3d8fb",
+      "revision_hash": "6c9a3b8eb3838a1bf2b3fe0b69abef45bb9742c07f1569f917c8b86585bc3135",
+      "generated_source_sha256": "bdce9e610fc131a8c0c7713d139d45a9af93b5f23e0d4730b1d6a25fe840a1d3",
+      "target_digest": "8b756095dfcece20985370abef9731d2beebc9e97d81d7424dece0167c1846e9",
+      "acceptance_evidence_identity": "521889c3a125fa59f71c17fec178db34e1c720226ba3c7300b57505b7169aff2",
+      "audit_artifact_sha256": "87fdaddb10bba2cb9939849914ff0fcd2037de1ed2a3562e228bb67d9786db55",
+      "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+      "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+      "actual_axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "verification_wall_seconds": 79.27240024798084,
+      "measured_user_cpu_seconds": 43.612331,
+      "validity": {
+        "proof_record": "accepted-at-recorded-policy",
+        "policy_recognition": "same-policy",
+        "package_and_target_current": true,
+        "context_current": true,
+        "evidence_integrity": true,
+        "consumer_binding": "not-established"
+      },
+      "consumer_binding": "not-established",
+      "debt_settlement": false,
+      "stages": [
+        {
+          "stage": "candidate-build",
+          "log_sha256": "bc0effa98db8ec6ddca28bd8b2a096b74310224d8987a22ad574bdebd21f257e",
+          "exit_code": 0,
+          "timed_out": false,
+          "resource_limited": false,
+          "measurement_complete": true,
+          "user_cpu_seconds": 20.525634,
+          "kernel_cpu_seconds": 1.867966,
+          "wall_seconds": 22.00165687300614,
+          "peak_memory_bytes": 4001333248
+        },
+        {
+          "stage": "candidate-kernel-recheck",
+          "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+          "exit_code": 0,
+          "timed_out": false,
+          "resource_limited": false,
+          "measurement_complete": true,
+          "user_cpu_seconds": 2.7366070000000002,
+          "kernel_cpu_seconds": 4.320329,
+          "wall_seconds": 7.087568896007724,
+          "peak_memory_bytes": 3413192704
+        },
+        {
+          "stage": "candidate-data-extract-untrusted",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exit_code": 0,
+          "timed_out": false,
+          "resource_limited": false,
+          "measurement_complete": true,
+          "user_cpu_seconds": 3.467256,
+          "kernel_cpu_seconds": 0.8898619999999999,
+          "wall_seconds": 3.62663595599588,
+          "peak_memory_bytes": 1706569728
+        },
+        {
+          "stage": "independent-environment-audit",
+          "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+          "exit_code": 0,
+          "timed_out": false,
+          "resource_limited": false,
+          "measurement_complete": true,
+          "user_cpu_seconds": 14.309025,
+          "kernel_cpu_seconds": 4.352182,
+          "wall_seconds": 17.870297332992777,
+          "peak_memory_bytes": 5883801600
+        },
+        {
+          "stage": "trusted-artifact-kernel-recheck",
+          "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+          "exit_code": 0,
+          "timed_out": false,
+          "resource_limited": false,
+          "measurement_complete": true,
+          "user_cpu_seconds": 2.573809,
+          "kernel_cpu_seconds": 4.386745,
+          "wall_seconds": 6.98276823098422,
+          "peak_memory_bytes": 3409743872
+        }
+      ]
+    },
+    {
+      "task_id": "lean_d1b8dee41120423aae4949a5c2b0e0b0",
+      "request_id": "ns129-actual-inputs-S-formal1-20261201",
+      "state": "verified-lemma",
+      "current": true,
+      "current_attempt": "attempt_383cda58ca1140d7ba1dc6c2b6ab7fbd",
+      "workspace_id": "ws_66635fd048cb4ba98b93b9d4754a7988",
+      "revision_hash": "f2c432ae3cc208a1823405b1590a765102ac5376f48d96074d9f383d295cf95c",
+      "generated_source_sha256": "185bf2f595a726af25ed39de9002a97d9cc1f2f265ead919b7a1de87e75b6095",
+      "target_digest": "5567f3b64a714fb2e9e6147e6a703bf57f9021bb8bcecd2689c8cfe4d2115365",
+      "acceptance_evidence_identity": "2314b63a2d68bc00c956a409a90bc71931a05cd612b359d353f84aadd978f5ca",
+      "audit_artifact_sha256": "8f22aab3064ff44d70481f824551cea84e4f07c682f999ab20c5c8d507d76fa1",
+      "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+      "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+      "actual_axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "verification_wall_seconds": 88.78609118200256,
+      "measured_user_cpu_seconds": 53.531837,
+      "validity": {
+        "proof_record": "accepted-at-recorded-policy",
+        "policy_recognition": "same-policy",
+        "package_and_target_current": true,
+        "context_current": true,
+        "evidence_integrity": true,
+        "consumer_binding": "not-established"
+      },
+      "consumer_binding": "not-established",
+      "debt_settlement": false,
+      "stages": [
+        {
+          "stage": "candidate-build",
+          "log_sha256": "6f173d083155c890e1cb3969fadf4d81ca376757dc2b618ad9a3155dd9e9e7e3",
+          "exit_code": 0,
+          "timed_out": false,
+          "resource_limited": false,
+          "measurement_complete": true,
+          "user_cpu_seconds": 28.297411,
+          "kernel_cpu_seconds": 1.9515449999999999,
+          "wall_seconds": 29.333741060981993,
+          "peak_memory_bytes": 4042084352
+        },
+        {
+          "stage": "candidate-kernel-recheck",
+          "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+          "exit_code": 0,
+          "timed_out": false,
+          "resource_limited": false,
+          "measurement_complete": true,
+          "user_cpu_seconds": 2.787294,
+          "kernel_cpu_seconds": 4.32604,
+          "wall_seconds": 7.1470268400153145,
+          "peak_memory_bytes": 3410022400
+        },
+        {
+          "stage": "candidate-data-extract-untrusted",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exit_code": 0,
+          "timed_out": false,
+          "resource_limited": false,
+          "measurement_complete": true,
+          "user_cpu_seconds": 4.169581,
+          "kernel_cpu_seconds": 0.921686,
+          "wall_seconds": 4.215187090972904,
+          "peak_memory_bytes": 1720729600
+        },
+        {
+          "stage": "independent-environment-audit",
+          "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+          "exit_code": 0,
+          "timed_out": false,
+          "resource_limited": false,
+          "measurement_complete": true,
+          "user_cpu_seconds": 15.360674,
+          "kernel_cpu_seconds": 4.62091,
+          "wall_seconds": 18.97609930500039,
+          "peak_memory_bytes": 5882494976
+        },
+        {
+          "stage": "trusted-artifact-kernel-recheck",
+          "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+          "exit_code": 0,
+          "timed_out": false,
+          "resource_limited": false,
+          "measurement_complete": true,
+          "user_cpu_seconds": 2.916877,
+          "kernel_cpu_seconds": 4.48006,
+          "wall_seconds": 7.430012266995618,
+          "peak_memory_bytes": 3413368832
+        }
+      ]
+    },
+    {
+      "task_id": "lean_b52a6fab9b3c47f48251966ebad276d9",
+      "request_id": "ns129-fibers-F-explore2-20261201",
+      "state": "resource-limit",
+      "current": false,
+      "current_attempt": "attempt_7e3a78adcdf04322b2eead0eef3666de",
+      "workspace_id": "ws_1366338dc41542ddab971ff38f4ee7b2",
+      "revision_hash": "e9c537988ffa43563fa1937043db8e886745335e64435cfea7bbb1792a9cffae",
+      "generated_source_sha256": "d9a0957d54dbdfa16c89368c9f0475a0c0c0b357f51815b8b4e6a70bf3fc8af9",
+      "target_digest": "f5b0fd5926d6030451b333b110a4e85d542cebf7b01c326db58c923468a7e4bb",
+      "acceptance_evidence_identity": null,
+      "audit_artifact_sha256": null,
+      "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+      "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+      "actual_axiom_dependencies": null,
+      "verification_wall_seconds": 63.06339627201669,
+      "measured_user_cpu_seconds": 58.541597,
+      "validity": {
+        "proof_record": "not-accepted",
+        "policy_recognition": "same-policy",
+        "package_and_target_current": true,
+        "context_current": true,
+        "evidence_integrity": false,
+        "consumer_binding": "not-established"
+      },
+      "consumer_binding": "not-established",
+      "debt_settlement": false,
+      "stages": [
+        {
+          "stage": "candidate-build",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exit_code": -9,
+          "timed_out": false,
+          "resource_limited": true,
+          "measurement_complete": true,
+          "user_cpu_seconds": 58.541597,
+          "kernel_cpu_seconds": 1.91779,
+          "wall_seconds": 60.46440109901596,
+          "peak_memory_bytes": 3583700992
+        }
+      ]
+    },
+    {
+      "task_id": "lean_700d54ed54be47fa944799be2c0c767c",
+      "request_id": "ns129-fibers-D-explore7-20261201",
+      "state": "resource-limit",
+      "current": false,
+      "current_attempt": "attempt_a7ecb2e3ab4047a59aea1f116abb746e",
+      "workspace_id": "ws_ceeb198befe64981b3248316b0044af3",
+      "revision_hash": "daafd5add4c296dad28e8499723a63787595e211ac6e0ee1bbf7b95fc4477b55",
+      "generated_source_sha256": "3e2006823aee27b7845232500ffee474018aa814212f8ad5b141b39f8ae0d8f6",
+      "target_digest": "f79136259725ee8fbf053913d81dd6edc204b9670193ee2ab3b73bbb91ad1670",
+      "acceptance_evidence_identity": null,
+      "audit_artifact_sha256": null,
+      "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+      "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+      "actual_axiom_dependencies": null,
+      "verification_wall_seconds": 62.92161408098764,
+      "measured_user_cpu_seconds": 58.704761,
+      "validity": {
+        "proof_record": "not-accepted",
+        "policy_recognition": "same-policy",
+        "package_and_target_current": true,
+        "context_current": true,
+        "evidence_integrity": false,
+        "consumer_binding": "not-established"
+      },
+      "consumer_binding": "not-established",
+      "debt_settlement": false,
+      "stages": [
+        {
+          "stage": "candidate-build",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exit_code": -9,
+          "timed_out": false,
+          "resource_limited": true,
+          "measurement_complete": true,
+          "user_cpu_seconds": 58.704761,
+          "kernel_cpu_seconds": 1.653683,
+          "wall_seconds": 60.362457468989305,
+          "peak_memory_bytes": 3607834624
+        }
+      ]
+    }
+  ],
+  "current_validity_scope": "three recent formal tasks and original recovery reference only; other 43 verified-lemma task states were not individually re-read",
+  "fresh_lean_execution": false,
+  "model_api_calls": 0,
+  "production_mutation": false,
+  "consumer_binding": "not-established",
+  "debt_settlement": false
+}
