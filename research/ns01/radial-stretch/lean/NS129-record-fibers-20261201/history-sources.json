@@ -1,0 +1,667 @@
+[
+  {
+    "part": "M",
+    "group": "prepare",
+    "version": "failed-1",
+    "task": "lean_c6882ca950cc4fbd876c75907df9cdf2",
+    "workspace": "ws_1a8e9fb8aeb04a2cbf892469fefa1b00",
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Data.ENNReal.Real",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "term": "∀ X R : Type, ∀ record : X → R, ∀ c : X → ℝ,\nlet risk : (R → ℝ) → ℝ≥0∞ := fun G => ⨆ u : X, ENNReal.ofReal |c u-G (record u)\n(∀ x y : X, record x=record y →\n ENNReal.ofReal (|c x-c y|/2) ≤ ⨅ G : R → ℝ, risk G) ∧\n(∀ B : ℝ, (∀ u : X, |c u| ≤ B) →\n (⨅ G : R → ℝ, risk G) ≤ ENNReal.ofReal B) ∧\n(∀ x y : X, record x=record y → c y= -c x →\n ENNReal.ofReal |c x| ≤ ⨅ G : R → ℝ, risk G) ∧\n(∀ x y : X, record x=record y → |c y| ≤ |c x|/2 →\n ENNReal.ofReal (|c x|/4) ≤\n  ⨅ G : R → ℝ, ⨆ u : X, ENNReal.ofReal (||c u|-G (record u)|))\n"
+    }
+  },
+  {
+    "part": "M",
+    "group": "prepare",
+    "version": "failed-2",
+    "task": "lean_32c7fc0d65ce4f87be52b29ea333e0f0",
+    "workspace": "ws_9a5633ea11434fdab2e486265453b84f",
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Basic.ENNReal.Real",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "term": "∀ X R : Type, ∀ record : X → R, ∀ c : X → ℝ,\nlet risk : (R → ℝ) → ENNReal := fun G => ⨆ u : X, ENNReal.ofReal |c u-G (record u)\n(∀ x y : X, record x=record y →\n ENNReal.ofReal (|c x-c y|/2) ≤ ⨅ G : R → ℝ, risk G) ∧\n(∀ B : ℝ, (∀ u : X, |c u| ≤ B) →\n (⨅ G : R → ℝ, risk G) ≤ ENNReal.ofReal B) ∧\n(∀ x y : X, record x=record y → c y= -c x →\n ENNReal.ofReal |c x| ≤ ⨅ G : R → ℝ, risk G) ∧\n(∀ x y : X, record x=record y → |c y| ≤ |c x|/2 →\n ENNReal.ofReal (|c x|/4) ≤\n  ⨅ G : R → ℝ, ⨆ u : X, ENNReal.ofReal (||c u|-G (record u)|))\n"
+    }
+  },
+  {
+    "part": "M",
+    "group": "prepare",
+    "version": "failed-extra-1",
+    "task": "lean_3f6debf8cd1445a9a13e04bda6c34871",
+    "workspace": "ws_821a0f95296a4964a55a372c2a62eb89",
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Basic.ENNReal.Real",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "term": "∀ X R : Type, ∀ record : X → R, ∀ c : X → ℝ,\nlet risk : (R → ℝ) → ENNReal := fun G => ⨆ u : X, ENNReal.ofReal |c u-G (record u)|\n(∀ x y : X, record x=record y →\n ENNReal.ofReal (|c x-c y|/2) ≤ ⨅ G : R → ℝ, risk G) ∧\n(∀ B : ℝ, (∀ u : X, |c u| ≤ B) →\n (⨅ G : R → ℝ, risk G) ≤ ENNReal.ofReal B) ∧\n(∀ x y : X, record x=record y → c y= -c x →\n ENNReal.ofReal |c x| ≤ ⨅ G : R → ℝ, risk G) ∧\n(∀ x y : X, record x=record y → |c y| ≤ |c x|/2 →\n ENNReal.ofReal (|c x|/4) ≤\n  ⨅ G : R → ℝ, ⨆ u : X, ENNReal.ofReal (||c u|-G (record u)|))\n"
+    }
+  },
+  {
+    "part": "F",
+    "group": "prepare",
+    "version": "failed-extra-1",
+    "task": "lean_0c893ceec9db4a639e3b2c9b8c38dd3e",
+    "workspace": "ws_0b21cf00b04249e69b8be096f6ede964",
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap"
+      ],
+      "term": "let phase : ℝ → ℝ → ℂ := fun k z => Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)\nlet FT : (ℝ → ℝ) → ℝ → ℂ := fun f k =>\n (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k z*(f z:ℂ))\n∀ f : ℝ → ℝ, MeasureTheory.Integrable f MeasureTheory.volume →\n(∀ k : ℝ, FT (fun z => f (-z)) k=FT f (-k) ∧\n FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) ∧\n ‖FT (fun z => f (-z)) k‖=‖FT f k‖) ∧\n(∀ L k : ℝ, FT (fun z => f (z-L)) k=phase k L*FT f k ∧\n ‖FT (fun z => f (z-L)) k‖=‖FT f k‖)\n"
+    }
+  },
+  {
+    "part": "I",
+    "group": "prepare",
+    "version": "failed-extra-1",
+    "task": "lean_d068d1af70f94f4b84beda2bbea32669",
+    "workspace": "ws_f22c712efef94656b5d592004c10810d",
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.L2Space",
+        "Mathlib.MeasureTheory.Measure.Prod",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.Analysis.Calculus.Deriv.Shift"
+      ],
+      "term": "let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\nlet mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\nlet RN : (ℝ×ℝ) → (ℝ×ℝ) := fun x => (x.1,-x.2)\nlet SN : ℝ → (ℝ×ℝ) → (ℝ×ℝ) := fun L x => (x.1,x.2-L)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\nlet T : (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun F P V =>\n ∫ x : ℝ×ℝ, (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2) ∂mu\nlet Q : ℝ → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun R F V =>\n ∫ x : ℝ×ℝ, (if x.1<R then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0) ∂mu\n(∀ f : (ℝ×ℝ) → ℝ,\n (∫ x : ℝ×ℝ, f (RN x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu) ∧\n (∀ L : ℝ, (∫ x : ℝ×ℝ, f (SN L x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu))) ∧\n(∀ f : (ℝ×ℝ) → ℝ, MeasureTheory.MemLp f 2 mu →\n MeasureTheory.MemLp (fun x => f (RN x)) 2 mu ∧\n MeasureTheory.eLpNorm (fun x => f (RN x)) 2 mu=MeasureTheory.eLpNorm f 2 mu ∧\n (∀ L : ℝ, MeasureTheory.MemLp (fun x => f (SN L x)) 2 mu ∧\n MeasureTheory.eLpNorm (fun x => f (SN L x)) 2 mu=MeasureTheory.eLpNorm f 2 mu)) ∧\n(∀ F P V : ℝ → ℝ → ℝ,\n (∀ r z : ℝ, P r (-z)= -P r z) → (∀ r z : ℝ, V r (-z)=V r z) →\n T (fun r z => F r (-z)) P V= -T F P V ∧\n (∀ R : ℝ, Q R (fun r z => F r (-z)) V=Q R F V))\n"
+    }
+  },
+  {
+    "part": "F",
+    "group": "prepare",
+    "version": "old-prepared",
+    "task": "lean_c82c4f04308a4103ab55b1e9214a8ad5",
+    "workspace": "ws_807835a26e754e33a7887d8a453268d0",
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic"
+      ],
+      "term": "let phase : ℝ → ℝ → ℂ := fun k z => Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)\nlet FT : (ℝ → ℝ) → ℝ → ℂ := fun f k =>\n (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k z*(f z:ℂ))\n∀ f : ℝ → ℝ, MeasureTheory.Integrable f MeasureTheory.volume →\n(∀ k : ℝ, FT (fun z => f (-z)) k=FT f (-k) ∧\n FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) ∧\n ‖FT (fun z => f (-z)) k‖=‖FT f k‖) ∧\n(∀ L k : ℝ, FT (fun z => f (z-L)) k=phase k L*FT f k ∧\n ‖FT (fun z => f (z-L)) k‖=‖FT f k‖)\n"
+    }
+  },
+  {
+    "part": "F",
+    "group": "explore",
+    "version": "old-v1",
+    "task": "lean_eedf6884ce1149fd87775aa63b37481f",
+    "workspace": "ws_807835a26e754e33a7887d8a453268d0",
+    "revision": "d8d486e371f63637e71af4300efed229074d696932e5efffd4d5eef2b773172d",
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic"
+      ],
+      "term": "let phase : ℝ → ℝ → ℂ := fun k z => Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)\nlet FT : (ℝ → ℝ) → ℝ → ℂ := fun f k =>\n (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k z*(f z:ℂ))\n∀ f : ℝ → ℝ, MeasureTheory.Integrable f MeasureTheory.volume →\n(∀ k : ℝ, FT (fun z => f (-z)) k=FT f (-k) ∧\n FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) ∧\n ‖FT (fun z => f (-z)) k‖=‖FT f k‖) ∧\n(∀ L k : ℝ, FT (fun z => f (z-L)) k=phase k L*FT f k ∧\n ‖FT (fun z => f (z-L)) k‖=‖FT f k‖)\n"
+    },
+    "source": "as_aux_lemma =>\n  let phase : ℝ → ℝ → ℂ := fun k z => Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)\n  let FT : (ℝ → ℝ) → ℝ → ℂ := fun f k =>\n   (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k z*(f z:ℂ))\n  change ∀ f : ℝ → ℝ, MeasureTheory.Integrable f MeasureTheory.volume →\n  (∀ k : ℝ, FT (fun z => f (-z)) k=FT f (-k) ∧\n   FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) ∧\n   ‖FT (fun z => f (-z)) k‖=‖FT f k‖) ∧\n  (∀ L k : ℝ, FT (fun z => f (z-L)) k=phase k L*FT f k ∧\n   ‖FT (fun z => f (z-L)) k‖=‖FT f k‖)\n  have phaseN (k z : ℝ) : phase k (-z)=(starRingEnd ℂ) (phase k z) := by\n    dsimp only [phase]\n    rw [← Complex.exp_conj]\n    congr 1\n    simp only [map_mul,Complex.conj_ofReal,Complex.conj_I,Complex.ofReal_neg,Complex.ofReal_mul]\n    ring\n  have phaseAdd (k z L : ℝ) : phase k (z+L)=phase k L*phase k z := by\n    dsimp only [phase]\n    rw [← Complex.exp_add]\n    congr 1\n    push_cast\n    ring\n  have phaseNorm (k z : ℝ) : ‖phase k z‖=1 := by\n    exact Complex.norm_exp_ofReal_mul_I (-k*z)\n  intro f hf\n  have reflection (k : ℝ) : FT (fun z => f (-z)) k=FT f (-k) := by\n    dsimp only [FT]\n    congr 1\n    have hi := MeasureTheory.integral_neg_eq_self (fun z : ℝ => phase k (-z)*(f z:ℂ)) MeasureTheory.volume\n    have he : (fun z : ℝ => phase k (-z)*(f z:ℂ))=(fun z => phase (-k) z*(f z:ℂ)) := by\n      funext z\n      dsimp only [phase]\n      congr 2 <;> push_cast <;> ring\n    rw [he] at hi\n    simpa only [neg_neg] using hi\n  have conjugate (k : ℝ) : FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) := by\n    dsimp only [FT]\n    have hi := MeasureTheory.integral_neg_eq_self (fun z : ℝ => phase k (-z)*(f z:ℂ)) MeasureTheory.volume\n    have he : (fun z : ℝ => phase k (-z)*(f z:ℂ))=(fun z => (starRingEnd ℂ) (phase k z*(f z:ℂ))) := by\n      funext z\n      rw [phaseN,map_mul,Complex.conj_ofReal]\n    rw [he] at hi\n    rw [← show (∫ z : ℝ, (starRingEnd ℂ) (phase k z*(f z:ℂ)))=(starRingEnd ℂ) (∫ z : ℝ, phase k z*(f z:ℂ)) by exact MeasureTheory.integral_conj]\n    rw [← map_mul,Complex.conj_ofReal]\n    congr 1\n    simpa only [neg_neg] using hi\n  have translation (L k : ℝ) : FT (fun z => f (z-L)) k=phase k L*FT f k := by\n    have hi := MeasureTheory.integral_add_right_eq_self (fun z : ℝ => phase k z*(f (z-L):ℂ)) L\n    have he : (fun z : ℝ => phase k (z+L)*(f ((z+L)-L):ℂ))=(fun z => phase k L*(phase k z*(f z:ℂ))) := by\n      funext z\n      rw [add_sub_cancel_right,phaseAdd]\n      ring\n    rw [he,MeasureTheory.integral_const_mul] at hi\n    dsimp only [FT]\n    rw [← hi]\n    ring\n  refine ⟨?_,?_⟩\n  · intro k\n    refine ⟨reflection k,conjugate k,?_⟩\n    rw [conjugate]\n    exact Complex.norm_conj _\n  · intro L k\n    refine ⟨translation L k,?_⟩\n    rw [translation,norm_mul,phaseNorm,one_mul]\n",
+    "source_sha256": "1f01afcee15cadf4fb4ec9a5b326f7401b806afb63cea4ec8a30834da77a25e2",
+    "wrapper_sha256": "25d6a96635968eb5190fdeb5bd9efb73984dcd1eb620a767c55c3646f5fab215"
+  },
+  {
+    "part": "I",
+    "group": "prepare",
+    "version": "old-prepared",
+    "task": "lean_5015ee7d78624316888fc36e2ff17653",
+    "workspace": "ws_6ca6ecee992b4b02bd8b2db0cd835fbe",
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.L2Space",
+        "Mathlib.MeasureTheory.Measure.Prod",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.Analysis.Calculus.Deriv.Shift",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic"
+      ],
+      "term": "let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\nlet mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\nlet RN : (ℝ×ℝ) → (ℝ×ℝ) := fun x => (x.1,-x.2)\nlet SN : ℝ → (ℝ×ℝ) → (ℝ×ℝ) := fun L x => (x.1,x.2-L)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\nlet T : (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun F P V =>\n ∫ x : ℝ×ℝ, (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2) ∂mu\nlet Q : ℝ → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun R F V =>\n ∫ x : ℝ×ℝ, (if x.1<R then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0) ∂mu\n(∀ f : (ℝ×ℝ) → ℝ,\n (∫ x : ℝ×ℝ, f (RN x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu) ∧\n (∀ L : ℝ, (∫ x : ℝ×ℝ, f (SN L x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu))) ∧\n(∀ f : (ℝ×ℝ) → ℝ, MeasureTheory.MemLp f 2 mu →\n MeasureTheory.MemLp (fun x => f (RN x)) 2 mu ∧\n MeasureTheory.eLpNorm (fun x => f (RN x)) 2 mu=MeasureTheory.eLpNorm f 2 mu ∧\n (∀ L : ℝ, MeasureTheory.MemLp (fun x => f (SN L x)) 2 mu ∧\n MeasureTheory.eLpNorm (fun x => f (SN L x)) 2 mu=MeasureTheory.eLpNorm f 2 mu)) ∧\n(∀ F P V : ℝ → ℝ → ℝ,\n (∀ r z : ℝ, P r (-z)= -P r z) → (∀ r z : ℝ, V r (-z)=V r z) →\n T (fun r z => F r (-z)) P V= -T F P V ∧\n (∀ R : ℝ, Q R (fun r z => F r (-z)) V=Q R F V))\n"
+    }
+  },
+  {
+    "part": "I",
+    "group": "explore",
+    "version": "old-v1",
+    "task": "lean_a09a30c31eae41c7821ad2f489f1616b",
+    "workspace": "ws_6ca6ecee992b4b02bd8b2db0cd835fbe",
+    "revision": "1744ca335ff25cd088c1bf9b4b193cb689d4de7f0df00068899c745a64b5d1a3",
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.L2Space",
+        "Mathlib.MeasureTheory.Measure.Prod",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.Analysis.Calculus.Deriv.Shift",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic"
+      ],
+      "term": "let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\nlet mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\nlet RN : (ℝ×ℝ) → (ℝ×ℝ) := fun x => (x.1,-x.2)\nlet SN : ℝ → (ℝ×ℝ) → (ℝ×ℝ) := fun L x => (x.1,x.2-L)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\nlet T : (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun F P V =>\n ∫ x : ℝ×ℝ, (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2) ∂mu\nlet Q : ℝ → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun R F V =>\n ∫ x : ℝ×ℝ, (if x.1<R then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0) ∂mu\n(∀ f : (ℝ×ℝ) → ℝ,\n (∫ x : ℝ×ℝ, f (RN x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu) ∧\n (∀ L : ℝ, (∫ x : ℝ×ℝ, f (SN L x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu))) ∧\n(∀ f : (ℝ×ℝ) → ℝ, MeasureTheory.MemLp f 2 mu →\n MeasureTheory.MemLp (fun x => f (RN x)) 2 mu ∧\n MeasureTheory.eLpNorm (fun x => f (RN x)) 2 mu=MeasureTheory.eLpNorm f 2 mu ∧\n (∀ L : ℝ, MeasureTheory.MemLp (fun x => f (SN L x)) 2 mu ∧\n MeasureTheory.eLpNorm (fun x => f (SN L x)) 2 mu=MeasureTheory.eLpNorm f 2 mu)) ∧\n(∀ F P V : ℝ → ℝ → ℝ,\n (∀ r z : ℝ, P r (-z)= -P r z) → (∀ r z : ℝ, V r (-z)=V r z) →\n T (fun r z => F r (-z)) P V= -T F P V ∧\n (∀ R : ℝ, Q R (fun r z => F r (-z)) V=Q R F V))\n"
+    },
+    "source": "as_aux_lemma =>\n  let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\n  let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\n  let RN : (ℝ×ℝ) → (ℝ×ℝ) := fun x => (x.1,-x.2)\n  let SN : ℝ → (ℝ×ℝ) → (ℝ×ℝ) := fun L x => (x.1,x.2-L)\n  let J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\n  let jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\n  let jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n  let T : (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun F P V =>\n   ∫ x : ℝ×ℝ, (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2) ∂mu\n  let Q : ℝ → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun R F V =>\n   ∫ x : ℝ×ℝ, (if x.1<R then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0) ∂mu\n  change (∀ f : (ℝ×ℝ) → ℝ,\n   (∫ x : ℝ×ℝ, f (RN x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu) ∧\n   (∀ L : ℝ, (∫ x : ℝ×ℝ, f (SN L x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu))) ∧\n  (∀ f : (ℝ×ℝ) → ℝ, MeasureTheory.MemLp f 2 mu →\n   MeasureTheory.MemLp (fun x => f (RN x)) 2 mu ∧\n   MeasureTheory.eLpNorm (fun x => f (RN x)) 2 mu=MeasureTheory.eLpNorm f 2 mu ∧\n   (∀ L : ℝ, MeasureTheory.MemLp (fun x => f (SN L x)) 2 mu ∧\n   MeasureTheory.eLpNorm (fun x => f (SN L x)) 2 mu=MeasureTheory.eLpNorm f 2 mu)) ∧\n  (∀ F P V : ℝ → ℝ → ℝ,\n   (∀ r z : ℝ, P r (-z)= -P r z) → (∀ r z : ℝ, V r (-z)=V r z) →\n   T (fun r z => F r (-z)) P V= -T F P V ∧\n   (∀ R : ℝ, Q R (fun r z => F r (-z)) V=Q R F V))\n  letI : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal (μ:=MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))) id\n  let Ne : (ℝ×ℝ) ≃ᵐ (ℝ×ℝ) := (MeasurableEquiv.refl ℝ).prodCongr (MeasurableEquiv.neg ℝ)\n  let Se (L : ℝ) : (ℝ×ℝ) ≃ᵐ (ℝ×ℝ) := (MeasurableEquiv.refl ℝ).prodCongr (MeasurableEquiv.addRight (-L))\n  have mpN : MeasureTheory.MeasurePreserving Ne mu mu := by\n    exact (MeasureTheory.MeasurePreserving.id radial).prod (MeasureTheory.Measure.measurePreserving_neg MeasureTheory.volume)\n  have mpS (L : ℝ) : MeasureTheory.MeasurePreserving (Se L) mu mu := by\n    exact (MeasureTheory.MeasurePreserving.id radial).prod (MeasureTheory.measurePreserving_add_right MeasureTheory.volume (-L))\n  have ne (x : ℝ×ℝ) : Ne x=RN x := rfl\n  have se (L : ℝ) (x : ℝ×ℝ) : Se L x=SN L x := by simp only [Se,SN,sub_eq_add_neg]; rfl\n  have intN (f : (ℝ×ℝ) → ℝ) : (∫ x : ℝ×ℝ, f (RN x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu) := by\n    simpa only [ne] using mpN.integral_comp' f\n  have intS (L : ℝ) (f : (ℝ×ℝ) → ℝ) : (∫ x : ℝ×ℝ, f (SN L x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu) := by\n    simpa only [se] using (mpS L).integral_comp' f\n  refine ⟨fun f => ⟨intN f,fun L => intS L f⟩,?_,?_⟩\n  · intro f hf\n    have mn := hf.comp_measurePreserving mpN\n    have en := MeasureTheory.eLpNorm_comp_measurePreserving hf.aestronglyMeasurable mpN\n    refine ⟨?_,?_,?_⟩\n    · simpa only [Function.comp_def,ne] using mn\n    · simpa only [Function.comp_def,ne] using en\n    · intro L\n      have ms := hf.comp_measurePreserving (mpS L)\n      have es := MeasureTheory.eLpNorm_comp_measurePreserving hf.aestronglyMeasurable (mpS L)\n      constructor\n      · simpa only [Function.comp_def,se] using ms\n      · simpa only [Function.comp_def,se] using es\n  · intro F P V hP hV\n    have hJ (r z : ℝ) : J (fun r z => F r (-z)) r z= -J F r (-z) := by\n      dsimp only [J]\n      rw [deriv_comp_neg]\n      ring\n    have hjr (r z : ℝ) : jr (fun r z => F r (-z)) r z= -jr F r (-z) := by\n      have he : (fun t : ℝ => J (fun r z => F r (-z)) t z)=(fun t => -J F t (-z)) := funext (fun t => hJ t z)\n      dsimp only [jr]\n      rw [he,deriv_neg]\n    have hjz (r z : ℝ) : jz (fun r z => F r (-z)) r z=jz F r (-z) := by\n      have he : J (fun r z => F r (-z)) r=(fun z => -J F r (-z)) := funext (hJ r)\n      dsimp only [jz]\n      rw [he,deriv_neg,deriv_comp_neg]\n      ring\n    constructor\n    · dsimp only [T]\n      calc\n        _ = ∫ x : ℝ×ℝ, -((x.1*F x.1 (-x.2))*(jz F x.1 (-x.2)*P x.1 (-x.2)-jr F x.1 (-x.2)*V x.1 (-x.2))) ∂mu := by\n          apply MeasureTheory.integral_congr_ae\n          filter_upwards [] with x\n          rw [hjr,hjz,hP,hV]\n          ring\n        _ = -(∫ x : ℝ×ℝ, (x.1*F x.1 (-x.2))*(jz F x.1 (-x.2)*P x.1 (-x.2)-jr F x.1 (-x.2)*V x.1 (-x.2)) ∂mu) := MeasureTheory.integral_neg _\n        _ = _ := by\n          congr 1\n          exact intN (fun x => (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2))\n    · intro R\n      dsimp only [Q]\n      calc\n        _ = ∫ x : ℝ×ℝ, (if x.1<R then ((x.1*F x.1 (-x.2))*V x.1 (-x.2))^2 else 0) ∂mu := by\n          apply MeasureTheory.integral_congr_ae\n          filter_upwards [] with x\n          rw [hV]\n        _ = _ := intN (fun x => if x.1<R then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0)\n",
+    "source_sha256": "af0af87772a00b9ea10c309439fc5307c6ebe5329913d287a937eb202e28039c",
+    "wrapper_sha256": "691180acc5ef6918290caaa5ae8fcbf7583b5d7020c45f2dcd9c1cc9cc1fdf25"
+  },
+  {
+    "part": "D",
+    "group": "prepare",
+    "version": "final",
+    "task": "lean_8beca9bd1cfd4f59a0f15ac9833ce023",
+    "workspace": "ws_ceeb198befe64981b3248316b0044af3",
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+        "Mathlib.Analysis.Calculus.Deriv.Shift"
+      ],
+      "term": "let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n(∀ rho : ℝ → ℝ,\n let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧\n V r (-z)=V r z ∧ deriv (fun t : ℝ => U t (-z)) r= -deriv (fun t : ℝ => U t z) r) ∧\n(∀ F : ℝ → ℝ → ℝ,\n (∀ r z : ℝ, J (fun r z => F r (-z)) r z= -J F r (-z) ∧\n jr (fun r z => F r (-z)) r z= -jr F r (-z) ∧\n jz (fun r z => F r (-z)) r z=jz F r (-z)) ∧\n (∀ L r z : ℝ, J (fun r z => F r (z-L)) r z=J F r (z-L) ∧\n jr (fun r z => F r (z-L)) r z=jr F r (z-L) ∧\n jz (fun r z => F r (z-L)) r z=jz F r (z-L)) ∧\n (∀ r : ℝ, Set.range (fun z : ℝ => |r^2*F r (-z)|)=Set.range (fun z : ℝ => |r^2*F r z|)) ∧\n (∀ L r : ℝ, Set.range (fun z : ℝ => |r^2*F r (z-L)|)=Set.range (fun z : ℝ => |r^2*F r z|)))\n"
+    }
+  },
+  {
+    "part": "D",
+    "group": "explore",
+    "version": 1,
+    "task": "lean_95467ce7382b495cafdcd4900b622d1d",
+    "workspace": "ws_ceeb198befe64981b3248316b0044af3",
+    "revision": "fd068e76b37a3d3af5bafd63bd3f12c224a3bf718e940f8fc14ce516b84400ee",
+    "diagnostic_only": false,
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+        "Mathlib.Analysis.Calculus.Deriv.Shift"
+      ],
+      "term": "let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n(∀ rho : ℝ → ℝ,\n let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧\n V r (-z)=V r z ∧ deriv (fun t : ℝ => U t (-z)) r= -deriv (fun t : ℝ => U t z) r) ∧\n(∀ F : ℝ → ℝ → ℝ,\n (∀ r z : ℝ, J (fun r z => F r (-z)) r z= -J F r (-z) ∧\n jr (fun r z => F r (-z)) r z= -jr F r (-z) ∧\n jz (fun r z => F r (-z)) r z=jz F r (-z)) ∧\n (∀ L r z : ℝ, J (fun r z => F r (z-L)) r z=J F r (z-L) ∧\n jr (fun r z => F r (z-L)) r z=jr F r (z-L) ∧\n jz (fun r z => F r (z-L)) r z=jz F r (z-L)) ∧\n (∀ r : ℝ, Set.range (fun z : ℝ => |r^2*F r (-z)|)=Set.range (fun z : ℝ => |r^2*F r z|)) ∧\n (∀ L r : ℝ, Set.range (fun z : ℝ => |r^2*F r (z-L)|)=Set.range (fun z : ℝ => |r^2*F r z|)))\n"
+    },
+    "source": "as_aux_lemma =>\n  let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\n  let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\n  let J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\n  let jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\n  let jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n  change (∀ rho : ℝ → ℝ,\n   let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n   let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n   let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n   ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧\n   V r (-z)=V r z ∧ deriv (fun t : ℝ => U t (-z)) r= -deriv (fun t : ℝ => U t z) r) ∧\n  (∀ F : ℝ → ℝ → ℝ,\n   (∀ r z : ℝ, J (fun r z => F r (-z)) r z= -J F r (-z) ∧\n   jr (fun r z => F r (-z)) r z= -jr F r (-z) ∧\n   jz (fun r z => F r (-z)) r z=jz F r (-z)) ∧\n   (∀ L r z : ℝ, J (fun r z => F r (z-L)) r z=J F r (z-L) ∧\n   jr (fun r z => F r (z-L)) r z=jr F r (z-L) ∧\n   jz (fun r z => F r (z-L)) r z=jz F r (z-L)) ∧\n   (∀ r : ℝ, Set.range (fun z : ℝ => |r^2*F r (-z)|)=Set.range (fun z : ℝ => |r^2*F r z|)) ∧\n   (∀ L r : ℝ, Set.range (fun z : ℝ => |r^2*F r (z-L)|)=Set.range (fun z : ℝ => |r^2*F r z|)))\n  have qeven (s z : ℝ) : q s (-z)=q s z := by\n    dsimp only [q]\n    have hw : (((s:ℂ)+((-z:ℝ):ℂ)*Complex.I)^2)=(starRingEnd ℂ) (((s:ℂ)+(z:ℂ)*Complex.I)^2) := by\n      simp only [map_pow,map_add,map_mul,Complex.conj_ofReal,Complex.conj_I,Complex.ofReal_neg]\n      ring\n    rw [hw,Complex.exp_conj]\n    simp only [Complex.conj_re]\n  have yeven (r z : ℝ) : Y r (-z)=Y r z := by\n    dsimp only [Y]\n    congr 1\n    apply intervalIntegral.integral_congr\n    intro theta _\n    rw [qeven]\n  have evenDeriv (f : ℝ → ℝ) (hf : ∀ z, f (-z)=f z) (z : ℝ) : deriv f (-z)= -deriv f z := by\n    have he : (fun z => f (-z))=f := funext hf\n    have hh := deriv_comp_neg (f:=f) (x:=z)\n    rw [he] at hh\n    linarith\n  have oddDeriv (f : ℝ → ℝ) (hf : ∀ z, f (-z)= -f z) (z : ℝ) : deriv f (-z)=deriv f z := by\n    have he : (fun z => f (-z))=(fun z => -f z) := funext hf\n    have hh := deriv_comp_neg (f:=f) (x:=z)\n    rw [he,deriv_neg] at hh\n    linarith\n  refine ⟨?_,?_⟩\n  · intro rho\n    dsimp only\n    let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n    let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n    let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n    change ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧ V r (-z)=V r z ∧ _\n    have hy (r z : ℝ) : y r (-z)=y r z := by dsimp only [y]; rw [yeven]\n    have hu (r z : ℝ) : U r (-z)= -U r z := by\n      dsimp only [U]\n      rw [evenDeriv (y r) (hy r) z]\n      ring\n    intro r z\n    refine ⟨hy r z,hu r z,oddDeriv (U r) (hu r) z,?_⟩\n    have he : (fun t : ℝ => U t (-z))=(fun t => -U t z) := funext (fun t => hu t z)\n    rw [he,deriv_neg]\n  · intro F\n    have hR (r z : ℝ) : J (fun r z => F r (-z)) r z= -J F r (-z) := by\n      dsimp only [J]\n      rw [deriv_comp_neg]\n      ring\n    have hS (L r z : ℝ) : J (fun r z => F r (z-L)) r z=J F r (z-L) := by\n      dsimp only [J]\n      rw [deriv_comp_sub_const]\n    refine ⟨?_,?_,?_,?_⟩\n    · intro r z\n      refine ⟨hR r z,?_,?_⟩\n      · have he : (fun t : ℝ => J (fun r z => F r (-z)) t z)=(fun t => -J F t (-z)) := funext (fun t => hR t z)\n        dsimp only [jr]\n        rw [he,deriv_neg]\n      · have he : J (fun r z => F r (-z)) r=(fun z => -J F r (-z)) := funext (hR r)\n        dsimp only [jz]\n        rw [he,deriv_neg,deriv_comp_neg]\n        ring\n    · intro L r z\n      refine ⟨hS L r z,?_,?_⟩\n      · have he : (fun t : ℝ => J (fun r z => F r (z-L)) t z)=(fun t => J F t (z-L)) := funext (fun t => hS L t z)\n        dsimp only [jr]\n        rw [he]\n      · have he : J (fun r z => F r (z-L)) r=(fun z => J F r (z-L)) := funext (hS L r)\n        dsimp only [jz]\n        rw [he,deriv_comp_sub_const]\n    · intro r\n      ext v\n      constructor\n      · rintro ⟨z,hz⟩\n        exact ⟨-z,hz⟩\n      · rintro ⟨z,hz⟩\n        refine ⟨-z,?_⟩\n        simpa only [neg_neg] using hz\n    · intro L r\n      ext v\n      constructor\n      · rintro ⟨z,hz⟩\n        exact ⟨z-L,hz⟩\n      · rintro ⟨z,hz⟩\n        refine ⟨z+L,?_⟩\n        simpa only [add_sub_cancel_right] using hz\n",
+    "source_sha256": "622d36d382feefc27f09b898e0ea4c578f688d06f5e247eac2e975d43272dc9a",
+    "wrapper_sha256": "6edd3a202e836a2e219b2dfdcf9c74e161e49b880edb03807ee4e86e880977d3"
+  },
+  {
+    "part": "D",
+    "group": "explore",
+    "version": 2,
+    "task": "lean_6e94de2ab235442d844355fe4523bd1e",
+    "workspace": "ws_ceeb198befe64981b3248316b0044af3",
+    "revision": "60b7c2b030ceddbe3b7807abe714aa27da8349f4837ed2cc1e5896fe22e94df5",
+    "diagnostic_only": false,
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+        "Mathlib.Analysis.Calculus.Deriv.Shift"
+      ],
+      "term": "let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n(∀ rho : ℝ → ℝ,\n let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧\n V r (-z)=V r z ∧ deriv (fun t : ℝ => U t (-z)) r= -deriv (fun t : ℝ => U t z) r) ∧\n(∀ F : ℝ → ℝ → ℝ,\n (∀ r z : ℝ, J (fun r z => F r (-z)) r z= -J F r (-z) ∧\n jr (fun r z => F r (-z)) r z= -jr F r (-z) ∧\n jz (fun r z => F r (-z)) r z=jz F r (-z)) ∧\n (∀ L r z : ℝ, J (fun r z => F r (z-L)) r z=J F r (z-L) ∧\n jr (fun r z => F r (z-L)) r z=jr F r (z-L) ∧\n jz (fun r z => F r (z-L)) r z=jz F r (z-L)) ∧\n (∀ r : ℝ, Set.range (fun z : ℝ => |r^2*F r (-z)|)=Set.range (fun z : ℝ => |r^2*F r z|)) ∧\n (∀ L r : ℝ, Set.range (fun z : ℝ => |r^2*F r (z-L)|)=Set.range (fun z : ℝ => |r^2*F r z|)))\n"
+    },
+    "source": "as_aux_lemma =>\n  let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\n  let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\n  let J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\n  let jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\n  let jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n  change (∀ rho : ℝ → ℝ,\n   let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n   let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n   let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n   ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧\n   V r (-z)=V r z ∧ deriv (fun t : ℝ => U t (-z)) r= -deriv (fun t : ℝ => U t z) r) ∧\n  (∀ F : ℝ → ℝ → ℝ,\n   (∀ r z : ℝ, J (fun r z => F r (-z)) r z= -J F r (-z) ∧\n   jr (fun r z => F r (-z)) r z= -jr F r (-z) ∧\n   jz (fun r z => F r (-z)) r z=jz F r (-z)) ∧\n   (∀ L r z : ℝ, J (fun r z => F r (z-L)) r z=J F r (z-L) ∧\n   jr (fun r z => F r (z-L)) r z=jr F r (z-L) ∧\n   jz (fun r z => F r (z-L)) r z=jz F r (z-L)) ∧\n   (∀ r : ℝ, Set.range (fun z : ℝ => |r^2*F r (-z)|)=Set.range (fun z : ℝ => |r^2*F r z|)) ∧\n   (∀ L r : ℝ, Set.range (fun z : ℝ => |r^2*F r (z-L)|)=Set.range (fun z : ℝ => |r^2*F r z|)))\n  trace \"D-start\"\n  have qeven (s z : ℝ) : q s (-z)=q s z := by\n    dsimp only [q]\n    have hw : (((s:ℂ)+((-z:ℝ):ℂ)*Complex.I)^2)=(starRingEnd ℂ) (((s:ℂ)+(z:ℂ)*Complex.I)^2) := by\n      simp only [map_pow,map_add,map_mul,Complex.conj_ofReal,Complex.conj_I,Complex.ofReal_neg]\n      ring\n    rw [hw,Complex.exp_conj]\n    simp only [Complex.conj_re]\n  trace \"D-qeven\"\n  have yeven (r z : ℝ) : Y r (-z)=Y r z := by\n    dsimp only [Y]\n    congr 1\n    apply intervalIntegral.integral_congr\n    intro theta _\n    rw [qeven]\n  trace \"D-yeven\"\n  have evenDeriv (f : ℝ → ℝ) (hf : ∀ z, f (-z)=f z) (z : ℝ) : deriv f (-z)= -deriv f z := by\n    have he : (fun z => f (-z))=f := funext hf\n    have hh := deriv_comp_neg (f:=f) (x:=z)\n    rw [he] at hh\n    linarith\n  trace \"D-evenDeriv\"\n  have oddDeriv (f : ℝ → ℝ) (hf : ∀ z, f (-z)= -f z) (z : ℝ) : deriv f (-z)=deriv f z := by\n    have he : (fun z => f (-z))=(fun z => -f z) := funext hf\n    have hh := deriv_comp_neg (f:=f) (x:=z)\n    rw [he,deriv_neg] at hh\n    linarith\n  trace \"D-oddDeriv\"\n  refine ⟨?_,?_⟩\n  · intro rho\n    dsimp only\n    let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n    let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n    let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n    change ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧ V r (-z)=V r z ∧ _\n    have hy (r z : ℝ) : y r (-z)=y r z := by dsimp only [y]; rw [yeven]\n    have hu (r z : ℝ) : U r (-z)= -U r z := by\n      dsimp only [U]\n      rw [evenDeriv (y r) (hy r) z]\n      ring\n    intro r z\n    refine ⟨hy r z,hu r z,oddDeriv (U r) (hu r) z,?_⟩\n    have he : (fun t : ℝ => U t (-z))=(fun t => -U t z) := funext (fun t => hu t z)\n    rw [he,deriv_neg]\n  · intro F\n    have hR (r z : ℝ) : J (fun r z => F r (-z)) r z= -J F r (-z) := by\n      dsimp only [J]\n      rw [deriv_comp_neg]\n      ring\n    have hS (L r z : ℝ) : J (fun r z => F r (z-L)) r z=J F r (z-L) := by\n      dsimp only [J]\n      rw [deriv_comp_sub_const]\n    refine ⟨?_,?_,?_,?_⟩\n    · intro r z\n      refine ⟨hR r z,?_,?_⟩\n      · have he : (fun t : ℝ => J (fun r z => F r (-z)) t z)=(fun t => -J F t (-z)) := funext (fun t => hR t z)\n        dsimp only [jr]\n        rw [he,deriv_neg]\n      · have he : J (fun r z => F r (-z)) r=(fun z => -J F r (-z)) := funext (hR r)\n        dsimp only [jz]\n        rw [he,deriv_neg,deriv_comp_neg]\n        ring\n    · intro L r z\n      refine ⟨hS L r z,?_,?_⟩\n      · have he : (fun t : ℝ => J (fun r z => F r (z-L)) t z)=(fun t => J F t (z-L)) := funext (fun t => hS L t z)\n        dsimp only [jr]\n        rw [he]\n      · have he : J (fun r z => F r (z-L)) r=(fun z => J F r (z-L)) := funext (hS L r)\n        dsimp only [jz]\n        rw [he,deriv_comp_sub_const]\n    · intro r\n      ext v\n      constructor\n      · rintro ⟨z,hz⟩\n        exact ⟨-z,hz⟩\n      · rintro ⟨z,hz⟩\n        refine ⟨-z,?_⟩\n        simpa only [neg_neg] using hz\n    · intro L r\n      ext v\n      constructor\n      · rintro ⟨z,hz⟩\n        exact ⟨z-L,hz⟩\n      · rintro ⟨z,hz⟩\n        refine ⟨z+L,?_⟩\n        simpa only [add_sub_cancel_right] using hz\n",
+    "source_sha256": "2093ba632bb08071086c0bb269aeb263c3ecb1783c54320b515d53755bed1fd9",
+    "wrapper_sha256": "638a40d4d8db3d05795ba10c227c70faba0ad2e9945f79185eaf8f73f24c658a"
+  },
+  {
+    "part": "D",
+    "group": "explore",
+    "version": 3,
+    "task": "lean_c43322ac38f1478fb6cb7b7182a863be",
+    "workspace": "ws_ceeb198befe64981b3248316b0044af3",
+    "revision": "17b279ff2d994e133211c2663b0d21113c10a574fa4190990e0c7728238e1454",
+    "diagnostic_only": true,
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+        "Mathlib.Analysis.Calculus.Deriv.Shift"
+      ],
+      "term": "let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n(∀ rho : ℝ → ℝ,\n let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧\n V r (-z)=V r z ∧ deriv (fun t : ℝ => U t (-z)) r= -deriv (fun t : ℝ => U t z) r) ∧\n(∀ F : ℝ → ℝ → ℝ,\n (∀ r z : ℝ, J (fun r z => F r (-z)) r z= -J F r (-z) ∧\n jr (fun r z => F r (-z)) r z= -jr F r (-z) ∧\n jz (fun r z => F r (-z)) r z=jz F r (-z)) ∧\n (∀ L r z : ℝ, J (fun r z => F r (z-L)) r z=J F r (z-L) ∧\n jr (fun r z => F r (z-L)) r z=jr F r (z-L) ∧\n jz (fun r z => F r (z-L)) r z=jz F r (z-L)) ∧\n (∀ r : ℝ, Set.range (fun z : ℝ => |r^2*F r (-z)|)=Set.range (fun z : ℝ => |r^2*F r z|)) ∧\n (∀ L r : ℝ, Set.range (fun z : ℝ => |r^2*F r (z-L)|)=Set.range (fun z : ℝ => |r^2*F r z|)))\n"
+    },
+    "source": "as_aux_lemma =>\n  let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\n  let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\n  let J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\n  let jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\n  let jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n  change (∀ rho : ℝ → ℝ,\n   let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n   let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n   let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n   ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧\n   V r (-z)=V r z ∧ deriv (fun t : ℝ => U t (-z)) r= -deriv (fun t : ℝ => U t z) r) ∧\n  (∀ F : ℝ → ℝ → ℝ,\n   (∀ r z : ℝ, J (fun r z => F r (-z)) r z= -J F r (-z) ∧\n   jr (fun r z => F r (-z)) r z= -jr F r (-z) ∧\n   jz (fun r z => F r (-z)) r z=jz F r (-z)) ∧\n   (∀ L r z : ℝ, J (fun r z => F r (z-L)) r z=J F r (z-L) ∧\n   jr (fun r z => F r (z-L)) r z=jr F r (z-L) ∧\n   jz (fun r z => F r (z-L)) r z=jz F r (z-L)) ∧\n   (∀ r : ℝ, Set.range (fun z : ℝ => |r^2*F r (-z)|)=Set.range (fun z : ℝ => |r^2*F r z|)) ∧\n   (∀ L r : ℝ, Set.range (fun z : ℝ => |r^2*F r (z-L)|)=Set.range (fun z : ℝ => |r^2*F r z|)))\n  fail \"D diagnostic checkpoint before qeven\"\n",
+    "source_sha256": "103880d8b3eab10b07c5f229fe68d187f029ed41f1cf52ca1958893035b7e09f",
+    "wrapper_sha256": "c27e00d611657cc92270d5d363ae8d694f39f889f73573d8b4e11ac51d1bed92"
+  },
+  {
+    "part": "D",
+    "group": "explore",
+    "version": 4,
+    "task": "lean_3a6a5756124b45e69b78c11bea32b26d",
+    "workspace": "ws_ceeb198befe64981b3248316b0044af3",
+    "revision": "ae7a75a87b8bd77bb3988b74480e15ff2cec76742cc4211d91c94536e7c497a2",
+    "diagnostic_only": false,
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+        "Mathlib.Analysis.Calculus.Deriv.Shift"
+      ],
+      "term": "let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n(∀ rho : ℝ → ℝ,\n let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧\n V r (-z)=V r z ∧ deriv (fun t : ℝ => U t (-z)) r= -deriv (fun t : ℝ => U t z) r) ∧\n(∀ F : ℝ → ℝ → ℝ,\n (∀ r z : ℝ, J (fun r z => F r (-z)) r z= -J F r (-z) ∧\n jr (fun r z => F r (-z)) r z= -jr F r (-z) ∧\n jz (fun r z => F r (-z)) r z=jz F r (-z)) ∧\n (∀ L r z : ℝ, J (fun r z => F r (z-L)) r z=J F r (z-L) ∧\n jr (fun r z => F r (z-L)) r z=jr F r (z-L) ∧\n jz (fun r z => F r (z-L)) r z=jz F r (z-L)) ∧\n (∀ r : ℝ, Set.range (fun z : ℝ => |r^2*F r (-z)|)=Set.range (fun z : ℝ => |r^2*F r z|)) ∧\n (∀ L r : ℝ, Set.range (fun z : ℝ => |r^2*F r (z-L)|)=Set.range (fun z : ℝ => |r^2*F r z|)))\n"
+    },
+    "source": "as_aux_lemma =>\n  let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\n  let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\n  let J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\n  let jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\n  let jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n  change (∀ rho : ℝ → ℝ,\n   let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n   let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n   let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n   ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧\n   V r (-z)=V r z ∧ deriv (fun t : ℝ => U t (-z)) r= -deriv (fun t : ℝ => U t z) r) ∧\n  (∀ F : ℝ → ℝ → ℝ,\n   (∀ r z : ℝ, J (fun r z => F r (-z)) r z= -J F r (-z) ∧\n   jr (fun r z => F r (-z)) r z= -jr F r (-z) ∧\n   jz (fun r z => F r (-z)) r z=jz F r (-z)) ∧\n   (∀ L r z : ℝ, J (fun r z => F r (z-L)) r z=J F r (z-L) ∧\n   jr (fun r z => F r (z-L)) r z=jr F r (z-L) ∧\n   jz (fun r z => F r (z-L)) r z=jz F r (z-L)) ∧\n   (∀ r : ℝ, Set.range (fun z : ℝ => |r^2*F r (-z)|)=Set.range (fun z : ℝ => |r^2*F r z|)) ∧\n   (∀ L r : ℝ, Set.range (fun z : ℝ => |r^2*F r (z-L)|)=Set.range (fun z : ℝ => |r^2*F r z|)))\n  have qeven (s z : ℝ) : q s (-z)=q s z := by\n    dsimp only [q]\n    have hw : (((s:ℂ)+((-z:ℝ):ℂ)*Complex.I)^2)=(starRingEnd ℂ) (((s:ℂ)+(z:ℂ)*Complex.I)^2) := by\n      simp only [map_pow,map_add,map_mul,Complex.conj_ofReal,Complex.conj_I,Complex.ofReal_neg]\n      ring\n    rw [hw,Complex.exp_conj]\n    simp only [Complex.conj_re]\n  have yeven (r z : ℝ) : Y r (-z)=Y r z := by\n    dsimp only [Y]\n    congr 1\n    apply intervalIntegral.integral_congr\n    intro theta _\n    rw [qeven]\n  have evenDeriv (f : ℝ → ℝ) (hf : ∀ z, f (-z)=f z) (z : ℝ) : deriv f (-z)= -deriv f z := by\n    have he : (fun z => f (-z))=f := funext hf\n    have hh := deriv_comp_neg (f:=f) (x:=z)\n    rw [he] at hh\n    linarith\n  have oddDeriv (f : ℝ → ℝ) (hf : ∀ z, f (-z)= -f z) (z : ℝ) : deriv f (-z)=deriv f z := by\n    have he : (fun z => f (-z))=(fun z => -f z) := funext hf\n    have hh := deriv_comp_neg (f:=f) (x:=z)\n    rw [he,deriv.neg] at hh\n    linarith\n  refine ⟨?_,?_⟩\n  · intro rho\n    dsimp only\n    let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n    let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n    let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n    change ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧ V r (-z)=V r z ∧ _\n    have hy (r z : ℝ) : y r (-z)=y r z := by dsimp only [y]; rw [yeven]\n    have hu (r z : ℝ) : U r (-z)= -U r z := by\n      dsimp only [U]\n      rw [evenDeriv (y r) (hy r) z]\n      ring\n    intro r z\n    refine ⟨hy r z,hu r z,oddDeriv (U r) (hu r) z,?_⟩\n    have he : (fun t : ℝ => U t (-z))=(fun t => -U t z) := funext (fun t => hu t z)\n    rw [he,deriv.neg]\n  · intro F\n    have hR (r z : ℝ) : J (fun r z => F r (-z)) r z= -J F r (-z) := by\n      dsimp only [J]\n      rw [deriv_comp_neg]\n      ring\n    have hS (L r z : ℝ) : J (fun r z => F r (z-L)) r z=J F r (z-L) := by\n      dsimp only [J]\n      rw [deriv_comp_sub_const]\n    refine ⟨?_,?_,?_,?_⟩\n    · intro r z\n      refine ⟨hR r z,?_,?_⟩\n      · have he : (fun t : ℝ => J (fun r z => F r (-z)) t z)=(fun t => -J F t (-z)) := funext (fun t => hR t z)\n        dsimp only [jr]\n        rw [he,deriv.neg]\n      · have he : J (fun r z => F r (-z)) r=(fun z => -J F r (-z)) := funext (hR r)\n        dsimp only [jz]\n        rw [he,deriv.neg,deriv_comp_neg]\n        ring\n    · intro L r z\n      refine ⟨hS L r z,?_,?_⟩\n      · have he : (fun t : ℝ => J (fun r z => F r (z-L)) t z)=(fun t => J F t (z-L)) := funext (fun t => hS L t z)\n        dsimp only [jr]\n        rw [he]\n      · have he : J (fun r z => F r (z-L)) r=(fun z => J F r (z-L)) := funext (hS L r)\n        dsimp only [jz]\n        rw [he,deriv_comp_sub_const]\n    · intro r\n      ext v\n      constructor\n      · rintro ⟨z,hz⟩\n        exact ⟨-z,hz⟩\n      · rintro ⟨z,hz⟩\n        refine ⟨-z,?_⟩\n        simpa only [neg_neg] using hz\n    · intro L r\n      ext v\n      constructor\n      · rintro ⟨z,hz⟩\n        exact ⟨z-L,hz⟩\n      · rintro ⟨z,hz⟩\n        refine ⟨z+L,?_⟩\n        simpa only [add_sub_cancel_right] using hz\n",
+    "source_sha256": "da2fec153949e0f3eb44d96bc304e055308f19626d33c63173be12cce9cee128",
+    "wrapper_sha256": "533d9e8c1e23aec634557f9f68c562c0087fd23c18dcbb4afd1062b1cfb303d5"
+  },
+  {
+    "part": "D",
+    "group": "explore",
+    "version": 5,
+    "task": "lean_8f3c330c543b4d6a9d48d4b8c4c22ce4",
+    "workspace": "ws_ceeb198befe64981b3248316b0044af3",
+    "revision": "9e921f88de4c3ae902d94339731dfb8b8235733678fd01185922510e9e976567",
+    "diagnostic_only": true,
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+        "Mathlib.Analysis.Calculus.Deriv.Shift"
+      ],
+      "term": "let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n(∀ rho : ℝ → ℝ,\n let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧\n V r (-z)=V r z ∧ deriv (fun t : ℝ => U t (-z)) r= -deriv (fun t : ℝ => U t z) r) ∧\n(∀ F : ℝ → ℝ → ℝ,\n (∀ r z : ℝ, J (fun r z => F r (-z)) r z= -J F r (-z) ∧\n jr (fun r z => F r (-z)) r z= -jr F r (-z) ∧\n jz (fun r z => F r (-z)) r z=jz F r (-z)) ∧\n (∀ L r z : ℝ, J (fun r z => F r (z-L)) r z=J F r (z-L) ∧\n jr (fun r z => F r (z-L)) r z=jr F r (z-L) ∧\n jz (fun r z => F r (z-L)) r z=jz F r (z-L)) ∧\n (∀ r : ℝ, Set.range (fun z : ℝ => |r^2*F r (-z)|)=Set.range (fun z : ℝ => |r^2*F r z|)) ∧\n (∀ L r : ℝ, Set.range (fun z : ℝ => |r^2*F r (z-L)|)=Set.range (fun z : ℝ => |r^2*F r z|)))\n"
+    },
+    "source": "as_aux_lemma =>\n  let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\n  let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\n  let J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\n  let jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\n  let jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n  change (∀ rho : ℝ → ℝ,\n   let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n   let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n   let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n   ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧\n   V r (-z)=V r z ∧ deriv (fun t : ℝ => U t (-z)) r= -deriv (fun t : ℝ => U t z) r) ∧\n  (∀ F : ℝ → ℝ → ℝ,\n   (∀ r z : ℝ, J (fun r z => F r (-z)) r z= -J F r (-z) ∧\n   jr (fun r z => F r (-z)) r z= -jr F r (-z) ∧\n   jz (fun r z => F r (-z)) r z=jz F r (-z)) ∧\n   (∀ L r z : ℝ, J (fun r z => F r (z-L)) r z=J F r (z-L) ∧\n   jr (fun r z => F r (z-L)) r z=jr F r (z-L) ∧\n   jz (fun r z => F r (z-L)) r z=jz F r (z-L)) ∧\n   (∀ r : ℝ, Set.range (fun z : ℝ => |r^2*F r (-z)|)=Set.range (fun z : ℝ => |r^2*F r z|)) ∧\n   (∀ L r : ℝ, Set.range (fun z : ℝ => |r^2*F r (z-L)|)=Set.range (fun z : ℝ => |r^2*F r z|)))\n  have qeven (s z : ℝ) : q s (-z)=q s z := by\n    dsimp only [q]\n    have hw : (((s:ℂ)+((-z:ℝ):ℂ)*Complex.I)^2)=(starRingEnd ℂ) (((s:ℂ)+(z:ℂ)*Complex.I)^2) := by\n      simp only [map_pow,map_add,map_mul,Complex.conj_ofReal,Complex.conj_I,Complex.ofReal_neg]\n      ring\n    rw [hw,Complex.exp_conj]\n    simp only [Complex.conj_re]\n  fail \"D diagnostic checkpoint after qeven\"\n",
+    "source_sha256": "3ceb01a92dd593fe1770d67795c89adef92ac91a63079fefd9a86792f4048fe8",
+    "wrapper_sha256": "b8b581fc1a0b095a3655795a1755e0ba2de80cc85f9aeadb459e1e3d5a6497b6"
+  },
+  {
+    "part": "D",
+    "group": "explore",
+    "version": 6,
+    "task": "lean_75978ebc3e45412e83f1e9a4654edf1b",
+    "workspace": "ws_ceeb198befe64981b3248316b0044af3",
+    "revision": "5aa20099705ad63c75dea675815fcb9f08cdbcdc3752b70f7842e7dd9c5255e2",
+    "diagnostic_only": false,
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+        "Mathlib.Analysis.Calculus.Deriv.Shift"
+      ],
+      "term": "let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n(∀ rho : ℝ → ℝ,\n let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧\n V r (-z)=V r z ∧ deriv (fun t : ℝ => U t (-z)) r= -deriv (fun t : ℝ => U t z) r) ∧\n(∀ F : ℝ → ℝ → ℝ,\n (∀ r z : ℝ, J (fun r z => F r (-z)) r z= -J F r (-z) ∧\n jr (fun r z => F r (-z)) r z= -jr F r (-z) ∧\n jz (fun r z => F r (-z)) r z=jz F r (-z)) ∧\n (∀ L r z : ℝ, J (fun r z => F r (z-L)) r z=J F r (z-L) ∧\n jr (fun r z => F r (z-L)) r z=jr F r (z-L) ∧\n jz (fun r z => F r (z-L)) r z=jz F r (z-L)) ∧\n (∀ r : ℝ, Set.range (fun z : ℝ => |r^2*F r (-z)|)=Set.range (fun z : ℝ => |r^2*F r z|)) ∧\n (∀ L r : ℝ, Set.range (fun z : ℝ => |r^2*F r (z-L)|)=Set.range (fun z : ℝ => |r^2*F r z|)))\n"
+    },
+    "source": "as_aux_lemma =>\n  let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\n  let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\n  let J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\n  let jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\n  let jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n  change (∀ rho : ℝ → ℝ,\n   let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n   let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n   let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n   ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧\n   V r (-z)=V r z ∧ deriv (fun t : ℝ => U t (-z)) r= -deriv (fun t : ℝ => U t z) r) ∧\n  (∀ F : ℝ → ℝ → ℝ,\n   (∀ r z : ℝ, J (fun r z => F r (-z)) r z= -J F r (-z) ∧\n   jr (fun r z => F r (-z)) r z= -jr F r (-z) ∧\n   jz (fun r z => F r (-z)) r z=jz F r (-z)) ∧\n   (∀ L r z : ℝ, J (fun r z => F r (z-L)) r z=J F r (z-L) ∧\n   jr (fun r z => F r (z-L)) r z=jr F r (z-L) ∧\n   jz (fun r z => F r (z-L)) r z=jz F r (z-L)) ∧\n   (∀ r : ℝ, Set.range (fun z : ℝ => |r^2*F r (-z)|)=Set.range (fun z : ℝ => |r^2*F r z|)) ∧\n   (∀ L r : ℝ, Set.range (fun z : ℝ => |r^2*F r (z-L)|)=Set.range (fun z : ℝ => |r^2*F r z|)))\n  have qeven (s z : ℝ) : q s (-z)=q s z := by\n    dsimp only [q]\n    have hw : (((s:ℂ)+((-z:ℝ):ℂ)*Complex.I)^2)=(starRingEnd ℂ) (((s:ℂ)+(z:ℂ)*Complex.I)^2) := by\n      simp only [map_pow,map_add,map_mul,Complex.conj_ofReal,Complex.conj_I,Complex.ofReal_neg]\n      ring\n    rw [hw,Complex.exp_conj]\n    simp only [Complex.conj_re]\n  have yeven (r z : ℝ) : Y r (-z)=Y r z := by\n    dsimp only [Y]\n    congr 1\n    apply intervalIntegral.integral_congr\n    intro theta _\n    rw [qeven]\n  have evenDeriv (f : ℝ → ℝ) (hf : ∀ z, f (-z)=f z) (z : ℝ) : deriv f (-z)= -deriv f z := by\n    have he : (fun z => f (-z))=f := funext hf\n    have hh := deriv_comp_neg (f:=f) (x:=z)\n    rw [he] at hh\n    linarith only [hh]\n  have oddDeriv (f : ℝ → ℝ) (hf : ∀ z, f (-z)= -f z) (z : ℝ) : deriv f (-z)=deriv f z := by\n    have he : (fun z => f (-z))=(fun z => -f z) := funext hf\n    have hh := deriv_comp_neg (f:=f) (x:=z)\n    rw [he,deriv.neg] at hh\n    linarith only [hh]\n  refine ⟨?_,?_⟩\n  · intro rho\n    dsimp only\n    let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n    let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n    let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n    change ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧ V r (-z)=V r z ∧ _\n    have hy (r z : ℝ) : y r (-z)=y r z := by dsimp only [y]; rw [yeven]\n    have hu (r z : ℝ) : U r (-z)= -U r z := by\n      dsimp only [U]\n      rw [evenDeriv (y r) (hy r) z]\n      all_goals ring\n    intro r z\n    refine ⟨hy r z,hu r z,oddDeriv (U r) (hu r) z,?_⟩\n    have he : (fun t : ℝ => U t (-z))=(fun t => -U t z) := funext (fun t => hu t z)\n    rw [he,deriv.neg]\n  · intro F\n    have hR (r z : ℝ) : J (fun r z => F r (-z)) r z= -J F r (-z) := by\n      dsimp only [J]\n      rw [deriv_comp_neg]\n      all_goals ring\n    have hS (L r z : ℝ) : J (fun r z => F r (z-L)) r z=J F r (z-L) := by\n      dsimp only [J]\n      rw [deriv_comp_sub_const]\n    refine ⟨?_,?_,?_,?_⟩\n    · intro r z\n      refine ⟨hR r z,?_,?_⟩\n      · have he : (fun t : ℝ => J (fun r z => F r (-z)) t z)=(fun t => -J F t (-z)) := funext (fun t => hR t z)\n        dsimp only [jr]\n        rw [he,deriv.neg]\n      · have he : J (fun r z => F r (-z)) r=(fun z => -J F r (-z)) := funext (hR r)\n        dsimp only [jz]\n        rw [he,deriv.neg,deriv_comp_neg]\n        ring\n    · intro L r z\n      refine ⟨hS L r z,?_,?_⟩\n      · have he : (fun t : ℝ => J (fun r z => F r (z-L)) t z)=(fun t => J F t (z-L)) := funext (fun t => hS L t z)\n        dsimp only [jr]\n        rw [he]\n      · have he : J (fun r z => F r (z-L)) r=(fun z => J F r (z-L)) := funext (hS L r)\n        dsimp only [jz]\n        rw [he,deriv_comp_sub_const]\n    · intro r\n      ext v\n      constructor\n      · rintro ⟨z,hz⟩\n        exact ⟨-z,hz⟩\n      · rintro ⟨z,hz⟩\n        refine ⟨-z,?_⟩\n        simpa only [neg_neg] using hz\n    · intro L r\n      ext v\n      constructor\n      · rintro ⟨z,hz⟩\n        exact ⟨z-L,hz⟩\n      · rintro ⟨z,hz⟩\n        refine ⟨z+L,?_⟩\n        simpa only [add_sub_cancel_right] using hz\n",
+    "source_sha256": "318fa73092f16e6d752aea23a15544f50f290aaf2905d8071dab3ff53fb7c309",
+    "wrapper_sha256": "4372623804338da8bf28db342f9a09703375773de7da23f765d5a38f5e3aeda2"
+  },
+  {
+    "part": "D",
+    "group": "explore",
+    "version": 7,
+    "task": "lean_700d54ed54be47fa944799be2c0c767c",
+    "workspace": "ws_ceeb198befe64981b3248316b0044af3",
+    "revision": "daafd5add4c296dad28e8499723a63787595e211ac6e0ee1bbf7b95fc4477b55",
+    "diagnostic_only": true,
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+        "Mathlib.Analysis.Calculus.Deriv.Shift"
+      ],
+      "term": "let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n(∀ rho : ℝ → ℝ,\n let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧\n V r (-z)=V r z ∧ deriv (fun t : ℝ => U t (-z)) r= -deriv (fun t : ℝ => U t z) r) ∧\n(∀ F : ℝ → ℝ → ℝ,\n (∀ r z : ℝ, J (fun r z => F r (-z)) r z= -J F r (-z) ∧\n jr (fun r z => F r (-z)) r z= -jr F r (-z) ∧\n jz (fun r z => F r (-z)) r z=jz F r (-z)) ∧\n (∀ L r z : ℝ, J (fun r z => F r (z-L)) r z=J F r (z-L) ∧\n jr (fun r z => F r (z-L)) r z=jr F r (z-L) ∧\n jz (fun r z => F r (z-L)) r z=jz F r (z-L)) ∧\n (∀ r : ℝ, Set.range (fun z : ℝ => |r^2*F r (-z)|)=Set.range (fun z : ℝ => |r^2*F r z|)) ∧\n (∀ L r : ℝ, Set.range (fun z : ℝ => |r^2*F r (z-L)|)=Set.range (fun z : ℝ => |r^2*F r z|)))\n"
+    },
+    "source": "as_aux_lemma =>\n  let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\n  let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\n  let J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\n  let jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\n  let jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n  change (∀ rho : ℝ → ℝ,\n   let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n   let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n   let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n   ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧\n   V r (-z)=V r z ∧ deriv (fun t : ℝ => U t (-z)) r= -deriv (fun t : ℝ => U t z) r) ∧\n  (∀ F : ℝ → ℝ → ℝ,\n   (∀ r z : ℝ, J (fun r z => F r (-z)) r z= -J F r (-z) ∧\n   jr (fun r z => F r (-z)) r z= -jr F r (-z) ∧\n   jz (fun r z => F r (-z)) r z=jz F r (-z)) ∧\n   (∀ L r z : ℝ, J (fun r z => F r (z-L)) r z=J F r (z-L) ∧\n   jr (fun r z => F r (z-L)) r z=jr F r (z-L) ∧\n   jz (fun r z => F r (z-L)) r z=jz F r (z-L)) ∧\n   (∀ r : ℝ, Set.range (fun z : ℝ => |r^2*F r (-z)|)=Set.range (fun z : ℝ => |r^2*F r z|)) ∧\n   (∀ L r : ℝ, Set.range (fun z : ℝ => |r^2*F r (z-L)|)=Set.range (fun z : ℝ => |r^2*F r z|)))\n  have qeven (s z : ℝ) : q s (-z)=q s z := by\n    dsimp only [q]\n    have hw : (((s:ℂ)+((-z:ℝ):ℂ)*Complex.I)^2)=(starRingEnd ℂ) (((s:ℂ)+(z:ℂ)*Complex.I)^2) := by\n      simp only [map_pow,map_add,map_mul,Complex.conj_ofReal,Complex.conj_I,Complex.ofReal_neg]\n      ring\n    rw [hw,Complex.exp_conj]\n    simp only [Complex.conj_re]\n  have yeven (r z : ℝ) : Y r (-z)=Y r z := by\n    dsimp only [Y]\n    congr 1\n    apply intervalIntegral.integral_congr\n    intro theta _\n    rw [qeven]\n  fail \"D diagnostic checkpoint after yeven\"\n",
+    "source_sha256": "a97f9a8bb39687f7556f9cf134fbffb9dd62a8a2f33c2718ee62db40e8c39741",
+    "wrapper_sha256": "3e2006823aee27b7845232500ffee474018aa814212f8ad5b141b39f8ae0d8f6"
+  },
+  {
+    "part": "D",
+    "group": "explore",
+    "version": 8,
+    "task": "lean_d2ec00de6eeb4182918fe2648b1bd597",
+    "workspace": "ws_ceeb198befe64981b3248316b0044af3",
+    "revision": "52622ef5608ada7060d0997119cfb610ddba584c3faf5bd910acaa9d8821df70",
+    "diagnostic_only": true,
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+        "Mathlib.Analysis.Calculus.Deriv.Shift"
+      ],
+      "term": "let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n(∀ rho : ℝ → ℝ,\n let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧\n V r (-z)=V r z ∧ deriv (fun t : ℝ => U t (-z)) r= -deriv (fun t : ℝ => U t z) r) ∧\n(∀ F : ℝ → ℝ → ℝ,\n (∀ r z : ℝ, J (fun r z => F r (-z)) r z= -J F r (-z) ∧\n jr (fun r z => F r (-z)) r z= -jr F r (-z) ∧\n jz (fun r z => F r (-z)) r z=jz F r (-z)) ∧\n (∀ L r z : ℝ, J (fun r z => F r (z-L)) r z=J F r (z-L) ∧\n jr (fun r z => F r (z-L)) r z=jr F r (z-L) ∧\n jz (fun r z => F r (z-L)) r z=jz F r (z-L)) ∧\n (∀ r : ℝ, Set.range (fun z : ℝ => |r^2*F r (-z)|)=Set.range (fun z : ℝ => |r^2*F r z|)) ∧\n (∀ L r : ℝ, Set.range (fun z : ℝ => |r^2*F r (z-L)|)=Set.range (fun z : ℝ => |r^2*F r z|)))\n"
+    },
+    "source": "as_aux_lemma =>\n  let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\n  let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\n  let J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\n  let jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\n  let jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n  change (∀ rho : ℝ → ℝ,\n   let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n   let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n   let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n   ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧\n   V r (-z)=V r z ∧ deriv (fun t : ℝ => U t (-z)) r= -deriv (fun t : ℝ => U t z) r) ∧\n  (∀ F : ℝ → ℝ → ℝ,\n   (∀ r z : ℝ, J (fun r z => F r (-z)) r z= -J F r (-z) ∧\n   jr (fun r z => F r (-z)) r z= -jr F r (-z) ∧\n   jz (fun r z => F r (-z)) r z=jz F r (-z)) ∧\n   (∀ L r z : ℝ, J (fun r z => F r (z-L)) r z=J F r (z-L) ∧\n   jr (fun r z => F r (z-L)) r z=jr F r (z-L) ∧\n   jz (fun r z => F r (z-L)) r z=jz F r (z-L)) ∧\n   (∀ r : ℝ, Set.range (fun z : ℝ => |r^2*F r (-z)|)=Set.range (fun z : ℝ => |r^2*F r z|)) ∧\n   (∀ L r : ℝ, Set.range (fun z : ℝ => |r^2*F r (z-L)|)=Set.range (fun z : ℝ => |r^2*F r z|)))\n  have qeven (s z : ℝ) : q s (-z)=q s z := by\n    dsimp only [q]\n    have hw : (((s:ℂ)+((-z:ℝ):ℂ)*Complex.I)^2)=(starRingEnd ℂ) (((s:ℂ)+(z:ℂ)*Complex.I)^2) := by\n      simp only [map_pow,map_add,map_mul,Complex.conj_ofReal,Complex.conj_I,Complex.ofReal_neg]\n      ring\n    rw [hw,Complex.exp_conj]\n    simp only [Complex.conj_re]\n  have yeven (r z : ℝ) : Y r (-z)=Y r z := by\n    dsimp only [Y]\n    apply congrArg (fun v : ℝ => (2/Real.pi)*v)\n    apply intervalIntegral.integral_congr\n    intro theta _\n    rw [qeven]\n  fail \"D diagnostic checkpoint after explicit yeven\"\n",
+    "source_sha256": "a02bc7311b0606723001c85fc849354fb23b0ed4212369d9751dfafdcd633acd",
+    "wrapper_sha256": "bb20c3c46d4080fa9cf260dab565500b6eed1039660f85b27c27203755728358"
+  },
+  {
+    "part": "D",
+    "group": "explore",
+    "version": 9,
+    "task": "lean_9d9fa7d00f7f434a9cb3d7910d8c923e",
+    "workspace": "ws_ceeb198befe64981b3248316b0044af3",
+    "revision": "1e5af711dc44bcb4e8edd93a83cc715f920e1006f56b3ec17b11de43051e32d5",
+    "diagnostic_only": false,
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+        "Mathlib.Analysis.Calculus.Deriv.Shift"
+      ],
+      "term": "let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n(∀ rho : ℝ → ℝ,\n let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧\n V r (-z)=V r z ∧ deriv (fun t : ℝ => U t (-z)) r= -deriv (fun t : ℝ => U t z) r) ∧\n(∀ F : ℝ → ℝ → ℝ,\n (∀ r z : ℝ, J (fun r z => F r (-z)) r z= -J F r (-z) ∧\n jr (fun r z => F r (-z)) r z= -jr F r (-z) ∧\n jz (fun r z => F r (-z)) r z=jz F r (-z)) ∧\n (∀ L r z : ℝ, J (fun r z => F r (z-L)) r z=J F r (z-L) ∧\n jr (fun r z => F r (z-L)) r z=jr F r (z-L) ∧\n jz (fun r z => F r (z-L)) r z=jz F r (z-L)) ∧\n (∀ r : ℝ, Set.range (fun z : ℝ => |r^2*F r (-z)|)=Set.range (fun z : ℝ => |r^2*F r z|)) ∧\n (∀ L r : ℝ, Set.range (fun z : ℝ => |r^2*F r (z-L)|)=Set.range (fun z : ℝ => |r^2*F r z|)))\n"
+    },
+    "source": "as_aux_lemma =>\n  let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\n  let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\n  let J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\n  let jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\n  let jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n  change (∀ rho : ℝ → ℝ,\n   let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n   let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n   let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n   ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧\n   V r (-z)=V r z ∧ deriv (fun t : ℝ => U t (-z)) r= -deriv (fun t : ℝ => U t z) r) ∧\n  (∀ F : ℝ → ℝ → ℝ,\n   (∀ r z : ℝ, J (fun r z => F r (-z)) r z= -J F r (-z) ∧\n   jr (fun r z => F r (-z)) r z= -jr F r (-z) ∧\n   jz (fun r z => F r (-z)) r z=jz F r (-z)) ∧\n   (∀ L r z : ℝ, J (fun r z => F r (z-L)) r z=J F r (z-L) ∧\n   jr (fun r z => F r (z-L)) r z=jr F r (z-L) ∧\n   jz (fun r z => F r (z-L)) r z=jz F r (z-L)) ∧\n   (∀ r : ℝ, Set.range (fun z : ℝ => |r^2*F r (-z)|)=Set.range (fun z : ℝ => |r^2*F r z|)) ∧\n   (∀ L r : ℝ, Set.range (fun z : ℝ => |r^2*F r (z-L)|)=Set.range (fun z : ℝ => |r^2*F r z|)))\n  have qeven (s z : ℝ) : q s (-z)=q s z := by\n    dsimp only [q]\n    have hw : (((s:ℂ)+((-z:ℝ):ℂ)*Complex.I)^2)=(starRingEnd ℂ) (((s:ℂ)+(z:ℂ)*Complex.I)^2) := by\n      simp only [map_pow,map_add,map_mul,Complex.conj_ofReal,Complex.conj_I,Complex.ofReal_neg]\n      ring\n    rw [hw,Complex.exp_conj]\n    simp only [Complex.conj_re]\n  have yeven (r z : ℝ) : Y r (-z)=Y r z := by\n    dsimp only [Y]\n    apply congrArg (fun v : ℝ => (2/Real.pi)*v)\n    apply intervalIntegral.integral_congr\n    intro theta _\n    change (Real.sin theta)^2*q (r*Real.cos theta) (-z)=(Real.sin theta)^2*q (r*Real.cos theta) z\n    rw [qeven]\n  have evenDeriv (f : ℝ → ℝ) (hf : ∀ z, f (-z)=f z) (z : ℝ) : deriv f (-z)= -deriv f z := by\n    have he : (fun z => f (-z))=f := funext hf\n    have hh := deriv_comp_neg (f:=f) (x:=z)\n    rw [he] at hh\n    linarith only [hh]\n  have oddDeriv (f : ℝ → ℝ) (hf : ∀ z, f (-z)= -f z) (z : ℝ) : deriv f (-z)=deriv f z := by\n    have he : (fun z => f (-z))=(fun z => -f z) := funext hf\n    have hh := deriv_comp_neg (f:=f) (x:=z)\n    rw [he] at hh\n    change deriv (-f) z = -deriv f (-z) at hh\n    rw [deriv.neg] at hh\n    linarith only [hh]\n  refine ⟨?_,?_⟩\n  · intro rho\n    dsimp only\n    let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n    let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n    let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\n    change ∀ r z : ℝ, y r (-z)=y r z ∧ U r (-z)= -U r z ∧ V r (-z)=V r z ∧ _\n    have hy (r z : ℝ) : y r (-z)=y r z := by dsimp only [y]; rw [yeven]\n    have hu (r z : ℝ) : U r (-z)= -U r z := by\n      dsimp only [U]\n      rw [evenDeriv (y r) (hy r) z]\n      all_goals ring\n    intro r z\n    refine ⟨hy r z,hu r z,oddDeriv (U r) (hu r) z,?_⟩\n    have he : (fun t : ℝ => U t (-z))=(fun t => -U t z) := funext (fun t => hu t z)\n    rw [he]\n    change deriv (-(fun t : ℝ => U t z)) r = _\n    exact deriv.neg\n  · intro F\n    have hR (r z : ℝ) : J (fun r z => F r (-z)) r z= -J F r (-z) := by\n      dsimp only [J]\n      rw [deriv_comp_neg]\n      all_goals ring\n    have hS (L r z : ℝ) : J (fun r z => F r (z-L)) r z=J F r (z-L) := by\n      dsimp only [J]\n      rw [deriv_comp_sub_const]\n    refine ⟨?_,?_,?_,?_⟩\n    · intro r z\n      refine ⟨hR r z,?_,?_⟩\n      · have he : (fun t : ℝ => J (fun r z => F r (-z)) t z)=(fun t => -J F t (-z)) := funext (fun t => hR t z)\n        dsimp only [jr]\n        rw [he]\n        change deriv (-(fun t : ℝ => J F t (-z))) r = _\n        exact deriv.neg\n      · have he : J (fun r z => F r (-z)) r=(fun z => -J F r (-z)) := funext (hR r)\n        dsimp only [jz]\n        rw [he]\n        change deriv (-(fun t : ℝ => J F r (-t))) z = _\n        rw [deriv.neg,deriv_comp_neg]\n        ring\n    · intro L r z\n      refine ⟨hS L r z,?_,?_⟩\n      · have he : (fun t : ℝ => J (fun r z => F r (z-L)) t z)=(fun t => J F t (z-L)) := funext (fun t => hS L t z)\n        dsimp only [jr]\n        rw [he]\n      · have he : J (fun r z => F r (z-L)) r=(fun z => J F r (z-L)) := funext (hS L r)\n        dsimp only [jz]\n        rw [he,deriv_comp_sub_const]\n    · intro r\n      ext v\n      constructor\n      · rintro ⟨z,hz⟩\n        exact ⟨-z,hz⟩\n      · rintro ⟨z,hz⟩\n        refine ⟨-z,?_⟩\n        simpa only [neg_neg] using hz\n    · intro L r\n      ext v\n      constructor\n      · rintro ⟨z,hz⟩\n        exact ⟨z-L,hz⟩\n      · rintro ⟨z,hz⟩\n        refine ⟨z+L,?_⟩\n        simpa only [add_sub_cancel_right] using hz\n",
+    "source_sha256": "d5089f2b95a214b9e1cb0275ca7d61f916a07594f8511c10e6516e27c60faf51",
+    "wrapper_sha256": "64d902d681d2071097badb99c18f9bd6792e7219496bbc7a8c11e1a616f4004a"
+  },
+  {
+    "part": "F",
+    "group": "prepare",
+    "version": "final",
+    "task": "lean_0b675ed2a9ca4cad96f8ade3cc926582",
+    "workspace": "ws_1366338dc41542ddab971ff38f4ee7b2",
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+        "Mathlib.MeasureTheory.Measure.Haar.Unique"
+      ],
+      "term": "let phase : ℝ → ℝ → ℂ := fun k z => Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)\nlet FT : (ℝ → ℝ) → ℝ → ℂ := fun f k =>\n (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k z*(f z:ℂ))\n∀ f : ℝ → ℝ, MeasureTheory.Integrable f MeasureTheory.volume →\n(∀ k : ℝ, FT (fun z => f (-z)) k=FT f (-k) ∧\n FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) ∧\n ‖FT (fun z => f (-z)) k‖=‖FT f k‖) ∧\n(∀ L k : ℝ, FT (fun z => f (z-L)) k=phase k L*FT f k ∧\n ‖FT (fun z => f (z-L)) k‖=‖FT f k‖)\n"
+    }
+  },
+  {
+    "part": "F",
+    "group": "explore",
+    "version": 1,
+    "task": "lean_d55692d3de834226aead3e4457f00b3a",
+    "workspace": "ws_1366338dc41542ddab971ff38f4ee7b2",
+    "revision": "5db8b8158ad777e1487cebcfcebb16a4512a421211d77f3acfcac58d7f67ac90",
+    "diagnostic_only": false,
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+        "Mathlib.MeasureTheory.Measure.Haar.Unique"
+      ],
+      "term": "let phase : ℝ → ℝ → ℂ := fun k z => Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)\nlet FT : (ℝ → ℝ) → ℝ → ℂ := fun f k =>\n (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k z*(f z:ℂ))\n∀ f : ℝ → ℝ, MeasureTheory.Integrable f MeasureTheory.volume →\n(∀ k : ℝ, FT (fun z => f (-z)) k=FT f (-k) ∧\n FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) ∧\n ‖FT (fun z => f (-z)) k‖=‖FT f k‖) ∧\n(∀ L k : ℝ, FT (fun z => f (z-L)) k=phase k L*FT f k ∧\n ‖FT (fun z => f (z-L)) k‖=‖FT f k‖)\n"
+    },
+    "source": "as_aux_lemma =>\n  let phase : ℝ → ℝ → ℂ := fun k z => Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)\n  let FT : (ℝ → ℝ) → ℝ → ℂ := fun f k =>\n   (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k z*(f z:ℂ))\n  change ∀ f : ℝ → ℝ, MeasureTheory.Integrable f MeasureTheory.volume →\n  (∀ k : ℝ, FT (fun z => f (-z)) k=FT f (-k) ∧\n   FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) ∧\n   ‖FT (fun z => f (-z)) k‖=‖FT f k‖) ∧\n  (∀ L k : ℝ, FT (fun z => f (z-L)) k=phase k L*FT f k ∧\n   ‖FT (fun z => f (z-L)) k‖=‖FT f k‖)\n  have phaseN (k z : ℝ) : phase k (-z)=(starRingEnd ℂ) (phase k z) := by\n    dsimp only [phase]\n    rw [← Complex.exp_conj]\n    congr 1\n    simp only [map_mul,Complex.conj_ofReal,Complex.conj_I,Complex.ofReal_neg,Complex.ofReal_mul]\n    ring\n  have phaseAdd (k z L : ℝ) : phase k (z+L)=phase k L*phase k z := by\n    dsimp only [phase]\n    rw [← Complex.exp_add]\n    congr 1\n    push_cast\n    ring\n  have phaseNorm (k z : ℝ) : ‖phase k z‖=1 := by\n    exact Complex.norm_exp_ofReal_mul_I (-k*z)\n  intro f hf\n  have reflection (k : ℝ) : FT (fun z => f (-z)) k=FT f (-k) := by\n    dsimp only [FT]\n    congr 1\n    have hi := MeasureTheory.integral_neg_eq_self (fun z : ℝ => phase k (-z)*(f z:ℂ)) MeasureTheory.volume\n    have he : (fun z : ℝ => phase k (-z)*(f z:ℂ))=(fun z => phase (-k) z*(f z:ℂ)) := by\n      funext z\n      dsimp only [phase]\n      congr 2 <;> push_cast <;> ring\n    rw [he] at hi\n    simpa only [neg_neg] using hi\n  have conjugate (k : ℝ) : FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) := by\n    dsimp only [FT]\n    have hi := MeasureTheory.integral_neg_eq_self (fun z : ℝ => phase k (-z)*(f z:ℂ)) MeasureTheory.volume\n    have he : (fun z : ℝ => phase k (-z)*(f z:ℂ))=(fun z => (starRingEnd ℂ) (phase k z*(f z:ℂ))) := by\n      funext z\n      rw [phaseN,map_mul,Complex.conj_ofReal]\n    rw [he] at hi\n    rw [← show (∫ z : ℝ, (starRingEnd ℂ) (phase k z*(f z:ℂ)))=(starRingEnd ℂ) (∫ z : ℝ, phase k z*(f z:ℂ)) by exact MeasureTheory.integral_conj]\n    rw [← map_mul,Complex.conj_ofReal]\n    congr 1\n    simpa only [neg_neg] using hi\n  have translation (L k : ℝ) : FT (fun z => f (z-L)) k=phase k L*FT f k := by\n    have hi := MeasureTheory.integral_add_right_eq_self (fun z : ℝ => phase k z*(f (z-L):ℂ)) L\n    have he : (fun z : ℝ => phase k (z+L)*(f ((z+L)-L):ℂ))=(fun z => phase k L*(phase k z*(f z:ℂ))) := by\n      funext z\n      rw [add_sub_cancel_right,phaseAdd]\n      ring\n    rw [he,MeasureTheory.integral_const_mul] at hi\n    dsimp only [FT]\n    rw [← hi]\n    ring\n  refine ⟨?_,?_⟩\n  · intro k\n    refine ⟨reflection k,conjugate k,?_⟩\n    rw [conjugate]\n    exact Complex.norm_conj _\n  · intro L k\n    refine ⟨translation L k,?_⟩\n    rw [translation,norm_mul,phaseNorm,one_mul]\n",
+    "source_sha256": "1f01afcee15cadf4fb4ec9a5b326f7401b806afb63cea4ec8a30834da77a25e2",
+    "wrapper_sha256": "25d6a96635968eb5190fdeb5bd9efb73984dcd1eb620a767c55c3646f5fab215"
+  },
+  {
+    "part": "F",
+    "group": "explore",
+    "version": 2,
+    "task": "lean_b52a6fab9b3c47f48251966ebad276d9",
+    "workspace": "ws_1366338dc41542ddab971ff38f4ee7b2",
+    "revision": "e9c537988ffa43563fa1937043db8e886745335e64435cfea7bbb1792a9cffae",
+    "diagnostic_only": false,
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+        "Mathlib.MeasureTheory.Measure.Haar.Unique"
+      ],
+      "term": "let phase : ℝ → ℝ → ℂ := fun k z => Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)\nlet FT : (ℝ → ℝ) → ℝ → ℂ := fun f k =>\n (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k z*(f z:ℂ))\n∀ f : ℝ → ℝ, MeasureTheory.Integrable f MeasureTheory.volume →\n(∀ k : ℝ, FT (fun z => f (-z)) k=FT f (-k) ∧\n FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) ∧\n ‖FT (fun z => f (-z)) k‖=‖FT f k‖) ∧\n(∀ L k : ℝ, FT (fun z => f (z-L)) k=phase k L*FT f k ∧\n ‖FT (fun z => f (z-L)) k‖=‖FT f k‖)\n"
+    },
+    "source": "as_aux_lemma =>\n  let phase : ℝ → ℝ → ℂ := fun k z => Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)\n  let FT : (ℝ → ℝ) → ℝ → ℂ := fun f k =>\n   (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k z*(f z:ℂ))\n  change ∀ f : ℝ → ℝ, MeasureTheory.Integrable f MeasureTheory.volume →\n  (∀ k : ℝ, FT (fun z => f (-z)) k=FT f (-k) ∧\n   FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) ∧\n   ‖FT (fun z => f (-z)) k‖=‖FT f k‖) ∧\n  (∀ L k : ℝ, FT (fun z => f (z-L)) k=phase k L*FT f k ∧\n   ‖FT (fun z => f (z-L)) k‖=‖FT f k‖)\n  have phaseN (k z : ℝ) : phase k (-z)=(starRingEnd ℂ) (phase k z) := by\n    dsimp only [phase]\n    rw [← Complex.exp_conj]\n    apply congrArg Complex.exp\n    simp only [map_mul,Complex.conj_ofReal,Complex.conj_I,Complex.ofReal_neg,Complex.ofReal_mul]\n    ring\n  have phaseAdd (k z L : ℝ) : phase k (z+L)=phase k L*phase k z := by\n    dsimp only [phase]\n    rw [← Complex.exp_add]\n    apply congrArg Complex.exp\n    push_cast\n    ring\n  have phaseNorm (k z : ℝ) : ‖phase k z‖=1 := by\n    exact Complex.norm_exp_ofReal_mul_I (-k*z)\n  intro f hf\n  have phaseFreq (k z : ℝ) : phase k (-z)=phase (-k) z := by\n    dsimp only [phase]\n    apply congrArg Complex.exp\n    push_cast\n    ring\n  have reflection (k : ℝ) : FT (fun z => f (-z)) k=FT f (-k) := by\n    dsimp only [FT]\n    congr 1\n    calc\n      _ = ∫ z : ℝ, phase k (-z)*(f z:ℂ) := by\n        simpa only [neg_neg] using (MeasureTheory.integral_neg_eq_self (fun z : ℝ => phase k z*(f (-z):ℂ)) MeasureTheory.volume).symm\n      _ = _ := by\n        apply MeasureTheory.integral_congr_ae\n        filter_upwards [] with z\n        rw [phaseFreq]\n  have conjugate (k : ℝ) : FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) := by\n    dsimp only [FT]\n    calc\n      _ = (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k (-z)*(f z:ℂ)) := by\n        congr 1\n        simpa only [neg_neg] using (MeasureTheory.integral_neg_eq_self (fun z : ℝ => phase k z*(f (-z):ℂ)) MeasureTheory.volume).symm\n      _ = (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, (starRingEnd ℂ) (phase k z*(f z:ℂ))) := by\n        congr 1\n        apply MeasureTheory.integral_congr_ae\n        filter_upwards [] with z\n        rw [phaseN,map_mul,Complex.conj_ofReal]\n      _ = (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*((starRingEnd ℂ) (∫ z : ℝ, phase k z*(f z:ℂ))) := by rw [MeasureTheory.integral_conj]\n      _ = _ := by rw [map_mul,Complex.conj_ofReal]\n  have translation (L k : ℝ) : FT (fun z => f (z-L)) k=phase k L*FT f k := by\n    have hi := MeasureTheory.integral_add_right_eq_self (fun z : ℝ => phase k z*(f (z-L):ℂ)) L\n    have he : (fun z : ℝ => phase k (z+L)*(f ((z+L)-L):ℂ))=(fun z => phase k L*(phase k z*(f z:ℂ))) := by\n      funext z\n      rw [add_sub_cancel_right,phaseAdd]\n      ring\n    rw [he,MeasureTheory.integral_const_mul] at hi\n    dsimp only [FT]\n    rw [← hi]\n    ring\n  refine ⟨?_,?_⟩\n  · intro k\n    refine ⟨reflection k,conjugate k,?_⟩\n    rw [conjugate]\n    exact Complex.norm_conj _\n  · intro L k\n    refine ⟨translation L k,?_⟩\n    rw [translation,norm_mul,phaseNorm,one_mul]\n",
+    "source_sha256": "9815862e2ca636d225a6691a103c559e3ea452a704eb7674187728aee554a8d7",
+    "wrapper_sha256": "d9a0957d54dbdfa16c89368c9f0475a0c0c0b357f51815b8b4e6a70bf3fc8af9"
+  },
+  {
+    "part": "F",
+    "group": "explore",
+    "version": 3,
+    "task": "lean_f11b24381bfd496f9a70bbee6a198fbe",
+    "workspace": "ws_1366338dc41542ddab971ff38f4ee7b2",
+    "revision": "30a628b841a20d41e02b97478738b0517b35f7bd78b975c69edbd58133f07dbf",
+    "diagnostic_only": true,
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+        "Mathlib.MeasureTheory.Measure.Haar.Unique"
+      ],
+      "term": "let phase : ℝ → ℝ → ℂ := fun k z => Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)\nlet FT : (ℝ → ℝ) → ℝ → ℂ := fun f k =>\n (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k z*(f z:ℂ))\n∀ f : ℝ → ℝ, MeasureTheory.Integrable f MeasureTheory.volume →\n(∀ k : ℝ, FT (fun z => f (-z)) k=FT f (-k) ∧\n FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) ∧\n ‖FT (fun z => f (-z)) k‖=‖FT f k‖) ∧\n(∀ L k : ℝ, FT (fun z => f (z-L)) k=phase k L*FT f k ∧\n ‖FT (fun z => f (z-L)) k‖=‖FT f k‖)\n"
+    },
+    "source": "as_aux_lemma =>\n  let phase : ℝ → ℝ → ℂ := fun k z => Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)\n  let FT : (ℝ → ℝ) → ℝ → ℂ := fun f k =>\n   (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k z*(f z:ℂ))\n  change ∀ f : ℝ → ℝ, MeasureTheory.Integrable f MeasureTheory.volume →\n  (∀ k : ℝ, FT (fun z => f (-z)) k=FT f (-k) ∧\n   FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) ∧\n   ‖FT (fun z => f (-z)) k‖=‖FT f k‖) ∧\n  (∀ L k : ℝ, FT (fun z => f (z-L)) k=phase k L*FT f k ∧\n   ‖FT (fun z => f (z-L)) k‖=‖FT f k‖)\n  have phaseN (k z : ℝ) : phase k (-z)=(starRingEnd ℂ) (phase k z) := by\n    dsimp only [phase]\n    rw [← Complex.exp_conj]\n    apply congrArg Complex.exp\n    simp only [map_mul,Complex.conj_ofReal,Complex.conj_I,Complex.ofReal_neg,Complex.ofReal_mul]\n    ring\n  fail \"F diagnostic checkpoint after phaseN\"\n",
+    "source_sha256": "cdaa7657d64578e8e3837589730dddde03b54b82c678ed81bf88a6058958a0a7",
+    "wrapper_sha256": "6c3e0884e063e84c88c31e225ef449c745e7f6e497fe7c1990f9e6c994786dcc"
+  },
+  {
+    "part": "F",
+    "group": "explore",
+    "version": 4,
+    "task": "lean_2eb03219e07c47a6b7e515c295d884a9",
+    "workspace": "ws_1366338dc41542ddab971ff38f4ee7b2",
+    "revision": "87572ff120d9a8e44be45e5b7478a8db90e8244311416f4e0f552bdd6a7095cc",
+    "diagnostic_only": false,
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+        "Mathlib.MeasureTheory.Measure.Haar.Unique"
+      ],
+      "term": "let phase : ℝ → ℝ → ℂ := fun k z => Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)\nlet FT : (ℝ → ℝ) → ℝ → ℂ := fun f k =>\n (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k z*(f z:ℂ))\n∀ f : ℝ → ℝ, MeasureTheory.Integrable f MeasureTheory.volume →\n(∀ k : ℝ, FT (fun z => f (-z)) k=FT f (-k) ∧\n FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) ∧\n ‖FT (fun z => f (-z)) k‖=‖FT f k‖) ∧\n(∀ L k : ℝ, FT (fun z => f (z-L)) k=phase k L*FT f k ∧\n ‖FT (fun z => f (z-L)) k‖=‖FT f k‖)\n"
+    },
+    "source": "as_aux_lemma =>\n  let phase : ℝ → ℝ → ℂ := fun k z => Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)\n  let FT : (ℝ → ℝ) → ℝ → ℂ := fun f k =>\n   (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k z*(f z:ℂ))\n  change ∀ f : ℝ → ℝ, MeasureTheory.Integrable f MeasureTheory.volume →\n  (∀ k : ℝ, FT (fun z => f (-z)) k=FT f (-k) ∧\n   FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) ∧\n   ‖FT (fun z => f (-z)) k‖=‖FT f k‖) ∧\n  (∀ L k : ℝ, FT (fun z => f (z-L)) k=phase k L*FT f k ∧\n   ‖FT (fun z => f (z-L)) k‖=‖FT f k‖)\n  have phaseN (k z : ℝ) : phase k (-z)=(starRingEnd ℂ) (phase k z) := by\n    dsimp only [phase]\n    rw [← Complex.exp_conj]\n    apply congrArg Complex.exp\n    simp only [map_mul,map_neg,Complex.conj_ofReal,Complex.conj_I,Complex.ofReal_neg,Complex.ofReal_mul]\n    ring\n  have phaseAdd (k z L : ℝ) : phase k (z+L)=phase k L*phase k z := by\n    dsimp only [phase]\n    rw [← Complex.exp_add]\n    apply congrArg Complex.exp\n    push_cast\n    ring\n  have phaseNorm (k z : ℝ) : ‖phase k z‖=1 := by\n    exact Complex.norm_exp_ofReal_mul_I (-k*z)\n  intro f hf\n  have phaseFreq (k z : ℝ) : phase k (-z)=phase (-k) z := by\n    dsimp only [phase]\n    apply congrArg Complex.exp\n    push_cast\n    ring\n  have reflection (k : ℝ) : FT (fun z => f (-z)) k=FT f (-k) := by\n    dsimp only [FT]\n    apply congrArg (fun v : ℂ => (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*v)\n    calc\n      _ = ∫ z : ℝ, phase k (-z)*(f z:ℂ) := by\n        simpa only [neg_neg] using (MeasureTheory.integral_neg_eq_self (fun z : ℝ => phase k z*(f (-z):ℂ)) MeasureTheory.volume).symm\n      _ = _ := by\n        apply MeasureTheory.integral_congr_ae\n        filter_upwards [] with z\n        rw [phaseFreq]\n  have conjugate (k : ℝ) : FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) := by\n    dsimp only [FT]\n    calc\n      _ = (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k (-z)*(f z:ℂ)) := by\n        apply congrArg (fun v : ℂ => (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*v)\n        simpa only [neg_neg] using (MeasureTheory.integral_neg_eq_self (fun z : ℝ => phase k z*(f (-z):ℂ)) MeasureTheory.volume).symm\n      _ = (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, (starRingEnd ℂ) (phase k z*(f z:ℂ))) := by\n        apply congrArg (fun v : ℂ => (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*v)\n        apply MeasureTheory.integral_congr_ae\n        filter_upwards [] with z\n        rw [phaseN,map_mul,Complex.conj_ofReal]\n      _ = (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*((starRingEnd ℂ) (∫ z : ℝ, phase k z*(f z:ℂ))) := by rw [MeasureTheory.integral_conj]\n      _ = _ := by rw [map_mul,Complex.conj_ofReal]\n  have translation (L k : ℝ) : FT (fun z => f (z-L)) k=phase k L*FT f k := by\n    have hi := MeasureTheory.integral_add_right_eq_self (fun z : ℝ => phase k z*(f (z-L):ℂ)) L\n    have he : (fun z : ℝ => phase k (z+L)*(f ((z+L)-L):ℂ))=(fun z => phase k L*(phase k z*(f z:ℂ))) := by\n      funext z\n      rw [add_sub_cancel_right,phaseAdd]\n      ring\n    rw [he,MeasureTheory.integral_const_mul] at hi\n    dsimp only [FT]\n    rw [← hi]\n    ring\n  refine ⟨?_,?_⟩\n  · intro k\n    refine ⟨reflection k,conjugate k,?_⟩\n    rw [conjugate]\n    exact Complex.norm_conj _\n  · intro L k\n    refine ⟨translation L k,?_⟩\n    rw [translation,norm_mul,phaseNorm,one_mul]\n",
+    "source_sha256": "51cf64fe601a9346e4ad8946bd6926f36c0f0847af0e984c88d8d4b1c295ff93",
+    "wrapper_sha256": "c1855033c83515e706d9e32b693caf4884e3a674855999e3f4864aa9509f2092"
+  },
+  {
+    "part": "I",
+    "group": "prepare",
+    "version": "final",
+    "task": "lean_83423f52c089484d9ce8ad4077691254",
+    "workspace": "ws_4d3655ef9de741cba0490150b6f5557e",
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.L2Space",
+        "Mathlib.MeasureTheory.Measure.Prod",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.Analysis.Calculus.Deriv.Shift",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+        "Mathlib.MeasureTheory.Measure.Haar.Unique"
+      ],
+      "term": "let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\nlet mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\nlet RN : (ℝ×ℝ) → (ℝ×ℝ) := fun x => (x.1,-x.2)\nlet SN : ℝ → (ℝ×ℝ) → (ℝ×ℝ) := fun L x => (x.1,x.2-L)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\nlet T : (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun F P V =>\n ∫ x : ℝ×ℝ, (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2) ∂mu\nlet Q : ℝ → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun R F V =>\n ∫ x : ℝ×ℝ, (if x.1<R then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0) ∂mu\n(∀ f : (ℝ×ℝ) → ℝ,\n (∫ x : ℝ×ℝ, f (RN x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu) ∧\n (∀ L : ℝ, (∫ x : ℝ×ℝ, f (SN L x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu))) ∧\n(∀ f : (ℝ×ℝ) → ℝ, MeasureTheory.MemLp f 2 mu →\n MeasureTheory.MemLp (fun x => f (RN x)) 2 mu ∧\n MeasureTheory.eLpNorm (fun x => f (RN x)) 2 mu=MeasureTheory.eLpNorm f 2 mu ∧\n (∀ L : ℝ, MeasureTheory.MemLp (fun x => f (SN L x)) 2 mu ∧\n MeasureTheory.eLpNorm (fun x => f (SN L x)) 2 mu=MeasureTheory.eLpNorm f 2 mu)) ∧\n(∀ F P V : ℝ → ℝ → ℝ,\n (∀ r z : ℝ, P r (-z)= -P r z) → (∀ r z : ℝ, V r (-z)=V r z) →\n T (fun r z => F r (-z)) P V= -T F P V ∧\n (∀ R : ℝ, Q R (fun r z => F r (-z)) V=Q R F V))\n"
+    }
+  },
+  {
+    "part": "I",
+    "group": "explore",
+    "version": 1,
+    "task": "lean_e3b8b038459645a1b3cb692d4488514a",
+    "workspace": "ws_4d3655ef9de741cba0490150b6f5557e",
+    "revision": "0156b295650f5c8b40d26f6b7a24fc8361b6b06f7961f5d7003ce85832525af5",
+    "diagnostic_only": false,
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.L2Space",
+        "Mathlib.MeasureTheory.Measure.Prod",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.Analysis.Calculus.Deriv.Shift",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+        "Mathlib.MeasureTheory.Measure.Haar.Unique"
+      ],
+      "term": "let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\nlet mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\nlet RN : (ℝ×ℝ) → (ℝ×ℝ) := fun x => (x.1,-x.2)\nlet SN : ℝ → (ℝ×ℝ) → (ℝ×ℝ) := fun L x => (x.1,x.2-L)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\nlet T : (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun F P V =>\n ∫ x : ℝ×ℝ, (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2) ∂mu\nlet Q : ℝ → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun R F V =>\n ∫ x : ℝ×ℝ, (if x.1<R then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0) ∂mu\n(∀ f : (ℝ×ℝ) → ℝ,\n (∫ x : ℝ×ℝ, f (RN x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu) ∧\n (∀ L : ℝ, (∫ x : ℝ×ℝ, f (SN L x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu))) ∧\n(∀ f : (ℝ×ℝ) → ℝ, MeasureTheory.MemLp f 2 mu →\n MeasureTheory.MemLp (fun x => f (RN x)) 2 mu ∧\n MeasureTheory.eLpNorm (fun x => f (RN x)) 2 mu=MeasureTheory.eLpNorm f 2 mu ∧\n (∀ L : ℝ, MeasureTheory.MemLp (fun x => f (SN L x)) 2 mu ∧\n MeasureTheory.eLpNorm (fun x => f (SN L x)) 2 mu=MeasureTheory.eLpNorm f 2 mu)) ∧\n(∀ F P V : ℝ → ℝ → ℝ,\n (∀ r z : ℝ, P r (-z)= -P r z) → (∀ r z : ℝ, V r (-z)=V r z) →\n T (fun r z => F r (-z)) P V= -T F P V ∧\n (∀ R : ℝ, Q R (fun r z => F r (-z)) V=Q R F V))\n"
+    },
+    "source": "as_aux_lemma =>\n  let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\n  let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\n  let RN : (ℝ×ℝ) → (ℝ×ℝ) := fun x => (x.1,-x.2)\n  let SN : ℝ → (ℝ×ℝ) → (ℝ×ℝ) := fun L x => (x.1,x.2-L)\n  let J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\n  let jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\n  let jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n  let T : (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun F P V =>\n   ∫ x : ℝ×ℝ, (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2) ∂mu\n  let Q : ℝ → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun R F V =>\n   ∫ x : ℝ×ℝ, (if x.1<R then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0) ∂mu\n  change (∀ f : (ℝ×ℝ) → ℝ,\n   (∫ x : ℝ×ℝ, f (RN x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu) ∧\n   (∀ L : ℝ, (∫ x : ℝ×ℝ, f (SN L x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu))) ∧\n  (∀ f : (ℝ×ℝ) → ℝ, MeasureTheory.MemLp f 2 mu →\n   MeasureTheory.MemLp (fun x => f (RN x)) 2 mu ∧\n   MeasureTheory.eLpNorm (fun x => f (RN x)) 2 mu=MeasureTheory.eLpNorm f 2 mu ∧\n   (∀ L : ℝ, MeasureTheory.MemLp (fun x => f (SN L x)) 2 mu ∧\n   MeasureTheory.eLpNorm (fun x => f (SN L x)) 2 mu=MeasureTheory.eLpNorm f 2 mu)) ∧\n  (∀ F P V : ℝ → ℝ → ℝ,\n   (∀ r z : ℝ, P r (-z)= -P r z) → (∀ r z : ℝ, V r (-z)=V r z) →\n   T (fun r z => F r (-z)) P V= -T F P V ∧\n   (∀ R : ℝ, Q R (fun r z => F r (-z)) V=Q R F V))\n  letI : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal (μ:=MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))) id\n  let Ne : (ℝ×ℝ) ≃ᵐ (ℝ×ℝ) := (MeasurableEquiv.refl ℝ).prodCongr (MeasurableEquiv.neg ℝ)\n  let Se (L : ℝ) : (ℝ×ℝ) ≃ᵐ (ℝ×ℝ) := (MeasurableEquiv.refl ℝ).prodCongr (MeasurableEquiv.addRight (-L))\n  have mpN : MeasureTheory.MeasurePreserving Ne mu mu := by\n    exact (MeasureTheory.MeasurePreserving.id radial).prod (MeasureTheory.Measure.measurePreserving_neg MeasureTheory.volume)\n  have mpS (L : ℝ) : MeasureTheory.MeasurePreserving (Se L) mu mu := by\n    exact (MeasureTheory.MeasurePreserving.id radial).prod (MeasureTheory.measurePreserving_add_right MeasureTheory.volume (-L))\n  have ne (x : ℝ×ℝ) : Ne x=RN x := rfl\n  have se (L : ℝ) (x : ℝ×ℝ) : Se L x=SN L x := by simp only [Se,SN,sub_eq_add_neg]; rfl\n  have intN (f : (ℝ×ℝ) → ℝ) : (∫ x : ℝ×ℝ, f (RN x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu) := by\n    simpa only [ne] using mpN.integral_comp' f\n  have intS (L : ℝ) (f : (ℝ×ℝ) → ℝ) : (∫ x : ℝ×ℝ, f (SN L x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu) := by\n    simpa only [se] using (mpS L).integral_comp' f\n  refine ⟨fun f => ⟨intN f,fun L => intS L f⟩,?_,?_⟩\n  · intro f hf\n    have mn := hf.comp_measurePreserving mpN\n    have en := MeasureTheory.eLpNorm_comp_measurePreserving hf.aestronglyMeasurable mpN\n    refine ⟨?_,?_,?_⟩\n    · simpa only [Function.comp_def,ne] using mn\n    · simpa only [Function.comp_def,ne] using en\n    · intro L\n      have ms := hf.comp_measurePreserving (mpS L)\n      have es := MeasureTheory.eLpNorm_comp_measurePreserving hf.aestronglyMeasurable (mpS L)\n      constructor\n      · simpa only [Function.comp_def,se] using ms\n      · simpa only [Function.comp_def,se] using es\n  · intro F P V hP hV\n    have hJ (r z : ℝ) : J (fun r z => F r (-z)) r z= -J F r (-z) := by\n      dsimp only [J]\n      rw [deriv_comp_neg]\n      all_goals ring\n    have hjr (r z : ℝ) : jr (fun r z => F r (-z)) r z= -jr F r (-z) := by\n      have he : (fun t : ℝ => J (fun r z => F r (-z)) t z)=(fun t => -J F t (-z)) := funext (fun t => hJ t z)\n      dsimp only [jr]\n      rw [he,deriv.neg]\n    have hjz (r z : ℝ) : jz (fun r z => F r (-z)) r z=jz F r (-z) := by\n      have he : J (fun r z => F r (-z)) r=(fun z => -J F r (-z)) := funext (hJ r)\n      dsimp only [jz]\n      rw [he,deriv.neg,deriv_comp_neg]\n      ring\n    constructor\n    · dsimp only [T]\n      calc\n        _ = ∫ x : ℝ×ℝ, -((x.1*F x.1 (-x.2))*(jz F x.1 (-x.2)*P x.1 (-x.2)-jr F x.1 (-x.2)*V x.1 (-x.2))) ∂mu := by\n          apply MeasureTheory.integral_congr_ae\n          filter_upwards [] with x\n          rw [hjr,hjz,hP,hV]\n          ring\n        _ = -(∫ x : ℝ×ℝ, (x.1*F x.1 (-x.2))*(jz F x.1 (-x.2)*P x.1 (-x.2)-jr F x.1 (-x.2)*V x.1 (-x.2)) ∂mu) := MeasureTheory.integral_neg _\n        _ = _ := by\n          congr 1\n          exact intN (fun x => (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2))\n    · intro R\n      dsimp only [Q]\n      calc\n        _ = ∫ x : ℝ×ℝ, (if x.1<R then ((x.1*F x.1 (-x.2))*V x.1 (-x.2))^2 else 0) ∂mu := by\n          apply MeasureTheory.integral_congr_ae\n          filter_upwards [] with x\n          rw [hV]\n        _ = _ := intN (fun x => if x.1<R then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0)\n",
+    "source_sha256": "cbfc7957523e7b255f9913a51f4dfb6dbe9f3975acf9858ea27d39f94f43d246",
+    "wrapper_sha256": "7ca65d60aea067561ba9fcb51120bbaf23129b19fe92551a998cf8f038fac816"
+  },
+  {
+    "part": "I",
+    "group": "explore",
+    "version": 2,
+    "task": "lean_2e88b1e7499a46c2a3e90d9c69205196",
+    "workspace": "ws_4d3655ef9de741cba0490150b6f5557e",
+    "revision": "6f41a046227be38c455cc7cfd081fe29ef592c0bceee0661086c3f8ced3fe16e",
+    "diagnostic_only": false,
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.L2Space",
+        "Mathlib.MeasureTheory.Measure.Prod",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.Analysis.Calculus.Deriv.Shift",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+        "Mathlib.MeasureTheory.Measure.Haar.Unique"
+      ],
+      "term": "let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\nlet mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\nlet RN : (ℝ×ℝ) → (ℝ×ℝ) := fun x => (x.1,-x.2)\nlet SN : ℝ → (ℝ×ℝ) → (ℝ×ℝ) := fun L x => (x.1,x.2-L)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\nlet T : (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun F P V =>\n ∫ x : ℝ×ℝ, (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2) ∂mu\nlet Q : ℝ → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun R F V =>\n ∫ x : ℝ×ℝ, (if x.1<R then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0) ∂mu\n(∀ f : (ℝ×ℝ) → ℝ,\n (∫ x : ℝ×ℝ, f (RN x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu) ∧\n (∀ L : ℝ, (∫ x : ℝ×ℝ, f (SN L x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu))) ∧\n(∀ f : (ℝ×ℝ) → ℝ, MeasureTheory.MemLp f 2 mu →\n MeasureTheory.MemLp (fun x => f (RN x)) 2 mu ∧\n MeasureTheory.eLpNorm (fun x => f (RN x)) 2 mu=MeasureTheory.eLpNorm f 2 mu ∧\n (∀ L : ℝ, MeasureTheory.MemLp (fun x => f (SN L x)) 2 mu ∧\n MeasureTheory.eLpNorm (fun x => f (SN L x)) 2 mu=MeasureTheory.eLpNorm f 2 mu)) ∧\n(∀ F P V : ℝ → ℝ → ℝ,\n (∀ r z : ℝ, P r (-z)= -P r z) → (∀ r z : ℝ, V r (-z)=V r z) →\n T (fun r z => F r (-z)) P V= -T F P V ∧\n (∀ R : ℝ, Q R (fun r z => F r (-z)) V=Q R F V))\n"
+    },
+    "source": "as_aux_lemma =>\n  let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\n  let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\n  let RN : (ℝ×ℝ) → (ℝ×ℝ) := fun x => (x.1,-x.2)\n  let SN : ℝ → (ℝ×ℝ) → (ℝ×ℝ) := fun L x => (x.1,x.2-L)\n  let J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\n  let jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\n  let jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n  let T : (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun F P V =>\n   ∫ x : ℝ×ℝ, (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2) ∂mu\n  let Q : ℝ → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun R F V =>\n   ∫ x : ℝ×ℝ, (if x.1<R then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0) ∂mu\n  change (∀ f : (ℝ×ℝ) → ℝ,\n   (∫ x : ℝ×ℝ, f (RN x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu) ∧\n   (∀ L : ℝ, (∫ x : ℝ×ℝ, f (SN L x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu))) ∧\n  (∀ f : (ℝ×ℝ) → ℝ, MeasureTheory.MemLp f 2 mu →\n   MeasureTheory.MemLp (fun x => f (RN x)) 2 mu ∧\n   MeasureTheory.eLpNorm (fun x => f (RN x)) 2 mu=MeasureTheory.eLpNorm f 2 mu ∧\n   (∀ L : ℝ, MeasureTheory.MemLp (fun x => f (SN L x)) 2 mu ∧\n   MeasureTheory.eLpNorm (fun x => f (SN L x)) 2 mu=MeasureTheory.eLpNorm f 2 mu)) ∧\n  (∀ F P V : ℝ → ℝ → ℝ,\n   (∀ r z : ℝ, P r (-z)= -P r z) → (∀ r z : ℝ, V r (-z)=V r z) →\n   T (fun r z => F r (-z)) P V= -T F P V ∧\n   (∀ R : ℝ, Q R (fun r z => F r (-z)) V=Q R F V))\n  letI : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal (μ:=MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))) id\n  let Ne : (ℝ×ℝ) ≃ᵐ (ℝ×ℝ) := (MeasurableEquiv.refl ℝ).prodCongr (MeasurableEquiv.neg ℝ)\n  let Se (L : ℝ) : (ℝ×ℝ) ≃ᵐ (ℝ×ℝ) := (MeasurableEquiv.refl ℝ).prodCongr (MeasurableEquiv.addRight (-L))\n  have mpN : MeasureTheory.MeasurePreserving Ne mu mu := by\n    exact (MeasureTheory.MeasurePreserving.id radial).prod (MeasureTheory.Measure.measurePreserving_neg MeasureTheory.volume)\n  have mpS (L : ℝ) : MeasureTheory.MeasurePreserving (Se L) mu mu := by\n    exact (MeasureTheory.MeasurePreserving.id radial).prod (MeasureTheory.measurePreserving_add_right MeasureTheory.volume (-L))\n  have ne (x : ℝ×ℝ) : Ne x=RN x := rfl\n  have se (L : ℝ) (x : ℝ×ℝ) : Se L x=SN L x := by simp only [Se,SN,sub_eq_add_neg]; rfl\n  have intN (f : (ℝ×ℝ) → ℝ) : (∫ x : ℝ×ℝ, f (RN x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu) := by\n    simpa only [ne] using mpN.integral_comp' f\n  have intS (L : ℝ) (f : (ℝ×ℝ) → ℝ) : (∫ x : ℝ×ℝ, f (SN L x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu) := by\n    simpa only [se] using (mpS L).integral_comp' f\n  refine ⟨fun f => ⟨intN f,fun L => intS L f⟩,?_,?_⟩\n  · intro f hf\n    have mn := hf.comp_measurePreserving mpN\n      have en := MeasureTheory.eLpNorm_comp_measurePreserving (p := (2:ENNReal)) hf.aestronglyMeasurable mpN\n    refine ⟨?_,?_,?_⟩\n    · simpa only [Function.comp_def,ne] using mn\n    · simpa only [Function.comp_def,ne] using en\n    · intro L\n      have ms := hf.comp_measurePreserving (mpS L)\n        have es := MeasureTheory.eLpNorm_comp_measurePreserving (p := (2:ENNReal)) hf.aestronglyMeasurable (mpS L)\n      constructor\n      · simpa only [Function.comp_def,se] using ms\n      · simpa only [Function.comp_def,se] using es\n  · intro F P V hP hV\n    have hJ (r z : ℝ) : J (fun r z => F r (-z)) r z= -J F r (-z) := by\n      dsimp only [J]\n      rw [deriv_comp_neg]\n      all_goals ring\n    have hjr (r z : ℝ) : jr (fun r z => F r (-z)) r z= -jr F r (-z) := by\n      have he : (fun t : ℝ => J (fun r z => F r (-z)) t z)=(fun t => -J F t (-z)) := funext (fun t => hJ t z)\n      dsimp only [jr]\n        rw [he]\n        change deriv (-(fun t : ℝ => J F t (-z))) r = _\n        exact deriv.neg\n    have hjz (r z : ℝ) : jz (fun r z => F r (-z)) r z=jz F r (-z) := by\n      have he : J (fun r z => F r (-z)) r=(fun z => -J F r (-z)) := funext (hJ r)\n      dsimp only [jz]\n        rw [he]\n        change deriv (-(fun t : ℝ => J F r (-t))) z = _\n        rw [deriv.neg,deriv_comp_neg]\n      ring\n    constructor\n    · dsimp only [T]\n      calc\n        _ = ∫ x : ℝ×ℝ, -((x.1*F x.1 (-x.2))*(jz F x.1 (-x.2)*P x.1 (-x.2)-jr F x.1 (-x.2)*V x.1 (-x.2))) ∂mu := by\n          apply MeasureTheory.integral_congr_ae\n          filter_upwards [] with x\n          rw [hjr,hjz,hP,hV]\n          ring\n        _ = -(∫ x : ℝ×ℝ, (x.1*F x.1 (-x.2))*(jz F x.1 (-x.2)*P x.1 (-x.2)-jr F x.1 (-x.2)*V x.1 (-x.2)) ∂mu) := MeasureTheory.integral_neg _\n        _ = _ := by\n          congr 1\n          exact intN (fun x => (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2))\n    · intro R\n      dsimp only [Q]\n      calc\n        _ = ∫ x : ℝ×ℝ, (if x.1<R then ((x.1*F x.1 (-x.2))*V x.1 (-x.2))^2 else 0) ∂mu := by\n          apply MeasureTheory.integral_congr_ae\n          filter_upwards [] with x\n          rw [hV]\n        _ = _ := intN (fun x => if x.1<R then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0)\n",
+    "source_sha256": "29260b459484f2addc8d0fe04967f8d7ffe72c9fbe1c582228431a3d08f4b8fe",
+    "wrapper_sha256": "7ac5b395bf117534b164f01eed84d745e48bba48a7d32aa5d55119fbf89072ac"
+  },
+  {
+    "part": "I",
+    "group": "explore",
+    "version": 3,
+    "task": "lean_e20bfa398d4048dc8556575c484280f2",
+    "workspace": "ws_4d3655ef9de741cba0490150b6f5557e",
+    "revision": "844a634be571503235fb2aeaaa030a6b8eea26657fb5be43b439f5d9c6cc45e0",
+    "diagnostic_only": false,
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.L2Space",
+        "Mathlib.MeasureTheory.Measure.Prod",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.Analysis.Calculus.Deriv.Shift",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+        "Mathlib.MeasureTheory.Measure.Haar.Unique"
+      ],
+      "term": "let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\nlet mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\nlet RN : (ℝ×ℝ) → (ℝ×ℝ) := fun x => (x.1,-x.2)\nlet SN : ℝ → (ℝ×ℝ) → (ℝ×ℝ) := fun L x => (x.1,x.2-L)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\nlet T : (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun F P V =>\n ∫ x : ℝ×ℝ, (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2) ∂mu\nlet Q : ℝ → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun R F V =>\n ∫ x : ℝ×ℝ, (if x.1<R then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0) ∂mu\n(∀ f : (ℝ×ℝ) → ℝ,\n (∫ x : ℝ×ℝ, f (RN x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu) ∧\n (∀ L : ℝ, (∫ x : ℝ×ℝ, f (SN L x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu))) ∧\n(∀ f : (ℝ×ℝ) → ℝ, MeasureTheory.MemLp f 2 mu →\n MeasureTheory.MemLp (fun x => f (RN x)) 2 mu ∧\n MeasureTheory.eLpNorm (fun x => f (RN x)) 2 mu=MeasureTheory.eLpNorm f 2 mu ∧\n (∀ L : ℝ, MeasureTheory.MemLp (fun x => f (SN L x)) 2 mu ∧\n MeasureTheory.eLpNorm (fun x => f (SN L x)) 2 mu=MeasureTheory.eLpNorm f 2 mu)) ∧\n(∀ F P V : ℝ → ℝ → ℝ,\n (∀ r z : ℝ, P r (-z)= -P r z) → (∀ r z : ℝ, V r (-z)=V r z) →\n T (fun r z => F r (-z)) P V= -T F P V ∧\n (∀ R : ℝ, Q R (fun r z => F r (-z)) V=Q R F V))\n"
+    },
+    "source": "as_aux_lemma =>\n  let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\n  let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\n  let RN : (ℝ×ℝ) → (ℝ×ℝ) := fun x => (x.1,-x.2)\n  let SN : ℝ → (ℝ×ℝ) → (ℝ×ℝ) := fun L x => (x.1,x.2-L)\n  let J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\n  let jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\n  let jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n  let T : (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun F P V =>\n   ∫ x : ℝ×ℝ, (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2) ∂mu\n  let Q : ℝ → (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ := fun R F V =>\n   ∫ x : ℝ×ℝ, (if x.1<R then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0) ∂mu\n  change (∀ f : (ℝ×ℝ) → ℝ,\n   (∫ x : ℝ×ℝ, f (RN x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu) ∧\n   (∀ L : ℝ, (∫ x : ℝ×ℝ, f (SN L x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu))) ∧\n  (∀ f : (ℝ×ℝ) → ℝ, MeasureTheory.MemLp f 2 mu →\n   MeasureTheory.MemLp (fun x => f (RN x)) 2 mu ∧\n   MeasureTheory.eLpNorm (fun x => f (RN x)) 2 mu=MeasureTheory.eLpNorm f 2 mu ∧\n   (∀ L : ℝ, MeasureTheory.MemLp (fun x => f (SN L x)) 2 mu ∧\n   MeasureTheory.eLpNorm (fun x => f (SN L x)) 2 mu=MeasureTheory.eLpNorm f 2 mu)) ∧\n  (∀ F P V : ℝ → ℝ → ℝ,\n   (∀ r z : ℝ, P r (-z)= -P r z) → (∀ r z : ℝ, V r (-z)=V r z) →\n   T (fun r z => F r (-z)) P V= -T F P V ∧\n   (∀ R : ℝ, Q R (fun r z => F r (-z)) V=Q R F V))\n  letI : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal (μ:=MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))) id\n  let Ne : (ℝ×ℝ) ≃ᵐ (ℝ×ℝ) := (MeasurableEquiv.refl ℝ).prodCongr (MeasurableEquiv.neg ℝ)\n  let Se (L : ℝ) : (ℝ×ℝ) ≃ᵐ (ℝ×ℝ) := (MeasurableEquiv.refl ℝ).prodCongr (MeasurableEquiv.addRight (-L))\n  have mpN : MeasureTheory.MeasurePreserving Ne mu mu := by\n    exact (MeasureTheory.MeasurePreserving.id radial).prod (MeasureTheory.Measure.measurePreserving_neg MeasureTheory.volume)\n  have mpS (L : ℝ) : MeasureTheory.MeasurePreserving (Se L) mu mu := by\n    exact (MeasureTheory.MeasurePreserving.id radial).prod (MeasureTheory.measurePreserving_add_right MeasureTheory.volume (-L))\n  have ne (x : ℝ×ℝ) : Ne x=RN x := rfl\n  have se (L : ℝ) (x : ℝ×ℝ) : Se L x=SN L x := by simp only [Se,SN,sub_eq_add_neg]; rfl\n  have intN (f : (ℝ×ℝ) → ℝ) : (∫ x : ℝ×ℝ, f (RN x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu) := by\n    simpa only [ne] using mpN.integral_comp' f\n  have intS (L : ℝ) (f : (ℝ×ℝ) → ℝ) : (∫ x : ℝ×ℝ, f (SN L x) ∂mu)=(∫ x : ℝ×ℝ, f x ∂mu) := by\n    simpa only [se] using (mpS L).integral_comp' f\n  refine ⟨fun f => ⟨intN f,fun L => intS L f⟩,?_,?_⟩\n  · intro f hf\n    have mn := hf.comp_measurePreserving mpN\n    have en := MeasureTheory.eLpNorm_comp_measurePreserving (p := (2:ENNReal)) hf.aestronglyMeasurable mpN\n    refine ⟨?_,?_,?_⟩\n    · simpa only [Function.comp_def,ne] using mn\n    · simpa only [Function.comp_def,ne] using en\n    · intro L\n      have ms := hf.comp_measurePreserving (mpS L)\n      have es := MeasureTheory.eLpNorm_comp_measurePreserving (p := (2:ENNReal)) hf.aestronglyMeasurable (mpS L)\n      constructor\n      · simpa only [Function.comp_def,se] using ms\n      · simpa only [Function.comp_def,se] using es\n  · intro F P V hP hV\n    have hJ (r z : ℝ) : J (fun r z => F r (-z)) r z= -J F r (-z) := by\n      dsimp only [J]\n      rw [deriv_comp_neg]\n      all_goals ring\n    have hjr (r z : ℝ) : jr (fun r z => F r (-z)) r z= -jr F r (-z) := by\n      have he : (fun t : ℝ => J (fun r z => F r (-z)) t z)=(fun t => -J F t (-z)) := funext (fun t => hJ t z)\n      dsimp only [jr]\n      rw [he]\n      change deriv (-(fun t : ℝ => J F t (-z))) r = _\n      exact deriv.neg\n    have hjz (r z : ℝ) : jz (fun r z => F r (-z)) r z=jz F r (-z) := by\n      have he : J (fun r z => F r (-z)) r=(fun z => -J F r (-z)) := funext (hJ r)\n      dsimp only [jz]\n      rw [he]\n      change deriv (-(fun t : ℝ => J F r (-t))) z = _\n      rw [deriv.neg,deriv_comp_neg]\n      ring\n    constructor\n    · dsimp only [T]\n      calc\n        _ = ∫ x : ℝ×ℝ, -((x.1*F x.1 (-x.2))*(jz F x.1 (-x.2)*P x.1 (-x.2)-jr F x.1 (-x.2)*V x.1 (-x.2))) ∂mu := by\n          apply MeasureTheory.integral_congr_ae\n          filter_upwards [] with x\n          rw [hjr,hjz,hP,hV]\n          ring\n        _ = -(∫ x : ℝ×ℝ, (x.1*F x.1 (-x.2))*(jz F x.1 (-x.2)*P x.1 (-x.2)-jr F x.1 (-x.2)*V x.1 (-x.2)) ∂mu) := MeasureTheory.integral_neg _\n        _ = _ := by\n          congr 1\n          exact intN (fun x => (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2))\n    · intro R\n      dsimp only [Q]\n      calc\n        _ = ∫ x : ℝ×ℝ, (if x.1<R then ((x.1*F x.1 (-x.2))*V x.1 (-x.2))^2 else 0) ∂mu := by\n          apply MeasureTheory.integral_congr_ae\n          filter_upwards [] with x\n          rw [hV]\n        _ = _ := intN (fun x => if x.1<R then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0)\n",
+    "source_sha256": "bf2653040110d4356380b149f948c9016e9db7d9c93a1413b03e3b75b942ab93",
+    "wrapper_sha256": "399b187137e995cf36e8378cde5d921dbff3ec300968d4c7f9efadbf4f8801d1"
+  },
+  {
+    "part": "M",
+    "group": "prepare",
+    "version": "final",
+    "task": "lean_fb5ca4a1f8ff4a2786d05c638b19cc9c",
+    "workspace": "ws_ce6c0e7b55d04537ba14d50b2ad91966",
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Basic.ENNReal.Real",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "term": "∀ X R : Type, ∀ record : X → R, ∀ c : X → ℝ,\nlet risk : (R → ℝ) → ENNReal := fun G => ⨆ u : X, ENNReal.ofReal |c u-G (record u)|\n(∀ x y : X, record x=record y →\n ENNReal.ofReal (|c x-c y|/2) ≤ ⨅ G : R → ℝ, risk G) ∧\n(∀ B : ℝ, (∀ u : X, |c u| ≤ B) →\n (⨅ G : R → ℝ, risk G) ≤ ENNReal.ofReal B) ∧\n(∀ x y : X, record x=record y → c y= -c x →\n ENNReal.ofReal |c x| ≤ ⨅ G : R → ℝ, risk G) ∧\n(∀ x y : X, record x=record y → |c y| ≤ |c x|/2 →\n ENNReal.ofReal (|c x|/4) ≤\n  ⨅ G : R → ℝ, ⨆ u : X, ENNReal.ofReal (abs (abs (c u)-G (record u))))\n"
+    }
+  },
+  {
+    "part": "M",
+    "group": "explore",
+    "version": 1,
+    "task": "lean_6dd3de6a8f204a49a1116a4d57dd4c46",
+    "workspace": "ws_ce6c0e7b55d04537ba14d50b2ad91966",
+    "revision": "ded50ff579c15ec170d0b6d7be17b0b06fa7d596d5b0cc6b4b32830b2143da5a",
+    "diagnostic_only": false,
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Basic.ENNReal.Real",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "term": "∀ X R : Type, ∀ record : X → R, ∀ c : X → ℝ,\nlet risk : (R → ℝ) → ENNReal := fun G => ⨆ u : X, ENNReal.ofReal |c u-G (record u)|\n(∀ x y : X, record x=record y →\n ENNReal.ofReal (|c x-c y|/2) ≤ ⨅ G : R → ℝ, risk G) ∧\n(∀ B : ℝ, (∀ u : X, |c u| ≤ B) →\n (⨅ G : R → ℝ, risk G) ≤ ENNReal.ofReal B) ∧\n(∀ x y : X, record x=record y → c y= -c x →\n ENNReal.ofReal |c x| ≤ ⨅ G : R → ℝ, risk G) ∧\n(∀ x y : X, record x=record y → |c y| ≤ |c x|/2 →\n ENNReal.ofReal (|c x|/4) ≤\n  ⨅ G : R → ℝ, ⨆ u : X, ENNReal.ofReal (abs (abs (c u)-G (record u))))\n"
+    },
+    "source": "as_aux_lemma =>\n  intro X R record c\n  dsimp only\n  have gap (target : X → ℝ) (x y : X) (hxy : record x=record y) :\n      ENNReal.ofReal (|target x-target y|/2) ≤\n        ⨅ G : R → ℝ, ⨆ u : X, ENNReal.ofReal |target u-G (record u)| := by\n    apply le_iInf\n    intro G\n    have ht : |target x-target y| ≤ |target x-G (record x)|+|target y-G (record y)| := by\n      rw [← hxy]\n      calc\n        _ = |(target x-G (record x))-(target y-G (record x))| := by congr 1 <;> ring\n        _ ≤ _ := abs_sub _ _\n    rcases le_total |target x-G (record x)| |target y-G (record y)| with h|h\n    · have hb : |target x-target y|/2 ≤ |target y-G (record y)| := by linarith only [ht,h]\n      exact (ENNReal.ofReal_le_ofReal hb).trans (le_iSup (fun u : X => ENNReal.ofReal |target u-G (record u)|) y)\n    · have hb : |target x-target y|/2 ≤ |target x-G (record x)| := by linarith only [ht,h]\n      exact (ENNReal.ofReal_le_ofReal hb).trans (le_iSup (fun u : X => ENNReal.ofReal |target u-G (record u)|) x)\n  refine ⟨gap c,?_,?_,?_⟩\n  · intro B hB\n    apply le_trans (iInf_le _ (fun _ : R => (0:ℝ)))\n    apply iSup_le\n    intro u\n    apply ENNReal.ofReal_le_ofReal\n    simpa only [sub_zero] using hB u\n  · intro x y hxy hcy\n    have he : |c x-c y|/2=|c x| := by\n      rw [hcy,sub_neg_eq_add,← two_mul,abs_mul]\n      norm_num\n    rw [← he]\n    exact gap c x y hxy\n  · intro x y hxy hsmall\n    have hb : |c x|/4 ≤ abs (abs (c x)-abs (c y))/2 := by\n      have ht := le_abs_self (|c x|-|c y|)\n      linarith only [ht,hsmall]\n    exact (ENNReal.ofReal_le_ofReal hb).trans (gap (fun u => |c u|) x y hxy)\n",
+    "source_sha256": "56e8745188b921f5b1d6d1d9377ba709efaab80051cf5fcbd44bc4a847807d0f",
+    "wrapper_sha256": "7287fd85c9a4895d3622f175bb922c22ce3e488c6271fdefa0602358b3962cdd"
+  },
+  {
+    "part": "F",
+    "group": "explore",
+    "version": 5,
+    "task": "lean_732a91acdade447ea5d399e77164b205",
+    "workspace": "ws_1366338dc41542ddab971ff38f4ee7b2",
+    "revision": "bfab2373be8fe967f07046f43bb28ef8d7d174a75b3a3c69106066d330901247",
+    "diagnostic_only": false,
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+        "Mathlib.MeasureTheory.Measure.Haar.Unique"
+      ],
+      "term": "let phase : ℝ → ℝ → ℂ := fun k z => Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)\nlet FT : (ℝ → ℝ) → ℝ → ℂ := fun f k =>\n (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k z*(f z:ℂ))\n∀ f : ℝ → ℝ, MeasureTheory.Integrable f MeasureTheory.volume →\n(∀ k : ℝ, FT (fun z => f (-z)) k=FT f (-k) ∧\n FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) ∧\n ‖FT (fun z => f (-z)) k‖=‖FT f k‖) ∧\n(∀ L k : ℝ, FT (fun z => f (z-L)) k=phase k L*FT f k ∧\n ‖FT (fun z => f (z-L)) k‖=‖FT f k‖)\n"
+    },
+    "source": "as_aux_lemma =>\n  let phase : ℝ → ℝ → ℂ := fun k z => Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)\n  let FT : (ℝ → ℝ) → ℝ → ℂ := fun f k =>\n   (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k z*(f z:ℂ))\n  change ∀ f : ℝ → ℝ, MeasureTheory.Integrable f MeasureTheory.volume →\n  (∀ k : ℝ, FT (fun z => f (-z)) k=FT f (-k) ∧\n   FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) ∧\n   ‖FT (fun z => f (-z)) k‖=‖FT f k‖) ∧\n  (∀ L k : ℝ, FT (fun z => f (z-L)) k=phase k L*FT f k ∧\n   ‖FT (fun z => f (z-L)) k‖=‖FT f k‖)\n  have phaseN (k z : ℝ) : phase k (-z)=(starRingEnd ℂ) (phase k z) := by\n    dsimp only [phase]\n    rw [← Complex.exp_conj]\n    apply congrArg Complex.exp\n    simp only [map_mul,map_neg,Complex.conj_ofReal,Complex.conj_I,Complex.ofReal_neg,Complex.ofReal_mul]\n    ring\n  have phaseAdd (k z L : ℝ) : phase k (z+L)=phase k L*phase k z := by\n    dsimp only [phase]\n    rw [← Complex.exp_add]\n    apply congrArg Complex.exp\n    push_cast\n    ring\n  have phaseNorm (k z : ℝ) : ‖phase k z‖=1 := by\n    exact Complex.norm_exp_ofReal_mul_I (-k*z)\n  intro f hf\n  have phaseFreq (k z : ℝ) : phase k (-z)=phase (-k) z := by\n    dsimp only [phase]\n    apply congrArg Complex.exp\n    push_cast\n    ring\n  have reflection (k : ℝ) : FT (fun z => f (-z)) k=FT f (-k) := by\n    dsimp only [FT]\n    apply congrArg (fun v : ℂ => (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*v)\n    calc\n      _ = ∫ z : ℝ, phase k (-z)*(f z:ℂ) := by\n        simpa only [neg_neg] using (MeasureTheory.integral_neg_eq_self (fun z : ℝ => phase k z*(f (-z):ℂ)) MeasureTheory.volume).symm\n      _ = _ := by\n        apply MeasureTheory.integral_congr_ae\n        filter_upwards [] with z\n        rw [phaseFreq]\n  have conjugate (k : ℝ) : FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) := by\n    dsimp only [FT]\n    calc\n      _ = (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k (-z)*(f z:ℂ)) := by\n        apply congrArg (fun v : ℂ => (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*v)\n        simpa only [neg_neg] using (MeasureTheory.integral_neg_eq_self (fun z : ℝ => phase k z*(f (-z):ℂ)) MeasureTheory.volume).symm\n      _ = (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, (starRingEnd ℂ) (phase k z*(f z:ℂ))) := by\n        apply congrArg (fun v : ℂ => (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*v)\n        apply MeasureTheory.integral_congr_ae\n        filter_upwards [] with z\n        rw [phaseN,map_mul,Complex.conj_ofReal]\n      _ = (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*((starRingEnd ℂ) (∫ z : ℝ, phase k z*(f z:ℂ))) := by rw [integral_conj]\n      _ = _ := by rw [map_mul,Complex.conj_ofReal]\n  have translation (L k : ℝ) : FT (fun z => f (z-L)) k=phase k L*FT f k := by\n    have hi := MeasureTheory.integral_add_right_eq_self (fun z : ℝ => phase k z*(f (z-L):ℂ)) L\n    have he : (fun z : ℝ => phase k (z+L)*(f ((z+L)-L):ℂ))=(fun z => phase k L*(phase k z*(f z:ℂ))) := by\n      funext z\n      rw [add_sub_cancel_right,phaseAdd]\n      ring\n    rw [he,MeasureTheory.integral_const_mul] at hi\n    dsimp only [FT]\n    rw [← hi]\n    ring\n  refine ⟨?_,?_⟩\n  · intro k\n    refine ⟨reflection k,conjugate k,?_⟩\n    rw [conjugate]\n    exact Complex.norm_conj _\n  · intro L k\n    refine ⟨translation L k,?_⟩\n    rw [translation,norm_mul,phaseNorm,one_mul]\n",
+    "source_sha256": "f86824de5bbe9f094d0d0c311a905327cdea1c717a80d8fd0774b6628c7790f0",
+    "wrapper_sha256": "700a9adf75f8b244c5a55db89ec83cb3ab2882bef168573dafcb12320cb74dfe"
+  },
+  {
+    "part": "F",
+    "group": "explore",
+    "version": 6,
+    "task": "lean_bf54efdc10934b8fa1c9036a526cc401",
+    "workspace": "ws_1366338dc41542ddab971ff38f4ee7b2",
+    "revision": "d48becfb413a5c5096bd671d6551df6bf2e392d655fab9d8e9d048e258b339c4",
+    "diagnostic_only": false,
+    "target": {
+      "kind": "lean_goal",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+        "Mathlib.MeasureTheory.Measure.Haar.Unique"
+      ],
+      "term": "let phase : ℝ → ℝ → ℂ := fun k z => Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)\nlet FT : (ℝ → ℝ) → ℝ → ℂ := fun f k =>\n (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k z*(f z:ℂ))\n∀ f : ℝ → ℝ, MeasureTheory.Integrable f MeasureTheory.volume →\n(∀ k : ℝ, FT (fun z => f (-z)) k=FT f (-k) ∧\n FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) ∧\n ‖FT (fun z => f (-z)) k‖=‖FT f k‖) ∧\n(∀ L k : ℝ, FT (fun z => f (z-L)) k=phase k L*FT f k ∧\n ‖FT (fun z => f (z-L)) k‖=‖FT f k‖)\n"
+    },
+    "source": "as_aux_lemma =>\n  let phase : ℝ → ℝ → ℂ := fun k z => Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)\n  let FT : (ℝ → ℝ) → ℝ → ℂ := fun f k =>\n   (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k z*(f z:ℂ))\n  change ∀ f : ℝ → ℝ, MeasureTheory.Integrable f MeasureTheory.volume →\n  (∀ k : ℝ, FT (fun z => f (-z)) k=FT f (-k) ∧\n   FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) ∧\n   ‖FT (fun z => f (-z)) k‖=‖FT f k‖) ∧\n  (∀ L k : ℝ, FT (fun z => f (z-L)) k=phase k L*FT f k ∧\n   ‖FT (fun z => f (z-L)) k‖=‖FT f k‖)\n  have phaseN (k z : ℝ) : phase k (-z)=(starRingEnd ℂ) (phase k z) := by\n    dsimp only [phase]\n    rw [← Complex.exp_conj]\n    apply congrArg Complex.exp\n    simp only [map_mul,map_neg,Complex.conj_ofReal,Complex.conj_I,Complex.ofReal_neg,Complex.ofReal_mul]\n    ring\n  have phaseAdd (k z L : ℝ) : phase k (z+L)=phase k L*phase k z := by\n    dsimp only [phase]\n    rw [← Complex.exp_add]\n    apply congrArg Complex.exp\n    push_cast\n    ring\n  have phaseNorm (k z : ℝ) : ‖phase k z‖=1 := by\n    exact Complex.norm_exp_ofReal_mul_I (-k*z)\n  intro f hf\n  have phaseFreq (k z : ℝ) : phase k (-z)=phase (-k) z := by\n    dsimp only [phase]\n    apply congrArg Complex.exp\n    push_cast\n    ring\n  have reflection (k : ℝ) : FT (fun z => f (-z)) k=FT f (-k) := by\n    dsimp only [FT]\n    apply congrArg (fun v : ℂ => (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*v)\n    calc\n      _ = ∫ z : ℝ, phase k (-z)*(f z:ℂ) := by\n        simpa only [neg_neg] using (MeasureTheory.integral_neg_eq_self (fun z : ℝ => phase k z*(f (-z):ℂ)) MeasureTheory.volume).symm\n      _ = _ := by\n        apply MeasureTheory.integral_congr_ae\n        filter_upwards [] with z\n        rw [phaseFreq]\n  have conjugate (k : ℝ) : FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) := by\n    dsimp only [FT]\n    calc\n      _ = (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k (-z)*(f z:ℂ)) := by\n        apply congrArg (fun v : ℂ => (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*v)\n        simpa only [neg_neg] using (MeasureTheory.integral_neg_eq_self (fun z : ℝ => phase k z*(f (-z):ℂ)) MeasureTheory.volume).symm\n      _ = (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, (starRingEnd ℂ) (phase k z*(f z:ℂ))) := by\n        apply congrArg (fun v : ℂ => (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*v)\n        apply MeasureTheory.integral_congr_ae\n        filter_upwards [] with z\n        rw [phaseN,map_mul,Complex.conj_ofReal]\n      _ = (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*((starRingEnd ℂ) (∫ z : ℝ, phase k z*(f z:ℂ))) := by rw [integral_conj]\n      _ = _ := by rw [map_mul,Complex.conj_ofReal]\n  have translation (L k : ℝ) : FT (fun z => f (z-L)) k=phase k L*FT f k := by\n    have hi := MeasureTheory.integral_add_right_eq_self (μ := MeasureTheory.volume) (fun z : ℝ => phase k z*(f (z-L):ℂ)) L\n    have he : (fun z : ℝ => phase k (z+L)*(f ((z+L)-L):ℂ))=(fun z => phase k L*(phase k z*(f z:ℂ))) := by\n      funext z\n      rw [add_sub_cancel_right,phaseAdd]\n      ring\n    rw [he,MeasureTheory.integral_const_mul] at hi\n    dsimp only [FT]\n    rw [← hi]\n    ring\n  refine ⟨?_,?_⟩\n  · intro k\n    refine ⟨reflection k,conjugate k,?_⟩\n    rw [conjugate]\n    exact Complex.norm_conj _\n  · intro L k\n    refine ⟨translation L k,?_⟩\n    rw [translation,norm_mul,phaseNorm,one_mul]\n",
+    "source_sha256": "44348f2976dde5714b639446431885600c0a6e6c323ee3017fbc2c996ea4f55e",
+    "wrapper_sha256": "f64f5a24e7536aaa4c7182af2fd10bcd123c6b1c64697ce588c533fa6619676a"
+  }
+]
