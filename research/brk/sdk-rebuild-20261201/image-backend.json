@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "task": "BRK-SDK-REBUILD-BACKEND-CORRECTION-20261201",
+  "classification": "two private-daemon starts failed before any Lean proof; corrected OCI diagnosis frozen before retry",
+  "original_freeze_main_commit": "11947e0fd150c0b0fdf8e9491afd8fef869406a6",
+  "supersedes_diagnosis_at": "f5c38ac2c8756370dfbabf5515cfe0943c5a0162",
+  "evidence": {
+    "original_archive_contains_required_oci_manifest": true,
+    "original_archive_manifest_digest": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+    "config_digest_in_same_archive": "sha256:7361125f0aae0fcb5fd388ec749551d9d8c1f7257b9ae0a72f1fe311a11c5581",
+    "original_archive_sha256": "9d09f2bb0dc09f7f8b8504b0ebae510fca8ab9cb5adca045560f0bef03fb23b6",
+    "newly_exported_archive_has_same_oci_index": true,
+    "proof_attempts_so_far": 0
+  },
+  "correction": "Not a missing-image backup defect. Private daemon used legacy vfs image store whereas production uses containerd snapshotter; manifest digest and config digest were confused. Retain both startup failures and the superseded diagnosis.",
+  "retry": {
+    "use_original_image_archive": true,
+    "repair_export_not_used": true,
+    "private_daemon_config": {
+      "features": {
+        "containerd-snapshotter": true
+      }
+    },
+    "no_host_daemon_or_store": true,
+    "remaining_original_controls": "same-source positive; missing GaussianIntegral.olean rejection; restored positive; production online"
+  }
+}
