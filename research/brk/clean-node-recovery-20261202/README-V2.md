@@ -6,7 +6,7 @@
 
 ## 1. 创建阻塞如何解除
 
-原名称 brk-recovery-1202 长17字符。官方[实际启动程序](https://gitlab.flux.utah.edu/emulab/emulab-devel/-/blob/7bda55390c5061cbff99f8d26ebd4cf47c69394d/apt/start-experiment.in#L210)限制名称不超过16字符；OpenAPI 未表达这一限制。缩短为11字符 brk-dr-1202 后，携带空 bindings 的请求仍返回500。该 Profile 的 parameters 为 null；启动程序又会拒绝给非参数化 Profile 传入 bindings（同文件约430行）。省略 bindings 后，实际取得201创建结果。
+原名称 brk-recovery-1202 长17字符。官方[实际启动程序](https://gitlab.flux.utah.edu/emulab/emulab-devel/-/blob/7bda55390c5061cbff99f8d26ebd4cf47c69394d/apt/start-experiment.in#L210)限制名称不超过16字符；OpenAPI 未表达这一限制。缩短为11字符 brk-dr-1202 后，携带空 bindings 的请求仍返回500。该 Profile 的 parameters 为 null；启动程序又会拒绝给非参数化 Profile 传入 bindings（同文件约430行）。省略 bindings 后，实际返回新实验ID并在列表中回读成功。
 
 累计保留六次旧名称失败、一次短名称加空 bindings 失败、一次短名称且省略 bindings 的成功。官方 REST 源码还显示，命令行的 fatal(-1) 可经退出码转换被压成通用500；这是与观测一致的源码解释，**未独立取得平台内部日志或确认其部署 commit**。不再把通用500当作平台整体不可用的证据。
 
