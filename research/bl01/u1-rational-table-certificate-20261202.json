@@ -1,0 +1,57 @@
+{
+  "evidence": "analytic and guarded scalar arithmetic risk certificate; not Lean/BRK acceptance",
+  "no_sampling": true,
+  "fourier_x_panels": 2048,
+  "fourier_p_panels": 16384,
+  "p_max": 128,
+  "f_derivative_global_bounds": [
+    0.36787945117144233,
+    2.165364541785803,
+    122.36761303166125,
+    17995.772607470142,
+    5151846.8787568975
+  ],
+  "inner_pointwise_guard": 1e-09,
+  "aggregate_guard": 1e-07,
+  "cauchy_outer_simpson_error": 2.6245117187500003e-05,
+  "second_derivative_norm_squared_upper": "1221.46201441621843505814431299253164932963643310678624536492",
+  "spectral_tail_upper": "0.000291943440735456738356399615540636015489223219137913451520700",
+  "variance_lower": 0.09027884655372771,
+  "variance_upper": 0.09062349977626942,
+  "coarse_variance_interval": [
+    "9/100",
+    "91/1000"
+  ],
+  "covariance_inputs_source": "PR180@977937dbfe1ddd7a1f5027ba88890989172026f4",
+  "x_interval": [
+    "15329/910000",
+    "3907/225000"
+  ],
+  "C_interval": [
+    "-0.0010729011543560362",
+    "-0.0009919214865705746"
+  ],
+  "A_abs_upper": "0.004294507290498318",
+  "B_upper": "-6.516267078439106e-05",
+  "C_residual_chaos_bound": "2.4813606817006316e-05",
+  "older_coefficient": "-3/50000",
+  "newer_coefficient": "-517/500000",
+  "table": {
+    "-1,-1": "547/500000",
+    "-1,1": "-487/500000",
+    "1,-1": "487/500000",
+    "1,1": "-547/500000"
+  },
+  "ideal_risk_gain_lower_bound_decimal": "1.916056737091563e-09",
+  "finite_N24_risk_gain_lower_bound_decimal": "1.916042526236848e-09",
+  "report_absolute_error_tolerance": "1/10000000000",
+  "fresh_score_initial_trace_distance_tolerance": "1/100000000000",
+  "combined_robust_risk_gain_lower_bound_decimal": "1.436042526226848e-09",
+  "mixed_score_visibility": "3/4",
+  "mixed_score_combined_robust_gain_lower_bound_decimal": "5.977739209982269e-10",
+  "certified_gain_rational": "1/1000000000",
+  "finite_rational_margin_exact": "3387722203621945035253960777350528008454867668605398534984349090281331943563024024135420119565936825859325457361610124164574427/1768082992539581250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "valid_from_scoring_round": 2,
+  "warmup_table_count": 0
+}
+
