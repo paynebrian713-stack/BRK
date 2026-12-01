@@ -1,0 +1,115 @@
+{
+  "task": "NS-01 / same-parent compensated transport and terminal-layer reduction",
+  "analysis_date": "2026-12-01 Asia/Shanghai",
+  "integration_review_date": "2026-12-02 Asia/Shanghai",
+  "analysis_base": "1ade9814bdfdb4e48696317b9708bd47e4897e67",
+  "integration_base": "11947e0fd150c0b0fdf8e9491afd8fef869406a6",
+  "public_sources": [
+    {
+      "path": "README.md",
+      "commit": "11947e0fd150c0b0fdf8e9491afd8fef869406a6",
+      "git_blob_sha": "d4c239462de3fc95f3e32f34d34c421a9b9465ac",
+      "sha256_utf8": "e4f5399a233059a2caf6b94e73a17abec1ce1b0225f502515560fcc52ad98662"
+    },
+    {
+      "path": "AGENTS.md",
+      "commit": "11947e0fd150c0b0fdf8e9491afd8fef869406a6",
+      "git_blob_sha": "c86b2a4be46939869df7e5998f075b83ba7372be",
+      "sha256_utf8": "99533b1aca5ab3cfb8b26f9882820bde06fd554c0babf6e579c4333a346d431f"
+    },
+    {
+      "path": "STATUS.md",
+      "commit": "11947e0fd150c0b0fdf8e9491afd8fef869406a6",
+      "git_blob_sha": "532b3bee4735516128af03014ae244fdf96bcb62",
+      "sha256_utf8": "82d5e3927af6cb58bd6417bc0a4e2474bbb244d2396e640bfc812ab0a5ee1e25"
+    },
+    {
+      "path": "research/ns01/cross-record-xi/README.md",
+      "commit": "11947e0fd150c0b0fdf8e9491afd8fef869406a6",
+      "git_blob_sha": "689cac5c3be4dc0b31e14a691ad440a675376044",
+      "sha256_utf8": "96a83d4bd0e764b26e228699f7b8c21b76dfdcd80cc28b81ab6513beee7e7877"
+    },
+    {
+      "path": "research/ns01/cross-record-xi/xi-v054-long-lag-signed-endpoints-transport-20261201.md",
+      "commit": "11947e0fd150c0b0fdf8e9491afd8fef869406a6",
+      "git_blob_sha": "80e5b805ff455d289940dbad5b78690bfa2f293a",
+      "sha256_utf8": "a6c39a0a9fd672b486d9e9905722bd728c7f5216464c64a35a80e041e7da9ae2"
+    },
+    {
+      "path": "research/ns01/cross-record-xi/xi-v052-source-scale-lag-near-axis-budget-20261201.md",
+      "commit": "11947e0fd150c0b0fdf8e9491afd8fef869406a6",
+      "git_blob_sha": "595d6c6554115be778babe964d214889301f86d4",
+      "sha256_utf8": "d79bda3316ed5950e328e90546dcbf49cffebc91c677f1eec582be4a254d5b69"
+    },
+    {
+      "path": "research/ns01/cross-record-xi/xi-v049-adjoint-velocity-and-physical-time-budget-20261130.md",
+      "commit": "11947e0fd150c0b0fdf8e9491afd8fef869406a6",
+      "git_blob_sha": "5feb3883c9752d3adfefc5c1e84dd28393e86252",
+      "sha256_utf8": "0e38cbb6f7d5390260cdcfc20fd078b59c9d07d46071c66995fab090831d63ca"
+    },
+    {
+      "path": "research/ns01/cross-record-xi/receiver-balance-threshold-flux-audit-20261201.md",
+      "commit": "11947e0fd150c0b0fdf8e9491afd8fef869406a6",
+      "git_blob_sha": "7b0bfa30e8deaec4c4601f8b74c759460be41fb8",
+      "sha256_utf8": "92b2e3706bebc7ed46a8fc8862035b22df530077f3a785af6a37bb2e1b220a74"
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-152-high-amplitude-source-20261129.md",
+      "commit": "11947e0fd150c0b0fdf8e9491afd8fef869406a6",
+      "git_blob_sha": "8e5d9b7a838e7fd6bbfc58b9b859fd835320550b",
+      "sha256_utf8": "dda6318ecd946e983461836bb33a504b70523bc1cf2a7da19807b52e1da570f6"
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-154-matched-threshold-memory-20261129.md",
+      "commit": "11947e0fd150c0b0fdf8e9491afd8fef869406a6",
+      "git_blob_sha": "90405af8e071566bfc9b5a1077b7c1795fb36a34",
+      "sha256_utf8": "bf326f6a1606aaffeacc7624c907307f99baf3ead1053add0630c34274533235"
+    },
+    {
+      "path": "research/ns01/cross-record-xi/xi-v055-radial-exterior-swirl-budget-20261201.md",
+      "commit": "11947e0fd150c0b0fdf8e9491afd8fef869406a6",
+      "git_blob_sha": "44405e7c626cd4f7ef9dad9a2fae59e6e40b2b94",
+      "sha256_utf8": "00482e70fc8370e1af2246e621386646bf3c28f93c303cb77a704dd1e8caedc5"
+    }
+  ],
+  "primary_external_source": {
+    "url": "https://arxiv.org/html/0709.3599v1",
+    "section": "Section 3, (3.7), (3.9)-(3.10)",
+    "use": "Free heat-Leray kernel and derivative bounds only"
+  },
+  "brk": {
+    "research_id": "NS_INTERACTION_DEV_V01",
+    "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+    "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+    "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported",
+    "consumers": [],
+    "payments": [],
+    "verified_results": [],
+    "five_root_obligations": "not individually certified",
+    "complete_ns_history_imported": false,
+    "new_lean_submissions": 0,
+    "debt_settlement": false
+  },
+  "advisory_scope": "Historical periodic-probe opinions; not Xi proof or scope evidence",
+  "local_intuition_cli": "Unavailable: No module named brk_intuition; analytic handoff saved in the note",
+  "reported_costs": {
+    "tokens": null,
+    "wall_time": null,
+    "scope": "unknown total research cost"
+  },
+  "preserved": [
+    "Xi v0.55 radial budget and its peak-scale boundary",
+    "PR153 workspace evidence",
+    "PR155 boundary-theory correction",
+    "NS127 policy and immutable Gaussian history",
+    "Static three minimax conclusions, original quantifiers and nonuniform-energy boundary"
+  ],
+  "claims_not_made": [
+    "Original Pc/48 bound closed",
+    "Peak-scale terminal layer paid",
+    "First singularity excluded",
+    "Independent peer review",
+    "Confirmed originality",
+    "Complete Lean certification"
+  ]
+}
