@@ -1,0 +1,243 @@
+{
+  "kind": "Internal exact symbolic and finite linear diagnostics",
+  "checks_passed": 44,
+  "checks": [
+    {
+      "name": "cotangent vector identity component 0",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "cotangent vector identity component 1",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "cotangent vector identity component 2",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "energy identity with both divergence corrections",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "actual centrifugal-force curl sign",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "angular vector heat divided by radius",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "axisymmetric stream divergence",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "affine inner radial field",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "affine inner axial field",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "affine stress horizontal-minus-two-vertical sign",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "Leray horizontal multiplier",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "Leray axial multiplier",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "Leray projected divergence",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "Leray idempotence on horizontal input",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "horizontal square multiplier",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "vertical square multiplier",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "signed multiplier",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "signed multiplier lower bound factorization",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "signed multiplier upper bound factorization",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "axially compressed signed multiplier limit",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "axially compressed vertical square limit",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "axially compressed total square limit",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "axial Fourier Jacobian and amplitude",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "smooth off-axis square-source realization",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "outer-tail strain lower bound slack",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "finite strain strength yielding strict margin",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "zero-initial label growth leading order",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "centrifugal force scaling exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "velocity time derivative scaling exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "curl divided by radius scaling exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "cut reader integrated scaling exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "label kinetic energy scaling exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "label energy derivative scaling exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "strain energy scaling exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "gradient energy scaling exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "two reserved ninety-sixths",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "original short-plus-long budget",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "joint complement reader algebra",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "joint heat-plus-middle algebra",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "finite endpoint identities",
+      "passed": true,
+      "detail": "10232 signed endpoint/current-subtraction prefixes checked exactly."
+    },
+    {
+      "name": "finite terminal-specific gates",
+      "passed": true,
+      "detail": "All terminal masks with a nonempty final zero step, for lengths 3 through 10."
+    },
+    {
+      "name": "finite cut Duhamel identities",
+      "passed": true,
+      "detail": "3052 cuts checked without differentiating or requiring a common cut across terminals."
+    },
+    {
+      "name": "negative control: removing current subtraction fails",
+      "passed": true,
+      "detail": "1012 gates detect the altered identity."
+    },
+    {
+      "name": "negative control: flipping transport sign fails",
+      "passed": true,
+      "detail": "1012 gates detect the altered identity."
+    }
+  ],
+  "finite_linear_diagnostics": {
+    "gates": 1020,
+    "endpoint_prefixes": 10232,
+    "admissible_cuts": 3052,
+    "removed_current_negative_controls": 1012,
+    "flipped_sign_negative_controls": 1012
+  },
+  "limits": [
+    "Does not certify the analytic dominated-convergence theorem or NS local existence",
+    "Finite matrices do not realize a true NS solution or the original fixed-J selector",
+    "Does not prove the cut-reader Pc/96 bound",
+    "No new Lean or numerical NS simulation"
+  ],
+  "versions": {
+    "python": "3.11.0",
+    "sympy": "1.14.0"
+  }
+}
