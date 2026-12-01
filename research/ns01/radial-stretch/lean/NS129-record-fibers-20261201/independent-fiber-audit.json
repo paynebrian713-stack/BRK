@@ -1,0 +1,198 @@
+{
+  "method": "Separate exact symbolic checks and illustrative quadrature of the actual field; same AI self-audit, not external peer review or kernel acceptance.",
+  "exact_check_count": 31,
+  "exact_checks": [
+    {
+      "name": "actual J reflection sign sigma -1",
+      "passed": true
+    },
+    {
+      "name": "actual Jr reflection sign sigma -1",
+      "passed": true
+    },
+    {
+      "name": "actual Jz reflection sign sigma -1",
+      "passed": true
+    },
+    {
+      "name": "actual J translation sigma -1",
+      "passed": true
+    },
+    {
+      "name": "actual Jz translation sigma -1",
+      "passed": true
+    },
+    {
+      "name": "actual J reflection sign sigma 1",
+      "passed": true
+    },
+    {
+      "name": "actual Jr reflection sign sigma 1",
+      "passed": true
+    },
+    {
+      "name": "actual Jz reflection sign sigma 1",
+      "passed": true
+    },
+    {
+      "name": "actual J translation sigma 1",
+      "passed": true
+    },
+    {
+      "name": "actual Jz translation sigma 1",
+      "passed": true
+    },
+    {
+      "name": "specific Fminus is reflected Fplus",
+      "passed": true
+    },
+    {
+      "name": "actual q axial even",
+      "passed": true
+    },
+    {
+      "name": "actual qz axial odd",
+      "passed": true
+    },
+    {
+      "name": "actual qzz axial even",
+      "passed": true
+    },
+    {
+      "name": "actual qsz axial odd",
+      "passed": true
+    },
+    {
+      "name": "swirl divergence remains zero",
+      "passed": true
+    },
+    {
+      "name": "swirl contributes no azimuthal curl",
+      "passed": true
+    },
+    {
+      "name": "physical meridional swirl pointwise orthogonality",
+      "passed": true
+    },
+    {
+      "name": "original unitary angular Gaussian Fourier A",
+      "passed": true
+    },
+    {
+      "name": "original unitary angular Gaussian Fourier B",
+      "passed": true
+    },
+    {
+      "name": "actual Fourier conjugate reflection sigma -1",
+      "passed": true
+    },
+    {
+      "name": "actual Fourier modulus independent sigma -1",
+      "passed": true
+    },
+    {
+      "name": "actual Fourier conjugate reflection sigma 1",
+      "passed": true
+    },
+    {
+      "name": "actual Fourier modulus independent sigma 1",
+      "passed": true
+    },
+    {
+      "name": "translation phase unimodular",
+      "passed": true
+    },
+    {
+      "name": "both direction complete T reflection",
+      "passed": true
+    },
+    {
+      "name": "actual Q reflection with even q kernel",
+      "passed": true
+    },
+    {
+      "name": "two point error gap decomposition",
+      "passed": true
+    },
+    {
+      "name": "signed same fiber diameter halves",
+      "passed": true
+    },
+    {
+      "name": "absolute pair quarter constant",
+      "passed": true
+    },
+    {
+      "name": "common three consumer coefficient",
+      "passed": true
+    }
+  ],
+  "actual_reflection_diagnostic": {
+    "T_plus": 4.099466136643672,
+    "T_minus": -4.099466136643674,
+    "T_sum": -1.7763568394002505e-15,
+    "Q1_plus": 2.7753271616755377,
+    "Q1_minus": 2.7753271616755364,
+    "Q1_difference": -1.3322676295501878e-15
+  },
+  "actual_translation_diagnostics": [
+    {
+      "L": 0.0,
+      "T": 4.099466136643672,
+      "Q01": 0.18778345939085256,
+      "Q025": 1.583197697608462,
+      "Q1": 2.7753271616755377
+    },
+    {
+      "L": 2.0,
+      "T": -0.9636898525639583,
+      "Q01": 0.19044813515495174,
+      "Q025": 1.6208209577546415,
+      "Q1": 2.861564950494302
+    },
+    {
+      "L": 8.0,
+      "T": 3.725625998469613e-11,
+      "Q01": 0.18771565791062897,
+      "Q025": 1.5814899669670825,
+      "Q1": 2.7699106305394685
+    },
+    {
+      "L": 4096.0,
+      "T": 8.007148505194827e-10,
+      "Q01": 0.02540475259899276,
+      "Q025": 0.21403308418064965,
+      "Q1": 0.37486960103361056
+    },
+    {
+      "L": 8192.0,
+      "T": 5.1604168871512333e-11,
+      "Q01": 6.297213819571918e-05,
+      "Q025": 0.000530535409274612,
+      "Q1": 0.0009292095927725314
+    },
+    {
+      "L": 16384.0,
+      "T": 1.8282472865570407e-20,
+      "Q01": 2.3772908539865156e-15,
+      "Q025": 2.0028491341126965e-14,
+      "Q1": 3.5079026069739986e-14
+    }
+  ],
+  "numeric_scope": {
+    "delta": 0.125,
+    "ell": 4096.0,
+    "gamma_normalized_to_1": true,
+    "z_window": [
+      -8,
+      8
+    ],
+    "z_nodes": 112,
+    "theta_nodes": 40,
+    "strict_numeric_error_interval": false,
+    "truncated_Q01_has_radial_boundary_discretization": true,
+    "all_global_norm_invariance": "proved by whole-axis change of variables; never inferred from this truncated window",
+    "small_S_not_threshold_certified": true
+  },
+  "script_sha256": "b9afda570387b1604223692007c1d9a4dfb79d7f9fda631736f03f21e40ef177"
+}
