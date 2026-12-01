@@ -1,0 +1,191 @@
+{
+  "kind": "retrospective exact internal diagnostics",
+  "date": "2026-12-01 Asia/Shanghai",
+  "python": "3.11.0",
+  "sympy": "1.14.0",
+  "checks_passed": 34,
+  "checks": [
+    {
+      "name": "physical L5 energy with axis flux",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "axis trace coefficient is one before doubling",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "physical incompressible transport energy",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "Young source slack and sign",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "frozen current gate source",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "frozen gate initial trace",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "binary mismatch square 00",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "binary mismatch square 01",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "binary mismatch square 10",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "binary mismatch square 11",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "all selected cancels all source",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "all unselected has zero field",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "variable gate jump term",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "double current subtraction changes the consumer",
+      "passed": true,
+      "detail": "Selected value 2 and actual value 3 give -1 with one subtraction and -4 with two."
+    },
+    {
+      "name": "adjacent interval endpoints cancel",
+      "passed": true,
+      "detail": "A shared right/left endpoint is removed before counting the union gate."
+    },
+    {
+      "name": "same-parent frozen-gate reconstructions",
+      "passed": true,
+      "detail": "510 binary masks and 3586 prefixes; arbitrary signed forcing, nonzero initial value and reentrant gates."
+    },
+    {
+      "name": "heat-projection Fourier sign",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "kernel L2 radial integral",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "weighted kernel L2 radial integral",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "kernel L2 time exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "radial-weight L2 time exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "gradient kernel L3/2 time exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "first terminal time singularity is integrable",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "second terminal time singularity is integrable",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "cross curl radial component at angular slice",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "cross curl axial component at angular slice",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "Omega L2 squared scaling exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "source quartic time-space scaling exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "first full transport bound scaling exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "second full transport bound scaling exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "far transport first moment scaling exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "far transport zeroth moment scaling exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "actual-current far stress scaling exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "late transport need not mean late birth",
+      "passed": true,
+      "detail": "For t=10, v=9 and S=(0,4), current gate is zero but previously selected source remains in Y."
+    }
+  ],
+  "finite_linear_diagnostics": {
+    "masks": 510,
+    "prefixes": 3586,
+    "scope": "linear identity only; no actual NS realization claim"
+  },
+  "not_certified": [
+    "PDE energy and boundary limits",
+    "uniform late-layer Pc bound",
+    "NS singularity exclusion",
+    "complete Lean certification",
+    "root settlement"
+  ]
+}
