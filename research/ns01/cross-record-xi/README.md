@@ -1,3 +1,11 @@
+# Ξ 跨记录表示不变性 v0.62
+
+2026-12-02（Asia/Shanghai），NS-01，见 [实际到达两侧配对与反号正功](xi-v062-ultralong-signed-arrival-pairing-20261202.md)。
+
+在 v0.61 近场上以实际伴随终点配对接收两侧，再按该终点标带。原功化为正偶核的两端轴向导数乘积和实际权的不对称项。轴向不变原权下，同号导数贡献非正。部分反号项按两端物理导数与到达概率付到 $C\lambda_1^{-1}2^{-2J}P_c$；统一轴向 Lipschitz 权的不对称项也可压到 $\epsilon P_c+C_\epsilon$。反号余项与全空间界继续开放。
+
+---
+
 # Ξ 跨记录表示不变性 v0.61
 
 2026-12-02（Asia/Shanghai），NS-01，见 [超长滞后的实际到达与共同轴向带](xi-v061-ultralong-actual-arrival-and-axial-slabs-20261202.md)。
