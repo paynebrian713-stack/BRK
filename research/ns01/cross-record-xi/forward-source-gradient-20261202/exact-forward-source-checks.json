@@ -1,0 +1,230 @@
+{
+  "kind": "Internal exact source-duality and short-source diagnostics",
+  "checks_passed": 41,
+  "checks": [
+    {
+      "name": "forward radial derivative axis sign",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "forward axial diffusion commutation",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "backward radial derivative has different sign",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "full favorable radial Hessian contribution",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "Cartesian lift recovers L5",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "Cartesian lift recovers radial Hessian multiplicity",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "five-dimensional versus physical divergence",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "square-source diffusion product rule",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "forward axial drift commutator",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "primitive product rule",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "expanded actual source repair derivative",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "physical divergence transfers strain sign",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "axial derivative preserves physical divergence",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "source gradient Young slack",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "normalized source clock exponential primitive",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "exponential integral linear bound derivative",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "exponential integral bound zero endpoint",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "source cap rate when unsaturated",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "source cap rate when saturated",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "midpoint remaining-time lower bound",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "future receiver geometric sum",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "Hardy times geometric coefficient",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "source strain Pc/768 reservation",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "previous residual Pc/384 split",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "original complete fraction ledger",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "source gradient physical scaling",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "normalized source clock scaling",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "adaptive clock cap scaling",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "triple signed strain scaling",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "actual source repair scaling",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "occupation repair scaling",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "actual-field occupation repair",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "nonempty gate leaves a nonzero upper primitive endpoint",
+      "passed": true,
+      "detail": "An eta=1 primitive starting at zero cannot also vanish at the upper endpoint."
+    },
+    {
+      "name": "discarding source repair changes an exact scalar history",
+      "passed": true,
+      "detail": "This is a scalar identity diagnostic, not an actual NS counterexample."
+    },
+    {
+      "name": "finite source/adjoint strain duality",
+      "passed": true,
+      "detail": "2040 source-mask tests with exact noncommuting time-dependent matrices."
+    },
+    {
+      "name": "finite propagated-source history repairs",
+      "passed": true,
+      "detail": "216 exact source-to-intermediate-time repair identities."
+    },
+    {
+      "name": "finite source-age splitting preserves the whole strain",
+      "passed": true,
+      "detail": "Each mask retains both early and late internal source ages."
+    },
+    {
+      "name": "negative control: substitute current field for propagated source",
+      "passed": true,
+      "detail": "2024 source masks detect the history mismatch."
+    },
+    {
+      "name": "negative control: omit late internal source ages",
+      "passed": true,
+      "detail": "2024 masks detect the unpaid omission."
+    },
+    {
+      "name": "finite actual-clock cuts",
+      "passed": true,
+      "detail": "608 piecewise-constant monotone peak-clock/source/terminal cases; no NS realization claimed."
+    },
+    {
+      "name": "finite once-only short-source budgets",
+      "passed": true,
+      "detail": "183 exact source-weighted future-band budgets, including saturated and unsaturated clock caps."
+    }
+  ],
+  "finite_diagnostics": {
+    "source_gates": 2040,
+    "source_history_repairs": 216,
+    "dual_strain_checks": 2040,
+    "early_late_splits": 2040,
+    "current_field_negative_controls": 2024,
+    "missing_late_strain_negative_controls": 2024,
+    "clock_cases": 608,
+    "budget_cases": 183
+  },
+  "limits": [
+    "Finite matrices and piecewise peak clocks are not NS histories",
+    "Actual Kato/physical-L1 argument and local NS source-repair example are analytic in the note",
+    "Only the early internal source-age strain component is paid; signed remainder remains open"
+  ],
+  "versions": {
+    "python": "3.11.0",
+    "sympy": "1.14.0"
+  }
+}

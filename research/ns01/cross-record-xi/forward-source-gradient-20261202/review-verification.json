@@ -1,0 +1,119 @@
+{
+  "kind": "Internal analytic self-review and exact diagnostics",
+  "date": "2026-12-02 Asia/Shanghai",
+  "analysis_base": "3f6b4396dc0d155a30e274873bebc673cdc8d4d2",
+  "integration_base": "3f6b4396dc0d155a30e274873bebc673cdc8d4d2",
+  "checks_passed": 41,
+  "finite_diagnostics": {
+    "source_gates": 2040,
+    "source_history_repairs": 216,
+    "dual_strain_checks": 2040,
+    "early_late_splits": 2040,
+    "current_field_negative_controls": 2024,
+    "missing_late_strain_negative_controls": 2024,
+    "clock_cases": 608,
+    "budget_cases": 183
+  },
+  "claim_review": [
+    {
+      "claims": "D.6-D.11",
+      "method": "Actual square/gradient equations, source-history repair and absolute-continuous primitive product rule",
+      "scope": "Upper primitive endpoint and compression/diffusion repair retained; pure-swirl local example is not an original-selector counterexample"
+    },
+    {
+      "claims": "D.12-D.16",
+      "method": "Physical divergence-free strain transfer, full-space five-dimensional gradient comparison, physical scalar L1 contraction",
+      "scope": "No zero boundary condition imposed on a truncated gradient; div5 B5=2U is not set to zero"
+    },
+    {
+      "claims": "D.18-D.20",
+      "method": "Exact peak-clock inverse, midpoint geometry, same hybrid Nash read and once-only future-receiver Hardy/geometric sum",
+      "scope": "Only early internal source age is paid; original birth-to-receiver and all old eta gates remain"
+    },
+    {
+      "claims": "D.21-D.22",
+      "method": "Exact early/late strain decomposition and six budget fractions",
+      "scope": "P_eta_bad+S_rest remains signed and unproved; long internal histories not assigned a short-clock bound"
+    }
+  ],
+  "diagnostic_correction": "First run expected 218 source-history pairs; the exact triangular loop count is 216. Corrected the count assertion to its explicit sum. All mathematical identities and the theorem were unchanged.",
+  "sensitive_negative_controls": {
+    "substitute_current_field": 2024,
+    "omit_late_strain": 2024
+  },
+  "local_publication_checks": {
+    "source_bindings_exact": 12,
+    "relative_links": [
+      {
+        "link": "axial-derivative-commutator-and-log-payment-20261202.md",
+        "resolved": "research/ns01/cross-record-xi/axial-derivative-commutator-and-log-payment-20261202.md"
+      },
+      {
+        "link": "xi-v062-ultralong-signed-arrival-pairing-20261202.md",
+        "resolved": "research/ns01/cross-record-xi/xi-v062-ultralong-signed-arrival-pairing-20261202.md"
+      },
+      {
+        "link": "xi-v049-adjoint-velocity-and-physical-time-budget-20261130.md",
+        "resolved": "research/ns01/cross-record-xi/xi-v049-adjoint-velocity-and-physical-time-budget-20261130.md"
+      },
+      {
+        "link": "../radial-stretch/NS-152-high-amplitude-source-20261129.md",
+        "resolved": "research/ns01/radial-stretch/NS-152-high-amplitude-source-20261129.md"
+      },
+      {
+        "link": "forward-source-gradient-20261202/exact-forward-source-checks.json",
+        "resolved": "research/ns01/cross-record-xi/forward-source-gradient-20261202/exact-forward-source-checks.json"
+      },
+      {
+        "link": "forward-source-gradient-20261202/exact-forward-source-checks.py",
+        "resolved": "research/ns01/cross-record-xi/forward-source-gradient-20261202/exact-forward-source-checks.py"
+      },
+      {
+        "link": "forward-source-gradient-20261202/evidence-binding.json",
+        "resolved": "research/ns01/cross-record-xi/forward-source-gradient-20261202/evidence-binding.json"
+      },
+      {
+        "link": "forward-source-gradient-20261202/review-verification.json",
+        "resolved": "research/ns01/cross-record-xi/forward-source-gradient-20261202/review-verification.json"
+      }
+    ],
+    "math_delimiters_balanced": true,
+    "only_NS01_row_appended": true,
+    "Xi_README_unchanged": true,
+    "artifact_hashes": {
+      "research/ns01/cross-record-xi/source-adjoint-duality-and-short-source-clock-payment-20261202.md": {
+        "git_blob_sha": "d2318bc09976283beda1927013b42bffe7c3e5d7",
+        "sha256_utf8": "665254c123e6a6029972727ae8fb9a6c7bffe225799929c281be23fa07bb924d"
+      },
+      "research/ns01/cross-record-xi/forward-source-gradient-20261202/exact-forward-source-checks.py": {
+        "git_blob_sha": "2aca916b9c4d413369e44a98aba47c4c3854d375",
+        "sha256_utf8": "2e893ad948dac273a1fe48c0784b006f9ad9aaf26a6a6eb8874bec65e0c43ac3"
+      },
+      "research/ns01/cross-record-xi/forward-source-gradient-20261202/exact-forward-source-checks.json": {
+        "git_blob_sha": "d68831f36d9bd27914cde246d819b6263ca29f84",
+        "sha256_utf8": "b5bd4369f2d9d36090d8b5d7fc3ccec8944832e748a93a09a0ecc52d475021a5"
+      },
+      "research/ns01/cross-record-xi/forward-source-gradient-20261202/evidence-binding.json": {
+        "git_blob_sha": "b18ada823ef23cbf66f33b925a15aee59733c2d9",
+        "sha256_utf8": "189b9d58042cfac1d28ed43b1cdcb72899f3b00c499984f55ac759762b9b4ade"
+      },
+      "STATUS.md": {
+        "git_blob_sha": "490b0dced6f68f9af82ac9167e4ba16855a3e385",
+        "sha256_utf8": "b49e77bdf0602081f72d0383cdf07409a94c1b0031716fddfa7f9fc45a32218e"
+      }
+    }
+  },
+  "remaining": [
+    "Signed P_eta_bad+S_rest <= Pc/768+C",
+    "Whole original cumulative target",
+    "Long internal-source gradient and actual compression/diffusion repair coupling",
+    "Cross-route interface, first-singular common carrier, five roots, production binding"
+  ],
+  "publication_phase": "Pre-publication review; PR/merge/readback verified separately",
+  "new_lean_submissions": 0,
+  "ns_simulations": 0,
+  "independent_peer_review": false,
+  "confirmed_originality": false,
+  "complete_lean_certification": false,
+  "root_debt_settlement": false
+}
