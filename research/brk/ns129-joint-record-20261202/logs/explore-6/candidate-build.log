@@ -1,0 +1,171 @@
+/local/brk/data/artifacts/attempt_0e65e2ed64d5443cb62402125208de06/Candidate.lean:65:13: warning: `ext` did not consume the patterns `t`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/local/brk/data/artifacts/attempt_0e65e2ed64d5443cb62402125208de06/Candidate.lean:67:10: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/local/brk/data/artifacts/attempt_0e65e2ed64d5443cb62402125208de06/Candidate.lean:67:41: warning: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+/local/brk/data/artifacts/attempt_0e65e2ed64d5443cb62402125208de06/Candidate.lean:347:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_0e65e2ed64d5443cb62402125208de06/Candidate.lean:667:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_0e65e2ed64d5443cb62402125208de06/Candidate.lean:912:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  FT (fun z => f (-z)) ?k
+in the target expression
+  ‖(fun f k => ↑(√(2 * Real.pi))⁻¹ * ∫ (z : ℝ), (fun k z => Complex.exp (↑(-k * z) * Complex.I)) k z * ↑(f z))
+        (fun z => f (-z)) k‖ =
+    ‖(fun f k => ↑(√(2 * Real.pi))⁻¹ * ∫ (z : ℝ), (fun k z => Complex.exp (↑(-k * z) * Complex.I)) k z * ↑(f z)) f k‖
+
+v0 : Measure ℝ := volume
+IB :
+  let N := ↑⊤;
+  let q := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  let Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, sin θ ^ 2 * q (r * cos θ) z;
+  let radial := (v0.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  let mu := radial.prod v0;
+  ∀ (rho : ℝ → ℝ),
+    ContDiff ℝ N rho →
+      Function.Even rho →
+        (∀ (r : ℝ), |r| ≤ 1 → rho r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → rho r = 0) →
+            let y := fun r z => rho r * Y r z;
+            let U := fun r z => -deriv (y r) z;
+            let br := fun r z => r * U r z;
+            let bz := fun r z => 2 * y r z + r * deriv (fun t => y t z) r;
+            MemLp (fun x => br x.1 x.2) 2 mu ∧
+              MemLp (fun x => bz x.1 x.2) 2 mu ∧ Integrable (fun x => br x.1 x.2 ^ 2 + bz x.1 x.2 ^ 2) mu
+IS :
+  let a := 1 / 4;
+  let b := 1 / 2;
+  let Hyp := fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1;
+  let radial := (v0.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  let mu := radial.prod v0;
+  let A := fun z => exp (-z ^ 2);
+  let B := fun z => -2 * z * exp (-z ^ 2);
+  ∀ (chi : ℝ → ℝ) (C0 C1 : ℝ),
+    Hyp chi C0 C1 →
+      ∀ (d : ℝ),
+        0 < d →
+          d ≤ a →
+            ∀ (gamma sigma : ℝ),
+              let ell := (d ^ 4)⁻¹;
+              let Al := fun z => A (z / ell);
+              let f := fun r => chi r / (r ^ 2 + d ^ 2);
+              let g := fun r => -(chi r * log (r ^ 2 + d ^ 2)) / 2;
+              let F := fun r z => gamma * (f r * Al z + sigma * g r * B z);
+              let J := fun r z => -deriv (F r) z;
+              let jr := fun r z => deriv (fun t => J t z) r;
+              let jz := fun r z => deriv (J r) z;
+              MemLp (fun x => F x.1 x.2) 2 mu ∧
+                MemLp (fun x => J x.1 x.2) 2 mu ∧
+                  MemLp (fun x => jr x.1 x.2) 2 mu ∧
+                    MemLp (fun x => jz x.1 x.2) 2 mu ∧
+                      MemLp (fun x => x.1 * F x.1 x.2) 2 mu ∧
+                        MemLp (fun x => x.1 ^ 2 * F x.1 x.2) ⊤ mu ∧
+                          (∀ (r : ℝ), Integrable (F r) v0) ∧
+                            ∀ (r z : ℝ), 0 ≤ r → |r ^ 2 * F r z| ≤ |gamma| * C0 * (1 + |sigma|)
+CD :
+  let q := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  let Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, sin θ ^ 2 * q (r * cos θ) z;
+  let J := fun F r z => -deriv (F r) z;
+  let jr := fun F r z => deriv (fun t => J F t z) r;
+  let jz := fun F r z => deriv (J F r) z;
+  (∀ (rho : ℝ → ℝ),
+      let y := fun r z => rho r * Y r z;
+      let U := fun r z => -deriv (y r) z;
+      let V := fun r z => deriv (U r) z;
+      ∀ (r z : ℝ),
+        y r (-z) = y r z ∧
+          U r (-z) = -U r z ∧ V r (-z) = V r z ∧ deriv (fun t => U t (-z)) r = -deriv (fun t => U t z) r) ∧
+    ∀ (F : ℝ → ℝ → ℝ),
+      (∀ (r z : ℝ),
+          J (fun r z => F r (-z)) r z = -J F r (-z) ∧
+            jr (fun r z => F r (-z)) r z = -jr F r (-z) ∧ jz (fun r z => F r (-z)) r z = jz F r (-z)) ∧
+        ∀ (r : ℝ), (Set.range fun z => |r ^ 2 * F r (-z)|) = Set.range fun z => |r ^ 2 * F r z|
+phase : ℝ → ℝ → ℂ := fun k z => Complex.exp (↑(-k * z) * Complex.I)
+FT : (ℝ → ℝ) → ℝ → ℂ := fun f k => ↑(√(2 * Real.pi))⁻¹ * ∫ (z : ℝ), phase k z * ↑(f z)
+phaseN : ∀ (k z : ℝ), phase k (-z) = (starRingEnd ℂ) (phase k z)
+f : ℝ → ℝ
+hf : Integrable f v0
+conjugate : ∀ (k : ℝ), FT (fun z => f (-z)) k = (starRingEnd ℂ) (FT f k)
+k : ℝ
+⊢ ‖(fun f k => ↑(√(2 * Real.pi))⁻¹ * ∫ (z : ℝ), (fun k z => Complex.exp (↑(-k * z) * Complex.I)) k z * ↑(f z))
+        (fun z => f (-z)) k‖ =
+    ‖(fun f k => ↑(√(2 * Real.pi))⁻¹ * ∫ (z : ℝ), (fun k z => Complex.exp (↑(-k * z) * Complex.I)) k z * ↑(f z)) f k‖
+/local/brk/data/artifacts/attempt_0e65e2ed64d5443cb62402125208de06/Candidate.lean:945:5: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_0e65e2ed64d5443cb62402125208de06/Candidate.lean:1080:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_0e65e2ed64d5443cb62402125208de06/Candidate.lean:1139:11: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression
+  CI.left fun x => (x.1 * F x.1 x.2) ^ 2
+has type
+  ∫ (x : ℝ × ℝ),
+      (((fun x => (x.1, -x.2)) x).1 * F ((fun x => (x.1, -x.2)) x).1 ((fun x => (x.1, -x.2)) x).2) ^
+        2 ∂((v0.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod v0 =
+    ∫ (x : ℝ × ℝ), (x.1 * F x.1 x.2) ^ 2 ∂((v0.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod v0
+which has no fields.
+joint B reached
+joint S reached
+joint inputs reached
+/local/brk/data/artifacts/attempt_0e65e2ed64d5443cb62402125208de06/Candidate.lean:43:54: warning: This simp argument is unused:
+  Pi.neg_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.pow_apply, id_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_0e65e2ed64d5443cb62402125208de06/Candidate.lean:298:56: warning: This simp argument is unused:
+  N
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

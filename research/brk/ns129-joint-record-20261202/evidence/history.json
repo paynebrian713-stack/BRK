@@ -1,0 +1,476 @@
+{
+  "initial_import_rejection": {
+    "request_id": "NS129-JOINT-RECORD-20261202-create-01",
+    "error": "INVALID_ARGUMENT: bounded trusted imports required",
+    "submitted_imports": 15,
+    "workaround_imports": 8,
+    "goal_unchanged": true,
+    "mathematical_counterexample": false
+  },
+  "explorations": [
+    {
+      "version": 1,
+      "task_id": "lean_45ce573f156f461a991a1bedf54dc68b",
+      "revision_hash": "ddd3400ab970431f5c927a77baed7c48459eab0fc3995b7d15e5eeb5535d81d9",
+      "reason": "压缩缩进不符合 Lean 布局语法；并非数学反例",
+      "state": "unverified",
+      "attempt_id": "attempt_c8e70af63ea94f9dac19bad01b2725ec",
+      "source": "history/proof-body-v1.txt",
+      "log": "logs/explore-1/candidate-build.log",
+      "stages": [
+        {
+          "sequence": 1,
+          "name": "candidate-build",
+          "state": "finished",
+          "started": 1796195326.900752,
+          "record": {
+            "log_sha256": "cae08ef073999b1631004e0bd855f79a5ab54f6c7bc935be899ad3f05f91f74e",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 1,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 1.580093,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3817046016,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 4.840161,
+              "wall_seconds": 6.339934799994808,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          }
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "task_id": "lean_2b9d01767ef54375b39eb0969f9657ed",
+      "revision_hash": "7ed1fef5f02c199c3d39f5524c32ba08b68de2c6a9f0ab0408b3e3fff0b3bced",
+      "reason": "Unicode 运算符空格压缩导致词法错误；并非数学反例",
+      "state": "unverified",
+      "attempt_id": "attempt_1af649cd3e2142f9bb7fb5e55b88bb59",
+      "source": "history/proof-body-v2.txt",
+      "log": "logs/explore-2/candidate-build.log",
+      "stages": [
+        {
+          "sequence": 1,
+          "name": "candidate-build",
+          "state": "finished",
+          "started": 1796195480.660524,
+          "record": {
+            "log_sha256": "b64a495bd585fc05b82ec532c60f785024a4cd2e7979b50ff72278e8e92b90f6",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 1,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 1.533876,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3820167168,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 5.074592,
+              "wall_seconds": 6.546033566002734,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          }
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "task_id": "lean_5f6858af62ee428da5b3e8046a012fc1",
+      "revision_hash": "a11590e828a90e7cea8167a906796effedd4d97cb7529c868300aa1087418097",
+      "reason": "protected Real.pi 未限定，以及目标 let 绑定引入次序错误；并非数学反例",
+      "state": "unverified",
+      "attempt_id": "attempt_4219c09aedf74fff80c8d505bdba455a",
+      "source": "history/proof-body-v3.txt",
+      "log": "logs/explore-3/candidate-build.log",
+      "stages": [
+        {
+          "sequence": 1,
+          "name": "candidate-build",
+          "state": "finished",
+          "started": 1796195833.465558,
+          "record": {
+            "log_sha256": "69e0b1d433c53e1bba946854f79676f716ef8d27213edabbc481d3c54b2adfe2",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 1,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 2.652595,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4072591360,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 40.222866,
+              "wall_seconds": 42.59416960598901,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          }
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "task_id": "lean_08252cba7b9f48bc936b2c8b04fa0324",
+      "revision_hash": "16131ab7a2464bfe0dabf102ffba8b411a5ad92ca660d7cc62c5125a2832c445",
+      "reason": "实际候选编译触发 60 CPU 秒限制；不是累计次数额度耗尽或内存/墙钟超时",
+      "state": "resource-limit",
+      "attempt_id": "attempt_17c6bea72c054afbbedef7ab6f52fd77",
+      "source": "history/proof-body-v4.txt",
+      "log": "logs/explore-4/candidate-build.log",
+      "stages": [
+        {
+          "sequence": 1,
+          "name": "candidate-build",
+          "state": "finished",
+          "started": 1796196088.28962,
+          "record": {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": -9,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 3.119415,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4083576832,
+              "resource_limited": true,
+              "timed_out": false,
+              "user_cpu_seconds": 57.301254,
+              "wall_seconds": 58.888028843008215,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          }
+        }
+      ]
+    },
+    {
+      "version": 5,
+      "task_id": "lean_f0bb83f2a118403d94d3a4fc7c820e6a",
+      "revision_hash": "1152f0e43645d45fe4befd21cc9991b26bf37c0f3e0cdc4b4f7920be3e4039bb",
+      "reason": "用浅层 change 替换深层 dsimp 仍触发同一 CPU 限制；未改变执行策略",
+      "state": "resource-limit",
+      "attempt_id": "attempt_571c835bbf7540d99174582fe68b52b1",
+      "source": "history/proof-body-v5.txt",
+      "log": "logs/explore-5/candidate-build.log",
+      "stages": [
+        {
+          "sequence": 1,
+          "name": "candidate-build",
+          "state": "finished",
+          "started": 1796196665.929664,
+          "record": {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": -9,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 3.079631,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4082376704,
+              "resource_limited": true,
+              "timed_out": false,
+              "user_cpu_seconds": 57.309137,
+              "wall_seconds": 58.64115726100863,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          }
+        }
+      ]
+    },
+    {
+      "version": 6,
+      "task_id": "lean_fc5d901c2c5c4311adfce0d8079df5e6",
+      "revision_hash": "c31e510421c18cce72615a5adbda2d148da364b0e7eb33da0ccbd136021f13fe",
+      "reason": "完整输入结合后的 Fourier 局部表达及已缩小的合取投影需要修正；未改冻结目标",
+      "state": "unverified",
+      "attempt_id": "attempt_0e65e2ed64d5443cb62402125208de06",
+      "source": "history/proof-body-v6.txt",
+      "log": "logs/explore-6/candidate-build.log",
+      "stages": [
+        {
+          "sequence": 1,
+          "name": "candidate-build",
+          "state": "finished",
+          "started": 1796197151.394956,
+          "record": {
+            "log_sha256": "950799fc530efca8a31c7fef4a31d9d3b32c755e28fcfe221fa94204924d168b",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 1,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 3.058744,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4115632128,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 43.331375,
+              "wall_seconds": 44.902299638983095,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          }
+        }
+      ]
+    },
+    {
+      "version": 7,
+      "task_id": "lean_9cdfb169f79649c5b886d3aee442ef12",
+      "revision_hash": "a045de4f5ba99ad56071dadda7da9c731f9c5a41957a18bfbd397aa6e040fc9d",
+      "reason": "编译通过，仅 exploration-compiled；数学验收由后续 Formal 独立完成",
+      "state": "exploration-compiled",
+      "attempt_id": "attempt_05c6d3c110da40afafa9624ccef0a5dd",
+      "source": "proof-body.txt",
+      "log": "logs/explore-7/candidate-build.log",
+      "stages": [
+        {
+          "sequence": 1,
+          "name": "candidate-build",
+          "state": "finished",
+          "started": 1796197387.8567984,
+          "record": {
+            "log_sha256": "e61bcdddb0b273b25add516410bf351149483f00a435e8da2517dae95dd48e5d",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "6",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 2.934798,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4128518144,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 44.659939,
+              "wall_seconds": 46.257486384012736,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          }
+        }
+      ]
+    }
+  ],
+  "source_exact_checks": [
+    {
+      "revision": "v1",
+      "exactlySubmitted": true
+    },
+    {
+      "revision": "v2",
+      "exactlySubmitted": true
+    },
+    {
+      "revision": "v3",
+      "exactlySubmitted": true
+    },
+    {
+      "revision": "v4",
+      "exactlySubmitted": true
+    },
+    {
+      "revision": "v5",
+      "exactlySubmitted": true
+    },
+    {
+      "revision": "v6",
+      "exactlySubmitted": true
+    },
+    {
+      "revision": "v7",
+      "exactlySubmitted": true
+    }
+  ]
+}
