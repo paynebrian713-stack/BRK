@@ -1,0 +1,120 @@
+{
+  "kind": "Internal analytic self-review and exact diagnostics",
+  "date": "2026-12-02 Asia/Shanghai",
+  "analysis_base": "a045098843ddf4d0faf22b6c45a1f694cd46db68",
+  "integration_base": "06499a270b2b0b8624b06cce194d1820a8708a85",
+  "checks_passed": 44,
+  "finite_diagnostics": {
+    "commutator_gates": 2024,
+    "source_derivative_checks": 164,
+    "occupation_checks": 2024,
+    "dropping_strain_negative_controls": 1980,
+    "reversing_strain_negative_controls": 1980,
+    "restricted_strain_negative_controls": 1838,
+    "weighted_budget_cases": 61
+  },
+  "claim_review": [
+    {
+      "claims": "A.5-A.7",
+      "method": "Differentiate the same backward generator, axial integration by parts, then source/time duality",
+      "limit": "Positive derivative commutator, negative source transfer; whole old eta occupation retained"
+    },
+    {
+      "claims": "A.8-A.10",
+      "method": "Potential/velocity identity, uniform near-one weighted heat Lp bounds, Nash and explicit exponent optimization",
+      "limit": "Log bound for transported terminal derivative only, not true differentiated propagator without strain"
+    },
+    {
+      "claims": "A.11-A.15",
+      "method": "Actual source effective length, energy Holder bound and per-source Hardy/geometric reading sum",
+      "limit": "New gate can oscillate within one source band; endpoint-count estimates are not reused"
+    },
+    {
+      "claims": "A.16-A.20",
+      "method": "Exact component split, full signed strain/cross-product identity and hybrid potential energy budget",
+      "limit": "The absolute strain proxy has not been uniformly paid; signed bad+strain remains the target"
+    },
+    {
+      "claims": "A.21-A.25",
+      "method": "Horizontal high-axial Leray limit, threshold realization, compact actual affine-strain initial data and true local NS continuity",
+      "limit": "Opposite-sign examples are genuine finite NS tests, outside original fixed-J/adaptive-cut selectors"
+    }
+  ],
+  "diagnostic_correction": "The first run used an unsupported >200 count for the finite source-derivative checks. The exact nested-loop count is 164; corrected that diagnostic assertion without changing mathematics. All checked identities already agreed.",
+  "sensitive_negative_controls": {
+    "drop_whole_strain": 1980,
+    "reverse_strain_sign": 1980,
+    "retain_strain_only_on_unpaid_passive_subset": 1838
+  },
+  "local_publication_checks": {
+    "source_bindings_exact": 14,
+    "relative_links": [
+      {
+        "link": "hybrid-cut-reader-and-fullspace-receiver-mass-payment-20261202.md",
+        "resolved": "research/ns01/cross-record-xi/hybrid-cut-reader-and-fullspace-receiver-mass-payment-20261202.md"
+      },
+      {
+        "link": "weighted-heat-endpoint-and-old-source-payment-20261202.md",
+        "resolved": "research/ns01/cross-record-xi/weighted-heat-endpoint-and-old-source-payment-20261202.md"
+      },
+      {
+        "link": "xi-v062-ultralong-signed-arrival-pairing-20261202.md",
+        "resolved": "research/ns01/cross-record-xi/xi-v062-ultralong-signed-arrival-pairing-20261202.md"
+      },
+      {
+        "link": "axial-commutator-log-payment-20261202/exact-axial-commutator-checks.json",
+        "resolved": "research/ns01/cross-record-xi/axial-commutator-log-payment-20261202/exact-axial-commutator-checks.json"
+      },
+      {
+        "link": "axial-commutator-log-payment-20261202/exact-axial-commutator-checks.py",
+        "resolved": "research/ns01/cross-record-xi/axial-commutator-log-payment-20261202/exact-axial-commutator-checks.py"
+      },
+      {
+        "link": "axial-commutator-log-payment-20261202/evidence-binding.json",
+        "resolved": "research/ns01/cross-record-xi/axial-commutator-log-payment-20261202/evidence-binding.json"
+      },
+      {
+        "link": "axial-commutator-log-payment-20261202/review-verification.json",
+        "resolved": "research/ns01/cross-record-xi/axial-commutator-log-payment-20261202/review-verification.json"
+      }
+    ],
+    "math_delimiters_balanced": true,
+    "only_NS01_row_appended": true,
+    "Xi_README_unchanged": true,
+    "artifact_hashes": {
+      "research/ns01/cross-record-xi/axial-derivative-commutator-and-log-payment-20261202.md": {
+        "git_blob_sha": "5bd7df4d241b24af4206e259f729e7d3a35e19b6",
+        "sha256_utf8": "17a4dbe6c9829f889c59319ead79528d3b93537bab029793ad1ce17b7350a3e4"
+      },
+      "research/ns01/cross-record-xi/axial-commutator-log-payment-20261202/exact-axial-commutator-checks.py": {
+        "git_blob_sha": "a287d5b44bded4c7d7de5ec638bc5ffb3bfd32b3",
+        "sha256_utf8": "43e9168c978984671140f422b9be5f76309e13eb27f571f9a53bb9094f1bbccf"
+      },
+      "research/ns01/cross-record-xi/axial-commutator-log-payment-20261202/exact-axial-commutator-checks.json": {
+        "git_blob_sha": "273ad52d44864669cbb4d49845d97a38b4831a0a",
+        "sha256_utf8": "3dde9aea97578c5124a0ad6842e832aa32dcd2145c47cdfa916b27ee80055aa4"
+      },
+      "research/ns01/cross-record-xi/axial-commutator-log-payment-20261202/evidence-binding.json": {
+        "git_blob_sha": "e8582fa940330891aa31cc2d506c20a6f39b62ef",
+        "sha256_utf8": "c25dfc673d2940c58da15e06362d4362b08a25537635a252eea9dcfbf811f97e"
+      },
+      "STATUS.md": {
+        "git_blob_sha": "c7bfe479d491e40bbec87f53e8e0619d9e4ed8d2",
+        "sha256_utf8": "5254423f420c6879d35c88db886ab9eda8963ab87101432f13f759a37a777bf5"
+      }
+    }
+  },
+  "remaining": [
+    "Signed P_eta_bad+S_eta <= Pc/384+C",
+    "Full original cumulative target",
+    "Same-parent source-gradient/adjoint-strain comparison including gate endpoints",
+    "Cross-route interface, first-singular common carrier, five roots and production binding"
+  ],
+  "publication_phase": "Pre-publication review; PR/merge/readback verified separately",
+  "new_lean_submissions": 0,
+  "ns_simulations": 0,
+  "independent_peer_review": false,
+  "confirmed_originality": false,
+  "complete_lean_certification": false,
+  "root_debt_settlement": false
+}
