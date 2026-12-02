@@ -1,0 +1,225 @@
+{
+  "observed_on": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "observation_scope": "live BRK reads at collection time; archived observations are not fresh current validity",
+  "repository_commit": "a045098843ddf4d0faf22b6c45a1f694cd46db68",
+  "prior_commit": "cb92cbcc28480c622fe87a62a068f0ff0005e5b6",
+  "research_id": "NS_INTERACTION_DEV_V01",
+  "independent_kernel_execution_this_audit": false,
+  "entries": [
+    {
+      "part": "B",
+      "task_id": "lean_c90a26e881494f23bb86bdf42fa427c6",
+      "state": "verified-lemma",
+      "current": true,
+      "current_attempt": "attempt_536b08b3730845188c9f23e3b4292023",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "formal",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "6c9a3b8eb3838a1bf2b3fe0b69abef45bb9742c07f1569f917c8b86585bc3135",
+        "workspace_id": "ws_299bd6d31a6f42c8ba8465107df3d8fb"
+      },
+      "validity": {
+        "proof_record": "accepted-at-recorded-policy",
+        "policy_recognition": "same-policy",
+        "package_and_target_current": true,
+        "context_current": true,
+        "evidence_integrity": true,
+        "consumer_binding": "not-established"
+      },
+      "generated_source_sha256": "bdce9e610fc131a8c0c7713d139d45a9af93b5f23e0d4730b1d6a25fe840a1d3",
+      "target_bundle_digest": "8b756095dfcece20985370abef9731d2beebc9e97d81d7424dece0167c1846e9",
+      "acceptance_evidence_identity": "521889c3a125fa59f71c17fec178db34e1c720226ba3c7300b57505b7169aff2",
+      "proof_build_identity": "e802e5237a61cc44edfe94c6098902587cb47ea9485965fecd120775857e6422",
+      "actual_axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+      "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+      "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+      "definition_reference": {
+        "commit": "a045098843ddf4d0faf22b6c45a1f694cd46db68",
+        "path": "research/ns01/radial-stretch/lean/NS129-actual-inputs-20261201/B/target.json"
+      },
+      "consumer_binding": "not-established",
+      "debt_settlement": false,
+      "artifacts": [
+        {
+          "part": "B",
+          "label": "Candidate.lean",
+          "sha256": "bdce9e610fc131a8c0c7713d139d45a9af93b5f23e0d4730b1d6a25fe840a1d3",
+          "bytes": 26699,
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "attempt_id": "attempt_536b08b3730845188c9f23e3b4292023",
+          "task_id": "lean_c90a26e881494f23bb86bdf42fa427c6"
+        },
+        {
+          "part": "B",
+          "label": "FrozenBase.lean",
+          "sha256": "0dbbd724bbdfb8a1733f2769b2caf72c2048b5e2e55acaf1dce708c1f19934ee",
+          "bytes": 3265,
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "attempt_id": "attempt_536b08b3730845188c9f23e3b4292023",
+          "task_id": "lean_c90a26e881494f23bb86bdf42fa427c6"
+        },
+        {
+          "part": "B",
+          "label": "candidate-build.log",
+          "sha256": "bc0effa98db8ec6ddca28bd8b2a096b74310224d8987a22ad574bdebd21f257e",
+          "bytes": 9242,
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "attempt_id": "attempt_536b08b3730845188c9f23e3b4292023",
+          "task_id": "lean_c90a26e881494f23bb86bdf42fa427c6"
+        },
+        {
+          "part": "B",
+          "label": "candidate-kernel-recheck.log",
+          "sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+          "bytes": 20,
+          "artifact_id": "artifact_cbfd233366ac16145f2c7383409eacb3",
+          "attempt_id": "attempt_536b08b3730845188c9f23e3b4292023",
+          "task_id": "lean_c90a26e881494f23bb86bdf42fa427c6"
+        },
+        {
+          "part": "B",
+          "label": "candidate-data-extract-untrusted.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "artifact_id": "artifact_dd108ece2796a060d3262a01475e9574",
+          "attempt_id": "attempt_536b08b3730845188c9f23e3b4292023",
+          "task_id": "lean_c90a26e881494f23bb86bdf42fa427c6"
+        },
+        {
+          "part": "B",
+          "label": "independent-environment-audit.log",
+          "sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+          "bytes": 57,
+          "artifact_id": "artifact_d13e5501e3fdea867f31d5e69bf1c339",
+          "attempt_id": "attempt_536b08b3730845188c9f23e3b4292023",
+          "task_id": "lean_c90a26e881494f23bb86bdf42fa427c6"
+        },
+        {
+          "part": "B",
+          "label": "trusted-artifact-kernel-recheck.log",
+          "sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+          "bytes": 28,
+          "artifact_id": "artifact_49c665f81d18d34ce0a53eba8096db81",
+          "attempt_id": "attempt_536b08b3730845188c9f23e3b4292023",
+          "task_id": "lean_c90a26e881494f23bb86bdf42fa427c6"
+        }
+      ]
+    },
+    {
+      "part": "S",
+      "task_id": "lean_d1b8dee41120423aae4949a5c2b0e0b0",
+      "state": "verified-lemma",
+      "current": true,
+      "current_attempt": "attempt_383cda58ca1140d7ba1dc6c2b6ab7fbd",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "formal",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "f2c432ae3cc208a1823405b1590a765102ac5376f48d96074d9f383d295cf95c",
+        "workspace_id": "ws_66635fd048cb4ba98b93b9d4754a7988"
+      },
+      "validity": {
+        "proof_record": "accepted-at-recorded-policy",
+        "policy_recognition": "same-policy",
+        "package_and_target_current": true,
+        "context_current": true,
+        "evidence_integrity": true,
+        "consumer_binding": "not-established"
+      },
+      "generated_source_sha256": "185bf2f595a726af25ed39de9002a97d9cc1f2f265ead919b7a1de87e75b6095",
+      "target_bundle_digest": "5567f3b64a714fb2e9e6147e6a703bf57f9021bb8bcecd2689c8cfe4d2115365",
+      "acceptance_evidence_identity": "2314b63a2d68bc00c956a409a90bc71931a05cd612b359d353f84aadd978f5ca",
+      "proof_build_identity": "d2367113b0bb1b590f077feccc648d04948eaa2cf14854fa3a80c8376610ed6d",
+      "actual_axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+      "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+      "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+      "definition_reference": {
+        "commit": "a045098843ddf4d0faf22b6c45a1f694cd46db68",
+        "path": "research/ns01/radial-stretch/lean/NS129-actual-inputs-20261201/S/target.json"
+      },
+      "consumer_binding": "not-established",
+      "debt_settlement": false,
+      "artifacts": [
+        {
+          "part": "S",
+          "label": "Candidate.lean",
+          "sha256": "185bf2f595a726af25ed39de9002a97d9cc1f2f265ead919b7a1de87e75b6095",
+          "bytes": 40270,
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "attempt_id": "attempt_383cda58ca1140d7ba1dc6c2b6ab7fbd",
+          "task_id": "lean_d1b8dee41120423aae4949a5c2b0e0b0"
+        },
+        {
+          "part": "S",
+          "label": "FrozenBase.lean",
+          "sha256": "dcb6821efecddfd41f4e55d26f5459b89c285a15241a00f5ed9349a4409c5a9b",
+          "bytes": 4205,
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "attempt_id": "attempt_383cda58ca1140d7ba1dc6c2b6ab7fbd",
+          "task_id": "lean_d1b8dee41120423aae4949a5c2b0e0b0"
+        },
+        {
+          "part": "S",
+          "label": "candidate-build.log",
+          "sha256": "6f173d083155c890e1cb3969fadf4d81ca376757dc2b618ad9a3155dd9e9e7e3",
+          "bytes": 29763,
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "attempt_id": "attempt_383cda58ca1140d7ba1dc6c2b6ab7fbd",
+          "task_id": "lean_d1b8dee41120423aae4949a5c2b0e0b0"
+        },
+        {
+          "part": "S",
+          "label": "candidate-kernel-recheck.log",
+          "sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+          "bytes": 20,
+          "artifact_id": "artifact_cbfd233366ac16145f2c7383409eacb3",
+          "attempt_id": "attempt_383cda58ca1140d7ba1dc6c2b6ab7fbd",
+          "task_id": "lean_d1b8dee41120423aae4949a5c2b0e0b0"
+        },
+        {
+          "part": "S",
+          "label": "candidate-data-extract-untrusted.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "artifact_id": "artifact_dd108ece2796a060d3262a01475e9574",
+          "attempt_id": "attempt_383cda58ca1140d7ba1dc6c2b6ab7fbd",
+          "task_id": "lean_d1b8dee41120423aae4949a5c2b0e0b0"
+        },
+        {
+          "part": "S",
+          "label": "independent-environment-audit.log",
+          "sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+          "bytes": 57,
+          "artifact_id": "artifact_d13e5501e3fdea867f31d5e69bf1c339",
+          "attempt_id": "attempt_383cda58ca1140d7ba1dc6c2b6ab7fbd",
+          "task_id": "lean_d1b8dee41120423aae4949a5c2b0e0b0"
+        },
+        {
+          "part": "S",
+          "label": "trusted-artifact-kernel-recheck.log",
+          "sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+          "bytes": 28,
+          "artifact_id": "artifact_49c665f81d18d34ce0a53eba8096db81",
+          "attempt_id": "attempt_383cda58ca1140d7ba1dc6c2b6ab7fbd",
+          "task_id": "lean_d1b8dee41120423aae4949a5c2b0e0b0"
+        }
+      ]
+    }
+  ]
+}
