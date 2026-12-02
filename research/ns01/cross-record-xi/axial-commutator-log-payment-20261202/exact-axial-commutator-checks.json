@@ -1,0 +1,249 @@
+{
+  "kind": "Internal symbolic/finite commutator and payment diagnostics",
+  "checks_passed": 44,
+  "checks": [
+    {
+      "name": "axial generator commutator sign",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "source integration-by-parts sign",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "gradient-to-velocity stress sign",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "affine axial commutator",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "axis-regular polynomial commutator",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "near-one exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "near-one upper endpoint slack",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "near-one conjugate fraction",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "log-ratio exponential slack",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "near-one constant exponent slack",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "two heat time exponents",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "time ratio separation",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "birth gap leaves at least half formation time",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "source effective-length identity",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "Holder radial weight",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "Holder source exponents",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "source energy constant",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "source-length Holder scaling",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "new-gate boundary cancellation",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "Hardy normalization derivative",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "future-band geometric total",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "once-only Hardy plus geometric factor",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "Pc/384 reservation",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "old residual Pc/192 split",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "complete original fraction ledger",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "effective length scaling exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "new gate left scaling exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "new gate right scaling exponent",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "commuting source-pair integrated scaling",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "occupation-source scaling",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "strain-pair integrated scaling",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "compact source effective radius positive",
+      "passed": true,
+      "detail": "Exact positive rational source/critical norms on r in [1,2], z in [-1,1]."
+    },
+    {
+      "name": "compact source radius bound",
+      "passed": true,
+      "detail": "RF <= 2R for a profile supported in r<=R, here R=2."
+    },
+    {
+      "name": "compact source Holder-energy inequality",
+      "passed": true,
+      "detail": "Cube of RF <= 8 E0/Dc checked exactly for this finite profile."
+    },
+    {
+      "name": "Leray high-axial horizontal loss",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "threshold-pair positive quadratic margin",
+      "passed": true,
+      "residual": "0"
+    },
+    {
+      "name": "opposite strain signs give opposite witness slopes",
+      "passed": true,
+      "detail": "Algebraic sign only; actual admissible NS construction and continuity are in the note."
+    },
+    {
+      "name": "finite exact commutator gates",
+      "passed": true,
+      "detail": "2024 independent terminal/cut/source-mask cases; actual commutator and physical NS limit not inferred."
+    },
+    {
+      "name": "finite source derivative identities",
+      "passed": true,
+      "detail": "164 noncommuting source-time derivative identities."
+    },
+    {
+      "name": "finite whole-occupation strain identities",
+      "passed": true,
+      "detail": "Source-first and strain-time-first sums agree for every mask."
+    },
+    {
+      "name": "negative control: dropping strain",
+      "passed": true,
+      "detail": "1980 source masks detect the error."
+    },
+    {
+      "name": "negative control: reversing strain",
+      "passed": true,
+      "detail": "1980 source masks detect the error."
+    },
+    {
+      "name": "negative control: retaining strain only on unpaid passive subset",
+      "passed": true,
+      "detail": "1838 cases reject the erroneous smaller strain query."
+    },
+    {
+      "name": "finite source-length-filtered future reading budgets",
+      "passed": true,
+      "detail": "61 finite positive budgets remain within the same geometric once-only capacity."
+    }
+  ],
+  "finite_diagnostics": {
+    "commutator_gates": 2024,
+    "source_derivative_checks": 164,
+    "occupation_checks": 2024,
+    "dropping_strain_negative_controls": 1980,
+    "reversing_strain_negative_controls": 1980,
+    "restricted_strain_negative_controls": 1838,
+    "weighted_budget_cases": 61
+  },
+  "compact_profile_exact": {
+    "A_F": "64/33075",
+    "D_c": "2368/51975",
+    "swirl_only_initial_energy": "272/121275"
+  },
+  "limits": [
+    "No true NS simulation, kernel certification, or original selector realization",
+    "Actual opposite-sign NS witnesses are analytic in the note, outside the original far-birth selector",
+    "Only P_eta_good is paid; whole S_eta and P_eta_bad stay in the remainder"
+  ],
+  "versions": {
+    "python": "3.11.0",
+    "sympy": "1.14.0"
+  }
+}
