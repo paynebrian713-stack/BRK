@@ -1,0 +1,70 @@
+{
+  "evidence": "exact rational risk bounds and finite biased conditional slot checks",
+  "sources": [
+    "PR180@977937dbfe1ddd7a1f5027ba88890989172026f4",
+    "PR183@53ea69e022d0590e929f1e444e99863a5f85a5a5",
+    "PR184@df36c68aefff93c9ead6588e03f285e0dda58325",
+    "PR195@995984b290c264d4e37222a9664c8f2154cd2074"
+  ],
+  "counterexample": {
+    "each_conditional_flip_rate": {
+      "rational": "1/16",
+      "approx": 0.0625
+    },
+    "agreement_double_flip_probability": {
+      "rational": "1/16",
+      "approx": 0.0625
+    },
+    "disagreement_double_flip_probability": {
+      "rational": "0",
+      "approx": 0.0
+    },
+    "older_newer_moment_lower_at_round_two": {
+      "rational": "1752503/10240000",
+      "approx": 0.17114287109375
+    },
+    "older_score_moment_abs_upper_at_round_two": {
+      "rational": "2499/25600000",
+      "approx": 9.76171875e-05
+    },
+    "ideal_gain_upper_at_round_two": {
+      "rational": "-1679532153/128000000000000000",
+      "approx": -1.31213449453125e-08
+    },
+    "finite_control_gain_upper_at_round_two": {
+      "rational": "-56355716902073971/4294967296000000000000000",
+      "approx": -1.3121337839885143e-08
+    }
+  },
+  "sufficient_condition": {
+    "external_reference_gain_floor": {
+      "rational": "3539/2000000000000",
+      "approx": 1.7695e-09
+    },
+    "minimum_implemented_write_slope": {
+      "rational": "2242503005989510571911286759716842404512027056950723671472196564088382944949100755242245934173855520746462126676364794559581739501149232596275525893571493/5242993000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "approx": 0.42771428571228504
+    },
+    "one_sided_double_flip_contrast_ceiling": {
+      "rational": "3/2000",
+      "approx": 0.0015
+    },
+    "one_sided_feedback_coefficient_ceiling": {
+      "rational": "3/1000",
+      "approx": 0.003
+    },
+    "older_newer_moment_increase_ceiling": {
+      "rational": "3/499",
+      "approx": 0.006012024048096192
+    },
+    "additional_risk_cost_ceiling": {
+      "rational": "4653/6237500000000",
+      "approx": 7.459719438877756e-10
+    },
+    "guaranteed_gain_lower_bound": {
+      "rational": "1021481/998000000000000",
+      "approx": 1.0235280561122244e-09
+    }
+  },
+  "finite_scoring_checks": 18
+}
