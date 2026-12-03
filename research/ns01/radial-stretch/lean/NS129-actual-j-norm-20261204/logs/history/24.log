@@ -1,0 +1,9 @@
+/local/brk/data/artifacts/attempt_cff75371c8f049f68edb0448ae1efa37/Candidate.lean:79:8: error: J_M0_V13_COMPLETE
+M0 :
+  let B := fun z => -2 * z * Real.exp (-z ^ 2);
+  let H := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2);
+  let I0 := √(Real.pi / 2);
+  (MeasureTheory.Integrable (fun z => B z ^ 2) MeasureTheory.volume ∧ ∫ (z : ℝ), B z ^ 2 = I0) ∧
+    (MeasureTheory.Integrable (fun z => H z ^ 2) MeasureTheory.volume ∧ ∫ (z : ℝ), H z ^ 2 = 3 * I0) ∧
+      0 < I0 ∧ 0 < 3 * I0
+⊢ target
