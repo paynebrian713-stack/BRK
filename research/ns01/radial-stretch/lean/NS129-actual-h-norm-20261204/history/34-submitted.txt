@@ -1,0 +1,16 @@
+have RATIONAL_POINT (r d c C : ℝ) (hr : 0<r) (hd : 0<d) (hc : c^2≤C^2) :
+    r*(r*(c/(r^2+d^2)))^2≤C^2/r := by
+  as_aux_lemma =>
+    have hp : 0<r^2+d^2 := by positivity
+    have hrat : r^4≤(r^2+d^2)^2 := by
+      nlinarith only [sq_nonneg (d^2),mul_nonneg (sq_nonneg r) (sq_nonneg d)]
+    have h1 := mul_le_mul_of_nonneg_left hc (show 0≤r^4 by positivity)
+    have h2 := mul_le_mul_of_nonneg_left hrat (sq_nonneg C)
+    rw [show r*(r*(c/(r^2+d^2)))^2=(r^3*c^2)/(r^2+d^2)^2 by
+      rw [mul_pow,div_pow];ring]
+    apply (div_le_div_iff₀ (sq_pos_of_pos hp) hr).2
+    calc
+      r^3*c^2*r=r^4*c^2 := by ring
+      _ ≤ (r^2+d^2)^2*C^2 := h1.trans (by simpa only [mul_comm] using h2)
+      _ = C^2*(r^2+d^2)^2 := mul_comm _ _
+fail "H_RATIONAL_COMPLETE"

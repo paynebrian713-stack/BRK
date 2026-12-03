@@ -1,0 +1,51 @@
+/local/brk/data/artifacts/attempt_2035aad5ed8745dbac54331b1c95e29b/Candidate.lean:26:6: error: Type mismatch: After simplification, term
+  hi
+ has type
+  c * ∫ (x : ℝ) in 0..1 * 2⁻¹, x * p x ^ 2 ≤ C ^ 2 * (1 * 64⁻¹)
+but is expected to have type
+  c * ∫ (r : ℝ) in 0..1 * 2⁻¹, r * p r ^ 2 ≤ C ^ 2 * 64⁻¹
+/local/brk/data/artifacts/attempt_2035aad5ed8745dbac54331b1c95e29b/Candidate.lean:154:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_2035aad5ed8745dbac54331b1c95e29b/Candidate.lean:374:2: error: H_RADIAL_V15_COMPLETE
+SPLIT_CORE :
+  ∀ (a b : ℝ),
+    0 ≤ a →
+      ∀ (p k : ℝ → ℝ),
+        Continuous p →
+          (∀ r ∈ Set.Icc 0 a, p r = k r) → ∫ (r : ℝ) in 0..b, p r = (∫ (r : ℝ) in 0..a, k r) + ∫ (r : ℝ) in a..b, p r
+SCALED_BOUND :
+  ∀ (c C : ℝ) (p : ℝ → ℝ),
+    Continuous p →
+      (∀ r ∈ Set.Icc 0 (1 / 2), c * (r * p r ^ 2) ≤ C ^ 2 * r ^ 3) → c * ∫ (r : ℝ) in 0..1 / 2, r * p r ^ 2 ≤ C ^ 2 / 64
+RAD :
+  let a := 1 / 4;
+  let b := 1 / 2;
+  let Hyp := fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1;
+  let ff := fun chi d r => chi r / (r ^ 2 + d ^ 2);
+  let gg := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2;
+  let radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  let rf := fun chi d r => r * ff chi d r;
+  let r2f := fun chi d r => r ^ 2 * ff chi d r;
+  let rg := fun chi d r => r * gg chi d r;
+  ∀ (chi : ℝ → ℝ) (C0 C1 : ℝ),
+    Hyp chi C0 C1 →
+      ∀ (d : ℝ),
+        0 < d →
+          d ≤ a →
+            MeasureTheory.MemLp (rf chi d) 2 radial ∧
+              MeasureTheory.MemLp (r2f chi d) 2 radial ∧
+                MeasureTheory.MemLp (rg chi d) 2 radial ∧
+                  |∫ (r : ℝ), rf chi d r ^ 2 ∂radial - -Real.log d| ≤ Real.log 4 + 3 / 2 + C0 ^ 2 * Real.log 2 ∧
+                    d ^ 8 * ∫ (r : ℝ), rf chi d r ^ 2 ∂radial ≤ C0 ^ 2 / 64 ∧
+                      ∫ (r : ℝ), r2f chi d r ^ 2 ∂radial ≤ C0 ^ 2 / 8 ∧ ∫ (r : ℝ), rg chi d r ^ 2 ∂radial ≤ C0 ^ 2 / 8
+⊢ target

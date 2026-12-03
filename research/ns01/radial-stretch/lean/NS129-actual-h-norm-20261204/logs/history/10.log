@@ -1,0 +1,16 @@
+/local/brk/data/artifacts/attempt_817751d9dd6e4f71b1d13fe7eb58e0b4/Candidate.lean:12:33: error: unexpected token 'end'; expected ')', ',' or ':'
+/local/brk/data/artifacts/attempt_817751d9dd6e4f71b1d13fe7eb58e0b4/Candidate.lean:12:3: error(lean.unknownIdentifier): Unknown identifier `fail`
+/local/brk/data/artifacts/attempt_817751d9dd6e4f71b1d13fe7eb58e0b4/Candidate.lean:5:8: error: Missing cases:
+/local/brk/data/artifacts/attempt_817751d9dd6e4f71b1d13fe7eb58e0b4/Candidate.lean:3:43: error: unsolved goals
+RAD :
+  let a := 1 / 4;
+  let b := 1 / 2;
+  let Hyp := fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1;
+  let ff := fun chi d r => chi r / (r ^ 2 + d ^ 2);
+  let gg := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2;
+  sorry
+⊢ target

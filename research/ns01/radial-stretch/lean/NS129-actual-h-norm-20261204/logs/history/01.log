@@ -1,0 +1,20 @@
+/local/brk/data/artifacts/attempt_189fbb42b9ea4093b2eaf313c223c49e/Candidate.lean:22:6: error: Cannot abstract term into auxiliary lemma because there are open goals.
+/local/brk/data/artifacts/attempt_189fbb42b9ea4093b2eaf313c223c49e/Candidate.lean:3:43: error: unsolved goals
+ANG :
+  let q := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  let F := fun s z => iteratedDeriv 2 (q s) z;
+  let H := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2);
+  let Vs := fun z => Real.exp (1 / 4 - z ^ 2) * (2 + 4 * (1 / 4 + z ^ 2));
+  let D := fun z => 1 / 2 * Real.exp (1 / 4 - z ^ 2) * (12 + 48 * (1 / 4 + z ^ 2) + 16 * (1 / 4 + z ^ 2) ^ 2);
+  let Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z;
+  let V := fun r z => -iteratedDeriv 2 (Y r) z;
+  ((∀ (θ : ℝ), 0 ≤ 2 / Real.pi * Real.sin θ ^ 2) ∧
+      ∫ (θ : ℝ) in 0..Real.pi, 2 / Real.pi * Real.sin θ ^ 2 = 1 ∧
+        (∀ (r z : ℝ),
+            iteratedDeriv 2 (Y r) z = 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * F (r * Real.cos θ) z) ∧
+          ∀ (r z : ℝ), 0 ≤ r → r ≤ 1 / 2 → |V r z - H z| ≤ r ^ 2 * D z ∧ |V r z| ≤ Vs z) ∧
+    Continuous (Function.uncurry V) ∧
+      (∀ (r z : ℝ), V r (-z) = V r z) ∧
+        ∀ (rho : ℝ → ℝ) (r z : ℝ), deriv (fun t => -deriv (fun w => rho r * Y r w) t) z = rho r * V r z
+⊢ target
+/local/brk/data/artifacts/attempt_189fbb42b9ea4093b2eaf313c223c49e/Candidate.lean:24:14: error: unexpected token 'let'; expected command

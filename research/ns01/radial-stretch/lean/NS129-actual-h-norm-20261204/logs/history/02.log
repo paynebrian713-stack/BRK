@@ -1,0 +1,218 @@
+/local/brk/data/artifacts/attempt_0d59725a3ff44651a59712811102689d/Candidate.lean:247:18: warning: `ext` did not consume the patterns `t`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/local/brk/data/artifacts/attempt_0d59725a3ff44651a59712811102689d/Candidate.lean:249:16: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/local/brk/data/artifacts/attempt_0d59725a3ff44651a59712811102689d/Candidate.lean:249:48: warning: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_0d59725a3ff44651a59712811102689d/Candidate.lean:354:12: error: `fun_prop` was unable to prove `ContDiff ℝ 0 fun p =>
+  Real.sin p.2 ^ 2 *
+    (-((2 + 4 * (↑(p.1.1 * Real.cos p.2) + ↑p.1.2 * Complex.I) ^ 2) *
+          Complex.exp ((↑(p.1.1 * Real.cos p.2) + ↑p.1.2 * Complex.I) ^ 2))).re`
+
+Issues:
+  No theorems found for `Complex.re` in order to prove `ContDiff ℝ 0 fun x0 => x0.re`
+  No theorems found for `Complex.re` in order to prove `ContDiff ℝ 0 fun x =>
+  (-((2 + 4 * (↑(x.1.1 * Real.cos x.2) + ↑x.1.2 * Complex.I) ^ 2) *
+        Complex.exp ((↑(x.1.1 * Real.cos x.2) + ↑x.1.2 * Complex.I) ^ 2))).re`
+/local/brk/data/artifacts/attempt_0d59725a3ff44651a59712811102689d/Candidate.lean:376:25: error(lean.unknownIdentifier): Unknown constant `Complex.ofNat_re`
+/local/brk/data/artifacts/attempt_0d59725a3ff44651a59712811102689d/Candidate.lean:376:42: error(lean.unknownIdentifier): Unknown constant `Complex.ofNat_im`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_0d59725a3ff44651a59712811102689d/Candidate.lean:363:73: error: unsolved goals
+q : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+F : ℝ → ℝ → ℝ := fun s z => iteratedDeriv 2 (q s) z
+H : ℝ → ℝ := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2)
+Vs : ℝ → ℝ := fun z => Real.exp (1 / 4 - z ^ 2) * (2 + 4 * (1 / 4 + z ^ 2))
+D : ℝ → ℝ := fun z => 1 / 2 * Real.exp (1 / 4 - z ^ 2) * (12 + 48 * (1 / 4 + z ^ 2) + 16 * (1 / 4 + z ^ 2) ^ 2)
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z
+V : ℝ → ℝ → ℝ := fun r z => -iteratedDeriv 2 (Y r) z
+E : ℂ → ℂ := fun w => Complex.exp (w ^ 2)
+P1 : ℂ → ℂ := fun w => 2 * w * E w
+P2 : ℂ → ℂ := fun w => (2 + 4 * w ^ 2) * E w
+P3 : ℂ → ℂ := fun w => (12 * w + 8 * w ^ 3) * E w
+P4 : ℂ → ℂ := fun w => (12 + 48 * w ^ 2 + 16 * w ^ 4) * E w
+d0 : ∀ (w : ℂ), HasDerivAt E (P1 w) w
+d1 : ∀ (w : ℂ), HasDerivAt P1 (P2 w) w
+d2 : ∀ (w : ℂ), HasDerivAt P2 (P3 w) w
+d3 : ∀ (w : ℂ), HasDerivAt P3 (P4 w) w
+dz0 : ∀ (s z : ℝ), HasDerivAt (q s) (P1 (↑s + ↑z * Complex.I) * Complex.I).re z
+dz1 : ∀ (s z : ℝ), HasDerivAt (fun t => (P1 (↑s + ↑t * Complex.I) * Complex.I).re) (-P2 (↑s + ↑z * Complex.I)).re z
+hq1 : ∀ (s : ℝ), deriv (q s) = fun z => (P1 (↑s + ↑z * Complex.I) * Complex.I).re
+hF : ∀ (s z : ℝ), F s z = (-P2 (↑s + ↑z * Complex.I)).re
+ds0 : ∀ (s z : ℝ), HasDerivAt (fun t => (-P2 (↑t + ↑z * Complex.I)).re) (-P3 (↑s + ↑z * Complex.I)).re s
+ds1 : ∀ (s z : ℝ), HasDerivAt (fun t => (-P3 (↑t + ↑z * Complex.I)).re) (-P4 (↑s + ↑z * Complex.I)).re s
+dsF : ∀ (s z : ℝ), HasDerivAt (fun t => F t z) (-P3 (↑s + ↑z * Complex.I)).re s
+hFr : ∀ (z : ℝ), (deriv fun t => F t z) = fun s => (-P3 (↑s + ↑z * Complex.I)).re
+hF2 : ∀ (s z : ℝ), iteratedDeriv 2 (fun t => F t z) s = (-P4 (↑s + ↑z * Complex.I)).re
+e0 : ∀ (z : ℝ), E (0 + ↑z * Complex.I) = ↑(Real.exp (-z ^ 2))
+e0r : ∀ (z : ℝ), (E (↑z * Complex.I)).re = Real.exp (-z ^ 2)
+e0i : ∀ (z : ℝ), (E (↑z * Complex.I)).im = 0
+center : ∀ (z : ℝ), F 0 z = -H z ∧ deriv (fun s => F s z) 0 = 0
+w✝ : ℝ → ℝ := fun θ => 2 / Real.pi * Real.sin θ ^ 2
+cw : Continuous w✝
+wp : ∀ (θ : ℝ), 0 ≤ w✝ θ
+mass : ∫ (θ : ℝ) in 0..Real.pi, w✝ θ = 1
+under_integral :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (x θ : ℝ), HasDerivAt (fun t => f t θ) (g x θ) x) →
+        ∀ (x : ℝ), HasDerivAt (fun t => ∫ (θ : ℝ) in 0..Real.pi, f t θ) (∫ (θ : ℝ) in 0..Real.pi, g x θ) x
+Q1 : ℝ → ℝ → ℝ → ℝ := fun r z θ => Real.sin θ ^ 2 * (P1 (↑(r * Real.cos θ) + ↑z * Complex.I) * Complex.I).re
+smoothC : ∀ (r : ℝ), ContDiff ℝ 1 fun p => ↑(r * Real.cos p.2) + ↑p.1 * Complex.I
+smooth0 : ∀ (r : ℝ), ContDiff ℝ 1 (Function.uncurry fun z θ => Real.sin θ ^ 2 * q (r * Real.cos θ) z)
+smooth1 : ∀ (r : ℝ), ContDiff ℝ 1 (Function.uncurry (Q1 r))
+yd1 : ∀ (r z : ℝ), HasDerivAt (Y r) (2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Q1 r z θ) z
+yd2 :
+  ∀ (r z : ℝ),
+    HasDerivAt (fun t => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Q1 r t θ)
+      (2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * F (r * Real.cos θ) z) z
+yd : ∀ (r : ℝ), deriv (Y r) = fun z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Q1 r z θ
+commute :
+  ∀ (r z : ℝ), iteratedDeriv 2 (Y r) z = 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * F (r * Real.cos θ) z
+cF : ∀ (r z : ℝ), Continuous fun θ => F (r * Real.cos θ) z
+rep : ∀ (r z : ℝ), V r z = ∫ (θ : ℝ) in 0..Real.pi, w✝ θ * -F (r * Real.cos θ) z
+avg_bound : ∀ (a : ℝ → ℝ) (C : ℝ), (∀ (θ : ℝ), |a θ| ≤ C) → |∫ (θ : ℝ) in 0..Real.pi, w✝ θ * a θ| ≤ C
+cV : Continuous (Function.uncurry V)
+s z : ℝ
+w : ℂ := ↑s + ↑z * Complex.I
+hre : (w ^ 2).re = s ^ 2 - z ^ 2
+him : (w ^ 2).im = 2 * s * z
+er : (E w).re = Real.exp (s ^ 2 - z ^ 2) * Real.cos (2 * s * z)
+ei : (E w).im = Real.exp (s ^ 2 - z ^ 2) * Real.sin (2 * s * z)
+hbnd : ∀ (r z : ℝ), 0 ≤ r → r ≤ 1 / 2 → |V r z - H z| ≤ r ^ 2 * D z ∧ |V r z| ≤ Vs z
+kern :
+  (∀ (z : ℝ), F 0 z = -H z ∧ deriv (fun s => F s z) 0 = 0) ∧
+    ∀ (s z : ℝ),
+      |s| ≤ 1 / 2 → |F s z| ≤ Vs z ∧ |iteratedDeriv 2 (fun t => F t z) s| ≤ 2 * D z ∧ |F s z - F 0 z| ≤ s ^ 2 * D z
+bounds : ∀ (s z : ℝ), |s| ≤ 1 / 2 → |F s z| ≤ Vs z ∧ |iteratedDeriv 2 (fun t => F t z) s| ≤ 2 * D z
+⊢ -(Complex.re 2 * Real.exp (s ^ 2 - z ^ 2) * Real.cos (s * z * 2)) +
+                  Complex.re 4 * s * z * Real.exp (s ^ 2 - z ^ 2) * Real.sin (s * z * 2) * 2 -
+                Complex.re 4 * s ^ 2 * Real.exp (s ^ 2 - z ^ 2) * Real.cos (s * z * 2) +
+              Complex.re 4 * z ^ 2 * Real.exp (s ^ 2 - z ^ 2) * Real.cos (s * z * 2) +
+            s * z * Complex.im 4 * Real.exp (s ^ 2 - z ^ 2) * Real.cos (s * z * 2) * 2 +
+          s ^ 2 * Complex.im 4 * Real.exp (s ^ 2 - z ^ 2) * Real.sin (s * z * 2) -
+        z ^ 2 * Complex.im 4 * Real.exp (s ^ 2 - z ^ 2) * Real.sin (s * z * 2) +
+      Real.exp (s ^ 2 - z ^ 2) * Complex.im 2 * Real.sin (s * z * 2) =
+    s * z * Real.exp (s ^ 2 - z ^ 2) * Real.sin (s * z * 2) * 8 -
+          s ^ 2 * Real.exp (s ^ 2 - z ^ 2) * Real.cos (s * z * 2) * 4 +
+        z ^ 2 * Real.exp (s ^ 2 - z ^ 2) * Real.cos (s * z * 2) * 4 -
+      Real.exp (s ^ 2 - z ^ 2) * Real.cos (s * z * 2) * 2
+/local/brk/data/artifacts/attempt_0d59725a3ff44651a59712811102689d/Candidate.lean:397:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv (-fun y => rho r * (2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Q1 r y θ)) z
+in the target expression
+  deriv (fun t => -(rho r * Ay t)) z = rho r * V r z
+
+q : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+F : ℝ → ℝ → ℝ := fun s z => iteratedDeriv 2 (q s) z
+H : ℝ → ℝ := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2)
+Vs : ℝ → ℝ := fun z => Real.exp (1 / 4 - z ^ 2) * (2 + 4 * (1 / 4 + z ^ 2))
+D : ℝ → ℝ := fun z => 1 / 2 * Real.exp (1 / 4 - z ^ 2) * (12 + 48 * (1 / 4 + z ^ 2) + 16 * (1 / 4 + z ^ 2) ^ 2)
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z
+V : ℝ → ℝ → ℝ := fun r z => -iteratedDeriv 2 (Y r) z
+E : ℂ → ℂ := fun w => Complex.exp (w ^ 2)
+P1 : ℂ → ℂ := fun w => 2 * w * E w
+P2 : ℂ → ℂ := fun w => (2 + 4 * w ^ 2) * E w
+P3 : ℂ → ℂ := fun w => (12 * w + 8 * w ^ 3) * E w
+P4 : ℂ → ℂ := fun w => (12 + 48 * w ^ 2 + 16 * w ^ 4) * E w
+d0 : ∀ (w : ℂ), HasDerivAt E (P1 w) w
+d1 : ∀ (w : ℂ), HasDerivAt P1 (P2 w) w
+d2 : ∀ (w : ℂ), HasDerivAt P2 (P3 w) w
+d3 : ∀ (w : ℂ), HasDerivAt P3 (P4 w) w
+dz0 : ∀ (s z : ℝ), HasDerivAt (q s) (P1 (↑s + ↑z * Complex.I) * Complex.I).re z
+dz1 : ∀ (s z : ℝ), HasDerivAt (fun t => (P1 (↑s + ↑t * Complex.I) * Complex.I).re) (-P2 (↑s + ↑z * Complex.I)).re z
+hq1 : ∀ (s : ℝ), deriv (q s) = fun z => (P1 (↑s + ↑z * Complex.I) * Complex.I).re
+hF : ∀ (s z : ℝ), F s z = (-P2 (↑s + ↑z * Complex.I)).re
+ds0 : ∀ (s z : ℝ), HasDerivAt (fun t => (-P2 (↑t + ↑z * Complex.I)).re) (-P3 (↑s + ↑z * Complex.I)).re s
+ds1 : ∀ (s z : ℝ), HasDerivAt (fun t => (-P3 (↑t + ↑z * Complex.I)).re) (-P4 (↑s + ↑z * Complex.I)).re s
+dsF : ∀ (s z : ℝ), HasDerivAt (fun t => F t z) (-P3 (↑s + ↑z * Complex.I)).re s
+hFr : ∀ (z : ℝ), (deriv fun t => F t z) = fun s => (-P3 (↑s + ↑z * Complex.I)).re
+hF2 : ∀ (s z : ℝ), iteratedDeriv 2 (fun t => F t z) s = (-P4 (↑s + ↑z * Complex.I)).re
+e0 : ∀ (z : ℝ), E (0 + ↑z * Complex.I) = ↑(Real.exp (-z ^ 2))
+e0r : ∀ (z : ℝ), (E (↑z * Complex.I)).re = Real.exp (-z ^ 2)
+e0i : ∀ (z : ℝ), (E (↑z * Complex.I)).im = 0
+center : ∀ (z : ℝ), F 0 z = -H z ∧ deriv (fun s => F s z) 0 = 0
+bounds : ∀ (s z : ℝ), |s| ≤ 1 / 2 → |F s z| ≤ Vs z ∧ |iteratedDeriv 2 (fun t => F t z) s| ≤ 2 * D z
+kern :
+  (∀ (z : ℝ), F 0 z = -H z ∧ deriv (fun s => F s z) 0 = 0) ∧
+    ∀ (s z : ℝ),
+      |s| ≤ 1 / 2 → |F s z| ≤ Vs z ∧ |iteratedDeriv 2 (fun t => F t z) s| ≤ 2 * D z ∧ |F s z - F 0 z| ≤ s ^ 2 * D z
+w : ℝ → ℝ := fun θ => 2 / Real.pi * Real.sin θ ^ 2
+cw : Continuous w
+wp : ∀ (θ : ℝ), 0 ≤ w θ
+mass : ∫ (θ : ℝ) in 0..Real.pi, w θ = 1
+under_integral :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (x θ : ℝ), HasDerivAt (fun t => f t θ) (g x θ) x) →
+        ∀ (x : ℝ), HasDerivAt (fun t => ∫ (θ : ℝ) in 0..Real.pi, f t θ) (∫ (θ : ℝ) in 0..Real.pi, g x θ) x
+Q1 : ℝ → ℝ → ℝ → ℝ := fun r z θ => Real.sin θ ^ 2 * (P1 (↑(r * Real.cos θ) + ↑z * Complex.I) * Complex.I).re
+smoothC : ∀ (r : ℝ), ContDiff ℝ 1 fun p => ↑(r * Real.cos p.2) + ↑p.1 * Complex.I
+smooth0 : ∀ (r : ℝ), ContDiff ℝ 1 (Function.uncurry fun z θ => Real.sin θ ^ 2 * q (r * Real.cos θ) z)
+smooth1 : ∀ (r : ℝ), ContDiff ℝ 1 (Function.uncurry (Q1 r))
+yd1 : ∀ (r z : ℝ), HasDerivAt (Y r) (2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Q1 r z θ) z
+yd2 :
+  ∀ (r z : ℝ),
+    HasDerivAt (fun t => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Q1 r t θ)
+      (2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * F (r * Real.cos θ) z) z
+yd : ∀ (r : ℝ), deriv (Y r) = fun z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Q1 r z θ
+commute :
+  ∀ (r z : ℝ), iteratedDeriv 2 (Y r) z = 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * F (r * Real.cos θ) z
+cF : ∀ (r z : ℝ), Continuous fun θ => F (r * Real.cos θ) z
+rep : ∀ (r z : ℝ), V r z = ∫ (θ : ℝ) in 0..Real.pi, w θ * -F (r * Real.cos θ) z
+avg_bound : ∀ (a : ℝ → ℝ) (C : ℝ), (∀ (θ : ℝ), |a θ| ≤ C) → |∫ (θ : ℝ) in 0..Real.pi, w θ * a θ| ≤ C
+hbnd : ∀ (r z : ℝ), 0 ≤ r → r ≤ 1 / 2 → |V r z - H z| ≤ r ^ 2 * D z ∧ |V r z| ≤ Vs z
+cV : Continuous (Function.uncurry V)
+realF :
+  ∀ (s z : ℝ),
+    F s z =
+      Real.exp (s ^ 2 - z ^ 2) * ((4 * z ^ 2 - 2 - 4 * s ^ 2) * Real.cos (2 * s * z) + 8 * s * z * Real.sin (2 * s * z))
+evenF : ∀ (s z : ℝ), F s (-z) = F s z
+evenV : ∀ (r z : ℝ), V r (-z) = V r z
+rho : ℝ → ℝ
+r z : ℝ
+Ay : ℝ → ℝ := fun t => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Q1 r t θ
+he : (fun t => -deriv (fun w => rho r * Y r w) t) = fun t => -(rho r * Ay t)
+⊢ deriv (fun t => -(rho r * Ay t)) z = rho r * V r z
+/local/brk/data/artifacts/attempt_0d59725a3ff44651a59712811102689d/Candidate.lean:402:4: error: H_ANGULAR_PREFIX_COMPLETE
+ANG :
+  let q := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  let F := fun s z => iteratedDeriv 2 (q s) z;
+  let H := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2);
+  let Vs := fun z => Real.exp (1 / 4 - z ^ 2) * (2 + 4 * (1 / 4 + z ^ 2));
+  let D := fun z => 1 / 2 * Real.exp (1 / 4 - z ^ 2) * (12 + 48 * (1 / 4 + z ^ 2) + 16 * (1 / 4 + z ^ 2) ^ 2);
+  let Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z;
+  let V := fun r z => -iteratedDeriv 2 (Y r) z;
+  ((∀ (θ : ℝ), 0 ≤ 2 / Real.pi * Real.sin θ ^ 2) ∧
+      ∫ (θ : ℝ) in 0..Real.pi, 2 / Real.pi * Real.sin θ ^ 2 = 1 ∧
+        (∀ (r z : ℝ),
+            iteratedDeriv 2 (Y r) z = 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * F (r * Real.cos θ) z) ∧
+          ∀ (r z : ℝ), 0 ≤ r → r ≤ 1 / 2 → |V r z - H z| ≤ r ^ 2 * D z ∧ |V r z| ≤ Vs z) ∧
+    Continuous (Function.uncurry V) ∧
+      (∀ (r z : ℝ), V r (-z) = V r z) ∧
+        ∀ (rho : ℝ → ℝ) (r z : ℝ), deriv (fun t => -deriv (fun w => rho r * Y r w) t) z = rho r * V r z
+⊢ target

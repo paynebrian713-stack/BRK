@@ -1,0 +1,8 @@
+/local/brk/data/artifacts/attempt_5aa04b561a64468aa1724c89fc30d206/Candidate.lean:15:2: error: H_SPLIT_GENERIC_COMPLETE
+a : ℝ := 1 / 4
+b : ℝ := 1 / 2
+SPLIT_CORE :
+  ∀ (p k : ℝ → ℝ),
+    Continuous p →
+      (∀ r ∈ Set.Icc 0 a, p r = k r) → ∫ (r : ℝ) in 0..b, p r = (∫ (r : ℝ) in 0..a, k r) + ∫ (r : ℝ) in a..b, p r
+⊢ target

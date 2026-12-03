@@ -1,0 +1,57 @@
+/local/brk/data/artifacts/attempt_9d72f4f2b33c47ed85f10e014b366f72/Candidate.lean:247:18: warning: `ext` did not consume the patterns `t`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/local/brk/data/artifacts/attempt_9d72f4f2b33c47ed85f10e014b366f72/Candidate.lean:249:16: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/local/brk/data/artifacts/attempt_9d72f4f2b33c47ed85f10e014b366f72/Candidate.lean:249:48: warning: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_9d72f4f2b33c47ed85f10e014b366f72/Candidate.lean:403:12: error: Type mismatch: After simplification, term
+  HasDerivAt.neg (HasDerivAt.const_mul (rho r) (yd2 r z))
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (-fun y => rho r * (2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Q1 r y θ))
+    (-(rho r * (2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * F (r * Real.cos θ) z))) z
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun t => -(rho r * (2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Q1 r t θ)))
+    (-(rho r * (2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * F (r * Real.cos θ) z))) z
+/local/brk/data/artifacts/attempt_9d72f4f2b33c47ed85f10e014b366f72/Candidate.lean:409:4: error: H_ANG_V4_COMPLETE
+ANG :
+  let q := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  let F := fun s z => iteratedDeriv 2 (q s) z;
+  let H := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2);
+  let Vs := fun z => Real.exp (1 / 4 - z ^ 2) * (2 + 4 * (1 / 4 + z ^ 2));
+  let D := fun z => 1 / 2 * Real.exp (1 / 4 - z ^ 2) * (12 + 48 * (1 / 4 + z ^ 2) + 16 * (1 / 4 + z ^ 2) ^ 2);
+  let Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z;
+  let V := fun r z => -iteratedDeriv 2 (Y r) z;
+  ((∀ (θ : ℝ), 0 ≤ 2 / Real.pi * Real.sin θ ^ 2) ∧
+      ∫ (θ : ℝ) in 0..Real.pi, 2 / Real.pi * Real.sin θ ^ 2 = 1 ∧
+        (∀ (r z : ℝ),
+            iteratedDeriv 2 (Y r) z = 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * F (r * Real.cos θ) z) ∧
+          ∀ (r z : ℝ), 0 ≤ r → r ≤ 1 / 2 → |V r z - H z| ≤ r ^ 2 * D z ∧ |V r z| ≤ Vs z) ∧
+    Continuous (Function.uncurry V) ∧
+      (∀ (r z : ℝ), V r (-z) = V r z) ∧
+        ∀ (rho : ℝ → ℝ) (r z : ℝ), deriv (fun t => -deriv (fun w => rho r * Y r w) t) z = rho r * V r z
+⊢ target
