@@ -1,0 +1,40 @@
+--- j-revision3-submitted.txt
++++ j-unexecuted-api-draft.txt
+@@ -646,7 +646,7 @@
+     (μ:=MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))) id
+   let Ad : ℝ → ℝ := fun z => d^4*B (d^4*z)
+   have hd4 : 0 < d^4 := by positivity
+-  have he (z : ℝ) : z/ell=d^4*z := by dsimp only [ell]; field_simp; ring
++  have he (z : ℝ) : z/ell=d^4*z := by dsimp only [ell]; field_simp <;> ring
+   have da (z : ℝ) : HasDerivAt Al (Ad z) z := by
+     have hq : HasDerivAt (fun t : ℝ => -(d^4*t)^2) (-2*d^8*z) z := by
+       convert (((hasDerivAt_id z).const_mul (d^4)).pow 2).neg using 1 <;> (try ext t) <;> simp only [id_eq,Pi.pow_apply] <;> ring
+@@ -696,10 +696,10 @@
+     (MeasureTheory.memLp_two_iff_integrable_sq (by dsimp [Ad,B]; fun_prop)).2 ia
+   have aval : (∫ z : ℝ, (Ad z)^2)=d^4*I0 := by
+     have heq : (fun z : ℝ => (Ad z)^2)=(fun z => d^8*((B (d^4*z))^2)) := by funext z; dsimp only [Ad]; ring
+-    rw [heq,MeasureTheory.integral_const_mul,MeasureTheory.integral_comp_mul_left]
+-    rw [abs_of_pos hd4,M0.1.2]
+-    field_simp
+-    ring
++    rw [heq,MeasureTheory.integral_const_mul,MeasureTheory.Measure.integral_comp_mul_left]
++    simp only [smul_eq_mul,abs_inv,abs_of_pos hd4]
++    rw [M0.2.1.2]
++    field_simp [hd4.ne'] <;> ring
+   have hval : (∫ z : ℝ, (H z)^2)=3*I0 := M0.2.1.2
+   have ri := R2 chi C0 C1 hc d hd hdmax
+   obtain ⟨mdf,bdf⟩ := D1 chi C0 C1 hc d hd hdmax
+@@ -723,10 +723,12 @@
+     let Ne : (ℝ×ℝ) ≃ᵐ (ℝ×ℝ) := (MeasurableEquiv.refl ℝ).prodCongr (MeasurableEquiv.neg ℝ)
+     have mp : MeasureTheory.MeasurePreserving Ne mu mu :=
+       (MeasureTheory.MeasurePreserving.id radial).prod (MeasureTheory.Measure.measurePreserving_neg MeasureTheory.volume)
++    have ne (x : ℝ×ℝ) : Ne x=(x.1,-x.2) := rfl
+     have hi := mp.integral_comp' (fun x : ℝ×ℝ => u x*v x)
+     have ho : (fun x : ℝ×ℝ => u (Ne x)*v (Ne x))=(fun x => -(u x*v x)) := by
+       funext x
+-      dsimp only [u,v,Ad,B,H,Ne,MeasurableEquiv.prodCongr_apply,MeasurableEquiv.refl_apply,MeasurableEquiv.neg_apply]
++      simp only [ne,u,v,Ad]
++      dsimp only [B,H]
+       simp only [neg_sq,mul_neg,neg_mul]
+       ring
+     rw [ho,MeasureTheory.integral_neg] at hi

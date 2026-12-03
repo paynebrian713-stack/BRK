@@ -1,0 +1,471 @@
+/local/brk/data/artifacts/attempt_0f39c75d12d74645859eda95c0c79bc2/Candidate.lean:208:29: error(lean.invalidField): Invalid field `trans`: The environment does not contain `Function.trans`, so it is not possible to project the field `trans` from an expression
+  abs_sub_le ?m.5583 ?m.5584
+of type
+  ∀ (c : ?m.5579), |?m.5583 - c| ≤ |?m.5583 - ?m.5584| + |?m.5584 - c|
+/local/brk/data/artifacts/attempt_0f39c75d12d74645859eda95c0c79bc2/Candidate.lean:211:8: error: Tactic `apply` failed: could not unify the conclusion of `@Real.hasDerivAt_log`
+  HasDerivAt Real.log ?x⁻¹ ?x
+with the goal
+  HasDerivAt Real.log (1 / r) r
+
+Note: The full type of `@Real.hasDerivAt_log` is
+  ∀ {x : ℝ}, x ≠ 0 → HasDerivAt Real.log x⁻¹ x
+
+R0 :
+  let K := fun a d => ∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2;
+  let R := fun x => (Real.log (1 + x) + x / (1 + x)) / 2;
+  (∀ (a d : ℝ), 0 < a → 0 < d → K a d = Real.log a - Real.log d - 1 / 2 + R (d ^ 2 / a ^ 2)) ∧
+    (∀ (x : ℝ), 0 ≤ x → 0 ≤ R x ∧ R x ≤ x) ∧
+      ∀ (d : ℝ), 0 < d → d ≤ 1 / 4 → |K (1 / 4) d - -Real.log d| ≤ Real.log 4 + 3 / 2
+a : ℝ := 1 / 4
+b : ℝ := 1 / 2
+Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+  fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+ff : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => chi r / (r ^ 2 + d ^ 2)
+gg : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2
+radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r
+denpos : ∀ {d : ℝ}, 0 < d → ∀ (r : ℝ), 0 < r ^ 2 + d ^ 2
+cc_deriv_const_closed :
+  ∀ {q : ℝ → ℝ} {lo hi c r : ℝ}, lo < hi → (∀ x ∈ Set.Icc lo hi, q x = c) → r ∈ Set.Icc lo hi → deriv q r = 0
+bb_chi_deriv_inner : ∀ {chi : ℝ → ℝ} {C0 C1 : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, r ∈ Set.Icc 0 a → deriv chi r = 0
+bb_chi_deriv_outer : ∀ {chi : ℝ → ℝ} {C0 C1 : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → deriv chi r = 0
+cc_f_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (ff chi d)
+bb_f_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → ff chi d r = 0
+bb_compact_memLp : ∀ {p : ℝ → ℝ}, Continuous p → (∀ (r : ℝ), b ≤ r → p r = 0) → MeasureTheory.MemLp p 2 radial
+bb_compact_sq :
+  ∀ {p : ℝ → ℝ}, (∀ (r : ℝ), b ≤ r → p r = 0) → ∫ (r : ℝ), p r ^ 2 ∂radial = ∫ (r : ℝ) in 0..b, r * p r ^ 2
+cc_g_deriv :
+  ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ},
+    Hyp chi C0 C1 →
+      0 < d → ∀ (r : ℝ), deriv (gg chi d) r = -(deriv chi r * Real.log (r ^ 2 + d ^ 2)) / 2 - r * ff chi d r
+cc_log_cont : ∀ {d : ℝ}, 0 < d → Continuous fun r => Real.log (r ^ 2 + d ^ 2)
+bb_g_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (gg chi d)
+bb_g_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → gg chi d r = 0
+dg_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (deriv (gg chi d))
+dg_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → ∀ {r : ℝ}, b ≤ r → deriv (gg chi d) r = 0
+kernel_cont : ∀ {d : ℝ}, 0 < d → Continuous fun r => r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+log_tail : ∀ {d : ℝ}, 0 < d → d ≤ a → ∀ {r : ℝ}, r ∈ Set.Icc a b → |Real.log (r ^ 2 + d ^ 2)| ≤ 2 * Real.log 4
+inv_tail : ∀ {d : ℝ}, 0 < d → ∀ {r : ℝ}, r ∈ Set.Icc a b → r / (r ^ 2 + d ^ 2) ≤ 4
+dg_tail :
+  ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ},
+    Hyp chi C0 C1 → 0 < d → d ≤ a → ∀ {r : ℝ}, r ∈ Set.Icc a b → |deriv (gg chi d) r| ≤ C1 * Real.log 4 + 4 * C0
+r : ℝ
+hr : r ∈ Set.uIcc a b
+⊢ HasDerivAt Real.log (1 / r) r
+/local/brk/data/artifacts/attempt_0f39c75d12d74645859eda95c0c79bc2/Candidate.lean:218:8: error: linarith failed to find a contradiction
+R0 :
+  let K := fun a d => ∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2;
+  let R := fun x => (Real.log (1 + x) + x / (1 + x)) / 2;
+  (∀ (a d : ℝ), 0 < a → 0 < d → K a d = Real.log a - Real.log d - 1 / 2 + R (d ^ 2 / a ^ 2)) ∧
+    (∀ (x : ℝ), 0 ≤ x → 0 ≤ R x ∧ R x ≤ x) ∧
+      ∀ (d : ℝ), 0 < d → d ≤ 1 / 4 → |K (1 / 4) d - -Real.log d| ≤ Real.log 4 + 3 / 2
+a : ℝ := 1 / 4
+b : ℝ := 1 / 2
+Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+  fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+ff : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => chi r / (r ^ 2 + d ^ 2)
+gg : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2
+radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r
+denpos : ∀ {d : ℝ}, 0 < d → ∀ (r : ℝ), 0 < r ^ 2 + d ^ 2
+cc_deriv_const_closed :
+  ∀ {q : ℝ → ℝ} {lo hi c r : ℝ}, lo < hi → (∀ x ∈ Set.Icc lo hi, q x = c) → r ∈ Set.Icc lo hi → deriv q r = 0
+bb_chi_deriv_inner : ∀ {chi : ℝ → ℝ} {C0 C1 : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, r ∈ Set.Icc 0 a → deriv chi r = 0
+bb_chi_deriv_outer : ∀ {chi : ℝ → ℝ} {C0 C1 : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → deriv chi r = 0
+cc_f_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (ff chi d)
+bb_f_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → ff chi d r = 0
+bb_compact_memLp : ∀ {p : ℝ → ℝ}, Continuous p → (∀ (r : ℝ), b ≤ r → p r = 0) → MeasureTheory.MemLp p 2 radial
+bb_compact_sq :
+  ∀ {p : ℝ → ℝ}, (∀ (r : ℝ), b ≤ r → p r = 0) → ∫ (r : ℝ), p r ^ 2 ∂radial = ∫ (r : ℝ) in 0..b, r * p r ^ 2
+cc_g_deriv :
+  ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ},
+    Hyp chi C0 C1 →
+      0 < d → ∀ (r : ℝ), deriv (gg chi d) r = -(deriv chi r * Real.log (r ^ 2 + d ^ 2)) / 2 - r * ff chi d r
+cc_log_cont : ∀ {d : ℝ}, 0 < d → Continuous fun r => Real.log (r ^ 2 + d ^ 2)
+bb_g_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (gg chi d)
+bb_g_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → gg chi d r = 0
+dg_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (deriv (gg chi d))
+dg_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → ∀ {r : ℝ}, b ≤ r → deriv (gg chi d) r = 0
+kernel_cont : ∀ {d : ℝ}, 0 < d → Continuous fun r => r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+log_tail : ∀ {d : ℝ}, 0 < d → d ≤ a → ∀ {r : ℝ}, r ∈ Set.Icc a b → |Real.log (r ^ 2 + d ^ 2)| ≤ 2 * Real.log 4
+inv_tail : ∀ {d : ℝ}, 0 < d → ∀ {r : ℝ}, r ∈ Set.Icc a b → r / (r ^ 2 + d ^ 2) ≤ 4
+dg_tail :
+  ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ},
+    Hyp chi C0 C1 → 0 < d → d ≤ a → ∀ {r : ℝ}, r ∈ Set.Icc a b → |deriv (gg chi d) r| ≤ C1 * Real.log 4 + 4 * C0
+hd : ∀ r ∈ Set.uIcc a b, HasDerivAt Real.log (1 / r) r
+r : ℝ
+hr : 1 / 4 ≤ r ∧ r ≤ 1 / 2
+a✝ : id r = 0
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_0f39c75d12d74645859eda95c0c79bc2/Candidate.lean:233:92: error: unsolved goals
+R0 :
+  let K := fun a d => ∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2;
+  let R := fun x => (Real.log (1 + x) + x / (1 + x)) / 2;
+  (∀ (a d : ℝ), 0 < a → 0 < d → K a d = Real.log a - Real.log d - 1 / 2 + R (d ^ 2 / a ^ 2)) ∧
+    (∀ (x : ℝ), 0 ≤ x → 0 ≤ R x ∧ R x ≤ x) ∧
+      ∀ (d : ℝ), 0 < d → d ≤ 1 / 4 → |K (1 / 4) d - -Real.log d| ≤ Real.log 4 + 3 / 2
+a : ℝ := 1 / 4
+b : ℝ := 1 / 2
+Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+  fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+ff : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => chi r / (r ^ 2 + d ^ 2)
+gg : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2
+radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r
+denpos : ∀ {d : ℝ}, 0 < d → ∀ (r : ℝ), 0 < r ^ 2 + d ^ 2
+cc_deriv_const_closed :
+  ∀ {q : ℝ → ℝ} {lo hi c r : ℝ}, lo < hi → (∀ x ∈ Set.Icc lo hi, q x = c) → r ∈ Set.Icc lo hi → deriv q r = 0
+bb_chi_deriv_inner : ∀ {chi : ℝ → ℝ} {C0 C1 : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, r ∈ Set.Icc 0 a → deriv chi r = 0
+bb_chi_deriv_outer : ∀ {chi : ℝ → ℝ} {C0 C1 : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → deriv chi r = 0
+cc_f_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (ff chi d)
+bb_f_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → ff chi d r = 0
+bb_compact_memLp : ∀ {p : ℝ → ℝ}, Continuous p → (∀ (r : ℝ), b ≤ r → p r = 0) → MeasureTheory.MemLp p 2 radial
+bb_compact_sq :
+  ∀ {p : ℝ → ℝ}, (∀ (r : ℝ), b ≤ r → p r = 0) → ∫ (r : ℝ), p r ^ 2 ∂radial = ∫ (r : ℝ) in 0..b, r * p r ^ 2
+cc_g_deriv :
+  ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ},
+    Hyp chi C0 C1 →
+      0 < d → ∀ (r : ℝ), deriv (gg chi d) r = -(deriv chi r * Real.log (r ^ 2 + d ^ 2)) / 2 - r * ff chi d r
+cc_log_cont : ∀ {d : ℝ}, 0 < d → Continuous fun r => Real.log (r ^ 2 + d ^ 2)
+bb_g_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (gg chi d)
+bb_g_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → gg chi d r = 0
+dg_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (deriv (gg chi d))
+dg_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → ∀ {r : ℝ}, b ≤ r → deriv (gg chi d) r = 0
+kernel_cont : ∀ {d : ℝ}, 0 < d → Continuous fun r => r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+log_tail : ∀ {d : ℝ}, 0 < d → d ≤ a → ∀ {r : ℝ}, r ∈ Set.Icc a b → |Real.log (r ^ 2 + d ^ 2)| ≤ 2 * Real.log 4
+inv_tail : ∀ {d : ℝ}, 0 < d → ∀ {r : ℝ}, r ∈ Set.Icc a b → r / (r ^ 2 + d ^ 2) ≤ 4
+dg_tail :
+  ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ},
+    Hyp chi C0 C1 → 0 < d → d ≤ a → ∀ {r : ℝ}, r ∈ Set.Icc a b → |deriv (gg chi d) r| ≤ C1 * Real.log 4 + 4 * C0
+inverse_integral : ∫ (r : ℝ) in a..b, 1 / r = Real.log 2
+chi : ℝ → ℝ
+C0 C1 : ℝ
+h :
+  ContDiff ℝ 1 chi ∧
+    (∀ r ∈ Set.Icc 0 (1 / 4), chi r = 1) ∧
+      (∀ (r : ℝ), 1 / 2 ≤ r → chi r = 0) ∧
+        0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+d : ℝ
+hd : 0 < d
+hdmax : d ≤ 1 / 4
+I2 : ℝ := ∫ (r : ℝ), deriv (gg chi d) r ^ 2 ∂radial
+I3 : ℝ := ∫ (r : ℝ), (r * ff chi d r) ^ 2 ∂radial
+K : ℝ := ∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+T2 : ℝ := ∫ (r : ℝ) in a..b, r * deriv (gg chi d) r ^ 2
+T3 : ℝ := ∫ (r : ℝ) in a..b, r * (r * ff chi d r) ^ 2
+cdg : Continuous (deriv (gg chi d))
+crf : Continuous (id * ff chi d)
+hmem2 : MeasureTheory.MemLp (deriv (gg chi d)) 2 radial
+hmem3 : MeasureTheory.MemLp (id * ff chi d) 2 radial
+r : ℝ
+hr : r ∈ Set.Icc 0 a
+⊢ r ^ 3 * (r ^ 2 + d ^ 2)⁻¹ ^ 2 = r ^ 3 * (r ^ 2 * d ^ 2 * 2 + r ^ 4 + d ^ 4)⁻¹
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_0f39c75d12d74645859eda95c0c79bc2/Candidate.lean:237:86: error: unsolved goals
+R0 :
+  let K := fun a d => ∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2;
+  let R := fun x => (Real.log (1 + x) + x / (1 + x)) / 2;
+  (∀ (a d : ℝ), 0 < a → 0 < d → K a d = Real.log a - Real.log d - 1 / 2 + R (d ^ 2 / a ^ 2)) ∧
+    (∀ (x : ℝ), 0 ≤ x → 0 ≤ R x ∧ R x ≤ x) ∧
+      ∀ (d : ℝ), 0 < d → d ≤ 1 / 4 → |K (1 / 4) d - -Real.log d| ≤ Real.log 4 + 3 / 2
+a : ℝ := 1 / 4
+b : ℝ := 1 / 2
+Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+  fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+ff : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => chi r / (r ^ 2 + d ^ 2)
+gg : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2
+radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r
+denpos : ∀ {d : ℝ}, 0 < d → ∀ (r : ℝ), 0 < r ^ 2 + d ^ 2
+cc_deriv_const_closed :
+  ∀ {q : ℝ → ℝ} {lo hi c r : ℝ}, lo < hi → (∀ x ∈ Set.Icc lo hi, q x = c) → r ∈ Set.Icc lo hi → deriv q r = 0
+bb_chi_deriv_inner : ∀ {chi : ℝ → ℝ} {C0 C1 : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, r ∈ Set.Icc 0 a → deriv chi r = 0
+bb_chi_deriv_outer : ∀ {chi : ℝ → ℝ} {C0 C1 : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → deriv chi r = 0
+cc_f_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (ff chi d)
+bb_f_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → ff chi d r = 0
+bb_compact_memLp : ∀ {p : ℝ → ℝ}, Continuous p → (∀ (r : ℝ), b ≤ r → p r = 0) → MeasureTheory.MemLp p 2 radial
+bb_compact_sq :
+  ∀ {p : ℝ → ℝ}, (∀ (r : ℝ), b ≤ r → p r = 0) → ∫ (r : ℝ), p r ^ 2 ∂radial = ∫ (r : ℝ) in 0..b, r * p r ^ 2
+cc_g_deriv :
+  ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ},
+    Hyp chi C0 C1 →
+      0 < d → ∀ (r : ℝ), deriv (gg chi d) r = -(deriv chi r * Real.log (r ^ 2 + d ^ 2)) / 2 - r * ff chi d r
+cc_log_cont : ∀ {d : ℝ}, 0 < d → Continuous fun r => Real.log (r ^ 2 + d ^ 2)
+bb_g_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (gg chi d)
+bb_g_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → gg chi d r = 0
+dg_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (deriv (gg chi d))
+dg_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → ∀ {r : ℝ}, b ≤ r → deriv (gg chi d) r = 0
+kernel_cont : ∀ {d : ℝ}, 0 < d → Continuous fun r => r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+log_tail : ∀ {d : ℝ}, 0 < d → d ≤ a → ∀ {r : ℝ}, r ∈ Set.Icc a b → |Real.log (r ^ 2 + d ^ 2)| ≤ 2 * Real.log 4
+inv_tail : ∀ {d : ℝ}, 0 < d → ∀ {r : ℝ}, r ∈ Set.Icc a b → r / (r ^ 2 + d ^ 2) ≤ 4
+dg_tail :
+  ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ},
+    Hyp chi C0 C1 → 0 < d → d ≤ a → ∀ {r : ℝ}, r ∈ Set.Icc a b → |deriv (gg chi d) r| ≤ C1 * Real.log 4 + 4 * C0
+inverse_integral : ∫ (r : ℝ) in a..b, 1 / r = Real.log 2
+chi : ℝ → ℝ
+C0 C1 : ℝ
+h :
+  ContDiff ℝ 1 chi ∧
+    (∀ r ∈ Set.Icc 0 (1 / 4), chi r = 1) ∧
+      (∀ (r : ℝ), 1 / 2 ≤ r → chi r = 0) ∧
+        0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+d : ℝ
+hd : 0 < d
+hdmax : d ≤ 1 / 4
+I2 : ℝ := ∫ (r : ℝ), deriv (gg chi d) r ^ 2 ∂radial
+I3 : ℝ := ∫ (r : ℝ), (r * ff chi d r) ^ 2 ∂radial
+K : ℝ := ∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+T2 : ℝ := ∫ (r : ℝ) in a..b, r * deriv (gg chi d) r ^ 2
+T3 : ℝ := ∫ (r : ℝ) in a..b, r * (r * ff chi d r) ^ 2
+cdg : Continuous (deriv (gg chi d))
+crf : Continuous (id * ff chi d)
+hmem2 : MeasureTheory.MemLp (deriv (gg chi d)) 2 radial
+hmem3 : MeasureTheory.MemLp (id * ff chi d) 2 radial
+core2 : ∀ r ∈ Set.Icc 0 a, r * deriv (gg chi d) r ^ 2 = r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+r : ℝ
+hr : r ∈ Set.Icc 0 a
+⊢ r ^ 3 * (r ^ 2 + d ^ 2)⁻¹ ^ 2 = r ^ 3 * (r ^ 2 * d ^ 2 * 2 + r ^ 4 + d ^ 4)⁻¹
+/local/brk/data/artifacts/attempt_0f39c75d12d74645859eda95c0c79bc2/Candidate.lean:243:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in 0..b, (id * deriv (gg chi d) ^ 2) x ∂?m.6302
+in the target expression
+  ∫ (r : ℝ) in 0..b, r * deriv (gg chi d) r ^ 2 =
+    (∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2) + ∫ (r : ℝ) in a..b, r * deriv (gg chi d) r ^ 2
+
+R0 :
+  let K := fun a d => ∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2;
+  let R := fun x => (Real.log (1 + x) + x / (1 + x)) / 2;
+  (∀ (a d : ℝ), 0 < a → 0 < d → K a d = Real.log a - Real.log d - 1 / 2 + R (d ^ 2 / a ^ 2)) ∧
+    (∀ (x : ℝ), 0 ≤ x → 0 ≤ R x ∧ R x ≤ x) ∧
+      ∀ (d : ℝ), 0 < d → d ≤ 1 / 4 → |K (1 / 4) d - -Real.log d| ≤ Real.log 4 + 3 / 2
+a : ℝ := 1 / 4
+b : ℝ := 1 / 2
+Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+  fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+ff : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => chi r / (r ^ 2 + d ^ 2)
+gg : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2
+radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r
+denpos : ∀ {d : ℝ}, 0 < d → ∀ (r : ℝ), 0 < r ^ 2 + d ^ 2
+cc_deriv_const_closed :
+  ∀ {q : ℝ → ℝ} {lo hi c r : ℝ}, lo < hi → (∀ x ∈ Set.Icc lo hi, q x = c) → r ∈ Set.Icc lo hi → deriv q r = 0
+bb_chi_deriv_inner : ∀ {chi : ℝ → ℝ} {C0 C1 : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, r ∈ Set.Icc 0 a → deriv chi r = 0
+bb_chi_deriv_outer : ∀ {chi : ℝ → ℝ} {C0 C1 : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → deriv chi r = 0
+cc_f_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (ff chi d)
+bb_f_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → ff chi d r = 0
+bb_compact_memLp : ∀ {p : ℝ → ℝ}, Continuous p → (∀ (r : ℝ), b ≤ r → p r = 0) → MeasureTheory.MemLp p 2 radial
+bb_compact_sq :
+  ∀ {p : ℝ → ℝ}, (∀ (r : ℝ), b ≤ r → p r = 0) → ∫ (r : ℝ), p r ^ 2 ∂radial = ∫ (r : ℝ) in 0..b, r * p r ^ 2
+cc_g_deriv :
+  ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ},
+    Hyp chi C0 C1 →
+      0 < d → ∀ (r : ℝ), deriv (gg chi d) r = -(deriv chi r * Real.log (r ^ 2 + d ^ 2)) / 2 - r * ff chi d r
+cc_log_cont : ∀ {d : ℝ}, 0 < d → Continuous fun r => Real.log (r ^ 2 + d ^ 2)
+bb_g_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (gg chi d)
+bb_g_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → gg chi d r = 0
+dg_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (deriv (gg chi d))
+dg_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → ∀ {r : ℝ}, b ≤ r → deriv (gg chi d) r = 0
+kernel_cont : ∀ {d : ℝ}, 0 < d → Continuous fun r => r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+log_tail : ∀ {d : ℝ}, 0 < d → d ≤ a → ∀ {r : ℝ}, r ∈ Set.Icc a b → |Real.log (r ^ 2 + d ^ 2)| ≤ 2 * Real.log 4
+inv_tail : ∀ {d : ℝ}, 0 < d → ∀ {r : ℝ}, r ∈ Set.Icc a b → r / (r ^ 2 + d ^ 2) ≤ 4
+dg_tail :
+  ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ},
+    Hyp chi C0 C1 → 0 < d → d ≤ a → ∀ {r : ℝ}, r ∈ Set.Icc a b → |deriv (gg chi d) r| ≤ C1 * Real.log 4 + 4 * C0
+inverse_integral : ∫ (r : ℝ) in a..b, 1 / r = Real.log 2
+chi : ℝ → ℝ
+C0 C1 : ℝ
+h :
+  ContDiff ℝ 1 chi ∧
+    (∀ r ∈ Set.Icc 0 (1 / 4), chi r = 1) ∧
+      (∀ (r : ℝ), 1 / 2 ≤ r → chi r = 0) ∧
+        0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+d : ℝ
+hd : 0 < d
+hdmax : d ≤ 1 / 4
+I2 : ℝ := ∫ (r : ℝ), deriv (gg chi d) r ^ 2 ∂radial
+I3 : ℝ := ∫ (r : ℝ), (r * ff chi d r) ^ 2 ∂radial
+K : ℝ := ∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+T2 : ℝ := ∫ (r : ℝ) in a..b, r * deriv (gg chi d) r ^ 2
+T3 : ℝ := ∫ (r : ℝ) in a..b, r * (r * ff chi d r) ^ 2
+cdg : Continuous (deriv (gg chi d))
+crf : Continuous (id * ff chi d)
+hmem2 : MeasureTheory.MemLp (deriv (gg chi d)) 2 radial
+hmem3 : MeasureTheory.MemLp (id * ff chi d) 2 radial
+core2 : ∀ r ∈ Set.Icc 0 a, r * deriv (gg chi d) r ^ 2 = r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+core3 : ∀ r ∈ Set.Icc 0 a, r * (r * ff chi d r) ^ 2 = r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+⊢ ∫ (r : ℝ) in 0..b, r * deriv (gg chi d) r ^ 2 =
+    (∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2) + ∫ (r : ℝ) in a..b, r * deriv (gg chi d) r ^ 2
+/local/brk/data/artifacts/attempt_0f39c75d12d74645859eda95c0c79bc2/Candidate.lean:254:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in 0..b, (id * (id * ff chi d) ^ 2) x ∂?m.6375
+in the target expression
+  ∫ (r : ℝ) in 0..b, r * (r * ff chi d r) ^ 2 =
+    (∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2) + ∫ (r : ℝ) in a..b, r * (r * ff chi d r) ^ 2
+
+R0 :
+  let K := fun a d => ∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2;
+  let R := fun x => (Real.log (1 + x) + x / (1 + x)) / 2;
+  (∀ (a d : ℝ), 0 < a → 0 < d → K a d = Real.log a - Real.log d - 1 / 2 + R (d ^ 2 / a ^ 2)) ∧
+    (∀ (x : ℝ), 0 ≤ x → 0 ≤ R x ∧ R x ≤ x) ∧
+      ∀ (d : ℝ), 0 < d → d ≤ 1 / 4 → |K (1 / 4) d - -Real.log d| ≤ Real.log 4 + 3 / 2
+a : ℝ := 1 / 4
+b : ℝ := 1 / 2
+Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+  fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+ff : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => chi r / (r ^ 2 + d ^ 2)
+gg : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2
+radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r
+denpos : ∀ {d : ℝ}, 0 < d → ∀ (r : ℝ), 0 < r ^ 2 + d ^ 2
+cc_deriv_const_closed :
+  ∀ {q : ℝ → ℝ} {lo hi c r : ℝ}, lo < hi → (∀ x ∈ Set.Icc lo hi, q x = c) → r ∈ Set.Icc lo hi → deriv q r = 0
+bb_chi_deriv_inner : ∀ {chi : ℝ → ℝ} {C0 C1 : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, r ∈ Set.Icc 0 a → deriv chi r = 0
+bb_chi_deriv_outer : ∀ {chi : ℝ → ℝ} {C0 C1 : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → deriv chi r = 0
+cc_f_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (ff chi d)
+bb_f_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → ff chi d r = 0
+bb_compact_memLp : ∀ {p : ℝ → ℝ}, Continuous p → (∀ (r : ℝ), b ≤ r → p r = 0) → MeasureTheory.MemLp p 2 radial
+bb_compact_sq :
+  ∀ {p : ℝ → ℝ}, (∀ (r : ℝ), b ≤ r → p r = 0) → ∫ (r : ℝ), p r ^ 2 ∂radial = ∫ (r : ℝ) in 0..b, r * p r ^ 2
+cc_g_deriv :
+  ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ},
+    Hyp chi C0 C1 →
+      0 < d → ∀ (r : ℝ), deriv (gg chi d) r = -(deriv chi r * Real.log (r ^ 2 + d ^ 2)) / 2 - r * ff chi d r
+cc_log_cont : ∀ {d : ℝ}, 0 < d → Continuous fun r => Real.log (r ^ 2 + d ^ 2)
+bb_g_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (gg chi d)
+bb_g_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → gg chi d r = 0
+dg_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (deriv (gg chi d))
+dg_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → ∀ {r : ℝ}, b ≤ r → deriv (gg chi d) r = 0
+kernel_cont : ∀ {d : ℝ}, 0 < d → Continuous fun r => r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+log_tail : ∀ {d : ℝ}, 0 < d → d ≤ a → ∀ {r : ℝ}, r ∈ Set.Icc a b → |Real.log (r ^ 2 + d ^ 2)| ≤ 2 * Real.log 4
+inv_tail : ∀ {d : ℝ}, 0 < d → ∀ {r : ℝ}, r ∈ Set.Icc a b → r / (r ^ 2 + d ^ 2) ≤ 4
+dg_tail :
+  ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ},
+    Hyp chi C0 C1 → 0 < d → d ≤ a → ∀ {r : ℝ}, r ∈ Set.Icc a b → |deriv (gg chi d) r| ≤ C1 * Real.log 4 + 4 * C0
+inverse_integral : ∫ (r : ℝ) in a..b, 1 / r = Real.log 2
+chi : ℝ → ℝ
+C0 C1 : ℝ
+h :
+  ContDiff ℝ 1 chi ∧
+    (∀ r ∈ Set.Icc 0 (1 / 4), chi r = 1) ∧
+      (∀ (r : ℝ), 1 / 2 ≤ r → chi r = 0) ∧
+        0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+d : ℝ
+hd : 0 < d
+hdmax : d ≤ 1 / 4
+I2 : ℝ := ∫ (r : ℝ), deriv (gg chi d) r ^ 2 ∂radial
+I3 : ℝ := ∫ (r : ℝ), (r * ff chi d r) ^ 2 ∂radial
+K : ℝ := ∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+T2 : ℝ := ∫ (r : ℝ) in a..b, r * deriv (gg chi d) r ^ 2
+T3 : ℝ := ∫ (r : ℝ) in a..b, r * (r * ff chi d r) ^ 2
+cdg : Continuous (deriv (gg chi d))
+crf : Continuous (id * ff chi d)
+hmem2 : MeasureTheory.MemLp (deriv (gg chi d)) 2 radial
+hmem3 : MeasureTheory.MemLp (id * ff chi d) 2 radial
+core2 : ∀ r ∈ Set.Icc 0 a, r * deriv (gg chi d) r ^ 2 = r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+core3 : ∀ r ∈ Set.Icc 0 a, r * (r * ff chi d r) ^ 2 = r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+split2 : I2 = K + T2
+⊢ ∫ (r : ℝ) in 0..b, r * (r * ff chi d r) ^ 2 =
+    (∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2) + ∫ (r : ℝ) in a..b, r * (r * ff chi d r) ^ 2
+/local/brk/data/artifacts/attempt_0f39c75d12d74645859eda95c0c79bc2/Candidate.lean:283:8: error: linarith failed to find a contradiction
+R0 :
+  let K := fun a d => ∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2;
+  let R := fun x => (Real.log (1 + x) + x / (1 + x)) / 2;
+  (∀ (a d : ℝ), 0 < a → 0 < d → K a d = Real.log a - Real.log d - 1 / 2 + R (d ^ 2 / a ^ 2)) ∧
+    (∀ (x : ℝ), 0 ≤ x → 0 ≤ R x ∧ R x ≤ x) ∧
+      ∀ (d : ℝ), 0 < d → d ≤ 1 / 4 → |K (1 / 4) d - -Real.log d| ≤ Real.log 4 + 3 / 2
+a : ℝ := 1 / 4
+b : ℝ := 1 / 2
+Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+  fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+ff : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => chi r / (r ^ 2 + d ^ 2)
+gg : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2
+radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r
+denpos : ∀ {d : ℝ}, 0 < d → ∀ (r : ℝ), 0 < r ^ 2 + d ^ 2
+cc_deriv_const_closed :
+  ∀ {q : ℝ → ℝ} {lo hi c r : ℝ}, lo < hi → (∀ x ∈ Set.Icc lo hi, q x = c) → r ∈ Set.Icc lo hi → deriv q r = 0
+bb_chi_deriv_inner : ∀ {chi : ℝ → ℝ} {C0 C1 : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, r ∈ Set.Icc 0 a → deriv chi r = 0
+bb_chi_deriv_outer : ∀ {chi : ℝ → ℝ} {C0 C1 : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → deriv chi r = 0
+cc_f_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (ff chi d)
+bb_f_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → ff chi d r = 0
+bb_compact_memLp : ∀ {p : ℝ → ℝ}, Continuous p → (∀ (r : ℝ), b ≤ r → p r = 0) → MeasureTheory.MemLp p 2 radial
+bb_compact_sq :
+  ∀ {p : ℝ → ℝ}, (∀ (r : ℝ), b ≤ r → p r = 0) → ∫ (r : ℝ), p r ^ 2 ∂radial = ∫ (r : ℝ) in 0..b, r * p r ^ 2
+cc_g_deriv :
+  ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ},
+    Hyp chi C0 C1 →
+      0 < d → ∀ (r : ℝ), deriv (gg chi d) r = -(deriv chi r * Real.log (r ^ 2 + d ^ 2)) / 2 - r * ff chi d r
+cc_log_cont : ∀ {d : ℝ}, 0 < d → Continuous fun r => Real.log (r ^ 2 + d ^ 2)
+bb_g_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (gg chi d)
+bb_g_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → gg chi d r = 0
+dg_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (deriv (gg chi d))
+dg_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → ∀ {r : ℝ}, b ≤ r → deriv (gg chi d) r = 0
+kernel_cont : ∀ {d : ℝ}, 0 < d → Continuous fun r => r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+log_tail : ∀ {d : ℝ}, 0 < d → d ≤ a → ∀ {r : ℝ}, r ∈ Set.Icc a b → |Real.log (r ^ 2 + d ^ 2)| ≤ 2 * Real.log 4
+inv_tail : ∀ {d : ℝ}, 0 < d → ∀ {r : ℝ}, r ∈ Set.Icc a b → r / (r ^ 2 + d ^ 2) ≤ 4
+dg_tail :
+  ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ},
+    Hyp chi C0 C1 → 0 < d → d ≤ a → ∀ {r : ℝ}, r ∈ Set.Icc a b → |deriv (gg chi d) r| ≤ C1 * Real.log 4 + 4 * C0
+inverse_integral : ∫ (r : ℝ) in a..b, 1 / r = Real.log 2
+chi : ℝ → ℝ
+C0 C1 : ℝ
+h :
+  ContDiff ℝ 1 chi ∧
+    (∀ r ∈ Set.Icc 0 (1 / 4), chi r = 1) ∧
+      (∀ (r : ℝ), 1 / 2 ≤ r → chi r = 0) ∧
+        0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+d : ℝ
+hd : 0 < d
+hdmax : d ≤ 1 / 4
+I2 : ℝ := ∫ (r : ℝ), deriv (gg chi d) r ^ 2 ∂radial
+I3 : ℝ := ∫ (r : ℝ), (r * ff chi d r) ^ 2 ∂radial
+K : ℝ := ∫ (r : ℝ) in 0..a, r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+T2 : ℝ := ∫ (r : ℝ) in a..b, r * deriv (gg chi d) r ^ 2
+T3 : ℝ := ∫ (r : ℝ) in a..b, r * (r * ff chi d r) ^ 2
+cdg : Continuous (deriv (gg chi d))
+crf : Continuous (id * ff chi d)
+hmem2 : MeasureTheory.MemLp (deriv (gg chi d)) 2 radial
+hmem3 : MeasureTheory.MemLp (id * ff chi d) 2 radial
+core2 : ∀ r ∈ Set.Icc 0 a, r * deriv (gg chi d) r ^ 2 = r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+core3 : ∀ r ∈ Set.Icc 0 a, r * (r * ff chi d r) ^ 2 = r ^ 3 / (r ^ 2 + d ^ 2) ^ 2
+split2 : I2 = K + T2
+split3 : I3 = K + T3
+t20 : 0 ≤ T2
+t30 : 0 ≤ T3
+t2up : T2 ≤ 3 / 32 * (C1 * Real.log 4 + 4 * C0) ^ 2
+r : ℝ
+hr : 1 / 4 ≤ r ∧ r ≤ 1 / 2
+a✝ : id r = 0
+⊢ False
+failed
