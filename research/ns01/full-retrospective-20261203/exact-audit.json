@@ -1,0 +1,615 @@
+{
+  "kind": "retrospective-selected-exact-audit",
+  "python": "3.11.0",
+  "sympy": "1.14.0",
+  "symbolic_checks": [
+    {
+      "name": "P01 stream-function incompressibility",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P01 signed azimuthal vorticity",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P01 L5U=Omega_z",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P01 full T integration-by-parts flux",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P02 elliptic bulk flux and positive axis trace",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P02 Hankel majorant integral",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P03 actual Gaussian q is two-dimensional harmonic",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P03 angular even moment n=0",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P03 angular even moment n=1",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P03 angular even moment n=2",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P03 angular even moment n=3",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P03 radial even expansion recurrence n=1",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P03 radial even expansion recurrence n=2",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P03 radial even expansion recurrence n=3",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P04 radial logarithmic primitive",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P04 exact S+constant+remainder",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P04 exact cutoff commutator",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P04 five-term residual sigma=-1",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P04 five-term residual sigma=1",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P04 Gaussian B squared normalization",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P04 Gaussian H squared m",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P04 Gaussian B second derivative squared",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P04 broad axial profile derivative is odd",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P04 mixed h norm integrand is odd",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P04 squared axial derivative scaling n=0",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P04 squared axial derivative scaling n=1",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P04 squared axial derivative scaling n=2",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P04c polarization sign",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P05 actual swirl reflection",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P05 J reflection sign",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P05 Jr reflection sign",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P05 Jz reflection sign",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P07 lambda inverse-length scaling",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P07 full T and normalization same scaling",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P07 critical N scaling",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P07 critical Pc scaling",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P07 physical energy different scaling",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P07 RF has length units",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P07 axial payment gate has matching length units",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "P07 delta-to-K uniform parameter exponent",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "NS154 exact matched entropy source weight",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "NS154 threshold value",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "NS154 threshold first derivative",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "NS153 threshold energy retains 4kw",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "physical 3D divergence versus lifted 5D",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "actual squared source has deformation and diffusion defect",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "source commutator sign",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "forward radial gradient favorable axis term",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "source gradient L1 Young constant sqrt2",
+      "kind": "exact-symbolic",
+      "passed": true
+    },
+    {
+      "name": "five paid shares plus one UNPROVED reserved share",
+      "kind": "exact-symbolic",
+      "passed": true
+    }
+  ],
+  "negative_controls": [
+    {
+      "mutation": "put sigma in the fifth residual term",
+      "rejected": true
+    },
+    {
+      "mutation": "claim lifted divergence equals physical divergence",
+      "rejected": true
+    },
+    {
+      "mutation": "replace propagated initial Q by current Q after a nonzero sink",
+      "rejected": true,
+      "scope": "scalar identity diagnostic, not an NS counterexample"
+    }
+  ],
+  "source_checks": [
+    {
+      "path": "AGENTS.md",
+      "git_blob": "c86b2a4be46939869df7e5998f075b83ba7372be",
+      "sha256": "99533b1aca5ab3cfb8b26f9882820bde06fd554c0babf6e579c4333a346d431f",
+      "passed": true
+    },
+    {
+      "path": "README.md",
+      "git_blob": "d4c239462de3fc95f3e32f34d34c421a9b9465ac",
+      "sha256": "e4f5399a233059a2caf6b94e73a17abec1ce1b0225f502515560fcc52ad98662",
+      "passed": true
+    },
+    {
+      "path": "STATUS.md",
+      "git_blob": "00efdebfe8359a884c789f15f7ab6b9346e3301d",
+      "sha256": "51d3afbb515b138c89c277862e535f846961ac38bb56d3cb8766caf2820f0556",
+      "passed": true
+    },
+    {
+      "path": "research/brk/agent-eval-offline-20261130/README.md",
+      "git_blob": "d29451527cc07a17cd7cb7464039815e18565beb",
+      "sha256": "b3972eae5a57818bf1ae32e5275991b8c5a6b99de093e64e478cfd7b9a0af07f",
+      "passed": true
+    },
+    {
+      "path": "research/brk/certificate-reuse-audit-20261202/README.md",
+      "git_blob": "623cf982aca256cbc666059042efb6ff69a8fd8b",
+      "sha256": "5dd5a0b815d9be5bad61e666f178057b9425ee70111a305028df7214b6358e83",
+      "passed": true
+    },
+    {
+      "path": "research/brk/ns129-joint-record-20261202/FrozenBase.lean",
+      "git_blob": "b7f705ed82c65665bd03faf641322659c02b5fd0",
+      "sha256": "daee38beb595c877a3ce0b3e4111bef50cf031fe3f18d16c5bd4876a9fe161a7",
+      "passed": true
+    },
+    {
+      "path": "research/brk/ns129-joint-record-20261202/README.md",
+      "git_blob": "25c020dee9d99b09738993c952fed0a449061250",
+      "sha256": "2270991473fcd8df1d1d7046d9913ba15fbca3afba058d634433c7af790d0126",
+      "passed": true
+    },
+    {
+      "path": "research/brk/ns129-joint-record-20261202/Statements.lean",
+      "git_blob": "6d0c23cf30adbc83bd211f9a8bc12aabfd363a69",
+      "sha256": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b",
+      "passed": true
+    },
+    {
+      "path": "research/brk/ns129-joint-record-20261202/TARGET.json",
+      "git_blob": "5d99f4e224f448077c28afa4c3b3c2c4d68b84df",
+      "sha256": "5d9be10cf0ff3fe0416fe7db43a2050acec559668e8344c6f5f93df7f8f66c45",
+      "passed": true
+    },
+    {
+      "path": "research/brk/ns129-joint-record-20261202/evidence/formal-task.json",
+      "git_blob": "8ba24bd37690f22d9116db0fe3b5ae11b39836f9",
+      "sha256": "4cc23b81be78b44da6f7f906068f8f39524e16c40b10d66c8936bd149ec8608e",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/ns-research-retrospective-20261201.md",
+      "git_blob": "64e8997183f49e0bb167a49b6ab845902ddea112",
+      "sha256": "3e4d696a2d2a816d8ced571dd35587fb407f1ba902dcef2b35ff4ab1e62b2156",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/cross-record-xi/ah95-96-physical-window-fiber-load-20261128.md",
+      "git_blob": "c8b76ef9f64bec6acc798f0a8acf863c262e9b30",
+      "sha256": "2c3dcfd93d466540784eeab4a39239035532b38bbca36b1bffadfbb264cda078",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/cross-record-xi/axial-derivative-commutator-and-log-payment-20261202.md",
+      "git_blob": "5bd7df4d241b24af4206e259f729e7d3a35e19b6",
+      "sha256": "17a4dbe6c9829f889c59319ead79528d3b93537bab029793ad1ce17b7350a3e4",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/cross-record-xi/global-handoff-dependency-review-20261201.md",
+      "git_blob": "a442f09fbc276c4278826a370f5052becde122c0",
+      "sha256": "3212d40f29dc1e80a07533de9d58bd56d90126b7176471b2b7ad95d7ddc08da2",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/cross-record-xi/hybrid-cut-reader-and-fullspace-receiver-mass-payment-20261202.md",
+      "git_blob": "778416157d432d5b0de899d3ff0e961d22efb326",
+      "sha256": "6300374d55e7c908e0f78d3e1c88cf543cb4d6ca5512263d44800572d813cb1b",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/cross-record-xi/long-lag-terminal-transport-reduction-20261201.md",
+      "git_blob": "37d196803a31d069e7df4023208f1639fea10c0e",
+      "sha256": "751109e3df85990d12bf37d51c113ba0f2915d164f77fac651a3bdf5831069b4",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/cross-record-xi/ns151-ah95-96-demand-comparison-no-go-20261129.md",
+      "git_blob": "48313d8b52fc6ec2f9092799b0d6dd084c91b878",
+      "sha256": "da3bf3a7bd8e591bf20c39b380e44d61bb8282054d3dae1afd146a5c49340546",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/cross-record-xi/README.md",
+      "git_blob": "d777c5174b132c7bbb81b7d4b96981cadcf9caa4",
+      "sha256": "c652b59eaff09492c1f8539d04f5805e0aa67dfe5c7605afd7923ea5ca68c248",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/cross-record-xi/source-adjoint-duality-and-short-source-clock-payment-20261202.md",
+      "git_blob": "d2318bc09976283beda1927013b42bffe7c3e5d7",
+      "sha256": "665254c123e6a6029972727ae8fb9a6c7bffe225799929c281be23fa07bb924d",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/cross-record-xi/terminal-gap-log-strip-payment-20261202.md",
+      "git_blob": "c7f18e1a00b44f5c8f4e6ee51f23082400280344",
+      "sha256": "1ac6cfcb34c3c79e490d49f6d990b23182c53a323ea5277e67c66d92da3174d2",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/cross-record-xi/xi-v045-born-response-peak-time-and-arrival-cancellation-20261130.md",
+      "git_blob": "e29b99bff33cf9163a3ecffdf6c7e4f70e78e492",
+      "sha256": "2ab72e5e1cc3434a6c74f1b56af9dfc07beca49c4bb793e8139d7afb1a571748",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/cross-record-xi/xi-v052-source-scale-lag-near-axis-budget-20261201.md",
+      "git_blob": "595d6c6554115be778babe964d214889301f86d4",
+      "sha256": "d79bda3316ed5950e328e90546dcbf49cffebc91c677f1eec582be4a254d5b69",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/cross-record-xi/xi-v053-source-sum-and-receiver-tail-budget-20261201.md",
+      "git_blob": "72ed7cda98e42b063ef46442db9c14a1984d7f2d",
+      "sha256": "74223aa74936aab0bd8cc8a78a9b40aa7ca5b9aad8f66886b8a726f6cc49a26c",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/cross-record-xi/xi-v061-ultralong-actual-arrival-and-axial-slabs-20261202.md",
+      "git_blob": "8f534ea0eb715a686f0bd1c8cdd2d84aef8451bf",
+      "sha256": "ea178fc5b6b93e4693192f4e0233c0b2ed49314bec7da791db83082dc7410f3f",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/cross-record-xi/xi-v062-ultralong-signed-arrival-pairing-20261202.md",
+      "git_blob": "94c143818ffd38c475810feb3282cff1a88acd6e",
+      "sha256": "ae44ba0fab1706103d2aa08f9142ad6560a82860081f0906929e0adbb45e4b05",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/EVIDENCE_INDEX.md",
+      "git_blob": "58b44bf25886d90d79d30b7b71fe1d9fe591e70f",
+      "sha256": "d63ecd438c8baeb97cb62d3f3895e5d309f93e5fa29fbfdf96fd8bc6413d269d",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/FREEZE.md",
+      "git_blob": "c25d3513f5da3ef37c682d2c1cf25e00725a2a1e",
+      "sha256": "3d05110e97c39036154a5966ef61901cb06280308f3f54a1de935ba1d74c2a0b",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/manuscript-v0.2-20261129.md",
+      "git_blob": "2859eaeca6077fd90dfba2497ff99891a63b9cc1",
+      "sha256": "4a3adfa0062089defe5eba79e1d07df3352dd1e3835d584f991e71e6eed73f7a",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/manuscript-v0.2-audit-20261129.md",
+      "git_blob": "3e4a1edbc9b18cfc370936e0e29fd97caf6097f9",
+      "sha256": "fe87b9a9cc03c63e3b9ed90047c73fc49b2a866015839b2c8d2814e166446b7d",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-1-144-route-review-20261128.md",
+      "git_blob": "6ecbe6d1499920b75b7c60573dc806e54c565a0f",
+      "sha256": "f3ef3f47ebae1a1755f4de8b187a70332bc5c3675e83d8972a02be5ebef081d7",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-1-155-global-review-20261129.md",
+      "git_blob": "a64e09b0adc5d7bce4f9fd23bb2e559d20887bed",
+      "sha256": "05fe4e2dbf4f3b6c40b00b798d5e3ba06fee27d6daa436a771b26288665ddc7e",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-128-129-static-analytic-closure-20261129.md",
+      "git_blob": "f81fa16bf13d565786c15c5f150edd82fc18cb9a",
+      "sha256": "8f2aac8ab9c89e635a8bd7917e19900fe7947133065c338e18599ae530af96df",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-128-gaussian-L2-scaling-binding-accepted-20261129.md",
+      "git_blob": "f46071337ca212e9b8b71640ea4e08b1622d06c0",
+      "sha256": "83f791444b13c41084b6ec5cb4eb31b0c39d4b71556c4ed753ca2d228a748918",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-128-gaussian-moment-accepted-20261129.md",
+      "git_blob": "ac4589d00b3b133091835c2267a5b453c64e3c6a",
+      "sha256": "6e4afc93f3503dfd931f581506647dd4e6e833585aba1c9e86f92f5ebf56a08d",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-128-gaussian-moment-budget-blocked-20261129.md",
+      "git_blob": "4df9dd4d265616f6b85cce90158caaa77f747f10",
+      "sha256": "da7d9149c5a2caeec9821948385ad1507b4a1ab56004d5f9ad3226a323426652",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-128-P03-global-divcurl-axis-accepted-20261130.md",
+      "git_blob": "90b72e209513f5fa57bf18b43410131649585ae0",
+      "sha256": "15469c0b812061d94fc2b380347ab406b411a6d5d38cd79e3b96170d8bcd1cec",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-128-P03-schwartz-decay-20261130.md",
+      "git_blob": "eaa0f4beee91043e7f5600e89ee346c0634a10c7",
+      "sha256": "6c72c6b45af1f4a249bd70a1daf7fb0dd1450658c56198cdcc56101fbe64c50d",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-129-five-residuals-L2-assembly-20261201.md",
+      "git_blob": "35b0a491a3b0ca8e9206d05fc0e0cd64b2b171cf",
+      "sha256": "ba57782a240812a943d6ec51100da68231188a162eaee64e87800c9cff331a0f",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-129-full-record-reflection-accepted-20261201.md",
+      "git_blob": "f42a15af3b414de9f008f1ee7817dc3065a3f936",
+      "sha256": "f3c19a6b8edb239e48b2c1b05238ced32a68327505e07f6754ced2d31dbf49f6",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-129-full-T-nearsaturation-20261201.md",
+      "git_blob": "6a9a104f75cc79052079d6fa9320039361a22c18",
+      "sha256": "a23de980b1545298b8f9bb6fb1b4af58e241d7bb31ebc6857620144f04cefe36",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-129-two-square-norms-20261201.md",
+      "git_blob": "a03a8a282231c444d79d868b45035d0ea98c9b64",
+      "sha256": "66014de1fcce0c971b93de0899240cd1fc3e65734b102382aff958526f8bcd04",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-144-conservative-vorticity-hardy-20261128.md",
+      "git_blob": "c65f4fb7e24aad85498216f8c8fa56ab6265b188",
+      "sha256": "a8d331244cf629580559d4c396c79283d3e5a1d67a8254c2f43ea60630b3a1ee",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-150-stage-audit-fresh-birth-20261129.md",
+      "git_blob": "01752c6bada1b53af1ab3a82e4eec0e660f18b56",
+      "sha256": "61dbbb9ad4268a9df83aece5c03d76c13a840a7ec811c10f7165866fffda5dab",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-152-high-amplitude-source-20261129.md",
+      "git_blob": "8e5d9b7a838e7fd6bbfc58b9b859fd835320550b",
+      "sha256": "dda6318ecd946e983461836bb33a504b70523bc1cf2a7da19807b52e1da570f6",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-154-matched-threshold-memory-20261129.md",
+      "git_blob": "90405af8e071566bfc9b5a1077b7c1795fb36a34",
+      "sha256": "bf326f6a1606aaffeacc7624c907307f99baf3ead1053add0630c34274533235",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-155-two-clock-memory-20261129.md",
+      "git_blob": "02a988c09bf80a4d7532e609024b84b9f33b3b72",
+      "sha256": "aa1c567b4a763999e239943c77052ad08bb2b8f971558e48e71cab9a27bc7850",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/README.md",
+      "git_blob": "3091260e935fc30b7a2e505a63bdecbccbda18d5",
+      "sha256": "bbec4eb40a1ef4b6ef3c4479f120d3d0f26c59ce5bc572ba274a55cc147e3677",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/historical_sources/manuscript_v0.1a_original.txt",
+      "git_blob": "e55146397b9d75f6e2c0020e3be0ea373fa3e02b",
+      "sha256": "7eeb3bae4896bdcb9d6951a2e4dde441b26bf082fd3c73748f656fabe6e14deb",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/historical_sources/steps108_111_corrective_review_original.txt",
+      "git_blob": "ab40191f76892fed06613bd448a31752669d668c",
+      "sha256": "7d4356d3bf395b38c1489904928888550d042a4cc3fce6ff7ad94337831b7a45",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/historical_sources/steps108_111_review_original.txt",
+      "git_blob": "612b6f80cb6f77b9bca9f076fa4384b6eaee1c51",
+      "sha256": "3a0a63444e0b00bee88856662388fb536025a3fe9bd806532eef9ff4ac267e2c",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/cross-record-xi/rule-replacement-and-singularity-audit-20261201.md",
+      "git_blob": "e23f99555a827f949bbedde27872d8cf5446c4ff",
+      "sha256": "300f9744e402f5a85080b8ded0c30e6a44a292b9fcb072a6429efcdb81ea8d60",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/cross-record-xi/stable-rules-and-certificate-handoff-20261201.md",
+      "git_blob": "5cd14deef810af0b1ff9a1a00d34bd0e48e857bc",
+      "sha256": "56f2cb2496c0bd64e0cd3ef7855440b08a874755722143381a9e26669fc05aa4",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/cross-record-xi/weighted-heat-endpoint-and-old-source-payment-20261202.md",
+      "git_blob": "316815e43a7eaddef7ecf79954fcd9cb06a2d80c",
+      "sha256": "4b4155ecd4e4824c8e4973d63bf4b85b7b1fb54911bfe5911798fe760107ee66",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-156-preflight-AB2026-symmetry-scope-20261129.md",
+      "git_blob": "7fb2a8c4adc232d5e9e17fb903f8eddf6a48983f",
+      "sha256": "054562bbe156bcd5ed023ad24916a3939a06cf9c2eafef3441c3d024627dc983",
+      "passed": true
+    },
+    {
+      "path": "research/ns01/radial-stretch/NS-129-actual-inputs-accepted-20261201.md",
+      "git_blob": "2b15e13675da36144313c09da099c71baf119f9c",
+      "sha256": "0d7ed3e5a0fdf87eea572ad0635e40ea0955bc3ce4409f0c82f90ba5b8d4d5e1",
+      "passed": true
+    }
+  ],
+  "symbolic_check_count": 50,
+  "negative_control_count": 3,
+  "source_check_count": 55,
+  "wall_seconds": 0.7442338000000746,
+  "new_lean_executions": 0,
+  "limitations": [
+    "Exact formulas only; no full PDE or minimax theorem certificate.",
+    "No numerical simulations, interval certification, expert peer review or originality certification.",
+    "Source equality and correlated checks are not independent mathematical evidence counts.",
+    "Last Pc/768 residual is unproved; the arithmetic identity is bookkeeping only."
+  ]
+}
