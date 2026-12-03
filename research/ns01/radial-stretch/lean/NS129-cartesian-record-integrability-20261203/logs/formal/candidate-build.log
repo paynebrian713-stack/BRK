@@ -1,0 +1,402 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:287:8: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:457:15: warning: `ext` did not consume the patterns `t`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:458:58: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:458:89: warning: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:693:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:739:26: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:741:26: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+actual kernel bounded
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:428:112: warning: This simp argument is unused:
+  Pi.sub_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [E, id_eq, Pi.pow_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:434:120: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [id_eq, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:436:120: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [id_eq, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:684:21: warning: This simp argument is unused:
+  PV
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Set.indicator_of_notMem hx, norm_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:691:21: warning: This simp argument is unused:
+  VV
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Set.indicator_of_notMem hx, norm_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:74:18: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:77:83: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:77:93: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:82:78: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:82:88: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:82:92: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:83:40: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:83:44: warning: Unused tactic linter: `(try ext t)` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:83:56: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:83:77: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:83:82: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:83:92: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:88:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:88:74: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:88:99: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:96:104: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:98:82: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:98:86: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:99:40: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:99:44: warning: Unused tactic linter: `(try ext t)` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:99:56: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:99:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:99:83: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:99:93: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:102:37: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:130:88: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:297:54: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:297:58: warning: Unused tactic linter: `(try ext t)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:297:70: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:297:74: warning: Unused tactic linter: `dsimp only [F, Pi.add_apply]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:297:102: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:297:106: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:313:79: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:314:76: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:320:57: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:320:62: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:320:73: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:320:78: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:320:94: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:320:124: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:320:128: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:392:94: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:392:99: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:392:110: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:392:129: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:396:99: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:396:103: warning: Unused tactic linter: `(try ext z)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:396:115: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:396:119: warning: Unused tactic linter: `dsimp only [F, Pi.add_apply]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:396:147: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:396:151: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:426:154: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:428:139: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:434:129: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:434:133: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:436:129: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:436:133: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:440:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:440:67: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:443:112: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:446:113: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:462:99: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:626:6: warning: Unused tactic linter: `dbg_trace "actual kernel bounded"` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:82:92: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:98:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:297:58: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:297:74: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:297:106: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:320:128: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:396:103: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:396:119: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:396:151: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:434:133: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:436:133: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:74:18: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:77:93: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:83:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:83:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:83:77: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:83:92: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:88:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:88:74: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:88:99: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:96:104: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:99:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:99:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:99:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:99:93: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:102:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:130:88: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:313:79: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:314:76: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:320:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:320:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:320:94: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:392:94: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:392:110: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:392:129: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:426:154: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:428:139: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:440:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:440:67: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:443:112: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:446:113: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/data/artifacts/attempt_2e56a3cf2da04f02a6ed877070a4cadb/Candidate.lean:462:99: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

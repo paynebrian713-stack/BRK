@@ -1,0 +1,14 @@
+{
+  "kind": "lean_goal",
+  "imports": [
+    "Mathlib.Analysis.Complex.Trigonometric",
+    "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+    "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+    "Mathlib.MeasureTheory.Function.L2Space",
+    "Mathlib.MeasureTheory.Integral.Prod",
+    "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+    "Mathlib.Analysis.Calculus.Deriv.Shift",
+    "Mathlib.MeasureTheory.Group.Integral"
+  ],
+  "term": "let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\nlet mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\nlet q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi,(Real.sin θ)^2*q (r*Real.cos θ) z)\n∀ rho : ℝ → ℝ,\nContDiff ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞) rho → Function.Even rho →\n(∀ r : ℝ, |r| ≤ 1 → rho r=1) → (∀ r : ℝ, 2 ≤ |r| → rho r=0) →\nlet y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\nlet U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\nlet V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\nlet P : ℝ → ℝ → ℝ := fun r z => deriv (fun t : ℝ => U t z) r\nlet a : ℝ := 1/4\nlet b : ℝ := 1/2\nlet Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop := fun chi C0 C1 =>\n ContDiff ℝ 1 chi ∧ (∀ r ∈ Set.Icc 0 a, chi r=1) ∧ (∀ r, b ≤ r → chi r=0) ∧\n 0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ r, 0 ≤ r → |chi r| ≤ C0) ∧ (∀ r, 0 ≤ r → |deriv chi r| ≤ C1)\nlet A : ℝ → ℝ := fun z => Real.exp (-(z^2))\nlet B : ℝ → ℝ := fun z => -2*z*Real.exp (-(z^2))\n∀ chi : ℝ → ℝ, ∀ C0 C1 : ℝ, Hyp chi C0 C1 →\n∀ d : ℝ, 0 < d → d ≤ a → ∀ gamma sigma : ℝ,\nlet ell : ℝ := (d^4)⁻¹\nlet Al : ℝ → ℝ := fun z => A (z/ell)\nlet f : ℝ → ℝ := fun r => chi r/(r^2+d^2)\nlet g : ℝ → ℝ := fun r => -(chi r*Real.log (r^2+d^2))/2\nlet F : ℝ → ℝ → ℝ := fun r z => gamma*(f r*Al z+sigma*g r*B z)\nlet J : ℝ → ℝ → ℝ := fun r z => -deriv (F r) z\nlet jr : ℝ → ℝ → ℝ := fun r z => deriv (fun t : ℝ => J t z) r\nlet jz : ℝ → ℝ → ℝ := fun r z => deriv (J r) z\nlet ut : (ℝ×ℝ) → ℝ := fun x => x.1*F x.1 x.2\nlet t1 : (ℝ×ℝ) → ℝ := fun x => ut x*jz x.1 x.2*P x.1 x.2\nlet t2 : (ℝ×ℝ) → ℝ := fun x => ut x*jr x.1 x.2*V x.1 x.2\nlet core : (ℝ×ℝ) → ℝ := fun x => ut x*(jz x.1 x.2*P x.1 x.2-jr x.1 x.2*V x.1 x.2)\nlet hfun : (ℝ×ℝ) → ℝ := fun x => ut x*V x.1 x.2\nlet QR : ℝ → (ℝ×ℝ) → ℝ := fun R x => if x.1<R then (hfun x)^2 else 0\nMeasureTheory.MemLp ut 2 mu ∧ MeasureTheory.Integrable t1 mu ∧\nMeasureTheory.Integrable t2 mu ∧ MeasureTheory.Integrable core mu ∧\nMeasureTheory.MemLp hfun 2 mu ∧ MeasureTheory.Integrable (fun x => (hfun x)^2) mu ∧\n(∫ x, core x ∂mu)=(∫ x, t1 x ∂mu)-(∫ x, t2 x ∂mu) ∧\n(∀ R : ℝ, 0<R → MeasureTheory.Integrable (QR R) mu ∧ 0 ≤ (∫ x, QR R x ∂mu) ∧\n (∫ x, QR R x ∂mu) ≤ (∫ x, (hfun x)^2 ∂mu))\n"
+}

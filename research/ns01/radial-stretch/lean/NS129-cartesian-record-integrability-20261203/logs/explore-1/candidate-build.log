@@ -1,0 +1,442 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_8c50d635e68e4293a557cd2993aa738a/Candidate.lean:287:8: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_8c50d635e68e4293a557cd2993aa738a/Candidate.lean:425:61: error: unsolved goals
+case e'_8
+v0 : Measure ℝ := volume
+IS :
+  let a := 1 / 4;
+  let b := 1 / 2;
+  let Hyp := fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1;
+  let radial := (v0.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  let mu := radial.prod v0;
+  let A := fun z => exp (-z ^ 2);
+  let B := fun z => -2 * z * exp (-z ^ 2);
+  ∀ (chi : ℝ → ℝ) (C0 C1 : ℝ),
+    Hyp chi C0 C1 →
+      ∀ (d : ℝ),
+        0 < d →
+          d ≤ a →
+            ∀ (gamma sigma : ℝ),
+              let ell := (d ^ 4)⁻¹;
+              let Al := fun z => A (z / ell);
+              let f := fun r => chi r / (r ^ 2 + d ^ 2);
+              let g := fun r => -(chi r * log (r ^ 2 + d ^ 2)) / 2;
+              let F := fun r z => gamma * (f r * Al z + sigma * g r * B z);
+              let J := fun r z => -deriv (F r) z;
+              let jr := fun r z => deriv (fun t => J t z) r;
+              let jz := fun r z => deriv (J r) z;
+              MemLp (fun x => F x.1 x.2) 2 mu ∧
+                MemLp (fun x => J x.1 x.2) 2 mu ∧
+                  MemLp (fun x => jr x.1 x.2) 2 mu ∧
+                    MemLp (fun x => jz x.1 x.2) 2 mu ∧
+                      MemLp (fun x => x.1 * F x.1 x.2) 2 mu ∧
+                        MemLp (fun x => x.1 ^ 2 * F x.1 x.2) ⊤ mu ∧
+                          (∀ (r : ℝ), Integrable (F r) v0) ∧
+                            ∀ (r z : ℝ), 0 ≤ r → |r ^ 2 * F r z| ≤ |gamma| * C0 * (1 + |sigma|)
+q : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, sin θ ^ 2 * q (r * cos θ) z
+E : ℝ → ℝ → ℝ := fun s z => exp (s ^ 2 - z ^ 2)
+Q1 : ℝ → ℝ → ℝ := fun s z => E s z * (-2 * z * cos (2 * s * z) - 2 * s * sin (2 * s * z))
+Q2 : ℝ → ℝ → ℝ := fun s z => E s z * ((4 * z ^ 2 - 2 - 4 * s ^ 2) * cos (2 * s * z) + 8 * s * z * sin (2 * s * z))
+Q12 : ℝ → ℝ → ℝ := fun s z => E s z * (-8 * s * z * cos (2 * s * z) + (4 * z ^ 2 - 4 * s ^ 2 - 2) * sin (2 * s * z))
+qreal : ∀ (s z : ℝ), q s z = E s z * cos (2 * s * z)
+s z t : ℝ
+⊢ exp (s ^ 2 - t ^ 2) = exp (((fun x => s ^ 2) - id ^ 2) t)
+
+case e'_9
+v0 : Measure ℝ := volume
+IS :
+  let a := 1 / 4;
+  let b := 1 / 2;
+  let Hyp := fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1;
+  let radial := (v0.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  let mu := radial.prod v0;
+  let A := fun z => exp (-z ^ 2);
+  let B := fun z => -2 * z * exp (-z ^ 2);
+  ∀ (chi : ℝ → ℝ) (C0 C1 : ℝ),
+    Hyp chi C0 C1 →
+      ∀ (d : ℝ),
+        0 < d →
+          d ≤ a →
+            ∀ (gamma sigma : ℝ),
+              let ell := (d ^ 4)⁻¹;
+              let Al := fun z => A (z / ell);
+              let f := fun r => chi r / (r ^ 2 + d ^ 2);
+              let g := fun r => -(chi r * log (r ^ 2 + d ^ 2)) / 2;
+              let F := fun r z => gamma * (f r * Al z + sigma * g r * B z);
+              let J := fun r z => -deriv (F r) z;
+              let jr := fun r z => deriv (fun t => J t z) r;
+              let jz := fun r z => deriv (J r) z;
+              MemLp (fun x => F x.1 x.2) 2 mu ∧
+                MemLp (fun x => J x.1 x.2) 2 mu ∧
+                  MemLp (fun x => jr x.1 x.2) 2 mu ∧
+                    MemLp (fun x => jz x.1 x.2) 2 mu ∧
+                      MemLp (fun x => x.1 * F x.1 x.2) 2 mu ∧
+                        MemLp (fun x => x.1 ^ 2 * F x.1 x.2) ⊤ mu ∧
+                          (∀ (r : ℝ), Integrable (F r) v0) ∧
+                            ∀ (r z : ℝ), 0 ≤ r → |r ^ 2 * F r z| ≤ |gamma| * C0 * (1 + |sigma|)
+q : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, sin θ ^ 2 * q (r * cos θ) z
+E : ℝ → ℝ → ℝ := fun s z => exp (s ^ 2 - z ^ 2)
+Q1 : ℝ → ℝ → ℝ := fun s z => E s z * (-2 * z * cos (2 * s * z) - 2 * s * sin (2 * s * z))
+Q2 : ℝ → ℝ → ℝ := fun s z => E s z * ((4 * z ^ 2 - 2 - 4 * s ^ 2) * cos (2 * s * z) + 8 * s * z * sin (2 * s * z))
+Q12 : ℝ → ℝ → ℝ := fun s z => E s z * (-8 * s * z * cos (2 * s * z) + (4 * z ^ 2 - 4 * s ^ 2 - 2) * sin (2 * s * z))
+qreal : ∀ (s z : ℝ), q s z = E s z * cos (2 * s * z)
+s z : ℝ
+⊢ -(z * exp (-z ^ 2 + s ^ 2) * 2) = -(z * exp (((fun x => s ^ 2) - id ^ 2) z) * 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_8c50d635e68e4293a557cd2993aa738a/Candidate.lean:427:73: error: unsolved goals
+case e'_8
+v0 : Measure ℝ := volume
+IS :
+  let a := 1 / 4;
+  let b := 1 / 2;
+  let Hyp := fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1;
+  let radial := (v0.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  let mu := radial.prod v0;
+  let A := fun z => exp (-z ^ 2);
+  let B := fun z => -2 * z * exp (-z ^ 2);
+  ∀ (chi : ℝ → ℝ) (C0 C1 : ℝ),
+    Hyp chi C0 C1 →
+      ∀ (d : ℝ),
+        0 < d →
+          d ≤ a →
+            ∀ (gamma sigma : ℝ),
+              let ell := (d ^ 4)⁻¹;
+              let Al := fun z => A (z / ell);
+              let f := fun r => chi r / (r ^ 2 + d ^ 2);
+              let g := fun r => -(chi r * log (r ^ 2 + d ^ 2)) / 2;
+              let F := fun r z => gamma * (f r * Al z + sigma * g r * B z);
+              let J := fun r z => -deriv (F r) z;
+              let jr := fun r z => deriv (fun t => J t z) r;
+              let jz := fun r z => deriv (J r) z;
+              MemLp (fun x => F x.1 x.2) 2 mu ∧
+                MemLp (fun x => J x.1 x.2) 2 mu ∧
+                  MemLp (fun x => jr x.1 x.2) 2 mu ∧
+                    MemLp (fun x => jz x.1 x.2) 2 mu ∧
+                      MemLp (fun x => x.1 * F x.1 x.2) 2 mu ∧
+                        MemLp (fun x => x.1 ^ 2 * F x.1 x.2) ⊤ mu ∧
+                          (∀ (r : ℝ), Integrable (F r) v0) ∧
+                            ∀ (r z : ℝ), 0 ≤ r → |r ^ 2 * F r z| ≤ |gamma| * C0 * (1 + |sigma|)
+q : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, sin θ ^ 2 * q (r * cos θ) z
+E : ℝ → ℝ → ℝ := fun s z => exp (s ^ 2 - z ^ 2)
+Q1 : ℝ → ℝ → ℝ := fun s z => E s z * (-2 * z * cos (2 * s * z) - 2 * s * sin (2 * s * z))
+Q2 : ℝ → ℝ → ℝ := fun s z => E s z * ((4 * z ^ 2 - 2 - 4 * s ^ 2) * cos (2 * s * z) + 8 * s * z * sin (2 * s * z))
+Q12 : ℝ → ℝ → ℝ := fun s z => E s z * (-8 * s * z * cos (2 * s * z) + (4 * z ^ 2 - 4 * s ^ 2 - 2) * sin (2 * s * z))
+qreal : ∀ (s z : ℝ), q s z = E s z * cos (2 * s * z)
+ez : ∀ (s z : ℝ), HasDerivAt (E s) (-2 * z * E s z) z
+s z t : ℝ
+⊢ exp (t ^ 2 - z ^ 2) = exp (-z ^ 2 + (id ^ 2) t)
+
+case e'_9
+v0 : Measure ℝ := volume
+IS :
+  let a := 1 / 4;
+  let b := 1 / 2;
+  let Hyp := fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1;
+  let radial := (v0.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  let mu := radial.prod v0;
+  let A := fun z => exp (-z ^ 2);
+  let B := fun z => -2 * z * exp (-z ^ 2);
+  ∀ (chi : ℝ → ℝ) (C0 C1 : ℝ),
+    Hyp chi C0 C1 →
+      ∀ (d : ℝ),
+        0 < d →
+          d ≤ a →
+            ∀ (gamma sigma : ℝ),
+              let ell := (d ^ 4)⁻¹;
+              let Al := fun z => A (z / ell);
+              let f := fun r => chi r / (r ^ 2 + d ^ 2);
+              let g := fun r => -(chi r * log (r ^ 2 + d ^ 2)) / 2;
+              let F := fun r z => gamma * (f r * Al z + sigma * g r * B z);
+              let J := fun r z => -deriv (F r) z;
+              let jr := fun r z => deriv (fun t => J t z) r;
+              let jz := fun r z => deriv (J r) z;
+              MemLp (fun x => F x.1 x.2) 2 mu ∧
+                MemLp (fun x => J x.1 x.2) 2 mu ∧
+                  MemLp (fun x => jr x.1 x.2) 2 mu ∧
+                    MemLp (fun x => jz x.1 x.2) 2 mu ∧
+                      MemLp (fun x => x.1 * F x.1 x.2) 2 mu ∧
+                        MemLp (fun x => x.1 ^ 2 * F x.1 x.2) ⊤ mu ∧
+                          (∀ (r : ℝ), Integrable (F r) v0) ∧
+                            ∀ (r z : ℝ), 0 ≤ r → |r ^ 2 * F r z| ≤ |gamma| * C0 * (1 + |sigma|)
+q : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, sin θ ^ 2 * q (r * cos θ) z
+E : ℝ → ℝ → ℝ := fun s z => exp (s ^ 2 - z ^ 2)
+Q1 : ℝ → ℝ → ℝ := fun s z => E s z * (-2 * z * cos (2 * s * z) - 2 * s * sin (2 * s * z))
+Q2 : ℝ → ℝ → ℝ := fun s z => E s z * ((4 * z ^ 2 - 2 - 4 * s ^ 2) * cos (2 * s * z) + 8 * s * z * sin (2 * s * z))
+Q12 : ℝ → ℝ → ℝ := fun s z => E s z * (-8 * s * z * cos (2 * s * z) + (4 * z ^ 2 - 4 * s ^ 2 - 2) * sin (2 * s * z))
+qreal : ∀ (s z : ℝ), q s z = E s z * cos (2 * s * z)
+ez : ∀ (s z : ℝ), HasDerivAt (E s) (-2 * z * E s z) z
+s z : ℝ
+⊢ s * exp (s ^ 2 - z ^ 2) * 2 = s * exp (-z ^ 2 + (id ^ 2) s) * 2
+/local/brk/data/artifacts/attempt_8c50d635e68e4293a557cd2993aa738a/Candidate.lean:457:15: warning: `ext` did not consume the patterns `t`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/local/brk/data/artifacts/attempt_8c50d635e68e4293a557cd2993aa738a/Candidate.lean:458:58: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/local/brk/data/artifacts/attempt_8c50d635e68e4293a557cd2993aa738a/Candidate.lean:458:89: warning: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+/local/brk/data/artifacts/attempt_8c50d635e68e4293a557cd2993aa738a/Candidate.lean:537:50: error: Type mismatch: After simplification, term
+  ht1
+ has type
+  |4 * z ^ 2 - (2 + 4 * s ^ 2)| ≤ 4 * z ^ 2 + 3
+but is expected to have type
+  |4 * z ^ 2 - (4 * s ^ 2 + 2)| ≤ 4 * z ^ 2 + 3
+/local/brk/data/artifacts/attempt_8c50d635e68e4293a557cd2993aa738a/Candidate.lean:552:10: error: linarith failed to find a contradiction
+v0 : Measure ℝ := volume
+IS :
+  let a := 1 / 4;
+  let b := 1 / 2;
+  let Hyp := fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1;
+  let radial := (v0.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  let mu := radial.prod v0;
+  let A := fun z => exp (-z ^ 2);
+  let B := fun z => -2 * z * exp (-z ^ 2);
+  ∀ (chi : ℝ → ℝ) (C0 C1 : ℝ),
+    Hyp chi C0 C1 →
+      ∀ (d : ℝ),
+        0 < d →
+          d ≤ a →
+            ∀ (gamma sigma : ℝ),
+              let ell := (d ^ 4)⁻¹;
+              let Al := fun z => A (z / ell);
+              let f := fun r => chi r / (r ^ 2 + d ^ 2);
+              let g := fun r => -(chi r * log (r ^ 2 + d ^ 2)) / 2;
+              let F := fun r z => gamma * (f r * Al z + sigma * g r * B z);
+              let J := fun r z => -deriv (F r) z;
+              let jr := fun r z => deriv (fun t => J t z) r;
+              let jz := fun r z => deriv (J r) z;
+              MemLp (fun x => F x.1 x.2) 2 mu ∧
+                MemLp (fun x => J x.1 x.2) 2 mu ∧
+                  MemLp (fun x => jr x.1 x.2) 2 mu ∧
+                    MemLp (fun x => jz x.1 x.2) 2 mu ∧
+                      MemLp (fun x => x.1 * F x.1 x.2) 2 mu ∧
+                        MemLp (fun x => x.1 ^ 2 * F x.1 x.2) ⊤ mu ∧
+                          (∀ (r : ℝ), Integrable (F r) v0) ∧
+                            ∀ (r z : ℝ), 0 ≤ r → |r ^ 2 * F r z| ≤ |gamma| * C0 * (1 + |sigma|)
+q : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, sin θ ^ 2 * q (r * cos θ) z
+E : ℝ → ℝ → ℝ := fun s z => exp (s ^ 2 - z ^ 2)
+Q1 : ℝ → ℝ → ℝ := fun s z => E s z * (-2 * z * cos (2 * s * z) - 2 * s * sin (2 * s * z))
+Q2 : ℝ → ℝ → ℝ := fun s z => E s z * ((4 * z ^ 2 - 2 - 4 * s ^ 2) * cos (2 * s * z) + 8 * s * z * sin (2 * s * z))
+Q12 : ℝ → ℝ → ℝ := fun s z => E s z * (-8 * s * z * cos (2 * s * z) + (4 * z ^ 2 - 4 * s ^ 2 - 2) * sin (2 * s * z))
+qreal : ∀ (s z : ℝ), q s z = E s z * cos (2 * s * z)
+ez : ∀ (s z : ℝ), HasDerivAt (E s) (-2 * z * E s z) z
+er : ∀ (s z : ℝ), HasDerivAt (fun t => E t z) (2 * s * E s z) s
+cz : ∀ (s z : ℝ), HasDerivAt (fun t => cos (2 * s * t)) (-sin (2 * s * z) * (2 * s)) z
+sz : ∀ (s z : ℝ), HasDerivAt (fun t => sin (2 * s * t)) (cos (2 * s * z) * (2 * s)) z
+cr : ∀ (s z : ℝ), HasDerivAt (fun t => cos (2 * t * z)) (-sin (2 * s * z) * (2 * z)) s
+sr : ∀ (s z : ℝ), HasDerivAt (fun t => sin (2 * t * z)) (cos (2 * s * z) * (2 * z)) s
+d0 : ∀ (s z : ℝ), HasDerivAt (q s) (Q1 s z) z
+d1 : ∀ (s z : ℝ), HasDerivAt (Q1 s) (Q2 s z) z
+d2 : ∀ (s z : ℝ), HasDerivAt (fun t => Q1 t z) (Q12 s z) s
+under :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (x θ : ℝ), HasDerivAt (fun t => f t θ) (g x θ) x) →
+        ∀ (x : ℝ), HasDerivAt (fun t => ∫ (θ : ℝ) in 0..Real.pi, f t θ) (∫ (θ : ℝ) in 0..Real.pi, g x θ) x
+hm : ∀ (r c : ℝ), HasDerivAt (fun t => t * c) c r
+angleR : ∀ (z : ℝ), ContDiff ℝ 1 fun p => (p.1 * cos p.2, z)
+angleZ : ∀ (r : ℝ), ContDiff ℝ 1 fun p => (r * cos p.2, p.1)
+RC :
+  ∀ (f g : ℝ → ℝ → ℝ) (w : ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      ContDiff ℝ 1 w →
+        (∀ (s z : ℝ), HasDerivAt (fun t => f t z) (g s z) s) →
+          ∀ (r z : ℝ),
+            HasDerivAt (fun t => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, w θ * f (t * cos θ) z)
+              (2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, w θ * cos θ * g (r * cos θ) z) r
+AC :
+  ∀ (f g : ℝ → ℝ → ℝ) (w : ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      ContDiff ℝ 1 w →
+        (∀ (s z : ℝ), HasDerivAt (f s) (g s z) z) →
+          ∀ (r z : ℝ),
+            HasDerivAt (fun t => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, w θ * f (r * cos θ) t)
+              (2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, w θ * g (r * cos θ) z) z
+smoothQ : ContDiff ℝ 1 (Function.uncurry q)
+smoothQ1 : ContDiff ℝ 1 (Function.uncurry Q1)
+smoothQ2 : ContDiff ℝ 1 (Function.uncurry Q2)
+smoothQ12 : ContDiff ℝ 1 (Function.uncurry Q12)
+A0 : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, sin θ ^ 2 * Q1 (r * cos θ) z
+A1 : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, sin θ ^ 2 * cos θ * Q12 (r * cos θ) z
+A2 : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, sin θ ^ 2 * Q2 (r * cos θ) z
+sw : ContDiff ℝ 1 fun θ => sin θ ^ 2
+dY : ∀ (r z : ℝ), HasDerivAt (Y r) (A0 r z) z
+dA0z : ∀ (r z : ℝ), HasDerivAt (A0 r) (A2 r z) z
+dA0r : ∀ (r z : ℝ), HasDerivAt (fun t => A0 t z) (A1 r z) r
+cAvg :
+  ∀ (f : ℝ → ℝ → ℝ) (w : ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      ContDiff ℝ 1 w → Continuous fun p => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, w θ * f (p.1 * cos θ) p.2
+c0 : Continuous (Function.uncurry A0)
+c1 : Continuous (Function.uncurry A1)
+c2 : Continuous (Function.uncurry A2)
+avgConst : ∀ (f : ℝ → ℝ) (M : ℝ), (∀ (θ : ℝ), |f θ| ≤ M) → |2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, f θ| ≤ 2 * M
+s z : ℝ
+hs : |s| ≤ 1 / 2
+hs0 : -(1 / 2) ≤ s ∧ s ≤ 1 / 2
+hs2 : s ^ 2 ≤ 1 / 4
+hsabs : |s| ≤ 1 / 2
+hz : 2 * |z| ≤ 1 + z ^ 2
+ht1 : |4 * z ^ 2 - 2 - 4 * s ^ 2| ≤ 4 * z ^ 2 + 3
+ht2 : |4 * z ^ 2 - 4 * s ^ 2 - 2| ≤ 4 * z ^ 2 + 3
+ht3 : |8 * s * z| ≤ 2 * (1 + z ^ 2)
+hh : ∀ (a b : ℝ), |a * cos (2 * s * z) + b * sin (2 * s * z)| ≤ |a| + |b|
+hq2 : |(4 * z ^ 2 - 2 - 4 * s ^ 2) * cos (2 * s * z) + 8 * s * z * sin (2 * s * z)| ≤ 6 * (1 + z ^ 2)
+h :
+  |-(8 * s * z) * cos (2 * s * z) + (4 * z ^ 2 - 4 * s ^ 2 - 2) * sin (2 * s * z)| ≤
+    |8 * s * z| + |4 * z ^ 2 - 4 * s ^ 2 - 2|
+a✝ : 6 * (1 + z ^ 2) < |-8 * s * z * cos (2 * s * z) + (4 * z ^ 2 - 4 * s ^ 2 - 2) * sin (2 * s * z)|
+⊢ False
+failed
+/local/brk/data/artifacts/attempt_8c50d635e68e4293a557cd2993aa738a/Candidate.lean:561:15: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `Q2 ?a✝ ?a✝¹` is a value of type
+  ℝ
+/local/brk/data/artifacts/attempt_8c50d635e68e4293a557cd2993aa738a/Candidate.lean:564:15: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `Q12 ?a✝ ?a✝¹` is a value of type
+  ℝ
+/local/brk/data/artifacts/attempt_8c50d635e68e4293a557cd2993aa738a/Candidate.lean:619:10: error: Type mismatch: After simplification, term
+  AB r z hr hb
+ has type
+  |A1 r z| ≤ 12 * exp (1 / 4) ∧ |A2 r z| ≤ 12 * exp (1 / 4)
+but is expected to have type
+  |deriv
+          (fun t =>
+            -deriv
+                (fun z =>
+                  rho t *
+                    (2 / Real.pi *
+                      ∫ (θ : ℝ) in 0..Real.pi, sin θ ^ 2 * (Complex.exp ((↑(t * cos θ) + ↑z * Complex.I) ^ 2)).re))
+                z)
+          r| ≤
+      12 * exp (1 / 4) ∧
+    |deriv
+          (fun z =>
+            -deriv
+                (fun z =>
+                  2 / Real.pi *
+                    ∫ (θ : ℝ) in 0..Real.pi, sin θ ^ 2 * (Complex.exp ((↑(r * cos θ) + ↑z * Complex.I) ^ 2)).re)
+                z)
+          z| ≤
+      12 * exp (1 / 4)
+/local/brk/data/artifacts/attempt_8c50d635e68e4293a557cd2993aa738a/Candidate.lean:687:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_8c50d635e68e4293a557cd2993aa738a/Candidate.lean:712:64: error(lean.invalidField): Invalid field `congr`: The environment does not contain `WithTop.LT.congr`, so it is not possible to project the field `congr` from an expression
+  have this := MemLp.mul msw mp;
+  this
+of type
+  WithTop.LT (eLpNorm (fun x => ut x * PV x) 2 mu) ⊤
+/local/brk/data/artifacts/attempt_8c50d635e68e4293a557cd2993aa738a/Candidate.lean:714:64: error(lean.invalidField): Invalid field `congr`: The environment does not contain `WithTop.LT.congr`, so it is not possible to project the field `congr` from an expression
+  have this := MemLp.mul msw mv;
+  this
+of type
+  WithTop.LT (eLpNorm (fun x => ut x * VV x) 2 mu) ⊤
+/local/brk/data/artifacts/attempt_8c50d635e68e4293a557cd2993aa738a/Candidate.lean:729:49: error(lean.invalidField): Invalid field `integrable_indicator`: The environment does not contain `And.integrable_indicator`, so it is not possible to project the field `integrable_indicator` from an expression
+  isq
+of type
+  AEStronglyMeasurable (fun x => hfun x ^ 2) mu ∧ HasFiniteIntegral (fun x => hfun x ^ 2) mu
+actual kernel bounded
+/local/brk/data/artifacts/attempt_8c50d635e68e4293a557cd2993aa738a/Candidate.lean:434:120: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [id_eq, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_8c50d635e68e4293a557cd2993aa738a/Candidate.lean:436:120: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [id_eq, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_8c50d635e68e4293a557cd2993aa738a/Candidate.lean:678:21: warning: This simp argument is unused:
+  PV
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Set.indicator_of_notMem hx, norm_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_8c50d635e68e4293a557cd2993aa738a/Candidate.lean:685:21: warning: This simp argument is unused:
+  VV
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Set.indicator_of_notMem hx, norm_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
