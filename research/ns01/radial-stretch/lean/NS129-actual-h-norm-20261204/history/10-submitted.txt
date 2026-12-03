@@ -1,0 +1,9 @@
+set_option linter.unusedSimpArgs false in set_option linter.unnecessarySimpa false in
+ have RAD:(let a:ℝ:=1/4
+ let b:ℝ:=1/2
+ let Hyp:(ℝ → ℝ) → ℝ → ℝ → Prop:=fun chi C0 C1 =>
+  ContDiff ℝ 1 chi ∧ (∀ r ∈ Set.Icc 0 a,chi r=1) ∧ (∀ r,b ≤ r → chi r=0) ∧
+  0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ r,0 ≤ r → |chi r| ≤ C0) ∧ (∀ r,0 ≤ r → |deriv chi r| ≤ C1)
+ let ff:(ℝ → ℝ) → ℝ → ℝ → ℝ:=fun chi d r => chi r/(r^2+d^2)
+ let gg:(ℝ → ℝ) → ℝ → ℝ → ℝ:=fun chi d r => -(chi r*Real.log (r^2+d^2))/2
+ fail "H_RAD_GAUSS_V3_COMPLETE"

@@ -1,0 +1,366 @@
+have SPLIT_CORE (a b : ℝ) (ha : 0≤a) (p k : ℝ → ℝ) (cp : Continuous p)
+    (he : ∀ r ∈ Set.Icc 0 a,p r=k r) :
+    (∫ r in (0:ℝ)..b,p r)=(∫ r in (0:ℝ)..a,k r)+(∫ r in a..b,p r) := by
+  as_aux_lemma =>
+    have hi : (∫ r in (0:ℝ)..b,p r)=(∫ r in (0:ℝ)..a,p r)+(∫ r in a..b,p r) :=
+      (intervalIntegral.integral_add_adjacent_intervals (μ:=MeasureTheory.volume) (f:=p)
+        (cp.intervalIntegrable 0 a) (cp.intervalIntegrable a b)).symm
+    have hk : (∫ r in (0:ℝ)..a,p r)=(∫ r in (0:ℝ)..a,k r) :=
+      intervalIntegral.integral_congr (fun r hr =>
+        he r (by simpa only [Set.uIcc_of_le ha] using hr))
+    exact hi.trans (congrArg (fun v : ℝ => v+(∫ r in a..b,p r)) hk)
+have RAD : (let a : ℝ := 1/4
+let b : ℝ := 1/2
+let Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop := fun chi C0 C1 =>
+  ContDiff ℝ 1 chi ∧ (∀ r ∈ Set.Icc 0 a, chi r=1) ∧ (∀ r, b ≤ r → chi r=0) ∧
+  0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ r, 0 ≤ r → |chi r| ≤ C0) ∧ (∀ r, 0 ≤ r → |deriv chi r| ≤ C1)
+let ff : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => chi r/(r^2+d^2)
+let gg : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => -(chi r*Real.log (r^2+d^2))/2
+let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)
+let rf (chi : ℝ → ℝ) (d r : ℝ) : ℝ := r*ff chi d r
+let r2f (chi : ℝ → ℝ) (d r : ℝ) : ℝ := r^2*ff chi d r
+let rg (chi : ℝ → ℝ) (d r : ℝ) : ℝ := r*gg chi d r
+∀ chi : ℝ → ℝ, ∀ C0 C1 : ℝ, Hyp chi C0 C1 → ∀ d : ℝ, 0<d → d≤a →
+MeasureTheory.MemLp (rf chi d) 2 radial ∧
+MeasureTheory.MemLp (r2f chi d) 2 radial ∧
+MeasureTheory.MemLp (rg chi d) 2 radial ∧
+|(∫ r : ℝ, (rf chi d r)^2 ∂radial)-(-Real.log d)| ≤ Real.log 4+3/2+C0^2*Real.log 2 ∧
+d^8*(∫ r : ℝ, (rf chi d r)^2 ∂radial) ≤ C0^2/64 ∧
+(∫ r : ℝ, (r2f chi d r)^2 ∂radial) ≤ C0^2/8 ∧
+(∫ r : ℝ, (rg chi d r)^2 ∂radial) ≤ C0^2/8) := by
+  as_aux_lemma =>
+    have RATIONAL_POINT (r d c C : ℝ) (hr : 0<r) (hd : 0<d) (hc : c^2≤C^2) :
+        r*(r*(c/(r^2+d^2)))^2≤C^2/r := by
+      as_aux_lemma =>
+        have hp : 0<r^2+d^2 := by positivity
+        have hrat : r^4≤(r^2+d^2)^2 := by
+          nlinarith only [sq_nonneg (d^2),mul_nonneg (sq_nonneg r) (sq_nonneg d)]
+        have h1 := mul_le_mul_of_nonneg_left hc (show 0≤r^4 by positivity)
+        have h2 := mul_le_mul_of_nonneg_left hrat (sq_nonneg C)
+        rw [show r*(r*(c/(r^2+d^2)))^2=(r^3*c^2)/(r^2+d^2)^2 by
+          rw [mul_pow,div_pow];ring]
+        apply (div_le_div_iff₀ (sq_pos_of_pos hp) hr).2
+        calc
+          r^3*c^2*r=r^4*c^2 := by ring
+          _ ≤ (r^2+d^2)^2*C^2 := h1.trans (by simpa only [mul_comm] using h2)
+          _ = C^2*(r^2+d^2)^2 := mul_comm _ _
+    have R0 : (let K (a d : ℝ) : ℝ := ∫ r in (0:ℝ)..a,r^3/(r^2+d^2)^2
+      ∀ d : ℝ,0<d → d≤(1/4:ℝ) →
+        |K (1/4) d-(-Real.log d)|≤Real.log 4+3/2) := by
+      as_aux_lemma =>
+        let radialIntegral (a d : ℝ) : ℝ := ∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2
+        let primitive (d r : ℝ) : ℝ := (Real.log (r^2+d^2)+d^2/(r^2+d^2))/2
+        let remainder (x : ℝ) : ℝ := (Real.log (1+x)+x/(1+x))/2
+        have denominator_pos {d : ℝ} (hd : 0 < d) (r : ℝ) : 0 < r^2+d^2 :=
+          add_pos_of_nonneg_of_pos (sq_nonneg r) (sq_pos_of_pos hd)
+      
+        have primitive_derivative {d : ℝ} (hd : 0 < d) (r : ℝ) :
+            HasDerivAt (primitive d) (r^3/(r^2+d^2)^2) r := by
+          have hp := denominator_pos hd r
+          have hq : HasDerivAt (fun x : ℝ => x^2+d^2) (2*r) r := by
+            convert ((hasDerivAt_id r).mul (hasDerivAt_id r)).add_const (d^2) using 1 <;>
+              simp [pow_two, id_eq, two_mul]
+          have h := ((hq.log hp.ne').add ((hasDerivAt_const r (d^2)).div hq hp.ne')).div_const 2
+          dsimp only [primitive]
+          convert h using 1
+          field_simp
+          ring
+      
+        have integrand_continuous {d : ℝ} (hd : 0 < d) :
+            Continuous (fun r : ℝ => r^3/(r^2+d^2)^2) :=
+          (continuous_id.pow 3).div (((continuous_id.pow 2).add continuous_const).pow 2)
+            (fun r => pow_ne_zero 2 (denominator_pos hd r).ne')
+      
+        have integral_endpoints (a d : ℝ) (hd : 0 < d) :
+            radialIntegral a d = primitive d a-primitive d 0 := by
+          exact intervalIntegral.integral_eq_sub_of_hasDerivAt
+            (fun r _ => primitive_derivative hd r) ((integrand_continuous hd).intervalIntegrable 0 a)
+      
+        have integral_formula (a d : ℝ) (ha : 0 < a) (hd : 0 < d) :
+            radialIntegral a d = Real.log a-Real.log d-1/2+remainder (d^2/a^2) := by
+          have ha2 : a^2 ≠ 0 := pow_ne_zero 2 ha.ne'
+          have hd2 : d^2 ≠ 0 := pow_ne_zero 2 hd.ne'
+          have hx : 0 ≤ d^2/a^2 := div_nonneg (sq_nonneg d) (sq_nonneg a)
+          have hx1 : 0 < 1+d^2/a^2 := by linarith
+          have hfactor : a^2+d^2 = a^2*(1+d^2/a^2) := by field_simp
+          have hlog : Real.log (a^2+d^2) = 2*Real.log a+Real.log (1+d^2/a^2) := by
+            rw [hfactor, Real.log_mul ha2 hx1.ne', Real.log_pow]
+            norm_num
+          have hfrac : d^2/(a^2+d^2) = (d^2/a^2)/(1+d^2/a^2) := by
+            field_simp
+          have hzero : primitive d 0 = (2*Real.log d+1)/2 := by
+            simp [primitive,hd2,Real.log_pow]
+          rw [integral_endpoints a d hd,hzero]
+          simp only [primitive]
+          rw [hlog,hfrac]
+          dsimp only [remainder]
+          ring
+      
+        have remainder_bounds {x : ℝ} (hx : 0 ≤ x) :
+            0 ≤ remainder x ∧ remainder x ≤ x := by
+          have hp : 0 < 1+x := by linarith
+          have hl0 : 0 ≤ Real.log (1+x) := Real.log_nonneg (by linarith)
+          have hl1 : Real.log (1+x) ≤ x := by
+            have h := Real.log_le_sub_one_of_pos hp
+            linarith
+          have hf0 : 0 ≤ x/(1+x) := div_nonneg hx hp.le
+          have hf1 : x/(1+x) ≤ x := (div_le_iff₀ hp).2 (by nlinarith [sq_nonneg x])
+          dsimp only [remainder]
+          constructor <;> linarith
+      
+        change ∀ d : ℝ, _
+        intro d hd hda
+        have hx0 : 0 ≤ d^2/(1/4:ℝ)^2 := by positivity
+        have hx1 : d^2/(1/4:ℝ)^2 ≤ 1 := by
+          apply (div_le_iff₀ (by norm_num : (0:ℝ)<(1/4:ℝ)^2)).2
+          simpa using (sq_le_sq₀ hd.le (by norm_num : (0:ℝ)≤1/4)).2 hda
+        have hr := remainder_bounds hx0
+        have he := integral_formula (1/4) d (by norm_num) hd
+        have hl : Real.log (1/4:ℝ) = -Real.log 4 := by rw [Real.log_div (by norm_num) (by norm_num),Real.log_one,zero_sub]
+        have hl0 : 0 ≤ Real.log (4:ℝ) := Real.log_nonneg (by norm_num)
+        change |radialIntegral (1/4) d-(-Real.log d)| ≤ Real.log 4+3/2
+        rw [he,hl]
+        exact abs_le.mpr ⟨by linarith,by linarith⟩
+    let a : ℝ := 1/4
+    let b : ℝ := 1/2
+    let Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop := fun chi C0 C1 =>
+      ContDiff ℝ 1 chi ∧ (∀ r ∈ Set.Icc 0 a, chi r=1) ∧ (∀ r, b ≤ r → chi r=0) ∧
+      0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ r, 0 ≤ r → |chi r| ≤ C0) ∧ (∀ r, 0 ≤ r → |deriv chi r| ≤ C1)
+    let ff : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => chi r/(r^2+d^2)
+    let gg : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => -(chi r*Real.log (r^2+d^2))/2
+    let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)
+    let rf (chi : ℝ → ℝ) (d r : ℝ) : ℝ := r*ff chi d r
+    let r2f (chi : ℝ → ℝ) (d r : ℝ) : ℝ := r^2*ff chi d r
+    let rg (chi : ℝ → ℝ) (d r : ℝ) : ℝ := r*gg chi d r
+    let RGGoal (chi : ℝ → ℝ) (C0 d : ℝ) : Prop :=
+      ∃ hp : MeasureTheory.MemLp (rg chi d) 2 radial, (∫ r : ℝ, (rg chi d r)^2 ∂radial) ≤ C0^2/8
+    change ∀ chi : ℝ → ℝ, _
+    have denpos {d : ℝ} (hd : 0 < d) (r : ℝ) : 0 < r^2+d^2 := by positivity
+    letI : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal (μ := MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))) id
+    have cc_f_cont {chi : ℝ → ℝ} {C0 : ℝ} {C1 : ℝ} {d : ℝ} (h : Hyp chi C0 C1) (hd : 0 < d) : Continuous (ff chi d) :=
+      h.1.continuous.div ((continuous_id.pow 2).add continuous_const)
+        (fun r => (denpos hd r).ne')
+    
+    have cc_f_bound {chi : ℝ → ℝ} {C0 : ℝ} {C1 : ℝ} {d : ℝ} (h : Hyp chi C0 C1) (hd : 0 < d) {r : ℝ} (hr : 0 ≤ r) :
+        r^2*|ff chi d r| ≤ C0 := by
+      have hp := denpos hd r
+      dsimp only [ff]
+      rw [abs_div,abs_of_pos hp]
+      calc
+        r^2*(|chi r|/(r^2+d^2)) = (r^2*|chi r|)/(r^2+d^2) := by ring
+        _ ≤ (r^2*C0)/(r^2+d^2) := div_le_div_of_nonneg_right
+          (mul_le_mul_of_nonneg_left (h.2.2.2.2.2.1 r hr) (sq_nonneg r)) hp.le
+        _ ≤ C0 := (div_le_iff₀ hp).2 (by nlinarith [mul_nonneg h.2.2.2.1 (sq_nonneg d)])
+    
+    have bb_f_outer {chi : ℝ → ℝ} {C0 : ℝ} {C1 : ℝ} {d : ℝ} (h : Hyp chi C0 C1) {r : ℝ} (hr : b ≤ r) : ff chi d r = 0 := by simp [ff,h.2.2.1 r hr]
+    
+    have bb_compact_memLp  {p : ℝ → ℝ} (hc : Continuous p) (hz : ∀ r, b ≤ r → p r=0) :
+        MeasureTheory.MemLp p 2 radial := by
+      apply (MeasureTheory.memLp_two_iff_integrable_sq hc.aestronglyMeasurable).2
+      dsimp only [radial]
+      rw [MeasureTheory.integrable_withDensity_iff_integrable_smul'
+        (by fun_prop) (Filter.Eventually.of_forall (fun r => ENNReal.ofReal_lt_top))]
+      have hi := (continuous_id.mul (hc.pow 2)).integrableOn_Icc (μ:=MeasureTheory.volume) (a:=0) (b:=b)
+      have hind := hi.integrable_indicator measurableSet_Icc
+      apply hind.restrict.congr
+      filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with r hr
+      by_cases hab : r ∈ Set.Icc 0 b
+      · simp [hab,ENNReal.toReal_ofReal hr.le,smul_eq_mul]
+      · have hr0 : 0 ≤ r := hr.le
+        have hb : b ≤ r := by by_contra hh; exact hab ⟨hr0,le_of_lt (lt_of_not_ge hh)⟩
+        simp [hab,hz r hb]
+    
+    have bb_compact_sq  {p : ℝ → ℝ} (hz : ∀ r, b ≤ r → p r=0) :
+        (∫ r, (p r)^2 ∂radial) = ∫ r in (0:ℝ)..b, r*(p r)^2 := by
+      dsimp only [radial]
+      rw [integral_withDensity_eq_integral_toReal_smul
+        (by fun_prop) (Filter.Eventually.of_forall (fun r => ENNReal.ofReal_lt_top))]
+      have heq : (fun r => (ENNReal.ofReal r).toReal • (p r)^2)
+          =ᵐ[MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))] (fun r => r*(p r)^2) := by
+        filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with r hr
+        simp [ENNReal.toReal_ofReal hr.le,smul_eq_mul]
+      rw [MeasureTheory.integral_congr_ae heq,intervalIntegral.integral_of_le (by norm_num [b] : (0:ℝ)≤b)]
+      apply MeasureTheory.setIntegral_eq_of_subset_of_forall_sdiff_eq_zero measurableSet_Ioi
+      · intro r hr; exact hr.1
+      · intro r hr
+        have hb : b ≤ r := by by_contra hh; exact hr.2 ⟨hr.1,le_of_lt (lt_of_not_ge hh)⟩
+        simp [hz r hb]
+    
+    have bb_integral_r  : (∫ r in (0:ℝ)..b, r) = (1/8:ℝ) := by norm_num [b]
+    
+    have bb_integral_r3  : (∫ r in (0:ℝ)..b, r^3) = (1/64:ℝ) := by norm_num [b]
+    
+    have bb_compact_bound  {p v : ℝ → ℝ} (hp : Continuous p) (hv : Continuous v)
+        (hz : ∀ r, b ≤ r → p r=0) (hle : ∀ r ∈ Set.Icc 0 b, r*(p r)^2 ≤ v r) :
+        (∫ r, (p r)^2 ∂radial) ≤ ∫ r in (0:ℝ)..b, v r := by
+      rw [bb_compact_sq hz]
+      exact intervalIntegral.integral_mono_on (by norm_num [b])
+        ((continuous_id.mul (hp.pow 2)).intervalIntegrable 0 b) (hv.intervalIntegrable 0 b) hle
+    
+    have bb_scaled_div_sq {d : ℝ} (hd : 0 < d) (r z : ℝ) :
+        d^4*(z/(r^2+d^2))^2 ≤ z^2 := by
+      have hp := denpos hd r
+      have hq : d^4 ≤ (r^2+d^2)^2 := by nlinarith only [sq_nonneg (r^2),mul_nonneg (sq_nonneg r) (sq_nonneg d)]
+      rw [div_pow,← mul_div_assoc]
+      apply (div_le_iff₀ (sq_pos_of_pos hp)).2
+      simpa only [mul_comm] using mul_le_mul_of_nonneg_left hq (sq_nonneg z)
+    
+    have bb_rf_scaled_point {chi : ℝ → ℝ} {C0 : ℝ} {C1 : ℝ} {d : ℝ} (h : Hyp chi C0 C1) (hd : 0 < d) {r : ℝ} (hr : 0 ≤ r) :
+        d^4*(rf chi d r)^2 ≤ C0^2*r^2 := by
+      have hsq : chi r ^ 2 ≤ C0^2 := by
+        simpa only [sq_abs] using (sq_le_sq₀ (abs_nonneg (chi r)) h.2.2.2.1).2 (h.2.2.2.2.2.1 r hr)
+      have hh := mul_le_mul_of_nonneg_left (bb_scaled_div_sq hd r (chi r)) (sq_nonneg r)
+      have hm := mul_le_mul_of_nonneg_left hsq (sq_nonneg r)
+      dsimp [rf,ff]
+      convert hh.trans hm using 1 <;> ring
+    
+    have cc_log_cont {d : ℝ} (hd : 0 < d) : Continuous (fun r : ℝ => Real.log (r^2+d^2)) :=
+      ((continuous_id.pow 2).add continuous_const).log
+        (fun r => (denpos hd r).ne')
+    have bb_g_cont {chi : ℝ → ℝ} {C0 : ℝ} {C1 : ℝ} {d : ℝ} (h : Hyp chi C0 C1) (hd : 0 < d) : Continuous (gg chi d) :=
+      (h.1.continuous.mul (cc_log_cont hd)).neg.div_const 2
+    have bb_g_outer {chi : ℝ → ℝ} {C0 : ℝ} {C1 : ℝ} {d : ℝ} (h : Hyp chi C0 C1) {r : ℝ} (hr : b ≤ r) : gg chi d r = 0 := by simp [gg,h.2.2.1 r hr]
+    have inverse_integral : (∫ r in a..b, (1:ℝ)/r) = Real.log 2 := by
+      have hd (r : ℝ) (hr : r ∈ Set.uIcc a b) : HasDerivAt Real.log (1/r) r := by
+        have hn : r ≠ 0 := by norm_num [a,b] at hr; linarith [hr.1]
+        simpa only [one_div] using Real.hasDerivAt_log hn
+      have hc : ContinuousOn (fun r : ℝ => 1/r) (Set.uIcc a b) := by
+        apply continuousOn_const.div continuousOn_id
+        intro r hr
+        change r ≠ 0
+        norm_num [a,b] at hr
+        linarith [hr.1]
+      rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd hc.intervalIntegrable]
+      norm_num [a,b,Real.log_div,Real.log_pow]
+      have hl : Real.log (4:ℝ)=2*Real.log 2 := by rw [show (4:ℝ)=2^2 by norm_num,Real.log_pow]; norm_num
+      linarith
+    have bb_log_weighted {d : ℝ} (hd : 0 < d) (hdmax : d ≤ a) {r : ℝ} (hr : 0 < r) (hb : r ≤ b) :
+        r*|Real.log (r^2+d^2)| ≤ 2 := by
+      have hp := denpos hd r
+      have qhi : r^2+d^2 ≤ 1 := by
+        norm_num [a] at hdmax
+        norm_num [b] at hb
+        nlinarith [mul_nonneg hr.le (sub_nonneg.mpr hb),mul_nonneg hd.le (sub_nonneg.mpr hdmax)]
+      have hneg := Real.log_nonpos hp.le qhi
+      have hlow := Real.log_le_log (sq_pos_of_pos hr) (le_add_of_nonneg_right (sq_nonneg d))
+      rw [Real.log_pow] at hlow
+      have hinv := Real.log_le_sub_one_of_pos (inv_pos.mpr hr)
+      rw [Real.log_inv] at hinv
+      have hm := mul_le_mul_of_nonneg_left hinv hr.le
+      have hi : r*r⁻¹ = 1 := mul_inv_cancel₀ hr.ne'
+      rw [abs_of_nonpos hneg]
+      norm_num at hlow
+      nlinarith [mul_le_mul_of_nonneg_left hlow hr.le]
+    
+    have bb_g_abs_le_inv {chi : ℝ → ℝ} {C0 : ℝ} {C1 : ℝ} {d : ℝ} (h : Hyp chi C0 C1) (hd : 0 < d) (hdmax : d ≤ a)
+        {r : ℝ} (hr : 0 < r) (hb : r ≤ b) : |gg chi d r| ≤ C0/r := by
+      have hl : |Real.log (r^2+d^2)| ≤ 2/r := (le_div_iff₀ hr).2 (by simpa [mul_comm] using bb_log_weighted hd hdmax hr hb)
+      calc
+        |gg chi d r| = |chi r| * |Real.log (r^2+d^2)|/2 := by simp [gg,abs_div,abs_mul]
+        _ ≤ C0*(2/r)/2 := div_le_div_of_nonneg_right
+          (mul_le_mul (h.2.2.2.2.2.1 r hr.le) hl (abs_nonneg _) h.2.2.2.1) (by norm_num)
+        _ = C0/r := by ring
+    
+    have bb_rg_point {chi : ℝ → ℝ} {C0 : ℝ} {C1 : ℝ} {d : ℝ} (h : Hyp chi C0 C1) (hd : 0 < d) (hdmax : d ≤ a)
+        {r : ℝ} (hr : r ∈ Set.Icc 0 b) : (rg chi d r)^2 ≤ C0^2 := by
+      by_cases hz : r=0
+      · simp [rg,hz]; positivity
+      have hp : 0 < r := lt_of_le_of_ne hr.1 (Ne.symm hz)
+      have hm := mul_le_mul_of_nonneg_left (bb_g_abs_le_inv h hd hdmax hp hr.2) hp.le
+      have he : r*(C0/r)=C0 := by field_simp
+      rw [he] at hm
+      have hs := (sq_le_sq₀ (show 0 ≤ r*|gg chi d r| by positivity) h.2.2.2.1).2 hm
+      simpa only [rg,mul_pow,sq_abs] using hs
+    
+    have bb_rg_budget {chi : ℝ → ℝ} {C0 : ℝ} {C1 : ℝ} {d : ℝ} (h : Hyp chi C0 C1) (hd : 0 < d) (hdmax : d ≤ a) : RGGoal chi C0 d := by
+      have hc : Continuous (rg chi d) := continuous_id.mul (bb_g_cont h hd)
+      have hz (r : ℝ) (hr : b ≤ r) : rg chi d r = 0 := by simp [rg,bb_g_outer h hr]
+      have hp := bb_compact_memLp hc hz
+      refine ⟨hp, ?_⟩
+      have hh := bb_compact_bound (v:=fun r => C0^2*r) hc (continuous_const.mul continuous_id) hz (fun r hr => by
+        have hm := mul_le_mul_of_nonneg_left (bb_rg_point h hd hdmax hr) hr.1
+        nlinarith only [hm])
+      rw [intervalIntegral.integral_const_mul,bb_integral_r] at hh
+      simpa [div_eq_mul_inv] using hh
+    
+    
+    have TAIL_BOUND (p : ℝ → ℝ) (C : ℝ) (cp : Continuous p)
+        (hb : ∀ r ∈ Set.Icc a b,r*(p r)^2≤C^2/r) :
+        (∫ r in a..b,r*(p r)^2)≤C^2*Real.log 2 := by
+      have cg : ContinuousOn (fun r : ℝ => C^2/r) (Set.uIcc a b) := by
+        apply continuousOn_const.div continuousOn_id
+        intro r hr
+        change r≠0
+        norm_num [a,b] at hr
+        linarith only [hr.1]
+      have hh := intervalIntegral.integral_mono_on (μ:=MeasureTheory.volume) (a:=a) (b:=b)
+        (f:=fun r => r*(p r)^2) (g:=fun r => C^2/r) (by norm_num [a,b])
+        ((continuous_id.mul (cp.pow 2)).intervalIntegrable a b) cg.intervalIntegrable hb
+      have he : (fun r : ℝ => C^2/r)=(fun r => C^2*(1/r)) := by funext r;ring
+      rw [he,intervalIntegral.integral_const_mul,inverse_integral] at hh
+      exact hh
+    intro chi C0 C1 h d hd hdmax
+    have hc : Continuous (rf chi d) := continuous_id.mul (cc_f_cont h hd)
+    have hz (r : ℝ) (hr : b ≤ r) : rf chi d r = 0 := by simp [rf,bb_f_outer h hr]
+    have hp := bb_compact_memLp hc hz
+    have h4 : d^4*(∫ r : ℝ, (rf chi d r)^2 ∂radial) ≤ C0^2/64 := by
+      rw [bb_compact_sq hz]
+      have hh := intervalIntegral.integral_mono_on (μ:=MeasureTheory.volume) (a:=(0:ℝ)) (b:=b)
+        (f:=fun r => d^4*(r*(rf chi d r)^2)) (g:=fun r => C0^2*r^3) (by norm_num [b])
+        ((continuous_const.mul (continuous_id.mul (hc.pow 2))).intervalIntegrable 0 b)
+        ((continuous_const.mul (continuous_id.pow 3)).intervalIntegrable 0 b) (fun r hr => by
+          have hm := mul_le_mul_of_nonneg_left (bb_rf_scaled_point h hd hr.1) hr.1
+          nlinarith only [hm])
+      rw [intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul,bb_integral_r3] at hh
+      simpa [div_eq_mul_inv] using hh
+    have hd1 : d ≤ 1 := by norm_num [a] at hdmax; linarith
+    have hd4 : d^4 ≤ 1 := pow_le_one₀ hd.le hd1
+    have h8 : d^8*(∫ r : ℝ, (rf chi d r)^2 ∂radial) ≤ C0^2/64 := by
+      have hm := mul_le_mul_of_nonneg_left h4 (show 0 ≤ d^4 by positivity)
+      have hn := mul_le_mul_of_nonneg_right hd4 (show 0 ≤ C0^2/64 by positivity)
+      convert hm.trans hn using 1 <;> ring
+    have hc2 : Continuous (r2f chi d) := (continuous_id.pow 2).mul (cc_f_cont h hd)
+    have hz2 (r : ℝ) (hr : b ≤ r) : r2f chi d r=0 := by simp [r2f,bb_f_outer h hr]
+    have hp2 := bb_compact_memLp hc2 hz2
+    have h2 : (∫ r : ℝ, (r2f chi d r)^2 ∂radial) ≤ C0^2/8 := by
+      have hh := bb_compact_bound (v:=fun r => C0^2*r) hc2 (continuous_const.mul continuous_id) hz2 (fun r hr => by
+        have hf := cc_f_bound h hd hr.1
+        have hs := (sq_le_sq₀ (show 0 ≤ r^2*|ff chi d r| by positivity) h.2.2.2.1).2 hf
+        have hm := mul_le_mul_of_nonneg_left hs hr.1
+        simpa only [r2f,mul_pow,sq_abs,mul_comm] using hm)
+      rw [intervalIntegral.integral_const_mul,bb_integral_r] at hh
+      simpa [div_eq_mul_inv] using hh
+    let I3 := ∫ r : ℝ, (r*ff chi d r)^2 ∂radial
+    let K := ∫ r in (0:ℝ)..a, r^3/(r^2+d^2)^2
+    let T3 := ∫ r in a..b, r*(r*ff chi d r)^2
+    have crf : Continuous (fun r : ℝ => r*ff chi d r) := hc
+    have core3 (r : ℝ) (hr : r ∈ Set.Icc 0 a) : r*(r*ff chi d r)^2=r^3/(r^2+d^2)^2 := by
+      simp only [ff,h.2.1 r hr]
+      rw [mul_pow,div_pow]
+      ring
+    have split3 : I3=K+T3 := by
+      exact (bb_compact_sq hz).trans
+          (SPLIT_CORE a b (by norm_num [a]) (fun r : ℝ => r*(rf chi d r)^2)
+            (fun r : ℝ => r^3/(r^2+d^2)^2) (continuous_id.mul (crf.pow 2)) core3)
+    have t30 : 0 ≤ T3 := intervalIntegral.integral_nonneg (by norm_num [a,b]) (fun r hr =>
+      mul_nonneg (show 0 ≤ r by norm_num [a,b] at hr; linarith only [hr.1]) (sq_nonneg _))
+    have t3up : T3≤C0^2*Real.log 2 := by
+      apply TAIL_BOUND (fun r : ℝ => r*ff chi d r) C0 crf
+      intro r hr
+      have hrp : 0<r := by norm_num [a,b] at hr;linarith only [hr.1]
+      have hsq : (chi r)^2≤C0^2 := by
+        simpa only [sq_abs] using (sq_le_sq₀ (abs_nonneg _) h.2.2.2.1).2
+          (h.2.2.2.2.2.1 r hrp.le)
+      simpa only [ff] using RATIONAL_POINT r d (chi r) C0 hrp hd hsq
+    have hk := R0 d hd hdmax
+    change |K-(-Real.log d)| ≤ Real.log 4+3/2 at hk
+    have hk' := abs_le.mp hk
+    have hmain : |I3-(-Real.log d)| ≤ Real.log 4+3/2+C0^2*Real.log 2 := by
+      rw [split3]
+      apply abs_le.mpr
+      have hn := mul_nonneg (sq_nonneg C0) (Real.log_nonneg (by norm_num : (1:ℝ)≤2))
+      constructor <;> linarith only [hk'.1,hk'.2,t30,t3up,hn]
+    obtain ⟨hpg,hg⟩ := bb_rg_budget h hd hdmax
+    exact ⟨hp,hp2,hpg,hmain,h8,h2,hg⟩
+    
+fail "H_RADIAL_V14_COMPLETE"

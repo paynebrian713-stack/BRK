@@ -1,0 +1,27 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_c4862c076d17424fb209e9519e8d6d51/Candidate.lean:12:10: error: unsolved goals
+r d c C : ℝ
+hr : 0 < r
+hd : 0 < d
+hc : c ^ 2 ≤ C ^ 2
+hp : 0 < r ^ 2 + d ^ 2
+hrat : r ^ 4 ≤ (r ^ 2 + d ^ 2) ^ 2
+h1 : r ^ 4 * c ^ 2 ≤ r ^ 4 * C ^ 2
+h2 : C ^ 2 * r ^ 4 ≤ C ^ 2 * (r ^ 2 + d ^ 2) ^ 2
+⊢ r ^ 3 * c ^ 2 * (r ^ 2 + d ^ 2)⁻¹ ^ 2 = r ^ 3 * c ^ 2 * (r ^ 2 * d ^ 2 * 2 + r ^ 4 + d ^ 4)⁻¹
+/local/brk/data/artifacts/attempt_c4862c076d17424fb209e9519e8d6d51/Candidate.lean:16:40: error: Application type mismatch: The argument
+  h2
+has type
+  C ^ 2 * r ^ 4 ≤ C ^ 2 * (r ^ 2 + d ^ 2) ^ 2
+but is expected to have type
+  r ^ 4 * C ^ 2 ≤ (r ^ 2 + d ^ 2) ^ 2 * C ^ 2
+in the application
+  LE.le.trans h1 h2
+/local/brk/data/artifacts/attempt_c4862c076d17424fb209e9519e8d6d51/Candidate.lean:18:2: error: H_RATIONAL_COMPLETE
+RATIONAL_POINT : ∀ (r d c C : ℝ), 0 < r → 0 < d → c ^ 2 ≤ C ^ 2 → r * (r * (c / (r ^ 2 + d ^ 2))) ^ 2 ≤ C ^ 2 / r
+⊢ target

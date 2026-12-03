@@ -1,0 +1,53 @@
+/local/brk/data/artifacts/attempt_83be2a24ecb5436885e8f030de0a396d/Candidate.lean:113:7: error: unsolved goals
+case left
+q : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+F : ℝ → ℝ → ℝ := fun s z => iteratedDeriv 2 (q s) z
+H : ℝ → ℝ := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2)
+Vs : ℝ → ℝ := fun z => Real.exp (1 / 4 - z ^ 2) * (2 + 4 * (1 / 4 + z ^ 2))
+D : ℝ → ℝ := fun z => 1 / 2 * Real.exp (1 / 4 - z ^ 2) * (12 + 48 * (1 / 4 + z ^ 2) + 16 * (1 / 4 + z ^ 2) ^ 2)
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z
+V : ℝ → ℝ → ℝ := fun r z => -iteratedDeriv 2 (Y r) z
+E : ℂ → ℂ := fun w => Complex.exp (w ^ 2)
+P1 : ℂ → ℂ := fun w => 2 * w * E w
+P2 : ℂ → ℂ := fun w => (2 + 4 * w ^ 2) * E w
+P3 : ℂ → ℂ := fun w => (12 * w + 8 * w ^ 3) * E w
+P4 : ℂ → ℂ := fun w => (12 + 48 * w ^ 2 + 16 * w ^ 4) * E w
+d0 : ∀ (w : ℂ), HasDerivAt E (P1 w) w
+d1 : ∀ (w : ℂ), HasDerivAt P1 (P2 w) w
+d2 : ∀ (w : ℂ), HasDerivAt P2 (P3 w) w
+d3 : ∀ (w : ℂ), HasDerivAt P3 (P4 w) w
+dz0 : ∀ (s z : ℝ), HasDerivAt (q s) (P1 (↑s + ↑z * Complex.I) * Complex.I).re z
+dz1 : ∀ (s z : ℝ), HasDerivAt (fun t => (P1 (↑s + ↑t * Complex.I) * Complex.I).re) (-P2 (↑s + ↑z * Complex.I)).re z
+hq1 : ∀ (s : ℝ), deriv (q s) = fun z => (P1 (↑s + ↑z * Complex.I) * Complex.I).re
+hF : ∀ (s z : ℝ), F s z = (-P2 (↑s + ↑z * Complex.I)).re
+ds0 : ∀ (s z : ℝ), HasDerivAt (fun t => (-P2 (↑t + ↑z * Complex.I)).re) (-P3 (↑s + ↑z * Complex.I)).re s
+ds1 : ∀ (s z : ℝ), HasDerivAt (fun t => (-P3 (↑t + ↑z * Complex.I)).re) (-P4 (↑s + ↑z * Complex.I)).re s
+dsF : ∀ (s z : ℝ), HasDerivAt (fun t => F t z) (-P3 (↑s + ↑z * Complex.I)).re s
+hFr : ∀ (z : ℝ), (deriv fun t => F t z) = fun s => (-P3 (↑s + ↑z * Complex.I)).re
+hF2 : ∀ (s z : ℝ), iteratedDeriv 2 (fun t => F t z) s = (-P4 (↑s + ↑z * Complex.I)).re
+e0 : ∀ (z : ℝ), E (0 + ↑z * Complex.I) = ↑(Real.exp (-z ^ 2))
+e0r : ∀ (z : ℝ), (E (↑z * Complex.I)).re = Real.exp (-z ^ 2)
+e0i : ∀ (z : ℝ), (E (↑z * Complex.I)).im = 0
+z : ℝ
+⊢ (-P2 (↑0 + ↑z * Complex.I)).re = -H z
+/local/brk/data/artifacts/attempt_83be2a24ecb5436885e8f030de0a396d/Candidate.lean:111:6: error: Cannot abstract term into auxiliary lemma because there are open goals.
+/local/brk/data/artifacts/attempt_83be2a24ecb5436885e8f030de0a396d/Candidate.lean:21:4: error: Cannot abstract term into auxiliary lemma because there are open goals.
+/local/brk/data/artifacts/attempt_83be2a24ecb5436885e8f030de0a396d/Candidate.lean:3:43: error: unsolved goals
+ANG :
+  let q := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  let F := fun s z => iteratedDeriv 2 (q s) z;
+  let H := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2);
+  let Vs := fun z => Real.exp (1 / 4 - z ^ 2) * (2 + 4 * (1 / 4 + z ^ 2));
+  let D := fun z => 1 / 2 * Real.exp (1 / 4 - z ^ 2) * (12 + 48 * (1 / 4 + z ^ 2) + 16 * (1 / 4 + z ^ 2) ^ 2);
+  let Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z;
+  let V := fun r z => -iteratedDeriv 2 (Y r) z;
+  ((∀ (θ : ℝ), 0 ≤ 2 / Real.pi * Real.sin θ ^ 2) ∧
+      ∫ (θ : ℝ) in 0..Real.pi, 2 / Real.pi * Real.sin θ ^ 2 = 1 ∧
+        (∀ (r z : ℝ),
+            iteratedDeriv 2 (Y r) z = 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * F (r * Real.cos θ) z) ∧
+          ∀ (r z : ℝ), 0 ≤ r → r ≤ 1 / 2 → |V r z - H z| ≤ r ^ 2 * D z ∧ |V r z| ≤ Vs z) ∧
+    Continuous (Function.uncurry V) ∧
+      (∀ (r z : ℝ), V r (-z) = V r z) ∧
+        ∀ (rho : ℝ → ℝ) (r z : ℝ), deriv (fun t => -deriv (fun w => rho r * Y r w) t) z = rho r * V r z
+⊢ target
+/local/brk/data/artifacts/attempt_83be2a24ecb5436885e8f030de0a396d/Candidate.lean:114:8: error: unexpected identifier; expected command

@@ -1,0 +1,19 @@
+/local/brk/data/artifacts/attempt_c8ce8f6f412949f2b41c103ac1b8c094/Candidate.lean:199:4: error: H_GAUSS_V3_COMPLETE
+GAUSS :
+  let B := fun z => -2 * z * Real.exp (-z ^ 2);
+  let H := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2);
+  let Vs := fun z => Real.exp (1 / 4 - z ^ 2) * (2 + 4 * (1 / 4 + z ^ 2));
+  let D := fun z => 1 / 2 * Real.exp (1 / 4 - z ^ 2) * (12 + 48 * (1 / 4 + z ^ 2) + 16 * (1 / 4 + z ^ 2) ^ 2);
+  let W := fun z => (2 + 4 * z ^ 2) * Real.exp (-z ^ 2);
+  let E := fun z => D z * (Vs z + W z);
+  let I0 := √(Real.pi / 2);
+  MeasureTheory.MemLp Vs 2 MeasureTheory.volume ∧
+    (MeasureTheory.Integrable (fun z => H z ^ 2) MeasureTheory.volume ∧ ∫ (z : ℝ), H z ^ 2 = 3 * I0) ∧
+      (MeasureTheory.Integrable (fun z => z ^ 2 * H z ^ 2) MeasureTheory.volume ∧
+          ∫ (z : ℝ), z ^ 2 * H z ^ 2 = 7 / 4 * I0) ∧
+        (MeasureTheory.Integrable (fun z => (B z * Vs z) ^ 2) MeasureTheory.volume ∧
+            ∫ (z : ℝ), (B z * Vs z) ^ 2 = 87 / 8 * Real.exp (1 / 2) * √(Real.pi / 4)) ∧
+          (MeasureTheory.Integrable E MeasureTheory.volume ∧
+              ∫ (z : ℝ), E z = (104 * Real.exp (1 / 2) + 83 * Real.exp (1 / 4)) * I0) ∧
+            (∀ (z : ℝ), 0 ≤ D z ∧ 0 ≤ Vs z ∧ 0 ≤ W z ∧ |H z| ≤ W z) ∧ 0 < I0 ∧ 0 < 3 * I0
+⊢ target

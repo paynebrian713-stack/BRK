@@ -1,0 +1,373 @@
+set_option linter.unusedSimpArgs false in
+ set_option linter.unnecessarySimpa false in
+  -- DIAGNOSTIC ONLY: three placeholders; NEVER Formal.
+  have ANG : (let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s : ℂ)+(z : ℂ)*Complex.I)^2)).re
+  let F : ℝ → ℝ → ℝ := fun s z => iteratedDeriv 2 (q s) z
+  let H : ℝ → ℝ := fun z => (2-4*z^2)*Real.exp (-(z^2))
+  let Vs : ℝ → ℝ := fun z => Real.exp (1/4-z^2)*(2+4*(1/4+z^2))
+  let D : ℝ → ℝ := fun z => (1/2 : ℝ)*Real.exp (1/4-z^2)*(12+48*(1/4+z^2)+16*(1/4+z^2)^2)
+  let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)
+  let V : ℝ → ℝ → ℝ := fun r z => -iteratedDeriv 2 (Y r) z
+  (∀ r z : ℝ,0≤r → r≤(1/2:ℝ) →
+   |V r z-H z|≤r^2*D z ∧ |V r z|≤Vs z) ∧
+  Continuous (Function.uncurry V) ∧
+  (∀ r z : ℝ, V r (-z)=V r z) ∧
+  (∀ rho : ℝ → ℝ, ∀ r z : ℝ,
+   deriv (fun t : ℝ => -deriv (fun w : ℝ => rho r*Y r w) t) z = rho r*V r z)) := by
+    sorry
+  have RAD : (let a : ℝ := 1/4
+  let b : ℝ := 1/2
+  let Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop := fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧ (∀ r ∈ Set.Icc 0 a, chi r=1) ∧ (∀ r, b ≤ r → chi r=0) ∧
+    0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ r, 0 ≤ r → |chi r| ≤ C0) ∧ (∀ r, 0 ≤ r → |deriv chi r| ≤ C1)
+  let ff : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => chi r/(r^2+d^2)
+  let gg : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => -(chi r*Real.log (r^2+d^2))/2
+  let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)
+  let rf (chi : ℝ → ℝ) (d r : ℝ) : ℝ := r*ff chi d r
+  let r2f (chi : ℝ → ℝ) (d r : ℝ) : ℝ := r^2*ff chi d r
+  let rg (chi : ℝ → ℝ) (d r : ℝ) : ℝ := r*gg chi d r
+  ∀ chi : ℝ → ℝ, ∀ C0 C1 : ℝ, Hyp chi C0 C1 → ∀ d : ℝ, 0<d → d≤a →
+  MeasureTheory.MemLp (rf chi d) 2 radial ∧
+  MeasureTheory.MemLp (r2f chi d) 2 radial ∧
+  MeasureTheory.MemLp (rg chi d) 2 radial ∧
+  |(∫ r : ℝ, (rf chi d r)^2 ∂radial)-(-Real.log d)| ≤ Real.log 4+3/2+C0^2*Real.log 2 ∧
+  d^8*(∫ r : ℝ, (rf chi d r)^2 ∂radial) ≤ C0^2/64 ∧
+  (∫ r : ℝ, (r2f chi d r)^2 ∂radial) ≤ C0^2/8 ∧
+  (∫ r : ℝ, (rg chi d r)^2 ∂radial) ≤ C0^2/8) := by
+    sorry
+  have GAUSS : (let B : ℝ → ℝ := fun z => -2*z*Real.exp (-(z^2))
+  let H : ℝ → ℝ := fun z => (2-4*z^2)*Real.exp (-(z^2))
+  let Vs : ℝ → ℝ := fun z => Real.exp (1/4-z^2)*(2+4*(1/4+z^2))
+  let D : ℝ → ℝ := fun z => (1/2:ℝ)*Real.exp (1/4-z^2)*(12+48*(1/4+z^2)+16*(1/4+z^2)^2)
+  let W : ℝ → ℝ := fun z => (2+4*z^2)*Real.exp (-(z^2))
+  let E : ℝ → ℝ := fun z => D z*(Vs z+W z)
+  let I0 : ℝ := Real.sqrt (Real.pi/2)
+  MeasureTheory.MemLp Vs 2 MeasureTheory.volume ∧
+  (MeasureTheory.Integrable (fun z : ℝ => (H z)^2) ∧ (∫ z : ℝ, (H z)^2)=3*I0) ∧
+  (MeasureTheory.Integrable (fun z : ℝ => z^2*(H z)^2) ∧ (∫ z : ℝ, z^2*(H z)^2)=(7/4:ℝ)*I0) ∧
+  (MeasureTheory.Integrable (fun z : ℝ => (B z*Vs z)^2) ∧
+   (∫ z : ℝ, (B z*Vs z)^2)=(87/8:ℝ)*Real.exp (1/2)*Real.sqrt (Real.pi/4)) ∧
+  (MeasureTheory.Integrable E ∧ (∫ z : ℝ, E z)=(104*Real.exp (1/2)+83*Real.exp (1/4))*I0) ∧
+  (∀ z : ℝ, 0≤D z ∧ 0≤Vs z ∧ 0≤W z ∧ |H z|≤W z) ∧ 0<I0 ∧ 0<3*I0) := by
+    sorry
+  let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)
+  let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume
+  let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re
+  let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi,(Real.sin θ)^2*q (r*Real.cos θ) z)
+  change ∀ rho : ℝ → ℝ, _
+  intro rho hrho hrhoe hrhoi hrhoo
+  let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z
+  let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z
+  let V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z
+  let Vc : ℝ → ℝ → ℝ := fun r z => -iteratedDeriv 2 (Y r) z
+  let a : ℝ := 1/4
+  let b : ℝ := 1/2
+  let Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop := fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧ (∀ r ∈ Set.Icc 0 a, chi r=1) ∧ (∀ r, b ≤ r → chi r=0) ∧
+    0≤C0 ∧ 0≤C1 ∧ (∀ r,0≤r → |chi r| ≤C0) ∧ (∀ r,0≤r → |deriv chi r| ≤C1)
+  let ff : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => chi r/(r^2+d^2)
+  let gg : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => -(chi r*Real.log (r^2+d^2))/2
+  let A : ℝ → ℝ := fun z => Real.exp (-(z^2))
+  let B : ℝ → ℝ := fun z => -2*z*Real.exp (-(z^2))
+  let H : ℝ → ℝ := fun z => (2-4*z^2)*Real.exp (-(z^2))
+  let Vs : ℝ → ℝ := fun z => Real.exp (1/4-z^2)*(2+4*(1/4+z^2))
+  let D : ℝ → ℝ := fun z => (1/2:ℝ)*Real.exp (1/4-z^2)*(12+48*(1/4+z^2)+16*(1/4+z^2)^2)
+  let W : ℝ → ℝ := fun z => (2+4*z^2)*Real.exp (-(z^2))
+  let E : ℝ → ℝ := fun z => D z*(Vs z+W z)
+  let I0 : ℝ := Real.sqrt (Real.pi/2)
+  change ∀ chi : ℝ → ℝ, _
+  intro chi C0 C1 hc d hd hdmax gamma sigma hs
+  let ell : ℝ := (d^4)⁻¹
+  let Al : ℝ → ℝ := fun z => A (z/ell)
+  let F : ℝ → ℝ → ℝ := fun r z => gamma*(ff chi d r*Al z+sigma*gg chi d r*B z)
+  let hfun : (ℝ×ℝ) → ℝ := fun x => (x.1*F x.1 x.2)*V x.1 x.2
+  let m : ℝ := 3*I0
+  let E3 : ℝ := Real.log 4+3/2+C0^2*Real.log 2
+  let Z : ℝ := (7/4:ℝ)*I0
+  let KB : ℝ := (87/8:ℝ)*Real.exp (1/2)*Real.sqrt (Real.pi/4)
+  let KDV : ℝ := (104*Real.exp (1/2)+83*Real.exp (1/4))*I0
+  let Ch : ℝ := m*E3+(C0^2/8)*KDV+(C0^2/32)*Z+(C0^2/8)*KB
+  let rf : ℝ → ℝ := fun r => r*ff chi d r
+  let r2f : ℝ → ℝ := fun r => r^2*ff chi d r
+  let rg : ℝ → ℝ := fun r => r*gg chi d r
+  let h0 : (ℝ×ℝ) → ℝ := fun x => rf x.1*Al x.2*Vc x.1 x.2
+  let h1 : (ℝ×ℝ) → ℝ := fun x => rg x.1*B x.2*Vc x.1 x.2
+  let base : (ℝ×ℝ) → ℝ := fun x => (rf x.1*H x.2)^2
+  let e1 : (ℝ×ℝ) → ℝ := fun x => (r2f x.1)^2*E x.2
+  let e2 : (ℝ×ℝ) → ℝ := fun x => (rf x.1)^2*(x.2^2*(H x.2)^2)
+  let env : (ℝ×ℝ) → ℝ := fun x => e1 x+(2*d^8)*e2 x
+  letI : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal
+    (μ:=MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))) id
+  have RP : ∀ᵐ r : ℝ ∂radial,0<r := by
+    dsimp only [radial]
+    rw [MeasureTheory.ae_withDensity_iff (by fun_prop)]
+    filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with r hr
+    exact fun _ => hr
+  have PP : ∀ᵐ x : ℝ×ℝ ∂mu,0<x.1 := by
+    apply (MeasureTheory.Measure.ae_prod_iff_ae_ae (isOpen_lt continuous_const continuous_fst).measurableSet).2
+    filter_upwards [RP] with r hr
+    exact Filter.Eventually.of_forall (fun z : ℝ => hr)
+  rcases RAD chi C0 C1 hc d hd hdmax with ⟨mr,mr2,mg,hI3,hd8,hJ5,hIg⟩
+  have point := GAUSS.2.2.2.2.2.1
+  have hpm : 0<m := GAUSS.2.2.2.2.2.2.2
+  have eInt : MeasureTheory.Integrable E := GAUSS.2.2.2.2.1.1
+  have eVal : (∫ z : ℝ,E z)=KDV := GAUSS.2.2.2.2.1.2
+  have zInt : MeasureTheory.Integrable (fun z : ℝ => z^2*(H z)^2) := GAUSS.2.2.1.1
+  have zVal : (∫ z : ℝ,z^2*(H z)^2)=Z := GAUSS.2.2.1.2
+  have bvInt : MeasureTheory.Integrable (fun z : ℝ => (B z*Vs z)^2) := GAUSS.2.2.2.1.1
+  have bvVal : (∫ z : ℝ,(B z*Vs z)^2)=KB := GAUSS.2.2.2.1.2
+  have mH : MeasureTheory.MemLp H 2 MeasureTheory.volume :=
+    (MeasureTheory.memLp_two_iff_integrable_sq (by dsimp only [H];fun_prop)).2 GAUSS.2.1.1
+  have mBV : MeasureTheory.MemLp (fun z : ℝ => B z*Vs z) 2 MeasureTheory.volume :=
+    (MeasureTheory.memLp_two_iff_integrable_sq (by dsimp only [B,Vs];fun_prop)).2 bvInt
+  have cVc : Continuous (Function.uncurry Vc) := ANG.2.1
+  have veven (r z : ℝ) : Vc r (-z)=Vc r z := ANG.2.2.1 r z
+  have vformula (r z : ℝ) : V r z=rho r*Vc r z := ANG.2.2.2 rho r z
+  have vbound (r z : ℝ) (hr : 0≤r) (hb : r≤b) :
+      |Vc r z-H z| ≤r^2*D z ∧ |Vc r z| ≤Vs z := ANG.1 r z hr hb
+  have den (r : ℝ) : 0<r^2+d^2 := by positivity
+  have cf : Continuous (ff chi d) := hc.1.continuous.div ((continuous_id.pow 2).add continuous_const)
+    (fun r => (den r).ne')
+  have cg : Continuous (gg chi d) := by
+    dsimp only [gg]
+    exact ((hc.1.continuous.mul (((continuous_id.pow 2).add continuous_const).log
+      (fun r => (den r).ne'))).neg).div_const 2
+  have cr : Continuous rf := continuous_id.mul cf
+  have crg : Continuous rg := continuous_id.mul cg
+  have ca : Continuous Al := by dsimp only [Al,A];fun_prop
+  have cb : Continuous B := by dsimp only [B];fun_prop
+  have c0 : Continuous h0 := ((cr.comp continuous_fst).mul (ca.comp continuous_snd)).mul cVc
+  have c1 : Continuous h1 := ((crg.comp continuous_fst).mul (cb.comp continuous_snd)).mul cVc
+  have rz (r : ℝ) (hr : b≤r) : rf r=0 ∧ r2f r=0 ∧ rg r=0 := by
+    have hz := hc.2.2.1 r hr
+    simp [rf,r2f,rg,ff,gg,hz]
+  have alabs (z : ℝ) : |Al z| ≤1 := by
+    dsimp only [Al,A]
+    rw [abs_of_pos (Real.exp_pos _)]
+    exact Real.exp_le_one_iff.mpr (neg_nonpos.mpr (sq_nonneg _))
+  have he (z : ℝ) : z/ell=d^4*z := by dsimp only [ell];field_simp <;> ring
+  have al2 (z : ℝ) : (Al z)^2=Real.exp (-2*d^8*z^2) := by
+    dsimp only [Al,A]
+    rw [he,pow_two,← Real.exp_add]
+    congr 1 <;> ring
+  have al2le (z : ℝ) : (Al z)^2≤1 := by
+    rw [al2]
+    apply Real.exp_le_one_iff.mpr
+    have hn : 0≤2*d^8*z^2 := by positivity
+    linarith
+  have alerror (z : ℝ) : 1-(Al z)^2≤2*d^8*z^2 := by
+    rw [al2]
+    linarith only [Real.add_one_le_exp (-2*d^8*z^2)]
+  have productMem {p q : ℝ → ℝ} (hp : MeasureTheory.MemLp p 2 radial)
+      (hq : MeasureTheory.MemLp q 2 MeasureTheory.volume) :
+      MeasureTheory.MemLp (fun x : ℝ×ℝ => p x.1*q x.2) 2 mu := by
+    apply (MeasureTheory.memLp_two_iff_integrable_sq
+      (hp.aestronglyMeasurable.comp_fst.mul hq.aestronglyMeasurable.comp_snd)).2
+    simpa only [Pi.mul_apply,mul_pow] using hp.integrable_sq.mul_prod hq.integrable_sq
+  have b0 (x : ℝ×ℝ) (hr : 0<x.1) : |h0 x| ≤|rf x.1*Vs x.2| := by
+    by_cases hb : x.1≤b
+    · have hv := (vbound x.1 x.2 hr.le hb).2
+      dsimp only [h0]
+      rw [abs_mul (rf x.1*Al x.2) (Vc x.1 x.2),abs_mul (rf x.1) (Al x.2),
+        abs_mul (rf x.1) (Vs x.2),abs_of_nonneg (show 0≤Vs x.2 from (point x.2).2.1)]
+      calc
+        |rf x.1| * |Al x.2| * |Vc x.1 x.2| ≤ |rf x.1| *1*Vs x.2 :=
+          mul_le_mul (mul_le_mul_of_nonneg_left (alabs x.2) (abs_nonneg _)) hv (abs_nonneg _) (by positivity)
+        _ = _ := by ring
+    · have hz := (rz x.1 (le_of_not_ge hb)).1
+      simp [h0,hz]
+  have b1 (x : ℝ×ℝ) (hr : 0<x.1) : |h1 x| ≤|rg x.1*(B x.2*Vs x.2)| := by
+    by_cases hb : x.1≤b
+    · have hv := (vbound x.1 x.2 hr.le hb).2
+      dsimp only [h1]
+      rw [abs_mul (rg x.1*B x.2) (Vc x.1 x.2),abs_mul (rg x.1) (B x.2),
+        abs_mul (rg x.1) (B x.2*Vs x.2),abs_mul (B x.2) (Vs x.2),
+        abs_of_nonneg (show 0≤Vs x.2 from (point x.2).2.1)]
+      have hm := mul_le_mul_of_nonneg_left hv (mul_nonneg (abs_nonneg (rg x.1)) (abs_nonneg (B x.2)))
+      simpa only [mul_assoc] using hm
+    · have hz := (rz x.1 (le_of_not_ge hb)).2.2
+      simp [h1,hz]
+  have mh0 : MeasureTheory.MemLp h0 2 mu := by
+    apply ((productMem mr GAUSS.1).norm).mono' c0.aestronglyMeasurable
+    filter_upwards [PP] with x hx
+    simpa only [Real.norm_eq_abs] using b0 x hx
+  have mh1 : MeasureTheory.MemLp h1 2 mu := by
+    apply ((productMem mg mBV).norm).mono' c1.aestronglyMeasurable
+    filter_upwards [PP] with x hx
+    simpa only [Real.norm_eq_abs] using b1 x hx
+  have hform : hfun =ᵐ[mu] (fun x => gamma*(h0 x+sigma*h1 x)) := by
+    filter_upwards [PP] with x hx
+    by_cases hb : x.1≤b
+    · have hp : rho x.1=1 := hrhoi x.1 (by rw [abs_of_pos hx];exact hb.trans (by norm_num [b]))
+      dsimp only [hfun,F,h0,h1,rf,rg]
+      rw [vformula,hp]
+      ring
+    · have hz := hc.2.2.1 x.1 (le_of_not_ge hb)
+      simp only [hfun,F,h0,h1,rf,rg,ff,gg,hz,zero_div,zero_mul,mul_zero,neg_zero,zero_add]
+  have mh : MeasureTheory.MemLp hfun 2 mu :=
+    (MeasureTheory.memLp_congr_ae hform).mpr ((mh0.add (mh1.const_mul sigma)).const_mul gamma)
+  have cross : (∫ x : ℝ×ℝ,h0 x*h1 x ∂mu)=0 := by
+    let Ne : (ℝ×ℝ) ≃ᵐ (ℝ×ℝ) := (MeasurableEquiv.refl ℝ).prodCongr (MeasurableEquiv.neg ℝ)
+    have mp : MeasureTheory.MeasurePreserving Ne mu mu :=
+      (MeasureTheory.MeasurePreserving.id radial).prod (MeasureTheory.Measure.measurePreserving_neg MeasureTheory.volume)
+    have ne (x : ℝ×ℝ) : Ne x=(x.1,-x.2) := rfl
+    have hi := mp.integral_comp' (fun x : ℝ×ℝ => h0 x*h1 x)
+    have ho : (fun x : ℝ×ℝ => h0 (Ne x)*h1 (Ne x))=(fun x => -(h0 x*h1 x)) := by
+      funext x
+      simp only [ne,h0,h1,veven,Al,A,B,neg_div,neg_sq,mul_neg,neg_mul] <;> ring
+    rw [ho,MeasureTheory.integral_neg] at hi
+    linarith
+  have ibase : MeasureTheory.Integrable base mu := (productMem mr mH).integrable_sq
+  have ie1 : MeasureTheory.Integrable e1 mu := mr2.integrable_sq.mul_prod eInt
+  have ie2 : MeasureTheory.Integrable e2 mu := mr.integrable_sq.mul_prod zInt
+  have ienv : MeasureTheory.Integrable env mu := by
+    apply (ie1.add (ie2.const_mul (2*d^8))).congr
+    filter_upwards [] with x
+    rfl
+  have vbase : (∫ x : ℝ×ℝ,base x ∂mu)=m*(∫ r : ℝ,(rf r)^2 ∂radial) := by
+    have heq : base=(fun x : ℝ×ℝ => (rf x.1)^2*(H x.2)^2) := by funext x;dsimp only [base];ring
+    rw [heq]
+    dsimp only [mu]
+    rw [MeasureTheory.integral_prod_mul (fun r : ℝ => (rf r)^2) (fun z : ℝ => (H z)^2),GAUSS.2.1.2]
+    dsimp only [m]
+    ring
+  have ve1 : (∫ x : ℝ×ℝ,e1 x ∂mu)=(∫ r : ℝ,(r2f r)^2 ∂radial)*KDV := by
+    dsimp only [e1,mu]
+    rw [MeasureTheory.integral_prod_mul (fun r : ℝ => (r2f r)^2) E,eVal]
+  have ve2 : (∫ x : ℝ×ℝ,e2 x ∂mu)=(∫ r : ℝ,(rf r)^2 ∂radial)*Z := by
+    dsimp only [e2,mu]
+    rw [MeasureTheory.integral_prod_mul (fun r : ℝ => (rf r)^2) (fun z : ℝ => z^2*(H z)^2),zVal]
+  have venv : (∫ x : ℝ×ℝ,env x ∂mu)=(∫ r : ℝ,(r2f r)^2 ∂radial)*KDV+
+      2*(d^8*(∫ r : ℝ,(rf r)^2 ∂radial))*Z := by
+    dsimp only [env]
+    rw [MeasureTheory.integral_add ie1 (ie2.const_mul (2*d^8)),MeasureTheory.integral_const_mul,ve1,ve2]
+    ring
+  have venvle : (∫ x : ℝ×ℝ,env x ∂mu)≤(C0^2/8)*KDV+(C0^2/32)*Z := by
+    rw [venv]
+    have hpK : 0≤KDV := by dsimp only [KDV,I0];positivity
+    have hpZ : 0≤Z := by dsimp only [Z,I0];positivity
+    have hL := mul_le_mul_of_nonneg_right hJ5 hpK
+    have hR := mul_le_mul_of_nonneg_right hd8 (show 0≤2*Z by positivity)
+    linarith only [hL,hR]
+  have compare (a v h R D C W T : ℝ) (hR : 0≤R) (hD : 0≤D) (hC : 0≤C) (hW : 0≤W)
+      (hv : |v| ≤C) (hh : |h| ≤W) (hdiff : |v-h| ≤R*D)
+      (ha : a^2≤1) (ht : 1-a^2≤T) :
+      |a^2*v^2-h^2| ≤R*(D*(C+W))+T*h^2 := by
+    have hsum : |v+h| ≤C+W := (abs_add_le _ _).trans (add_le_add hv hh)
+    have vd : |v^2-h^2| ≤(R*D)*(C+W) := by
+      rw [show v^2-h^2=(v-h)*(v+h) by ring,abs_mul]
+      exact mul_le_mul hdiff hsum (abs_nonneg _) (mul_nonneg hR hD)
+    have hA : |a^2| ≤1 := by rw [abs_of_nonneg (sq_nonneg _)];exact ha
+    have hT : |a^2-1| ≤T := by rw [abs_of_nonpos (by linarith)];linarith
+    have hmul := mul_le_mul hA vd (abs_nonneg _) (by norm_num : (0:ℝ)≤1)
+    have hlast := mul_le_mul_of_nonneg_right hT (sq_nonneg h)
+    calc
+      |a^2*v^2-h^2| = |a^2*(v^2-h^2)+(a^2-1)*h^2| := by congr 1 <;> ring
+      _ ≤ |a^2*(v^2-h^2)|+|(a^2-1)*h^2| := abs_add_le _ _
+      _ = |a^2| * |v^2-h^2|+|a^2-1| *h^2 := by rw [abs_mul,abs_mul,abs_of_nonneg (sq_nonneg h)]
+      _ ≤ 1*((R*D)*(C+W))+T*h^2 := add_le_add hmul hlast
+      _ = _ := by ring
+  have ebound : ∀ᵐ x : ℝ×ℝ ∂mu,|h0 x^2-base x| ≤env x := by
+    filter_upwards [PP] with x hx
+    by_cases hb : x.1≤b
+    · have vb := vbound x.1 x.2 hx.le hb
+      have hp := point x.2
+      have hh := compare (Al x.2) (Vc x.1 x.2) (H x.2) (x.1^2) (D x.2) (Vs x.2) (W x.2)
+        (2*d^8*x.2^2) (sq_nonneg _) hp.1 hp.2.1 hp.2.2.1 vb.2 hp.2.2.2 vb.1 (al2le x.2) (alerror x.2)
+      have hm := mul_le_mul_of_nonneg_left hh (sq_nonneg (rf x.1))
+      have hleft : |h0 x^2-base x|=(rf x.1)^2* |(Al x.2)^2*(Vc x.1 x.2)^2-(H x.2)^2| := by
+        dsimp only [h0,base]
+        rw [show (rf x.1*Al x.2*Vc x.1 x.2)^2-(rf x.1*H x.2)^2=
+          (rf x.1)^2*((Al x.2)^2*(Vc x.1 x.2)^2-(H x.2)^2) by ring,abs_mul,abs_of_nonneg (sq_nonneg _)]
+      rw [hleft]
+      convert hm using 1
+      dsimp only [env,e1,e2,rf,r2f,E]
+      ring
+    · have hz := rz x.1 (le_of_not_ge hb)
+      simp [h0,base,env,e1,e2,hz.1,hz.2.1]
+  have hb0 : |(∫ x : ℝ×ℝ,h0 x^2 ∂mu)-m*(∫ r : ℝ,(rf r)^2 ∂radial)| ≤
+      (C0^2/8)*KDV+(C0^2/32)*Z := by
+    have idiff := mh0.integrable_sq.sub ibase
+    have hN : |∫ x : ℝ×ℝ,h0 x^2-base x ∂mu| ≤∫ x : ℝ×ℝ,env x ∂mu := by
+      calc
+        _ ≤ ∫ x : ℝ×ℝ,|h0 x^2-base x| ∂mu := by
+          simpa only [Real.norm_eq_abs] using MeasureTheory.norm_integral_le_integral_norm (fun x : ℝ×ℝ => h0 x^2-base x)
+        _ ≤ _ := MeasureTheory.integral_mono_ae idiff.norm ienv (by
+          filter_upwards [ebound] with x hx
+          simpa only [Real.norm_eq_abs] using hx)
+    rw [MeasureTheory.integral_sub mh0.integrable_sq ibase,vbase] at hN
+    exact hN.trans venvle
+  have hb1 : (∫ x : ℝ×ℝ,h1 x^2 ∂mu)≤(C0^2/8)*KB := by
+    have ip : MeasureTheory.Integrable (fun x : ℝ×ℝ => (rg x.1)^2*(B x.2*Vs x.2)^2) mu :=
+      mg.integrable_sq.mul_prod bvInt
+    have hle : ∀ᵐ x : ℝ×ℝ ∂mu,h1 x^2≤(rg x.1)^2*(B x.2*Vs x.2)^2 := by
+      filter_upwards [PP] with x hx
+      have hs := mul_self_le_mul_self (abs_nonneg (h1 x)) (b1 x hx)
+      simpa only [sq_abs,← pow_two,mul_pow] using hs
+    have hh := MeasureTheory.integral_mono_ae mh1.integrable_sq ip hle
+    have hv : (∫ x : ℝ×ℝ,(rg x.1)^2*(B x.2*Vs x.2)^2 ∂mu)=(∫ r : ℝ,(rg r)^2 ∂radial)*KB := by
+      dsimp only [mu]
+      rw [MeasureTheory.integral_prod_mul (fun r : ℝ => (rg r)^2) (fun z : ℝ => (B z*Vs z)^2),bvVal]
+    rw [hv] at hh
+    exact hh.trans (mul_le_mul_of_nonneg_right hIg (show 0≤KB by dsimp only [KB];positivity))
+  have square : (∫ x : ℝ×ℝ,hfun x^2 ∂mu)=gamma^2*
+      ((∫ x : ℝ×ℝ,h0 x^2 ∂mu)+(∫ x : ℝ×ℝ,h1 x^2 ∂mu)) := by
+    have heq : (fun x : ℝ×ℝ => hfun x^2) =ᵐ[mu]
+        (fun x => gamma^2*(h0 x^2+h1 x^2)+(2*gamma^2*sigma)*(h0 x*h1 x)) := by
+      filter_upwards [hform] with x hx
+      rw [hx]
+      linear_combination gamma^2*(h1 x)^2*hs
+    have isum : MeasureTheory.Integrable (fun x : ℝ×ℝ => h0 x^2+h1 x^2) mu := by
+      apply (mh0.integrable_sq.add mh1.integrable_sq).congr
+      filter_upwards [] with x
+      rfl
+    have icross := mh0.integrable_mul mh1
+    rw [MeasureTheory.integral_congr_ae heq]
+    have isum2 : (∫ x : ℝ×ℝ,gamma^2*(h0 x^2+h1 x^2)+(2*gamma^2*sigma)*(h0 x*h1 x) ∂mu)=
+        (∫ x : ℝ×ℝ,gamma^2*(h0 x^2+h1 x^2) ∂mu)+
+        (∫ x : ℝ×ℝ,(2*gamma^2*sigma)*(h0 x*h1 x) ∂mu) := by
+      simpa only [Pi.add_apply,Pi.mul_apply] using
+        MeasureTheory.integral_add (isum.const_mul (gamma^2)) (icross.const_mul (2*gamma^2*sigma))
+    rw [isum2]
+    rw [MeasureTheory.integral_const_mul,MeasureTheory.integral_const_mul,cross]
+    have he : (∫ x : ℝ×ℝ,h0 x^2+h1 x^2 ∂mu)=
+        (∫ x : ℝ×ℝ,h0 x^2 ∂mu)+(∫ x : ℝ×ℝ,h1 x^2 ∂mu) :=
+      MeasureTheory.integral_add mh0.integrable_sq mh1.integrable_sq
+    rw [he]
+    ring
+  have normint : (MeasureTheory.eLpNorm hfun 2 mu).toReal^2=(∫ x : ℝ×ℝ,hfun x^2 ∂mu) := by
+    rw [← MeasureTheory.Lp.norm_toLp hfun mh]
+    calc
+      ‖mh.toLp hfun‖^2=inner ℝ (mh.toLp hfun) (mh.toLp hfun) := (real_inner_self_eq_norm_sq _).symm
+      _ = _ := by
+        rw [MeasureTheory.L2.inner_def]
+        apply MeasureTheory.integral_congr_ae
+        filter_upwards [mh.coeFn_toLp] with x hx
+        simp [real_inner_self_eq_norm_sq,Real.norm_eq_abs,hx]
+  have mainbound : |(MeasureTheory.eLpNorm hfun 2 mu).toReal^2-gamma^2*m*(-Real.log d)| ≤gamma^2*Ch := by
+    rw [normint,square]
+    have p0 := abs_le.mp hb0
+    have p3 := abs_le.mp hI3
+    have l3 := mul_le_mul_of_nonneg_left p3.1 hpm.le
+    have u3 := mul_le_mul_of_nonneg_left p3.2 hpm.le
+    have p1 : 0≤∫ x : ℝ×ℝ,h1 x^2 ∂mu := MeasureTheory.integral_nonneg (fun x => sq_nonneg _)
+    have c1p : 0≤(C0^2/8)*KB := by dsimp only [KB];positivity
+    have hh : |(∫ x : ℝ×ℝ,h0 x^2 ∂mu)+(∫ x : ℝ×ℝ,h1 x^2 ∂mu)-m*(-Real.log d)| ≤Ch := by
+      apply abs_le.mpr
+      dsimp only [Ch,E3]
+      constructor <;> linarith only [p0.1,p0.2,l3,u3,p1,hb1,c1p]
+    rw [show gamma^2*((∫ x : ℝ×ℝ,h0 x^2 ∂mu)+(∫ x : ℝ×ℝ,h1 x^2 ∂mu))-gamma^2*m*(-Real.log d)=
+      gamma^2*((∫ x : ℝ×ℝ,h0 x^2 ∂mu)+(∫ x : ℝ×ℝ,h1 x^2 ∂mu)-m*(-Real.log d)) by ring,abs_mul,abs_of_nonneg (sq_nonneg gamma)]
+    exact mul_le_mul_of_nonneg_left hh (sq_nonneg gamma)
+  refine ⟨mh,mainbound,?_⟩
+  intro hg hS
+  have hS1 : (1:ℝ)≤-Real.log d := (le_max_left _ _).trans hS
+  have hSC : 2*Ch≤m*(-Real.log d) := by
+    have hh := (le_max_right (1:ℝ) (2*Ch/m)).trans hS
+    simpa only [mul_comm] using (div_le_iff₀ hpm).1 hh
+  have hpos : 0<gamma^2*m*(-Real.log d) :=
+    mul_pos (mul_pos (sq_pos_of_ne_zero hg) hpm) (by linarith)
+  have hb := (abs_le.mp mainbound).1
+  have hh := mul_le_mul_of_nonneg_left hSC (sq_nonneg gamma)
+  have hsq : 0<(MeasureTheory.eLpNorm hfun 2 mu).toReal^2 := by linarith only [hpos,hb,hh]
+  exact lt_of_le_of_ne ENNReal.toReal_nonneg (by intro he;rw [← he] at hsq;norm_num at hsq)

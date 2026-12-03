@@ -1,0 +1,78 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_91bd0156e9e1422b8634b8d6792b2c06/Candidate.lean:129:50: error: unsolved goals
+G :
+  ∀ (b : ℝ),
+    0 < b →
+      ∀ (n : ℕ),
+        MeasureTheory.Integrable (fun z => z ^ n * Real.exp (-b * z ^ 2)) MeasureTheory.volume ∧
+          2 * b * ∫ (z : ℝ), z ^ (n + 2) * Real.exp (-b * z ^ 2) = ↑(n + 1) * ∫ (z : ℝ), z ^ n * Real.exp (-b * z ^ 2)
+B : ℝ → ℝ := fun z => -2 * z * Real.exp (-z ^ 2)
+H : ℝ → ℝ := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2)
+Vs : ℝ → ℝ := fun z => Real.exp (1 / 4 - z ^ 2) * (2 + 4 * (1 / 4 + z ^ 2))
+D : ℝ → ℝ := fun z => 1 / 2 * Real.exp (1 / 4 - z ^ 2) * (12 + 48 * (1 / 4 + z ^ 2) + 16 * (1 / 4 + z ^ 2) ^ 2)
+W : ℝ → ℝ := fun z => (2 + 4 * z ^ 2) * Real.exp (-z ^ 2)
+E : ℝ → ℝ := fun z => D z * (Vs z + W z)
+I0 : ℝ := √(Real.pi / 2)
+hi :
+  ∀ (b : ℝ), 0 < b → ∀ (n : ℕ), MeasureTheory.Integrable (fun z => z ^ n * Real.exp (-b * z ^ 2)) MeasureTheory.volume
+I : ℝ → ℕ → ℝ := fun b n => ∫ (z : ℝ), z ^ n * Real.exp (-b * z ^ 2)
+P : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+  fun b a c d e z =>
+    a * (z ^ 0 * Real.exp (-b * z ^ 2)) + c * (z ^ 2 * Real.exp (-b * z ^ 2)) + d * (z ^ 4 * Real.exp (-b * z ^ 2)) +
+      e * (z ^ 6 * Real.exp (-b * z ^ 2))
+poly :
+  ∀ (b : ℝ),
+    0 < b →
+      ∀ (a c d e : ℝ),
+        MeasureTheory.Integrable (P b a c d e) MeasureTheory.volume ∧
+          ∫ (z : ℝ), P b a c d e z = a * I b 0 + c * I b 2 + d * I b 4 + e * I b 6
+h20 : I 2 0 = I0
+h40 : I 4 0 = √(Real.pi / 4)
+r2 : 4 * I 2 2 = I 2 0
+r4 : 4 * I 2 4 = 3 * I 2 2
+r6 : 4 * I 2 6 = 5 * I 2 4
+s2 : 8 * I 4 2 = I 4 0
+s4 : 8 * I 4 4 = 3 * I 4 2
+s6 : 8 * I 4 6 = 5 * I 4 4
+i22 : I 2 2 = I0 / 4
+i24 : I 2 4 = 3 * I0 / 16
+i26 : I 2 6 = 15 * I0 / 64
+i42 : I 4 2 = √(Real.pi / 4) / 8
+i44 : I 4 4 = 3 * √(Real.pi / 4) / 64
+i46 : I 4 6 = 15 * √(Real.pi / 4) / 512
+p2 : ∀ (a c d e : ℝ), ∫ (z : ℝ), P 2 a c d e z = (a + c / 4 + 3 * d / 16 + 15 * e / 64) * I0
+p4 : ∀ (a c d e : ℝ), ∫ (z : ℝ), P 4 a c d e z = (a + c / 8 + 3 * d / 64 + 15 * e / 512) * √(Real.pi / 4)
+expsq : ∀ (z : ℝ), Real.exp (-z ^ 2) ^ 2 = Real.exp (-2 * z ^ 2)
+expV : ∀ (z : ℝ), Real.exp (1 / 4 - z ^ 2) ^ 2 = Real.exp (1 / 2) * Real.exp (-2 * z ^ 2)
+eHH : ∀ (z : ℝ), H z ^ 2 = P 2 4 (-16) 16 0 z
+eZH : ∀ (z : ℝ), z ^ 2 * H z ^ 2 = P 2 0 4 (-16) 16 z
+eVV : ∀ (z : ℝ), Vs z ^ 2 = Real.exp (1 / 2) * P 2 9 24 16 0 z
+z : ℝ
+⊢ Real.exp (1 / 2 - z ^ 2 * 4) = Real.exp (1 / 2) * Real.exp (-(z ^ 2 * 4))
+/local/brk/data/artifacts/attempt_91bd0156e9e1422b8634b8d6792b2c06/Candidate.lean:197:62: error: `dsimp` made no progress
+/local/brk/data/artifacts/attempt_91bd0156e9e1422b8634b8d6792b2c06/Candidate.lean:198:52: error: `dsimp` made no progress
+/local/brk/data/artifacts/attempt_91bd0156e9e1422b8634b8d6792b2c06/Candidate.lean:198:82: error: `dsimp` made no progress
+/local/brk/data/artifacts/attempt_91bd0156e9e1422b8634b8d6792b2c06/Candidate.lean:199:4: error: H_GAUSS_V2_COMPLETE
+GAUSS :
+  let B := fun z => -2 * z * Real.exp (-z ^ 2);
+  let H := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2);
+  let Vs := fun z => Real.exp (1 / 4 - z ^ 2) * (2 + 4 * (1 / 4 + z ^ 2));
+  let D := fun z => 1 / 2 * Real.exp (1 / 4 - z ^ 2) * (12 + 48 * (1 / 4 + z ^ 2) + 16 * (1 / 4 + z ^ 2) ^ 2);
+  let W := fun z => (2 + 4 * z ^ 2) * Real.exp (-z ^ 2);
+  let E := fun z => D z * (Vs z + W z);
+  let I0 := √(Real.pi / 2);
+  MeasureTheory.MemLp Vs 2 MeasureTheory.volume ∧
+    (MeasureTheory.Integrable (fun z => H z ^ 2) MeasureTheory.volume ∧ ∫ (z : ℝ), H z ^ 2 = 3 * I0) ∧
+      (MeasureTheory.Integrable (fun z => z ^ 2 * H z ^ 2) MeasureTheory.volume ∧
+          ∫ (z : ℝ), z ^ 2 * H z ^ 2 = 7 / 4 * I0) ∧
+        (MeasureTheory.Integrable (fun z => (B z * Vs z) ^ 2) MeasureTheory.volume ∧
+            ∫ (z : ℝ), (B z * Vs z) ^ 2 = 87 / 8 * Real.exp (1 / 2) * √(Real.pi / 4)) ∧
+          (MeasureTheory.Integrable E MeasureTheory.volume ∧
+              ∫ (z : ℝ), E z = (104 * Real.exp (1 / 2) + 83 * Real.exp (1 / 4)) * I0) ∧
+            (∀ (z : ℝ), 0 ≤ D z ∧ 0 ≤ Vs z ∧ 0 ≤ W z ∧ |H z| ≤ W z) ∧ 0 < I0 ∧ 0 < 3 * I0
+⊢ target

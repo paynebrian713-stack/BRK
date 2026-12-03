@@ -1,0 +1,74 @@
+/local/brk/data/artifacts/attempt_cf9098f7485848f18710e79aa3abfbf4/Candidate.lean:68:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a_1 : ℝ),
+    (((fun x => a * (x ^ 0 * Real.exp (-b * x ^ 2))) + fun x => c * (x ^ 2 * Real.exp (-b * x ^ 2))) + fun x =>
+          d * (x ^ 4 * Real.exp (-b * x ^ 2)))
+        a_1 +
+      e * (a_1 ^ 6 * Real.exp (-b * a_1 ^ 2))
+in the target expression
+  ∫ (z : ℝ),
+      a * (z ^ 0 * Real.exp (-b * z ^ 2)) + c * (z ^ 2 * Real.exp (-b * z ^ 2)) + d * (z ^ 4 * Real.exp (-b * z ^ 2)) +
+        e * (z ^ 6 * Real.exp (-b * z ^ 2)) =
+    (((a * ∫ (z : ℝ), z ^ 0 * Real.exp (-b * z ^ 2)) + c * ∫ (z : ℝ), z ^ 2 * Real.exp (-b * z ^ 2)) +
+        d * ∫ (z : ℝ), z ^ 4 * Real.exp (-b * z ^ 2)) +
+      e * ∫ (z : ℝ), z ^ 6 * Real.exp (-b * z ^ 2)
+
+G :
+  ∀ (b : ℝ),
+    0 < b →
+      ∀ (n : ℕ),
+        MeasureTheory.Integrable (fun z => z ^ n * Real.exp (-b * z ^ 2)) MeasureTheory.volume ∧
+          2 * b * ∫ (z : ℝ), z ^ (n + 2) * Real.exp (-b * z ^ 2) = ↑(n + 1) * ∫ (z : ℝ), z ^ n * Real.exp (-b * z ^ 2)
+B : ℝ → ℝ := fun z => -2 * z * Real.exp (-z ^ 2)
+H : ℝ → ℝ := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2)
+Vs : ℝ → ℝ := fun z => Real.exp (1 / 4 - z ^ 2) * (2 + 4 * (1 / 4 + z ^ 2))
+D : ℝ → ℝ := fun z => 1 / 2 * Real.exp (1 / 4 - z ^ 2) * (12 + 48 * (1 / 4 + z ^ 2) + 16 * (1 / 4 + z ^ 2) ^ 2)
+W : ℝ → ℝ := fun z => (2 + 4 * z ^ 2) * Real.exp (-z ^ 2)
+E : ℝ → ℝ := fun z => D z * (Vs z + W z)
+I0 : ℝ := √(Real.pi / 2)
+hi :
+  ∀ (b : ℝ), 0 < b → ∀ (n : ℕ), MeasureTheory.Integrable (fun z => z ^ n * Real.exp (-b * z ^ 2)) MeasureTheory.volume
+I : ℝ → ℕ → ℝ := fun b n => ∫ (z : ℝ), z ^ n * Real.exp (-b * z ^ 2)
+P : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+  fun b a c d e z =>
+    a * (z ^ 0 * Real.exp (-b * z ^ 2)) + c * (z ^ 2 * Real.exp (-b * z ^ 2)) + d * (z ^ 4 * Real.exp (-b * z ^ 2)) +
+      e * (z ^ 6 * Real.exp (-b * z ^ 2))
+b : ℝ
+hb : 0 < b
+a c d e : ℝ
+h02 :
+  MeasureTheory.Integrable
+    ((fun x => a * (x ^ 0 * Real.exp (-b * x ^ 2))) + fun x => c * (x ^ 2 * Real.exp (-b * x ^ 2))) MeasureTheory.volume
+h04 :
+  MeasureTheory.Integrable
+    (((fun x => a * (x ^ 0 * Real.exp (-b * x ^ 2))) + fun x => c * (x ^ 2 * Real.exp (-b * x ^ 2))) + fun x =>
+      d * (x ^ 4 * Real.exp (-b * x ^ 2)))
+    MeasureTheory.volume
+⊢ ∫ (z : ℝ),
+      a * (z ^ 0 * Real.exp (-b * z ^ 2)) + c * (z ^ 2 * Real.exp (-b * z ^ 2)) + d * (z ^ 4 * Real.exp (-b * z ^ 2)) +
+        e * (z ^ 6 * Real.exp (-b * z ^ 2)) =
+    (((a * ∫ (z : ℝ), z ^ 0 * Real.exp (-b * z ^ 2)) + c * ∫ (z : ℝ), z ^ 2 * Real.exp (-b * z ^ 2)) +
+        d * ∫ (z : ℝ), z ^ 4 * Real.exp (-b * z ^ 2)) +
+      e * ∫ (z : ℝ), z ^ 6 * Real.exp (-b * z ^ 2)
+/local/brk/data/artifacts/attempt_cf9098f7485848f18710e79aa3abfbf4/Candidate.lean:82:8: error: 'change' tactic failed, pattern
+  4 * I 2 2 = I 2 0
+is not definitionally equal to target
+  4 * ∫ (z : ℝ), z ^ 2 * Real.exp (-2 * z ^ 2) = ∫ (z : ℝ), Real.exp (-2 * z ^ 2)
+/local/brk/data/artifacts/attempt_cf9098f7485848f18710e79aa3abfbf4/Candidate.lean:193:4: error: H_GAUSSIAN_PREFIX_COMPLETE
+GAUSS :
+  let B := fun z => -2 * z * Real.exp (-z ^ 2);
+  let H := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2);
+  let Vs := fun z => Real.exp (1 / 4 - z ^ 2) * (2 + 4 * (1 / 4 + z ^ 2));
+  let D := fun z => 1 / 2 * Real.exp (1 / 4 - z ^ 2) * (12 + 48 * (1 / 4 + z ^ 2) + 16 * (1 / 4 + z ^ 2) ^ 2);
+  let W := fun z => (2 + 4 * z ^ 2) * Real.exp (-z ^ 2);
+  let E := fun z => D z * (Vs z + W z);
+  let I0 := √(Real.pi / 2);
+  MeasureTheory.MemLp Vs 2 MeasureTheory.volume ∧
+    (MeasureTheory.Integrable (fun z => H z ^ 2) MeasureTheory.volume ∧ ∫ (z : ℝ), H z ^ 2 = 3 * I0) ∧
+      (MeasureTheory.Integrable (fun z => z ^ 2 * H z ^ 2) MeasureTheory.volume ∧
+          ∫ (z : ℝ), z ^ 2 * H z ^ 2 = 7 / 4 * I0) ∧
+        (MeasureTheory.Integrable (fun z => (B z * Vs z) ^ 2) MeasureTheory.volume ∧
+            ∫ (z : ℝ), (B z * Vs z) ^ 2 = 87 / 8 * Real.exp (1 / 2) * √(Real.pi / 4)) ∧
+          (MeasureTheory.Integrable E MeasureTheory.volume ∧
+              ∫ (z : ℝ), E z = (104 * Real.exp (1 / 2) + 83 * Real.exp (1 / 4)) * I0) ∧
+            (∀ (z : ℝ), 0 ≤ D z ∧ 0 ≤ Vs z ∧ 0 ≤ W z ∧ |H z| ≤ W z) ∧ 0 < I0 ∧ 0 < 3 * I0
+⊢ target
