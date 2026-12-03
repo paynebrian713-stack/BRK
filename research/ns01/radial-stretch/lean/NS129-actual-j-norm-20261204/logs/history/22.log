@@ -1,0 +1,27 @@
+/local/brk/data/artifacts/attempt_d8d6d853e6064c0b949c66737a95b979/Candidate.lean:52:8: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_d8d6d853e6064c0b949c66737a95b979/Candidate.lean:159:12: error: Type mismatch: After simplification, term
+  MeasureTheory.Integrable.add (MeasureTheory.MemLp.integrable_sq mu') (MeasureTheory.MemLp.integrable_sq mv')
+ has type
+  @MeasureTheory.Integrable ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm (ℝ × ℝ) Prod.instMeasurableSpace
+    ((fun x => u x ^ 2) + fun x => v x ^ 2) mu
+but is expected to have type
+  @MeasureTheory.Integrable ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm (ℝ × ℝ) Prod.instMeasurableSpace
+    (fun x => u x ^ 2 + v x ^ 2) mu
+/local/brk/data/artifacts/attempt_d8d6d853e6064c0b949c66737a95b979/Candidate.lean:168:14: error: Type mismatch: After simplification, term
+  MeasureTheory.integral_sub (MeasureTheory.Integrable.const_mul isum (gamma ^ 2))
+    (MeasureTheory.Integrable.const_mul icross (2 * gamma ^ 2 * sigma))
+ has type
+  @Eq ℝ (∫ (a : ℝ × ℝ), gamma ^ 2 * (u a ^ 2 + v a ^ 2) - 2 * gamma ^ 2 * sigma * (u * v) a ∂mu)
+    (∫ (a : ℝ × ℝ), gamma ^ 2 * (u a ^ 2 + v a ^ 2) ∂mu - ∫ (a : ℝ × ℝ), 2 * gamma ^ 2 * sigma * (u * v) a ∂mu)
+but is expected to have type
+  @Eq ℝ (∫ (x : ℝ × ℝ), gamma ^ 2 * (u x ^ 2 + v x ^ 2) - 2 * gamma ^ 2 * sigma * (u x * v x) ∂mu)
+    (∫ (x : ℝ × ℝ), gamma ^ 2 * (u x ^ 2 + v x ^ 2) ∂mu - ∫ (x : ℝ × ℝ), 2 * gamma ^ 2 * sigma * (u x * v x) ∂mu)

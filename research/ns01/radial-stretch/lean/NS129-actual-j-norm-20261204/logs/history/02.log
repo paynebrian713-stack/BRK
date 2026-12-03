@@ -1,0 +1,110 @@
+/local/brk/data/artifacts/attempt_3776c1800a3b49759764976a023ffa21/Candidate.lean:67:8: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_3776c1800a3b49759764976a023ffa21/Candidate.lean:193:8: error: J_PREFIX_D1_KERNEL_COMPLETE
+a : ℝ := 1 / 4
+b : ℝ := 1 / 2
+Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+  fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+ff : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => chi r / (r ^ 2 + d ^ 2)
+gg : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2
+ee : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => deriv (gg chi d) r + r * ff chi d r
+radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r
+r3f : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => r ^ 3 * ff chi d r
+rf : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => r * ff chi d r
+rg : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => r * gg chi d r
+DFGoal : (ℝ → ℝ) → ℝ → ℝ → ℝ → Prop :=
+  fun chi C0 C1 d =>
+    ∃ (_ : MeasureTheory.MemLp (deriv (ff chi d)) 2 radial),
+      d ^ 4 * ∫ (r : ℝ), deriv (ff chi d) r ^ 2 ∂radial ≤ 2 * C0 ^ 2 + 3 / 16 * C1 ^ 2
+EGoal : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+  fun chi C1 d => ∃ (_ : MeasureTheory.MemLp (ee chi d) 2 radial), ∫ (r : ℝ), ee chi d r ^ 2 ∂radial ≤ 3 / 8 * C1 ^ 2
+R3FGoal : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+  fun chi C0 d => ∃ (_ : MeasureTheory.MemLp (r3f chi d) 2 radial), ∫ (r : ℝ), r3f chi d r ^ 2 ∂radial ≤ C0 ^ 2 / 64
+RFGoal : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+  fun chi C0 d =>
+    ∃ (_ : MeasureTheory.MemLp (rf chi d) 2 radial), d ^ 16 * ∫ (r : ℝ), rf chi d r ^ 2 ∂radial ≤ C0 ^ 2 / 64
+RGGoal : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+  fun chi C0 d => ∃ (_ : MeasureTheory.MemLp (rg chi d) 2 radial), ∫ (r : ℝ), rg chi d r ^ 2 ∂radial ≤ C0 ^ 2 / 8
+denpos : ∀ {d : ℝ}, 0 < d → ∀ (r : ℝ), 0 < r ^ 2 + d ^ 2
+this : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal id
+cc_deriv_const_closed :
+  ∀ {q : ℝ → ℝ} {lo hi c r : ℝ}, lo < hi → (∀ x ∈ Set.Icc lo hi, q x = c) → r ∈ Set.Icc lo hi → deriv q r = 0
+cc_drop_core :
+  ∀ {u : ℝ → ℝ}, Continuous u → (∀ r ∈ Set.Icc 0 a, u r = 0) → ∫ (r : ℝ) in 0..b, u r = ∫ (r : ℝ) in a..b, u r
+cc_integral_r_ab : ∫ (r : ℝ) in a..b, r = 3 / 32
+bb_f_deriv :
+  ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ},
+    Hyp chi C0 C1 →
+      0 < d → ∀ (r : ℝ), deriv (ff chi d) r = deriv chi r / (r ^ 2 + d ^ 2) - 2 * r * chi r / (r ^ 2 + d ^ 2) ^ 2
+bb_chi_deriv_inner : ∀ {chi : ℝ → ℝ} {C0 C1 : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, r ∈ Set.Icc 0 a → deriv chi r = 0
+bb_chi_deriv_outer : ∀ {chi : ℝ → ℝ} {C0 C1 : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → deriv chi r = 0
+bb_df_cont : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → Continuous (deriv (ff chi d))
+bb_f_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → ∀ {r : ℝ}, b ≤ r → ff chi d r = 0
+bb_df_outer : ∀ {chi : ℝ → ℝ} {C0 C1 d : ℝ}, Hyp chi C0 C1 → 0 < d → ∀ {r : ℝ}, b ≤ r → deriv (ff chi d) r = 0
+bb_compact_memLp : ∀ {p : ℝ → ℝ}, Continuous p → (∀ (r : ℝ), b ≤ r → p r = 0) → MeasureTheory.MemLp p 2 radial
+bb_compact_sq :
+  ∀ {p : ℝ → ℝ}, (∀ (r : ℝ), b ≤ r → p r = 0) → ∫ (r : ℝ), p r ^ 2 ∂radial = ∫ (r : ℝ) in 0..b, r * p r ^ 2
+bb_scaled_div_sq : ∀ {d : ℝ}, 0 < d → ∀ (r z : ℝ), d ^ 4 * (z / (r ^ 2 + d ^ 2)) ^ 2 ≤ z ^ 2
+bb_rational_kernel_deriv :
+  ∀ {d : ℝ}, 0 < d → ∀ (r : ℝ), HasDerivAt (fun x => -(1 / 4) / (x ^ 2 + d ^ 2) ^ 2) (r / (r ^ 2 + d ^ 2) ^ 3) r
+bb_rational_kernel_cont : ∀ {d : ℝ}, 0 < d → Continuous fun r => r / (r ^ 2 + d ^ 2) ^ 3
+bb_rational_kernel_budget : ∀ {d : ℝ}, 0 < d → d ^ 4 * ∫ (r : ℝ) in 0..b, r / (r ^ 2 + d ^ 2) ^ 3 ≤ 1 / 4
+⊢ ∀ (chi : ℝ → ℝ) (C0 C1 : ℝ),
+    (fun chi C0 C1 =>
+          ContDiff ℝ 1 chi ∧
+            (∀ r ∈ Set.Icc 0 (1 / 4), chi r = 1) ∧
+              (∀ (r : ℝ), 1 / 2 ≤ r → chi r = 0) ∧
+                0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1)
+        chi C0 C1 →
+      ∀ (d : ℝ),
+        0 < d →
+          d ≤ 1 / 4 →
+            (fun chi C0 C1 d =>
+                ∃ (_ :
+                  MeasureTheory.MemLp (deriv ((fun chi d r => chi r / (r ^ 2 + d ^ 2)) chi d)) 2
+                    ((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r)),
+                  (d ^ 4 *
+                      ∫ (r : ℝ),
+                        deriv ((fun chi d r => chi r / (r ^ 2 + d ^ 2)) chi d) r ^
+                          2 ∂(MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r) ≤
+                    2 * C0 ^ 2 + 3 / 16 * C1 ^ 2)
+              chi C0 C1 d
+/local/brk/data/artifacts/attempt_3776c1800a3b49759764976a023ffa21/Candidate.lean:3:43: error: unsolved goals
+D1 :
+  let a := 1 / 4;
+  let b := 1 / 2;
+  let Hyp := fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1;
+  let ff := fun chi d r => chi r / (r ^ 2 + d ^ 2);
+  let gg := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2;
+  let ee := fun chi d r => deriv (gg chi d) r + r * ff chi d r;
+  let radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  let r3f := fun chi d r => r ^ 3 * ff chi d r;
+  let rf := fun chi d r => r * ff chi d r;
+  let rg := fun chi d r => r * gg chi d r;
+  let DFGoal := fun chi C0 C1 d =>
+    ∃ (_ : MeasureTheory.MemLp (deriv (ff chi d)) 2 radial),
+      d ^ 4 * ∫ (r : ℝ), deriv (ff chi d) r ^ 2 ∂radial ≤ 2 * C0 ^ 2 + 3 / 16 * C1 ^ 2;
+  let EGoal := fun chi C1 d =>
+    ∃ (_ : MeasureTheory.MemLp (ee chi d) 2 radial), ∫ (r : ℝ), ee chi d r ^ 2 ∂radial ≤ 3 / 8 * C1 ^ 2;
+  let R3FGoal := fun chi C0 d =>
+    ∃ (_ : MeasureTheory.MemLp (r3f chi d) 2 radial), ∫ (r : ℝ), r3f chi d r ^ 2 ∂radial ≤ C0 ^ 2 / 64;
+  let RFGoal := fun chi C0 d =>
+    ∃ (_ : MeasureTheory.MemLp (rf chi d) 2 radial), d ^ 16 * ∫ (r : ℝ), rf chi d r ^ 2 ∂radial ≤ C0 ^ 2 / 64;
+  let RGGoal := fun chi C0 d =>
+    ∃ (_ : MeasureTheory.MemLp (rg chi d) 2 radial), ∫ (r : ℝ), rg chi d r ^ 2 ∂radial ≤ C0 ^ 2 / 8;
+  ∀ (chi : ℝ → ℝ) (C0 C1 : ℝ), Hyp chi C0 C1 → ∀ (d : ℝ), 0 < d → d ≤ a → DFGoal chi C0 C1 d
+⊢ target
