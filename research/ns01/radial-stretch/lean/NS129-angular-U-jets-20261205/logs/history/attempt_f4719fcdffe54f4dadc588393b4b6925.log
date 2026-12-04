@@ -1,0 +1,76 @@
+/local/brk/data/artifacts/attempt_f4719fcdffe54f4dadc588393b4b6925/Candidate.lean:65:2: error: AU_DIAGNOSTIC_BEFORE_CY_NOT_CERTIFICATE
+N : WithTop ℕ∞ := ↑⊤
+qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (r * Real.cos θ) z
+L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ :=
+  fun f r z => iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z
+RD : (ℝ × ℝ → ℝ) → ℝ × ℝ → ℝ := fun f x => deriv (fun r => f (r, x.2)) x.1
+ZD : (ℝ × ℝ → ℝ) → ℝ × ℝ → ℝ := fun f x => deriv (fun z => f (x.1, z)) x.2
+DI : ∀ (f : ℝ × ℝ → ℝ), ContDiff ℝ N f → Differentiable ℝ f
+RP : ∀ (f : ℝ × ℝ → ℝ), ContDiff ℝ N f → ∀ (r z : ℝ), HasDerivAt (fun t => f (t, z)) ((fderiv ℝ f (r, z)) (1, 0)) r
+ZP : ∀ (f : ℝ × ℝ → ℝ), ContDiff ℝ N f → ∀ (r z : ℝ), HasDerivAt (fun t => f (r, t)) ((fderiv ℝ f (r, z)) (0, 1)) z
+rEq : ∀ (f : ℝ × ℝ → ℝ), ContDiff ℝ N f → RD f = fun x => (fderiv ℝ f x) (1, 0)
+zEq : ∀ (f : ℝ × ℝ → ℝ), ContDiff ℝ N f → ZD f = fun x => (fderiv ℝ f x) (0, 1)
+DF : ∀ (f : ℝ × ℝ → ℝ), ContDiff ℝ N f → ContDiff ℝ N (fderiv ℝ f)
+rs : ∀ (f : ℝ × ℝ → ℝ), ContDiff ℝ N f → ContDiff ℝ N (RD f)
+zs : ∀ (f : ℝ × ℝ → ℝ), ContDiff ℝ N f → ContDiff ℝ N (ZD f)
+RHD : ∀ (f : ℝ × ℝ → ℝ), ContDiff ℝ N f → ∀ (r z : ℝ), HasDerivAt (fun t => f (t, z)) (RD f (r, z)) r
+ZHD : ∀ (f : ℝ × ℝ → ℝ), ContDiff ℝ N f → ∀ (r z : ℝ), HasDerivAt (fun t => f (r, t)) (ZD f (r, z)) z
+rNeg : ∀ (f : ℝ × ℝ → ℝ), ContDiff ℝ N f → (RD fun x => -f x) = fun x => -RD f x
+zNeg : ∀ (f : ℝ × ℝ → ℝ), ContDiff ℝ N f → (ZD fun x => -f x) = fun x => -ZD f x
+EV :
+  ∀ (f : ℝ × ℝ → ℝ),
+    ContDiff ℝ N f →
+      ∀ (x v : ℝ × ℝ),
+        fderiv ℝ (fun a => (fderiv ℝ f a) v) x = (ContinuousLinearMap.apply ℝ ℝ) v ∘SL fderiv ℝ (fderiv ℝ f) x
+COMM : ∀ (f : ℝ × ℝ → ℝ), ContDiff ℝ N f → RD (ZD f) = ZD (RD f)
+qreal : ∀ (s z : ℝ), qker s z = Real.exp (s ^ 2 - z ^ 2) * Real.cos (2 * s * z)
+⊢ ∀ (rho : ℝ → ℝ),
+    ContDiff ℝ (↑⊤) rho →
+      Function.Even rho →
+        (∀ (r : ℝ), |r| ≤ 1 → rho r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → rho r = 0) →
+            have y := fun r z =>
+              rho r *
+                (fun r z =>
+                    2 / Real.pi *
+                      ∫ (θ : ℝ) in 0..Real.pi,
+                        Real.sin θ ^ 2 * (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                  r z;
+            have U := fun r z => -deriv (y r) z;
+            have p := fun r z => deriv (fun t => U t z) r;
+            have q := fun r z => deriv (U r) z;
+            have pr := fun r z => deriv (fun s => p s z) r;
+            have pz := fun r z => deriv (p r) z;
+            have qr := fun r z => deriv (fun s => q s z) r;
+            have qz := fun r z => deriv (q r) z;
+            have Omega := fun r z =>
+              if r = 0 then 0
+              else
+                -(fun f r z =>
+                      iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                    y r z;
+            ContDiff ℝ (↑⊤) (Function.uncurry U) ∧
+              ContDiff ℝ (↑⊤) (Function.uncurry p) ∧
+                ContDiff ℝ (↑⊤) (Function.uncurry q) ∧
+                  ContDiff ℝ (↑⊤) (Function.uncurry pr) ∧
+                    ContDiff ℝ (↑⊤) (Function.uncurry pz) ∧
+                      ContDiff ℝ (↑⊤) (Function.uncurry qr) ∧
+                        ContDiff ℝ (↑⊤) (Function.uncurry qz) ∧
+                          (∀ (r z : ℝ), DifferentiableAt ℝ (fun s => p s z) r) ∧
+                            (∀ (r z : ℝ), DifferentiableAt ℝ (p r) z) ∧
+                              (∀ (r z : ℝ), DifferentiableAt ℝ (fun s => q s z) r) ∧
+                                (∀ (r z : ℝ), DifferentiableAt ℝ (q r) z) ∧
+                                  (∀ (r z : ℝ), pz r z = qr r z) ∧
+                                    (∀ (z : ℝ), p 0 z = 0) ∧
+                                      (∀ (r z : ℝ),
+                                          2 ≤ r →
+                                            p r z = 0 ∧ q r z = 0 ∧ pr r z = 0 ∧ pz r z = 0 ∧ qr r z = 0 ∧ qz r z = 0) ∧
+                                        ∀ (r z : ℝ),
+                                          0 < r →
+                                            (fun f r z =>
+                                                  iteratedDeriv 2 (fun t => f t z) r +
+                                                      3 / r * deriv (fun t => f t z) r +
+                                                    iteratedDeriv 2 (f r) z)
+                                                U r z =
+                                              deriv (Omega r) z

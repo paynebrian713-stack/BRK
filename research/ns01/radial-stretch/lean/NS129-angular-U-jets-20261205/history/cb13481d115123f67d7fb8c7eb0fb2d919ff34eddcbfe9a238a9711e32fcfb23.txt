@@ -1,0 +1,24 @@
+let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)
+let qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re
+let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi,(Real.sin θ)^2*qker (r*Real.cos θ) z)
+let L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun f r z =>
+ iteratedDeriv 2 (fun t : ℝ => f t z) r+(3/r)*deriv (fun t : ℝ => f t z) r+iteratedDeriv 2 (f r) z
+change ∀ rho : ℝ → ℝ, _
+have qreal (s z : ℝ) : qker s z=Real.exp (s^2-z^2)*Real.cos (2*s*z) := by
+ have hr : ((((s:ℂ)+(z:ℂ)*Complex.I)^2)).re=s^2-z^2 := by
+  simp only [pow_two,Complex.mul_re,Complex.mul_im,Complex.add_re,Complex.add_im,
+   Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,Complex.I_im]
+  ring
+ have hi : ((((s:ℂ)+(z:ℂ)*Complex.I)^2)).im=2*s*z := by
+  simp only [pow_two,Complex.mul_re,Complex.mul_im,Complex.add_re,Complex.add_im,
+   Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,Complex.I_im]
+  ring
+ dsimp only [qker]
+ rw [Complex.exp_re,hr,hi]
+have cY : ContDiff ℝ N (Function.uncurry Y) := by
+ have ci : ContDiff ℝ N (fun a : (ℝ×ℝ)×ℝ => (Real.sin a.2)^2*qker (a.1.1*Real.cos a.2) a.1.2) := by
+  simp_rw [qreal]
+  fun_prop
+ simpa only [Y,Function.uncurry] using!
+  (ci.parametric_intervalIntegral (μ:=MeasureTheory.volume) (a:=0) (b:=Real.pi)).const_mul (2/Real.pi)
+fail "AU_DIAGNOSTIC_AFTER_CY_NOT_CERTIFICATE"
