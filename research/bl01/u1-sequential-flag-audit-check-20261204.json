@@ -1,0 +1,172 @@
+{
+  "evidence": "outward-rounded binomial enclosures and exact finite paths",
+  "source": "PR214@6eb0acf645f91cc51e72f1bc52378a6b36c0435c",
+  "whole_horizon_false_acceptance_limit": "1/100",
+  "likelihood_reserve": "1/10000",
+  "conditional_tail_scale": "11/9",
+  "fixed_anchors": [
+    {
+      "scoring_rounds": 2,
+      "bath_cap": 970000,
+      "counts": [
+        520135,
+        481336
+      ],
+      "null_tail_uppers": [
+        "0.007946025195",
+        "0.008031281363"
+      ],
+      "nominal_certificate_probability_lower": "0.960536111635"
+    },
+    {
+      "scoring_rounds": 16,
+      "bath_cap": 1240000,
+      "counts": [
+        664739,
+        615140
+      ],
+      "null_tail_uppers": [
+        "0.007975597295",
+        "0.008065903742"
+      ],
+      "nominal_certificate_probability_lower": "0.960178406768"
+    },
+    {
+      "scoring_rounds": 64,
+      "bath_cap": 1430000,
+      "counts": [
+        766488,
+        709289
+      ],
+      "null_tail_uppers": [
+        "0.007971833337",
+        "0.008064664629"
+      ],
+      "nominal_certificate_probability_lower": "0.957542716614"
+    },
+    {
+      "scoring_rounds": 256,
+      "bath_cap": 1630000,
+      "counts": [
+        873585,
+        808387
+      ],
+      "null_tail_uppers": [
+        "0.007980062987",
+        "0.008040592196"
+      ],
+      "nominal_certificate_probability_lower": "0.958101915446"
+    }
+  ],
+  "capped_early_stop": {
+    "scoring_rounds": 64,
+    "scheduled_looks": [
+      {
+        "baths": 1220000,
+        "counts": [
+          654346,
+          605547
+        ],
+        "nominal_certificate_probability_lower": "0.119116900511"
+      },
+      {
+        "baths": 1240000,
+        "counts": [
+          665036,
+          615437
+        ],
+        "nominal_certificate_probability_lower": "0.292736752627"
+      },
+      {
+        "baths": 1260000,
+        "counts": [
+          675725,
+          625326
+        ],
+        "nominal_certificate_probability_lower": "0.436663106588"
+      },
+      {
+        "baths": 1280000,
+        "counts": [
+          686413,
+          635215
+        ],
+        "nominal_certificate_probability_lower": "0.552747737824"
+      },
+      {
+        "baths": 1300000,
+        "counts": [
+          697101,
+          645103
+        ],
+        "nominal_certificate_probability_lower": "0.647784744876"
+      },
+      {
+        "baths": 1320000,
+        "counts": [
+          707788,
+          654990
+        ],
+        "nominal_certificate_probability_lower": "0.724915397353"
+      },
+      {
+        "baths": 1340000,
+        "counts": [
+          718474,
+          664875
+        ],
+        "nominal_certificate_probability_lower": "0.788071521676"
+      },
+      {
+        "baths": 1360000,
+        "counts": [
+          729158,
+          674759
+        ],
+        "nominal_certificate_probability_lower": "0.838157929599"
+      },
+      {
+        "baths": 1380000,
+        "counts": [
+          739839,
+          684641
+        ],
+        "nominal_certificate_probability_lower": "0.878172215365"
+      },
+      {
+        "baths": 1400000,
+        "counts": [
+          750516,
+          694518
+        ],
+        "nominal_certificate_probability_lower": "0.911134500117"
+      },
+      {
+        "baths": 1420000,
+        "counts": [
+          761183,
+          704384
+        ],
+        "nominal_certificate_probability_lower": "0.939382325967"
+      },
+      {
+        "baths": 1430000,
+        "counts": [
+          766488,
+          709289
+        ],
+        "nominal_certificate_probability_lower": "0.957542716614"
+      }
+    ],
+    "nominal_expected_baths_upper_with_cap": 1296817,
+    "nominal_expected_writes_upper_with_cap": 84293105,
+    "max_writes_with_cap": 92950000
+  },
+  "finite_checks": {
+    "exact_small_binomial_cells_checked": 312,
+    "exact_paths_checked": 2048,
+    "strict_null_probability": "499/1000",
+    "wrong_repeated_fixed_look_error_lower": "0.011060700849",
+    "protected_finite_look_error_upper": "0.006234290983"
+  }
+}
