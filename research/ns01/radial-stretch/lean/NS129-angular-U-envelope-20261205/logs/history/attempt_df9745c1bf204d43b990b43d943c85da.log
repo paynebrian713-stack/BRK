@@ -1,0 +1,56 @@
+/local/brk/data/artifacts/attempt_df9745c1bf204d43b990b43d943c85da/Candidate.lean:39:5: error: invalid 'calc' step, left-hand side is
+  |(c * f (↑r * ↑(Real.cos θ) + ↑z * Complex.I)).re| : ℝ
+but is expected to be
+  |K f c (r * Real.cos θ) z| : ℝ
+/local/brk/data/artifacts/attempt_df9745c1bf204d43b990b43d943c85da/Candidate.lean:62:2: error: WE_DIAGNOSTIC_EARLY_ANGULAR_BOUND_NOT_CERTIFICATE
+N : WithTop ℕ∞ := ↑⊤
+qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (r * Real.cos θ) z
+F0 : ℂ → ℂ := fun w => Complex.exp (w ^ 2)
+F1 : ℂ → ℂ := fun w => 2 * w * F0 w
+F2 : ℂ → ℂ := fun w => (2 + 4 * w ^ 2) * F0 w
+F3 : ℂ → ℂ := fun w => (12 * w + 8 * w ^ 3) * F0 w
+K : (ℂ → ℂ) → ℂ → ℝ → ℝ → ℝ := fun f c s z => (c * f (↑s + ↑z * Complex.I)).re
+avg : (ℂ → ℂ) → ℂ → ℕ → ℝ → ℝ → ℝ :=
+  fun f c n r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ ^ n * K f c (r * Real.cos θ) z
+avgBound :
+  ∀ (f w : ℝ → ℝ) (C : ℝ),
+    0 ≤ C → (∀ (θ : ℝ), |w θ| ≤ 1) → (∀ (θ : ℝ), |f θ| ≤ C) → |2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, w θ * f θ| ≤ 2 * C
+E : ℝ → ℝ := fun z => 512 * Real.exp 4 * (1 + z ^ 2) ^ 3 * Real.exp (-z ^ 2)
+ep : ∀ (z : ℝ), 0 ≤ E z
+kb :
+  ∀ (f : ℂ → ℂ) (c : ℂ),
+    ‖c‖ = 1 →
+      (∀ (s z : ℝ), |s| ≤ 2 → ‖f (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2)) →
+        ∀ (n : ℕ), (∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ n| ≤ 1) → ∀ (r z : ℝ), |r| ≤ 2 → |avg f c n r z| ≤ E z
+w0 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 0| ≤ 1
+w1 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 1| ≤ 1
+w2 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 2| ≤ 1
+⊢ ∀ (rho : ℝ → ℝ),
+    ContDiff ℝ (↑⊤) rho →
+      Function.Even rho →
+        (∀ (r : ℝ), |r| ≤ 1 → rho r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → rho r = 0) →
+            have y := fun r z =>
+              rho r *
+                (fun r z =>
+                    2 / Real.pi *
+                      ∫ (θ : ℝ) in 0..Real.pi,
+                        Real.sin θ ^ 2 * (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                  r z;
+            have U := fun r z => -deriv (y r) z;
+            have p := fun r z => deriv (fun s => U s z) r;
+            have q := fun r z => deriv (U r) z;
+            have pr := fun r z => deriv (fun s => p s z) r;
+            have pz := fun r z => deriv (p r) z;
+            have qr := fun r z => deriv (fun s => q s z) r;
+            have qz := fun r z => deriv (q r) z;
+            ∃ C,
+              1 ≤ C ∧
+                have W := fun z => 2048 * C * Real.exp 4 * (1 + z ^ 2) ^ 3 * Real.exp (-z ^ 2);
+                (∀ (z : ℝ), 0 ≤ W z) ∧
+                  MeasureTheory.MemLp W 2 MeasureTheory.volume ∧
+                    ∀ r ∈ Set.Icc 0 2,
+                      ∀ (z : ℝ),
+                        |p r z| ≤ W z ∧
+                          |q r z| ≤ W z ∧ |pr r z| ≤ W z ∧ |pz r z| ≤ W z ∧ |qr r z| ≤ W z ∧ |qz r z| ≤ W z

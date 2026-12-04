@@ -1,0 +1,77 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_864cd0e1fde04594a129a97f37bc9374/Candidate.lean:14:47: error: unsolved goals
+case e'_8
+N : WithTop ℕ∞ := ↑⊤
+qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (r * Real.cos θ) z
+F0 : ℂ → ℂ := fun w => Complex.exp (w ^ 2)
+F1 : ℂ → ℂ := fun w => 2 * w * F0 w
+F2 : ℂ → ℂ := fun w => (2 + 4 * w ^ 2) * F0 w
+F3 : ℂ → ℂ := fun w => (12 * w + 8 * w ^ 3) * F0 w
+df0 : ∀ (w : ℂ), HasDerivAt F0 (F1 w) w
+w : ℂ
+⊢ (fun w => w * Complex.exp (w ^ 2) * 2) = (fun y => y * 2) * fun w => Complex.exp (w ^ 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_864cd0e1fde04594a129a97f37bc9374/Candidate.lean:16:47: error: unsolved goals
+case e'_8
+N : WithTop ℕ∞ := ↑⊤
+qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (r * Real.cos θ) z
+F0 : ℂ → ℂ := fun w => Complex.exp (w ^ 2)
+F1 : ℂ → ℂ := fun w => 2 * w * F0 w
+F2 : ℂ → ℂ := fun w => (2 + 4 * w ^ 2) * F0 w
+F3 : ℂ → ℂ := fun w => (12 * w + 8 * w ^ 3) * F0 w
+df0 : ∀ (w : ℂ), HasDerivAt F0 (F1 w) w
+df1 : ∀ (w : ℂ), HasDerivAt F1 (F2 w) w
+w : ℂ
+⊢ (fun w => w ^ 2 * Complex.exp (w ^ 2) * 4 + Complex.exp (w ^ 2) * 2) =
+    (fun x => 2 + x ^ 2 * 4) * fun w => Complex.exp (w ^ 2)
+/local/brk/data/artifacts/attempt_864cd0e1fde04594a129a97f37bc9374/Candidate.lean:18:2: error: WE_DIAGNOSTIC_BEFORE_SMOOTH_NOT_CERTIFICATE
+N : WithTop ℕ∞ := ↑⊤
+qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (r * Real.cos θ) z
+F0 : ℂ → ℂ := fun w => Complex.exp (w ^ 2)
+F1 : ℂ → ℂ := fun w => 2 * w * F0 w
+F2 : ℂ → ℂ := fun w => (2 + 4 * w ^ 2) * F0 w
+F3 : ℂ → ℂ := fun w => (12 * w + 8 * w ^ 3) * F0 w
+df0 : ∀ (w : ℂ), HasDerivAt F0 (F1 w) w
+df1 : ∀ (w : ℂ), HasDerivAt F1 (F2 w) w
+df2 : ∀ (w : ℂ), HasDerivAt F2 (F3 w) w
+⊢ ∀ (rho : ℝ → ℝ),
+    ContDiff ℝ (↑⊤) rho →
+      Function.Even rho →
+        (∀ (r : ℝ), |r| ≤ 1 → rho r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → rho r = 0) →
+            have y := fun r z =>
+              rho r *
+                (fun r z =>
+                    2 / Real.pi *
+                      ∫ (θ : ℝ) in 0..Real.pi,
+                        Real.sin θ ^ 2 * (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                  r z;
+            have U := fun r z => -deriv (y r) z;
+            have p := fun r z => deriv (fun s => U s z) r;
+            have q := fun r z => deriv (U r) z;
+            have pr := fun r z => deriv (fun s => p s z) r;
+            have pz := fun r z => deriv (p r) z;
+            have qr := fun r z => deriv (fun s => q s z) r;
+            have qz := fun r z => deriv (q r) z;
+            ∃ C,
+              1 ≤ C ∧
+                have W := fun z => 2048 * C * Real.exp 4 * (1 + z ^ 2) ^ 3 * Real.exp (-z ^ 2);
+                (∀ (z : ℝ), 0 ≤ W z) ∧
+                  MeasureTheory.MemLp W 2 MeasureTheory.volume ∧
+                    ∀ r ∈ Set.Icc 0 2,
+                      ∀ (z : ℝ),
+                        |p r z| ≤ W z ∧
+                          |q r z| ≤ W z ∧ |pr r z| ≤ W z ∧ |pz r z| ≤ W z ∧ |qr r z| ≤ W z ∧ |qz r z| ≤ W z

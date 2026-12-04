@@ -1,0 +1,70 @@
+let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)
+let qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re
+let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi,(Real.sin θ)^2*qker (r*Real.cos θ) z)
+change ∀ rho : ℝ → ℝ, _
+let F0 : ℂ → ℂ := fun w => Complex.exp (w^2)
+let F1 : ℂ → ℂ := fun w => 2*w*F0 w
+let F2 : ℂ → ℂ := fun w => (2+4*w^2)*F0 w
+let F3 : ℂ → ℂ := fun w => (12*w+8*w^3)*F0 w
+have kernel (s z : ℝ) (hs : |s|≤2) :
+ ‖F1 ((s:ℂ)+(z:ℂ)*Complex.I)‖≤256*(1+z^2)^3*Real.exp (4-z^2) ∧
+ ‖F2 ((s:ℂ)+(z:ℂ)*Complex.I)‖≤256*(1+z^2)^3*Real.exp (4-z^2) ∧
+ ‖F3 ((s:ℂ)+(z:ℂ)*Complex.I)‖≤256*(1+z^2)^3*Real.exp (4-z^2) := by
+ dsimp only [F1,F2,F3,F0]
+ as_aux_lemma =>
+  let F0 : ℂ → ℂ := fun w => Complex.exp (w^2)
+  let w : ℂ := (s:ℂ)+(z:ℂ)*Complex.I
+  let t : ℝ := 1+z^2
+  have t1 : 1≤t := by dsimp [t];nlinarith only [sq_nonneg z]
+  have t0 : 0≤t := le_trans (by norm_num) t1
+  have hz : |z|≤t := by
+   apply abs_le.mpr
+   constructor <;> dsimp [t] <;> nlinarith [sq_nonneg (z-(1/2:ℝ)),sq_nonneg (z+(1/2:ℝ))]
+  have wt : ‖w‖≤3*t := by
+   have hh := norm_add_le (s:ℂ) ((z:ℂ)*Complex.I)
+   simp only [norm_mul,Complex.norm_real,Complex.norm_I,mul_one,Real.norm_eq_abs] at hh
+   dsimp only [w]
+   linarith
+  have w2 : ‖w‖^2≤9*t^2 := by
+   have hh := mul_le_mul wt wt (norm_nonneg w) (by positivity : 0≤3*t)
+   nlinarith only [hh]
+  have w3 : ‖w‖^3≤27*t^3 := by
+   have hh := mul_le_mul w2 wt (norm_nonneg w) (by positivity : 0≤9*t^2)
+   nlinarith only [hh]
+  have tt : t≤t^2 := by nlinarith only [mul_le_mul_of_nonneg_left t1 t0]
+  have ttt : t^2≤t^3 := by nlinarith only [mul_le_mul_of_nonneg_left t1 (sq_nonneg t)]
+  have re2 : (w^2).re=s^2-z^2 := by
+   dsimp only [w]
+   simp only [pow_two,Complex.mul_re,Complex.mul_im,Complex.add_re,Complex.add_im,Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,Complex.I_im]
+   ring
+  have hse : s^2≤4 := by
+   simpa only [sq_abs,show (2:ℝ)^2=4 by norm_num] using
+    (sq_le_sq₀ (abs_nonneg s) (by norm_num : (0:ℝ)≤2)).mpr hs
+  have ef : ‖F0 w‖≤Real.exp (4-z^2) := by
+   dsimp only [F0]
+   rw [Complex.norm_exp,re2]
+   exact Real.exp_le_exp.mpr (by linarith only [hse])
+  have p2 : ‖(2:ℂ)+4*w^2‖≤2+4*‖w‖^2 := by
+   calc
+    _ ≤ ‖(2:ℂ)‖+‖4*w^2‖ := norm_add_le _ _
+    _ = _ := by norm_num [norm_mul,norm_pow]
+  have p3 : ‖(12:ℂ)*w+8*w^3‖≤12*‖w‖+8*‖w‖^3 := by
+   calc
+    _ ≤ ‖(12:ℂ)*w‖+‖8*w^3‖ := norm_add_le _ _
+    _ = _ := by norm_num [norm_mul,norm_pow]
+  have c1 : 2*‖w‖≤256*t^3 := by nlinarith only [wt,t1,tt,ttt]
+  have c2 : ‖(2:ℂ)+4*w^2‖≤256*t^3 := by nlinarith only [p2,w2,t1,tt,ttt]
+  have c3 : ‖(12:ℂ)*w+8*w^3‖≤256*t^3 := by nlinarith only [p3,wt,w3,t1,tt,ttt]
+  constructor
+  · dsimp only [F1]
+    rw [norm_mul,norm_mul]
+    rw [show ‖(2:ℂ)‖=(2:ℝ) by norm_num]
+    exact mul_le_mul c1 ef (norm_nonneg _) (by positivity)
+  constructor
+  · dsimp only [F2]
+    rw [norm_mul]
+    exact mul_le_mul c2 ef (norm_nonneg _) (by positivity)
+  · dsimp only [F3]
+    rw [norm_mul]
+    exact mul_le_mul c3 ef (norm_nonneg _) (by positivity)
+fail "WE_DIAGNOSTIC_EARLY_KERNEL_NOT_CERTIFICATE"

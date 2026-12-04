@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "identity_count": 31,
+  "identities": [
+    "complex Gaussian derivative 1",
+    "complex Gaussian derivative 2",
+    "complex Gaussian derivative 3",
+    "original complex real trace",
+    "actual kernel mixed derivative 1/0",
+    "angular chain factors 1/0",
+    "actual kernel mixed derivative 0/1",
+    "angular chain factors 0/1",
+    "actual kernel mixed derivative 2/0",
+    "angular chain factors 2/0",
+    "actual kernel mixed derivative 1/1",
+    "angular chain factors 1/1",
+    "actual kernel mixed derivative 0/2",
+    "angular chain factors 0/2",
+    "actual kernel mixed derivative 3/0",
+    "angular chain factors 3/0",
+    "actual kernel mixed derivative 2/1",
+    "angular chain factors 2/1",
+    "actual kernel mixed derivative 1/2",
+    "angular chain factors 1/2",
+    "actual kernel mixed derivative 0/3",
+    "angular chain factors 0/3",
+    "actual cutoff jet p",
+    "actual cutoff jet q",
+    "actual cutoff jet pr",
+    "actual cutoff jet pz",
+    "actual cutoff jet qr",
+    "actual cutoff jet qz",
+    "mixed jet compatibility",
+    "polynomial Gaussian expansion",
+    "fourfold final envelope"
+  ],
+  "nonnegative_polynomial_certificates": {
+    "first": {
+      "coefficients_descending": [
+        "256",
+        "768",
+        "762",
+        "250"
+      ],
+      "passed": true
+    },
+    "second": {
+      "coefficients_descending": [
+        "256",
+        "732",
+        "696",
+        "218"
+      ],
+      "passed": true
+    },
+    "third": {
+      "coefficients_descending": [
+        "40",
+        "120",
+        "84",
+        "4"
+      ],
+      "passed": true
+    }
+  },
+  "negative_controls": {
+    "separable substitution changes original radial curvature": true,
+    "omitted cutoff first derivative changes p": true,
+    "omitted second copy of rho prime changes pr": true,
+    "old quadratic kernel budget fails for third derivative": true,
+    "omitted angular cosine changes derivative": true,
+    "dropping Gaussian decay loses L2": true
+  },
+  "jet_coefficient_budgets": [
+    2,
+    1,
+    4,
+    2,
+    2,
+    1
+  ],
+  "sympy_version": "1.14.0",
+  "scope": "Original angular Gaussian kernel and its first three mixed derivatives, exact cutoff product identities, polynomial coefficient budgets and diagnostic errors. No claim to universal analytic certificate, optimal constants, full P02, Cartesian/minimax/NS, peer review or originality."
+}

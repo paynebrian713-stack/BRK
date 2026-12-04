@@ -1,0 +1,910 @@
+/local/brk/data/artifacts/attempt_5cee39dac27b4a9d988331ece34497e5/Candidate.lean:154:9: warning: `ext` did not consume the patterns `t`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/local/brk/data/artifacts/attempt_5cee39dac27b4a9d988331ece34497e5/Candidate.lean:155:52: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/local/brk/data/artifacts/attempt_5cee39dac27b4a9d988331ece34497e5/Candidate.lean:155:83: warning: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_5cee39dac27b4a9d988331ece34497e5/Candidate.lean:278:85: error: unsolved goals
+case e'_8
+N : WithTop ℕ∞ := ↑⊤
+qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (r * Real.cos θ) z
+F0 : ℂ → ℂ := fun w => Complex.exp (w ^ 2)
+F1 : ℂ → ℂ := fun w => 2 * w * F0 w
+F2 : ℂ → ℂ := fun w => (2 + 4 * w ^ 2) * F0 w
+F3 : ℂ → ℂ := fun w => (12 * w + 8 * w ^ 3) * F0 w
+K : (ℂ → ℂ) → ℂ → ℝ → ℝ → ℝ := fun f c s z => (c * f (↑s + ↑z * Complex.I)).re
+avg : (ℂ → ℂ) → ℂ → ℕ → ℝ → ℝ → ℝ :=
+  fun f c n r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ ^ n * K f c (r * Real.cos θ) z
+avgBound :
+  ∀ (f w : ℝ → ℝ) (C : ℝ),
+    0 ≤ C → (∀ (θ : ℝ), |w θ| ≤ 1) → (∀ (θ : ℝ), |f θ| ≤ C) → |2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, w θ * f θ| ≤ 2 * C
+E : ℝ → ℝ := fun z => 512 * Real.exp 4 * (1 + z ^ 2) ^ 3 * Real.exp (-z ^ 2)
+ep : ∀ (z : ℝ), 0 ≤ E z
+kb :
+  ∀ (f : ℂ → ℂ) (c : ℂ),
+    ‖c‖ = 1 →
+      (∀ (s z : ℝ), |s| ≤ 2 → ‖f (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2)) →
+        ∀ (n : ℕ), (∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ n| ≤ 1) → ∀ (r z : ℝ), |r| ≤ 2 → |avg f c n r z| ≤ E z
+w0 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 0| ≤ 1
+w1 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 1| ≤ 1
+w2 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 2| ≤ 1
+kernel :
+  ∀ (s z : ℝ),
+    |s| ≤ 2 →
+      ‖F1 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2) ∧
+        ‖F2 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2) ∧
+          ‖F3 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2)
+df0 : ∀ (w : ℂ), HasDerivAt F0 (F1 w) w
+df1 : ∀ (w : ℂ), HasDerivAt F1 (F2 w) w
+df2 : ∀ (w : ℂ), HasDerivAt F2 (F3 w) w
+sm0 : ContDiff ℝ 1 F0
+sm1 : ContDiff ℝ 1 F1
+sm2 : ContDiff ℝ 1 F2
+ks :
+  ∀ (f g : ℂ → ℂ),
+    (∀ (w : ℂ), HasDerivAt f (g w) w) → ∀ (c : ℂ) (s z : ℝ), HasDerivAt (fun t => K f c t z) (K g c s z) s
+kz :
+  ∀ (f g : ℂ → ℂ),
+    (∀ (w : ℂ), HasDerivAt f (g w) w) → ∀ (c : ℂ) (s z : ℝ), HasDerivAt (fun t => K f c s t) (K g (c * Complex.I) s z) z
+smoothK : ∀ (f : ℂ → ℂ), ContDiff ℝ 1 f → ∀ (c : ℂ), ContDiff ℝ 1 (Function.uncurry (K f c))
+under :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (x θ : ℝ), HasDerivAt (fun t => f t θ) (g x θ) x) →
+        ∀ (x : ℝ), HasDerivAt (fun t => ∫ (θ : ℝ) in 0..Real.pi, f t θ) (∫ (θ : ℝ) in 0..Real.pi, g x θ) x
+avgReal : (ℝ → ℝ → ℝ) → ℕ → ℝ → ℝ → ℝ :=
+  fun f n r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ ^ n * f (r * Real.cos θ) z
+arr :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (s z : ℝ), HasDerivAt (fun t => f t z) (g s z) s) →
+        ∀ (n : ℕ) (r z : ℝ), HasDerivAt (fun t => avgReal f n t z) (avgReal g (n + 1) r z) r
+azz :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (s z : ℝ), HasDerivAt (f s) (g s z) z) → ∀ (n : ℕ) (r z : ℝ), HasDerivAt (avgReal f n r) (avgReal g n r z) z
+ar :
+  ∀ (f g : ℂ → ℂ),
+    ContDiff ℝ 1 f →
+      (∀ (w : ℂ), HasDerivAt f (g w) w) →
+        ∀ (c : ℂ) (n : ℕ) (r z : ℝ), HasDerivAt (fun t => avg f c n t z) (avg g c (n + 1) r z) r
+az :
+  ∀ (f g : ℂ → ℂ),
+    ContDiff ℝ 1 f →
+      (∀ (w : ℂ), HasDerivAt f (g w) w) →
+        ∀ (c : ℂ) (n : ℕ) (r z : ℝ), HasDerivAt (avg f c n r) (avg g (c * Complex.I) n r z) z
+PG : ∀ (n : ℕ), MeasureTheory.MemLp (fun z => z ^ n * Real.exp (-z ^ 2)) 2 MeasureTheory.volume
+me : MeasureTheory.MemLp E 2 MeasureTheory.volume
+rho : ℝ → ℝ
+hrho : ContDiff ℝ (↑⊤) rho
+heven : Function.Even rho
+hinner : ∀ (r : ℝ), |r| ≤ 1 → rho r = 1
+houter : ∀ (r : ℝ), 2 ≤ |r| → rho r = 0
+y : ℝ → ℝ → ℝ := fun r z => rho r * Y r z
+U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z
+p : ℝ → ℝ → ℝ := fun r z => deriv (fun s => U s z) r
+q : ℝ → ℝ → ℝ := fun r z => deriv (U r) z
+pr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => p s z) r
+pz : ℝ → ℝ → ℝ := fun r z => deriv (p r) z
+qr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => q s z) r
+qz : ℝ → ℝ → ℝ := fun r z => deriv (q r) z
+a : ℝ → ℝ → ℝ := avg F1 Complex.I 0
+b : ℝ → ℝ → ℝ := avg F2 Complex.I 1
+c : ℝ → ℝ → ℝ := avg F2 (Complex.I * Complex.I) 0
+d : ℝ → ℝ → ℝ := avg F3 Complex.I 2
+e : ℝ → ℝ → ℝ := avg F3 (Complex.I * Complex.I) 1
+f : ℝ → ℝ → ℝ := avg F3 (Complex.I * Complex.I * Complex.I) 0
+ye : Y = avg F0 1 0
+yZ : ∀ (r z : ℝ), HasDerivAt (Y r) (a r z) z
+aR : ∀ (r z : ℝ), HasDerivAt (fun t => a t z) (b r z) r
+aZ : ∀ (r z : ℝ), HasDerivAt (a r) (c r z) z
+bR : ∀ (r z : ℝ), HasDerivAt (fun t => b t z) (d r z) r
+bZ : ∀ (r z : ℝ), HasDerivAt (b r) (e r z) z
+cR : ∀ (r z : ℝ), HasDerivAt (fun t => c t z) (e r z) r
+cZ : ∀ (r z : ℝ), HasDerivAt (c r) (f r z) z
+cd : ContDiff ℝ N (deriv rho)
+cdd : ContDiff ℝ N (deriv (deriv rho))
+rhD : ∀ (r : ℝ), HasDerivAt rho (deriv rho r) r
+rhDD : ∀ (r : ℝ), HasDerivAt (deriv rho) (deriv (deriv rho) r) r
+ue : ∀ (r z : ℝ), U r z = -rho r * a r z
+r z t : ℝ
+⊢ -(rho t * a t z) = (-(rho * fun t => a t z)) t
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_5cee39dac27b4a9d988331ece34497e5/Candidate.lean:287:4: error: unsolved goals
+case e'_8
+N : WithTop ℕ∞ := ↑⊤
+qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (r * Real.cos θ) z
+F0 : ℂ → ℂ := fun w => Complex.exp (w ^ 2)
+F1 : ℂ → ℂ := fun w => 2 * w * F0 w
+F2 : ℂ → ℂ := fun w => (2 + 4 * w ^ 2) * F0 w
+F3 : ℂ → ℂ := fun w => (12 * w + 8 * w ^ 3) * F0 w
+K : (ℂ → ℂ) → ℂ → ℝ → ℝ → ℝ := fun f c s z => (c * f (↑s + ↑z * Complex.I)).re
+avg : (ℂ → ℂ) → ℂ → ℕ → ℝ → ℝ → ℝ :=
+  fun f c n r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ ^ n * K f c (r * Real.cos θ) z
+avgBound :
+  ∀ (f w : ℝ → ℝ) (C : ℝ),
+    0 ≤ C → (∀ (θ : ℝ), |w θ| ≤ 1) → (∀ (θ : ℝ), |f θ| ≤ C) → |2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, w θ * f θ| ≤ 2 * C
+E : ℝ → ℝ := fun z => 512 * Real.exp 4 * (1 + z ^ 2) ^ 3 * Real.exp (-z ^ 2)
+ep : ∀ (z : ℝ), 0 ≤ E z
+kb :
+  ∀ (f : ℂ → ℂ) (c : ℂ),
+    ‖c‖ = 1 →
+      (∀ (s z : ℝ), |s| ≤ 2 → ‖f (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2)) →
+        ∀ (n : ℕ), (∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ n| ≤ 1) → ∀ (r z : ℝ), |r| ≤ 2 → |avg f c n r z| ≤ E z
+w0 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 0| ≤ 1
+w1 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 1| ≤ 1
+w2 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 2| ≤ 1
+kernel :
+  ∀ (s z : ℝ),
+    |s| ≤ 2 →
+      ‖F1 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2) ∧
+        ‖F2 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2) ∧
+          ‖F3 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2)
+df0 : ∀ (w : ℂ), HasDerivAt F0 (F1 w) w
+df1 : ∀ (w : ℂ), HasDerivAt F1 (F2 w) w
+df2 : ∀ (w : ℂ), HasDerivAt F2 (F3 w) w
+sm0 : ContDiff ℝ 1 F0
+sm1 : ContDiff ℝ 1 F1
+sm2 : ContDiff ℝ 1 F2
+ks :
+  ∀ (f g : ℂ → ℂ),
+    (∀ (w : ℂ), HasDerivAt f (g w) w) → ∀ (c : ℂ) (s z : ℝ), HasDerivAt (fun t => K f c t z) (K g c s z) s
+kz :
+  ∀ (f g : ℂ → ℂ),
+    (∀ (w : ℂ), HasDerivAt f (g w) w) → ∀ (c : ℂ) (s z : ℝ), HasDerivAt (fun t => K f c s t) (K g (c * Complex.I) s z) z
+smoothK : ∀ (f : ℂ → ℂ), ContDiff ℝ 1 f → ∀ (c : ℂ), ContDiff ℝ 1 (Function.uncurry (K f c))
+under :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (x θ : ℝ), HasDerivAt (fun t => f t θ) (g x θ) x) →
+        ∀ (x : ℝ), HasDerivAt (fun t => ∫ (θ : ℝ) in 0..Real.pi, f t θ) (∫ (θ : ℝ) in 0..Real.pi, g x θ) x
+avgReal : (ℝ → ℝ → ℝ) → ℕ → ℝ → ℝ → ℝ :=
+  fun f n r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ ^ n * f (r * Real.cos θ) z
+arr :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (s z : ℝ), HasDerivAt (fun t => f t z) (g s z) s) →
+        ∀ (n : ℕ) (r z : ℝ), HasDerivAt (fun t => avgReal f n t z) (avgReal g (n + 1) r z) r
+azz :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (s z : ℝ), HasDerivAt (f s) (g s z) z) → ∀ (n : ℕ) (r z : ℝ), HasDerivAt (avgReal f n r) (avgReal g n r z) z
+ar :
+  ∀ (f g : ℂ → ℂ),
+    ContDiff ℝ 1 f →
+      (∀ (w : ℂ), HasDerivAt f (g w) w) →
+        ∀ (c : ℂ) (n : ℕ) (r z : ℝ), HasDerivAt (fun t => avg f c n t z) (avg g c (n + 1) r z) r
+az :
+  ∀ (f g : ℂ → ℂ),
+    ContDiff ℝ 1 f →
+      (∀ (w : ℂ), HasDerivAt f (g w) w) →
+        ∀ (c : ℂ) (n : ℕ) (r z : ℝ), HasDerivAt (avg f c n r) (avg g (c * Complex.I) n r z) z
+PG : ∀ (n : ℕ), MeasureTheory.MemLp (fun z => z ^ n * Real.exp (-z ^ 2)) 2 MeasureTheory.volume
+me : MeasureTheory.MemLp E 2 MeasureTheory.volume
+rho : ℝ → ℝ
+hrho : ContDiff ℝ (↑⊤) rho
+heven : Function.Even rho
+hinner : ∀ (r : ℝ), |r| ≤ 1 → rho r = 1
+houter : ∀ (r : ℝ), 2 ≤ |r| → rho r = 0
+y : ℝ → ℝ → ℝ := fun r z => rho r * Y r z
+U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z
+p : ℝ → ℝ → ℝ := fun r z => deriv (fun s => U s z) r
+q : ℝ → ℝ → ℝ := fun r z => deriv (U r) z
+pr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => p s z) r
+pz : ℝ → ℝ → ℝ := fun r z => deriv (p r) z
+qr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => q s z) r
+qz : ℝ → ℝ → ℝ := fun r z => deriv (q r) z
+a : ℝ → ℝ → ℝ := avg F1 Complex.I 0
+b : ℝ → ℝ → ℝ := avg F2 Complex.I 1
+c : ℝ → ℝ → ℝ := avg F2 (Complex.I * Complex.I) 0
+d : ℝ → ℝ → ℝ := avg F3 Complex.I 2
+e : ℝ → ℝ → ℝ := avg F3 (Complex.I * Complex.I) 1
+f : ℝ → ℝ → ℝ := avg F3 (Complex.I * Complex.I * Complex.I) 0
+ye : Y = avg F0 1 0
+yZ : ∀ (r z : ℝ), HasDerivAt (Y r) (a r z) z
+aR : ∀ (r z : ℝ), HasDerivAt (fun t => a t z) (b r z) r
+aZ : ∀ (r z : ℝ), HasDerivAt (a r) (c r z) z
+bR : ∀ (r z : ℝ), HasDerivAt (fun t => b t z) (d r z) r
+bZ : ∀ (r z : ℝ), HasDerivAt (b r) (e r z) z
+cR : ∀ (r z : ℝ), HasDerivAt (fun t => c t z) (e r z) r
+cZ : ∀ (r z : ℝ), HasDerivAt (c r) (f r z) z
+cd : ContDiff ℝ N (deriv rho)
+cdd : ContDiff ℝ N (deriv (deriv rho))
+rhD : ∀ (r : ℝ), HasDerivAt rho (deriv rho r) r
+rhDD : ∀ (r : ℝ), HasDerivAt (deriv rho) (deriv (deriv rho) r) r
+ue : ∀ (r z : ℝ), U r z = -rho r * a r z
+pe : ∀ (r z : ℝ), p r z = -(deriv rho r * a r z + rho r * b r z)
+r z t : ℝ
+⊢ -(rho r * a r t) = (-fun y => rho r * a r y) t
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_5cee39dac27b4a9d988331ece34497e5/Candidate.lean:305:85: error: unsolved goals
+case e'_8
+N : WithTop ℕ∞ := ↑⊤
+qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (r * Real.cos θ) z
+F0 : ℂ → ℂ := fun w => Complex.exp (w ^ 2)
+F1 : ℂ → ℂ := fun w => 2 * w * F0 w
+F2 : ℂ → ℂ := fun w => (2 + 4 * w ^ 2) * F0 w
+F3 : ℂ → ℂ := fun w => (12 * w + 8 * w ^ 3) * F0 w
+K : (ℂ → ℂ) → ℂ → ℝ → ℝ → ℝ := fun f c s z => (c * f (↑s + ↑z * Complex.I)).re
+avg : (ℂ → ℂ) → ℂ → ℕ → ℝ → ℝ → ℝ :=
+  fun f c n r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ ^ n * K f c (r * Real.cos θ) z
+avgBound :
+  ∀ (f w : ℝ → ℝ) (C : ℝ),
+    0 ≤ C → (∀ (θ : ℝ), |w θ| ≤ 1) → (∀ (θ : ℝ), |f θ| ≤ C) → |2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, w θ * f θ| ≤ 2 * C
+E : ℝ → ℝ := fun z => 512 * Real.exp 4 * (1 + z ^ 2) ^ 3 * Real.exp (-z ^ 2)
+ep : ∀ (z : ℝ), 0 ≤ E z
+kb :
+  ∀ (f : ℂ → ℂ) (c : ℂ),
+    ‖c‖ = 1 →
+      (∀ (s z : ℝ), |s| ≤ 2 → ‖f (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2)) →
+        ∀ (n : ℕ), (∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ n| ≤ 1) → ∀ (r z : ℝ), |r| ≤ 2 → |avg f c n r z| ≤ E z
+w0 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 0| ≤ 1
+w1 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 1| ≤ 1
+w2 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 2| ≤ 1
+kernel :
+  ∀ (s z : ℝ),
+    |s| ≤ 2 →
+      ‖F1 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2) ∧
+        ‖F2 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2) ∧
+          ‖F3 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2)
+df0 : ∀ (w : ℂ), HasDerivAt F0 (F1 w) w
+df1 : ∀ (w : ℂ), HasDerivAt F1 (F2 w) w
+df2 : ∀ (w : ℂ), HasDerivAt F2 (F3 w) w
+sm0 : ContDiff ℝ 1 F0
+sm1 : ContDiff ℝ 1 F1
+sm2 : ContDiff ℝ 1 F2
+ks :
+  ∀ (f g : ℂ → ℂ),
+    (∀ (w : ℂ), HasDerivAt f (g w) w) → ∀ (c : ℂ) (s z : ℝ), HasDerivAt (fun t => K f c t z) (K g c s z) s
+kz :
+  ∀ (f g : ℂ → ℂ),
+    (∀ (w : ℂ), HasDerivAt f (g w) w) → ∀ (c : ℂ) (s z : ℝ), HasDerivAt (fun t => K f c s t) (K g (c * Complex.I) s z) z
+smoothK : ∀ (f : ℂ → ℂ), ContDiff ℝ 1 f → ∀ (c : ℂ), ContDiff ℝ 1 (Function.uncurry (K f c))
+under :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (x θ : ℝ), HasDerivAt (fun t => f t θ) (g x θ) x) →
+        ∀ (x : ℝ), HasDerivAt (fun t => ∫ (θ : ℝ) in 0..Real.pi, f t θ) (∫ (θ : ℝ) in 0..Real.pi, g x θ) x
+avgReal : (ℝ → ℝ → ℝ) → ℕ → ℝ → ℝ → ℝ :=
+  fun f n r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ ^ n * f (r * Real.cos θ) z
+arr :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (s z : ℝ), HasDerivAt (fun t => f t z) (g s z) s) →
+        ∀ (n : ℕ) (r z : ℝ), HasDerivAt (fun t => avgReal f n t z) (avgReal g (n + 1) r z) r
+azz :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (s z : ℝ), HasDerivAt (f s) (g s z) z) → ∀ (n : ℕ) (r z : ℝ), HasDerivAt (avgReal f n r) (avgReal g n r z) z
+ar :
+  ∀ (f g : ℂ → ℂ),
+    ContDiff ℝ 1 f →
+      (∀ (w : ℂ), HasDerivAt f (g w) w) →
+        ∀ (c : ℂ) (n : ℕ) (r z : ℝ), HasDerivAt (fun t => avg f c n t z) (avg g c (n + 1) r z) r
+az :
+  ∀ (f g : ℂ → ℂ),
+    ContDiff ℝ 1 f →
+      (∀ (w : ℂ), HasDerivAt f (g w) w) →
+        ∀ (c : ℂ) (n : ℕ) (r z : ℝ), HasDerivAt (avg f c n r) (avg g (c * Complex.I) n r z) z
+PG : ∀ (n : ℕ), MeasureTheory.MemLp (fun z => z ^ n * Real.exp (-z ^ 2)) 2 MeasureTheory.volume
+me : MeasureTheory.MemLp E 2 MeasureTheory.volume
+rho : ℝ → ℝ
+hrho : ContDiff ℝ (↑⊤) rho
+heven : Function.Even rho
+hinner : ∀ (r : ℝ), |r| ≤ 1 → rho r = 1
+houter : ∀ (r : ℝ), 2 ≤ |r| → rho r = 0
+y : ℝ → ℝ → ℝ := fun r z => rho r * Y r z
+U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z
+p : ℝ → ℝ → ℝ := fun r z => deriv (fun s => U s z) r
+q : ℝ → ℝ → ℝ := fun r z => deriv (U r) z
+pr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => p s z) r
+pz : ℝ → ℝ → ℝ := fun r z => deriv (p r) z
+qr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => q s z) r
+qz : ℝ → ℝ → ℝ := fun r z => deriv (q r) z
+a : ℝ → ℝ → ℝ := avg F1 Complex.I 0
+b : ℝ → ℝ → ℝ := avg F2 Complex.I 1
+c : ℝ → ℝ → ℝ := avg F2 (Complex.I * Complex.I) 0
+d : ℝ → ℝ → ℝ := avg F3 Complex.I 2
+e : ℝ → ℝ → ℝ := avg F3 (Complex.I * Complex.I) 1
+f : ℝ → ℝ → ℝ := avg F3 (Complex.I * Complex.I * Complex.I) 0
+ye : Y = avg F0 1 0
+yZ : ∀ (r z : ℝ), HasDerivAt (Y r) (a r z) z
+aR : ∀ (r z : ℝ), HasDerivAt (fun t => a t z) (b r z) r
+aZ : ∀ (r z : ℝ), HasDerivAt (a r) (c r z) z
+bR : ∀ (r z : ℝ), HasDerivAt (fun t => b t z) (d r z) r
+bZ : ∀ (r z : ℝ), HasDerivAt (b r) (e r z) z
+cR : ∀ (r z : ℝ), HasDerivAt (fun t => c t z) (e r z) r
+cZ : ∀ (r z : ℝ), HasDerivAt (c r) (f r z) z
+cd : ContDiff ℝ N (deriv rho)
+cdd : ContDiff ℝ N (deriv (deriv rho))
+rhD : ∀ (r : ℝ), HasDerivAt rho (deriv rho r) r
+rhDD : ∀ (r : ℝ), HasDerivAt (deriv rho) (deriv (deriv rho) r) r
+ue : ∀ (r z : ℝ), U r z = -rho r * a r z
+pe : ∀ (r z : ℝ), p r z = -(deriv rho r * a r z + rho r * b r z)
+qe : ∀ (r z : ℝ), q r z = -rho r * c r z
+pre : ∀ (r z : ℝ), pr r z = -(deriv (deriv rho) r * a r z + deriv rho r * b r z + (deriv rho r * b r z + rho r * d r z))
+pze : ∀ (r z : ℝ), pz r z = -(deriv rho r * c r z + rho r * e r z)
+r z t : ℝ
+⊢ -(rho t * c t z) = (-(rho * fun t => c t z)) t
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_5cee39dac27b4a9d988331ece34497e5/Candidate.lean:314:4: error: unsolved goals
+case e'_8
+N : WithTop ℕ∞ := ↑⊤
+qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (r * Real.cos θ) z
+F0 : ℂ → ℂ := fun w => Complex.exp (w ^ 2)
+F1 : ℂ → ℂ := fun w => 2 * w * F0 w
+F2 : ℂ → ℂ := fun w => (2 + 4 * w ^ 2) * F0 w
+F3 : ℂ → ℂ := fun w => (12 * w + 8 * w ^ 3) * F0 w
+K : (ℂ → ℂ) → ℂ → ℝ → ℝ → ℝ := fun f c s z => (c * f (↑s + ↑z * Complex.I)).re
+avg : (ℂ → ℂ) → ℂ → ℕ → ℝ → ℝ → ℝ :=
+  fun f c n r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ ^ n * K f c (r * Real.cos θ) z
+avgBound :
+  ∀ (f w : ℝ → ℝ) (C : ℝ),
+    0 ≤ C → (∀ (θ : ℝ), |w θ| ≤ 1) → (∀ (θ : ℝ), |f θ| ≤ C) → |2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, w θ * f θ| ≤ 2 * C
+E : ℝ → ℝ := fun z => 512 * Real.exp 4 * (1 + z ^ 2) ^ 3 * Real.exp (-z ^ 2)
+ep : ∀ (z : ℝ), 0 ≤ E z
+kb :
+  ∀ (f : ℂ → ℂ) (c : ℂ),
+    ‖c‖ = 1 →
+      (∀ (s z : ℝ), |s| ≤ 2 → ‖f (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2)) →
+        ∀ (n : ℕ), (∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ n| ≤ 1) → ∀ (r z : ℝ), |r| ≤ 2 → |avg f c n r z| ≤ E z
+w0 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 0| ≤ 1
+w1 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 1| ≤ 1
+w2 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 2| ≤ 1
+kernel :
+  ∀ (s z : ℝ),
+    |s| ≤ 2 →
+      ‖F1 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2) ∧
+        ‖F2 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2) ∧
+          ‖F3 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2)
+df0 : ∀ (w : ℂ), HasDerivAt F0 (F1 w) w
+df1 : ∀ (w : ℂ), HasDerivAt F1 (F2 w) w
+df2 : ∀ (w : ℂ), HasDerivAt F2 (F3 w) w
+sm0 : ContDiff ℝ 1 F0
+sm1 : ContDiff ℝ 1 F1
+sm2 : ContDiff ℝ 1 F2
+ks :
+  ∀ (f g : ℂ → ℂ),
+    (∀ (w : ℂ), HasDerivAt f (g w) w) → ∀ (c : ℂ) (s z : ℝ), HasDerivAt (fun t => K f c t z) (K g c s z) s
+kz :
+  ∀ (f g : ℂ → ℂ),
+    (∀ (w : ℂ), HasDerivAt f (g w) w) → ∀ (c : ℂ) (s z : ℝ), HasDerivAt (fun t => K f c s t) (K g (c * Complex.I) s z) z
+smoothK : ∀ (f : ℂ → ℂ), ContDiff ℝ 1 f → ∀ (c : ℂ), ContDiff ℝ 1 (Function.uncurry (K f c))
+under :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (x θ : ℝ), HasDerivAt (fun t => f t θ) (g x θ) x) →
+        ∀ (x : ℝ), HasDerivAt (fun t => ∫ (θ : ℝ) in 0..Real.pi, f t θ) (∫ (θ : ℝ) in 0..Real.pi, g x θ) x
+avgReal : (ℝ → ℝ → ℝ) → ℕ → ℝ → ℝ → ℝ :=
+  fun f n r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ ^ n * f (r * Real.cos θ) z
+arr :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (s z : ℝ), HasDerivAt (fun t => f t z) (g s z) s) →
+        ∀ (n : ℕ) (r z : ℝ), HasDerivAt (fun t => avgReal f n t z) (avgReal g (n + 1) r z) r
+azz :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (s z : ℝ), HasDerivAt (f s) (g s z) z) → ∀ (n : ℕ) (r z : ℝ), HasDerivAt (avgReal f n r) (avgReal g n r z) z
+ar :
+  ∀ (f g : ℂ → ℂ),
+    ContDiff ℝ 1 f →
+      (∀ (w : ℂ), HasDerivAt f (g w) w) →
+        ∀ (c : ℂ) (n : ℕ) (r z : ℝ), HasDerivAt (fun t => avg f c n t z) (avg g c (n + 1) r z) r
+az :
+  ∀ (f g : ℂ → ℂ),
+    ContDiff ℝ 1 f →
+      (∀ (w : ℂ), HasDerivAt f (g w) w) →
+        ∀ (c : ℂ) (n : ℕ) (r z : ℝ), HasDerivAt (avg f c n r) (avg g (c * Complex.I) n r z) z
+PG : ∀ (n : ℕ), MeasureTheory.MemLp (fun z => z ^ n * Real.exp (-z ^ 2)) 2 MeasureTheory.volume
+me : MeasureTheory.MemLp E 2 MeasureTheory.volume
+rho : ℝ → ℝ
+hrho : ContDiff ℝ (↑⊤) rho
+heven : Function.Even rho
+hinner : ∀ (r : ℝ), |r| ≤ 1 → rho r = 1
+houter : ∀ (r : ℝ), 2 ≤ |r| → rho r = 0
+y : ℝ → ℝ → ℝ := fun r z => rho r * Y r z
+U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z
+p : ℝ → ℝ → ℝ := fun r z => deriv (fun s => U s z) r
+q : ℝ → ℝ → ℝ := fun r z => deriv (U r) z
+pr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => p s z) r
+pz : ℝ → ℝ → ℝ := fun r z => deriv (p r) z
+qr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => q s z) r
+qz : ℝ → ℝ → ℝ := fun r z => deriv (q r) z
+a : ℝ → ℝ → ℝ := avg F1 Complex.I 0
+b : ℝ → ℝ → ℝ := avg F2 Complex.I 1
+c : ℝ → ℝ → ℝ := avg F2 (Complex.I * Complex.I) 0
+d : ℝ → ℝ → ℝ := avg F3 Complex.I 2
+e : ℝ → ℝ → ℝ := avg F3 (Complex.I * Complex.I) 1
+f : ℝ → ℝ → ℝ := avg F3 (Complex.I * Complex.I * Complex.I) 0
+ye : Y = avg F0 1 0
+yZ : ∀ (r z : ℝ), HasDerivAt (Y r) (a r z) z
+aR : ∀ (r z : ℝ), HasDerivAt (fun t => a t z) (b r z) r
+aZ : ∀ (r z : ℝ), HasDerivAt (a r) (c r z) z
+bR : ∀ (r z : ℝ), HasDerivAt (fun t => b t z) (d r z) r
+bZ : ∀ (r z : ℝ), HasDerivAt (b r) (e r z) z
+cR : ∀ (r z : ℝ), HasDerivAt (fun t => c t z) (e r z) r
+cZ : ∀ (r z : ℝ), HasDerivAt (c r) (f r z) z
+cd : ContDiff ℝ N (deriv rho)
+cdd : ContDiff ℝ N (deriv (deriv rho))
+rhD : ∀ (r : ℝ), HasDerivAt rho (deriv rho r) r
+rhDD : ∀ (r : ℝ), HasDerivAt (deriv rho) (deriv (deriv rho) r) r
+ue : ∀ (r z : ℝ), U r z = -rho r * a r z
+pe : ∀ (r z : ℝ), p r z = -(deriv rho r * a r z + rho r * b r z)
+qe : ∀ (r z : ℝ), q r z = -rho r * c r z
+pre : ∀ (r z : ℝ), pr r z = -(deriv (deriv rho) r * a r z + deriv rho r * b r z + (deriv rho r * b r z + rho r * d r z))
+pze : ∀ (r z : ℝ), pz r z = -(deriv rho r * c r z + rho r * e r z)
+qre : ∀ (r z : ℝ), qr r z = -(deriv rho r * c r z + rho r * e r z)
+r z t : ℝ
+⊢ -(rho r * c r t) = (-fun y => rho r * c r y) t
+/local/brk/data/artifacts/attempt_5cee39dac27b4a9d988331ece34497e5/Candidate.lean:329:5: error: linarith failed to find a contradiction
+case left
+N : WithTop ℕ∞ := ↑⊤
+qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (r * Real.cos θ) z
+F0 : ℂ → ℂ := fun w => Complex.exp (w ^ 2)
+F1 : ℂ → ℂ := fun w => 2 * w * F0 w
+F2 : ℂ → ℂ := fun w => (2 + 4 * w ^ 2) * F0 w
+F3 : ℂ → ℂ := fun w => (12 * w + 8 * w ^ 3) * F0 w
+K : (ℂ → ℂ) → ℂ → ℝ → ℝ → ℝ := fun f c s z => (c * f (↑s + ↑z * Complex.I)).re
+avg : (ℂ → ℂ) → ℂ → ℕ → ℝ → ℝ → ℝ :=
+  fun f c n r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ ^ n * K f c (r * Real.cos θ) z
+avgBound :
+  ∀ (f w : ℝ → ℝ) (C : ℝ),
+    0 ≤ C → (∀ (θ : ℝ), |w θ| ≤ 1) → (∀ (θ : ℝ), |f θ| ≤ C) → |2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, w θ * f θ| ≤ 2 * C
+E : ℝ → ℝ := fun z => 512 * Real.exp 4 * (1 + z ^ 2) ^ 3 * Real.exp (-z ^ 2)
+ep : ∀ (z : ℝ), 0 ≤ E z
+kb :
+  ∀ (f : ℂ → ℂ) (c : ℂ),
+    ‖c‖ = 1 →
+      (∀ (s z : ℝ), |s| ≤ 2 → ‖f (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2)) →
+        ∀ (n : ℕ), (∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ n| ≤ 1) → ∀ (r z : ℝ), |r| ≤ 2 → |avg f c n r z| ≤ E z
+w0 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 0| ≤ 1
+w1 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 1| ≤ 1
+w2 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 2| ≤ 1
+kernel :
+  ∀ (s z : ℝ),
+    |s| ≤ 2 →
+      ‖F1 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2) ∧
+        ‖F2 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2) ∧
+          ‖F3 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2)
+df0 : ∀ (w : ℂ), HasDerivAt F0 (F1 w) w
+df1 : ∀ (w : ℂ), HasDerivAt F1 (F2 w) w
+df2 : ∀ (w : ℂ), HasDerivAt F2 (F3 w) w
+sm0 : ContDiff ℝ 1 F0
+sm1 : ContDiff ℝ 1 F1
+sm2 : ContDiff ℝ 1 F2
+ks :
+  ∀ (f g : ℂ → ℂ),
+    (∀ (w : ℂ), HasDerivAt f (g w) w) → ∀ (c : ℂ) (s z : ℝ), HasDerivAt (fun t => K f c t z) (K g c s z) s
+kz :
+  ∀ (f g : ℂ → ℂ),
+    (∀ (w : ℂ), HasDerivAt f (g w) w) → ∀ (c : ℂ) (s z : ℝ), HasDerivAt (fun t => K f c s t) (K g (c * Complex.I) s z) z
+smoothK : ∀ (f : ℂ → ℂ), ContDiff ℝ 1 f → ∀ (c : ℂ), ContDiff ℝ 1 (Function.uncurry (K f c))
+under :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (x θ : ℝ), HasDerivAt (fun t => f t θ) (g x θ) x) →
+        ∀ (x : ℝ), HasDerivAt (fun t => ∫ (θ : ℝ) in 0..Real.pi, f t θ) (∫ (θ : ℝ) in 0..Real.pi, g x θ) x
+avgReal : (ℝ → ℝ → ℝ) → ℕ → ℝ → ℝ → ℝ :=
+  fun f n r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ ^ n * f (r * Real.cos θ) z
+arr :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (s z : ℝ), HasDerivAt (fun t => f t z) (g s z) s) →
+        ∀ (n : ℕ) (r z : ℝ), HasDerivAt (fun t => avgReal f n t z) (avgReal g (n + 1) r z) r
+azz :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (s z : ℝ), HasDerivAt (f s) (g s z) z) → ∀ (n : ℕ) (r z : ℝ), HasDerivAt (avgReal f n r) (avgReal g n r z) z
+ar :
+  ∀ (f g : ℂ → ℂ),
+    ContDiff ℝ 1 f →
+      (∀ (w : ℂ), HasDerivAt f (g w) w) →
+        ∀ (c : ℂ) (n : ℕ) (r z : ℝ), HasDerivAt (fun t => avg f c n t z) (avg g c (n + 1) r z) r
+az :
+  ∀ (f g : ℂ → ℂ),
+    ContDiff ℝ 1 f →
+      (∀ (w : ℂ), HasDerivAt f (g w) w) →
+        ∀ (c : ℂ) (n : ℕ) (r z : ℝ), HasDerivAt (avg f c n r) (avg g (c * Complex.I) n r z) z
+PG : ∀ (n : ℕ), MeasureTheory.MemLp (fun z => z ^ n * Real.exp (-z ^ 2)) 2 MeasureTheory.volume
+me : MeasureTheory.MemLp E 2 MeasureTheory.volume
+rho : ℝ → ℝ
+hrho : ContDiff ℝ (↑⊤) rho
+heven : Function.Even rho
+hinner : ∀ (r : ℝ), |r| ≤ 1 → rho r = 1
+houter : ∀ (r : ℝ), 2 ≤ |r| → rho r = 0
+y : ℝ → ℝ → ℝ := fun r z => rho r * Y r z
+U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z
+p : ℝ → ℝ → ℝ := fun r z => deriv (fun s => U s z) r
+q : ℝ → ℝ → ℝ := fun r z => deriv (U r) z
+pr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => p s z) r
+pz : ℝ → ℝ → ℝ := fun r z => deriv (p r) z
+qr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => q s z) r
+qz : ℝ → ℝ → ℝ := fun r z => deriv (q r) z
+a : ℝ → ℝ → ℝ := avg F1 Complex.I 0
+b : ℝ → ℝ → ℝ := avg F2 Complex.I 1
+c : ℝ → ℝ → ℝ := avg F2 (Complex.I * Complex.I) 0
+d : ℝ → ℝ → ℝ := avg F3 Complex.I 2
+e : ℝ → ℝ → ℝ := avg F3 (Complex.I * Complex.I) 1
+f : ℝ → ℝ → ℝ := avg F3 (Complex.I * Complex.I * Complex.I) 0
+ye : Y = avg F0 1 0
+yZ : ∀ (r z : ℝ), HasDerivAt (Y r) (a r z) z
+aR : ∀ (r z : ℝ), HasDerivAt (fun t => a t z) (b r z) r
+aZ : ∀ (r z : ℝ), HasDerivAt (a r) (c r z) z
+bR : ∀ (r z : ℝ), HasDerivAt (fun t => b t z) (d r z) r
+bZ : ∀ (r z : ℝ), HasDerivAt (b r) (e r z) z
+cR : ∀ (r z : ℝ), HasDerivAt (fun t => c t z) (e r z) r
+cZ : ∀ (r z : ℝ), HasDerivAt (c r) (f r z) z
+cd : ContDiff ℝ N (deriv rho)
+cdd : ContDiff ℝ N (deriv (deriv rho))
+rhD : ∀ (r : ℝ), HasDerivAt rho (deriv rho r) r
+rhDD : ∀ (r : ℝ), HasDerivAt (deriv rho) (deriv (deriv rho) r) r
+ue : ∀ (r z : ℝ), U r z = -rho r * a r z
+pe : ∀ (r z : ℝ), p r z = -(deriv rho r * a r z + rho r * b r z)
+qe : ∀ (r z : ℝ), q r z = -rho r * c r z
+pre : ∀ (r z : ℝ), pr r z = -(deriv (deriv rho) r * a r z + deriv rho r * b r z + (deriv rho r * b r z + rho r * d r z))
+pze : ∀ (r z : ℝ), pz r z = -(deriv rho r * c r z + rho r * e r z)
+qre : ∀ (r z : ℝ), qr r z = -(deriv rho r * c r z + rho r * e r z)
+qze : ∀ (r z : ℝ), qz r z = -rho r * f r z
+sc : ContinuousOn (fun r => |rho r| + |deriv rho r| + |deriv (deriv rho) r|) (Set.Icc 0 2)
+rM : ℝ
+hrM : rM ∈ Set.Icc 0 2
+hmax : IsMaxOn (fun r => |rho r| + |deriv rho r| + |deriv (deriv rho) r|) (Set.Icc 0 2) rM
+C : ℝ := 1 + (|rho rM| + |deriv rho rM| + |deriv (deriv rho) rM|)
+cp : 1 ≤ C
+c0 : 0 ≤ C
+r : ℝ
+hr : r ∈ Set.Icc 0 2
+hh :
+  r ∈
+    {x |
+      (fun x =>
+          (fun r => |rho r| + |deriv rho r| + |deriv (deriv rho) r|) x ≤
+            (fun r => |rho r| + |deriv rho r| + |deriv (deriv rho) r|) rM)
+        x}
+a✝ : 1 + (|rho rM| + |deriv rho rM| + |deriv (deriv rho) rM|) < |rho r|
+⊢ False
+failed
+/local/brk/data/artifacts/attempt_5cee39dac27b4a9d988331ece34497e5/Candidate.lean:331:5: error: linarith failed to find a contradiction
+case right.left
+N : WithTop ℕ∞ := ↑⊤
+qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (r * Real.cos θ) z
+F0 : ℂ → ℂ := fun w => Complex.exp (w ^ 2)
+F1 : ℂ → ℂ := fun w => 2 * w * F0 w
+F2 : ℂ → ℂ := fun w => (2 + 4 * w ^ 2) * F0 w
+F3 : ℂ → ℂ := fun w => (12 * w + 8 * w ^ 3) * F0 w
+K : (ℂ → ℂ) → ℂ → ℝ → ℝ → ℝ := fun f c s z => (c * f (↑s + ↑z * Complex.I)).re
+avg : (ℂ → ℂ) → ℂ → ℕ → ℝ → ℝ → ℝ :=
+  fun f c n r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ ^ n * K f c (r * Real.cos θ) z
+avgBound :
+  ∀ (f w : ℝ → ℝ) (C : ℝ),
+    0 ≤ C → (∀ (θ : ℝ), |w θ| ≤ 1) → (∀ (θ : ℝ), |f θ| ≤ C) → |2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, w θ * f θ| ≤ 2 * C
+E : ℝ → ℝ := fun z => 512 * Real.exp 4 * (1 + z ^ 2) ^ 3 * Real.exp (-z ^ 2)
+ep : ∀ (z : ℝ), 0 ≤ E z
+kb :
+  ∀ (f : ℂ → ℂ) (c : ℂ),
+    ‖c‖ = 1 →
+      (∀ (s z : ℝ), |s| ≤ 2 → ‖f (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2)) →
+        ∀ (n : ℕ), (∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ n| ≤ 1) → ∀ (r z : ℝ), |r| ≤ 2 → |avg f c n r z| ≤ E z
+w0 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 0| ≤ 1
+w1 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 1| ≤ 1
+w2 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 2| ≤ 1
+kernel :
+  ∀ (s z : ℝ),
+    |s| ≤ 2 →
+      ‖F1 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2) ∧
+        ‖F2 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2) ∧
+          ‖F3 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2)
+df0 : ∀ (w : ℂ), HasDerivAt F0 (F1 w) w
+df1 : ∀ (w : ℂ), HasDerivAt F1 (F2 w) w
+df2 : ∀ (w : ℂ), HasDerivAt F2 (F3 w) w
+sm0 : ContDiff ℝ 1 F0
+sm1 : ContDiff ℝ 1 F1
+sm2 : ContDiff ℝ 1 F2
+ks :
+  ∀ (f g : ℂ → ℂ),
+    (∀ (w : ℂ), HasDerivAt f (g w) w) → ∀ (c : ℂ) (s z : ℝ), HasDerivAt (fun t => K f c t z) (K g c s z) s
+kz :
+  ∀ (f g : ℂ → ℂ),
+    (∀ (w : ℂ), HasDerivAt f (g w) w) → ∀ (c : ℂ) (s z : ℝ), HasDerivAt (fun t => K f c s t) (K g (c * Complex.I) s z) z
+smoothK : ∀ (f : ℂ → ℂ), ContDiff ℝ 1 f → ∀ (c : ℂ), ContDiff ℝ 1 (Function.uncurry (K f c))
+under :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (x θ : ℝ), HasDerivAt (fun t => f t θ) (g x θ) x) →
+        ∀ (x : ℝ), HasDerivAt (fun t => ∫ (θ : ℝ) in 0..Real.pi, f t θ) (∫ (θ : ℝ) in 0..Real.pi, g x θ) x
+avgReal : (ℝ → ℝ → ℝ) → ℕ → ℝ → ℝ → ℝ :=
+  fun f n r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ ^ n * f (r * Real.cos θ) z
+arr :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (s z : ℝ), HasDerivAt (fun t => f t z) (g s z) s) →
+        ∀ (n : ℕ) (r z : ℝ), HasDerivAt (fun t => avgReal f n t z) (avgReal g (n + 1) r z) r
+azz :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (s z : ℝ), HasDerivAt (f s) (g s z) z) → ∀ (n : ℕ) (r z : ℝ), HasDerivAt (avgReal f n r) (avgReal g n r z) z
+ar :
+  ∀ (f g : ℂ → ℂ),
+    ContDiff ℝ 1 f →
+      (∀ (w : ℂ), HasDerivAt f (g w) w) →
+        ∀ (c : ℂ) (n : ℕ) (r z : ℝ), HasDerivAt (fun t => avg f c n t z) (avg g c (n + 1) r z) r
+az :
+  ∀ (f g : ℂ → ℂ),
+    ContDiff ℝ 1 f →
+      (∀ (w : ℂ), HasDerivAt f (g w) w) →
+        ∀ (c : ℂ) (n : ℕ) (r z : ℝ), HasDerivAt (avg f c n r) (avg g (c * Complex.I) n r z) z
+PG : ∀ (n : ℕ), MeasureTheory.MemLp (fun z => z ^ n * Real.exp (-z ^ 2)) 2 MeasureTheory.volume
+me : MeasureTheory.MemLp E 2 MeasureTheory.volume
+rho : ℝ → ℝ
+hrho : ContDiff ℝ (↑⊤) rho
+heven : Function.Even rho
+hinner : ∀ (r : ℝ), |r| ≤ 1 → rho r = 1
+houter : ∀ (r : ℝ), 2 ≤ |r| → rho r = 0
+y : ℝ → ℝ → ℝ := fun r z => rho r * Y r z
+U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z
+p : ℝ → ℝ → ℝ := fun r z => deriv (fun s => U s z) r
+q : ℝ → ℝ → ℝ := fun r z => deriv (U r) z
+pr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => p s z) r
+pz : ℝ → ℝ → ℝ := fun r z => deriv (p r) z
+qr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => q s z) r
+qz : ℝ → ℝ → ℝ := fun r z => deriv (q r) z
+a : ℝ → ℝ → ℝ := avg F1 Complex.I 0
+b : ℝ → ℝ → ℝ := avg F2 Complex.I 1
+c : ℝ → ℝ → ℝ := avg F2 (Complex.I * Complex.I) 0
+d : ℝ → ℝ → ℝ := avg F3 Complex.I 2
+e : ℝ → ℝ → ℝ := avg F3 (Complex.I * Complex.I) 1
+f : ℝ → ℝ → ℝ := avg F3 (Complex.I * Complex.I * Complex.I) 0
+ye : Y = avg F0 1 0
+yZ : ∀ (r z : ℝ), HasDerivAt (Y r) (a r z) z
+aR : ∀ (r z : ℝ), HasDerivAt (fun t => a t z) (b r z) r
+aZ : ∀ (r z : ℝ), HasDerivAt (a r) (c r z) z
+bR : ∀ (r z : ℝ), HasDerivAt (fun t => b t z) (d r z) r
+bZ : ∀ (r z : ℝ), HasDerivAt (b r) (e r z) z
+cR : ∀ (r z : ℝ), HasDerivAt (fun t => c t z) (e r z) r
+cZ : ∀ (r z : ℝ), HasDerivAt (c r) (f r z) z
+cd : ContDiff ℝ N (deriv rho)
+cdd : ContDiff ℝ N (deriv (deriv rho))
+rhD : ∀ (r : ℝ), HasDerivAt rho (deriv rho r) r
+rhDD : ∀ (r : ℝ), HasDerivAt (deriv rho) (deriv (deriv rho) r) r
+ue : ∀ (r z : ℝ), U r z = -rho r * a r z
+pe : ∀ (r z : ℝ), p r z = -(deriv rho r * a r z + rho r * b r z)
+qe : ∀ (r z : ℝ), q r z = -rho r * c r z
+pre : ∀ (r z : ℝ), pr r z = -(deriv (deriv rho) r * a r z + deriv rho r * b r z + (deriv rho r * b r z + rho r * d r z))
+pze : ∀ (r z : ℝ), pz r z = -(deriv rho r * c r z + rho r * e r z)
+qre : ∀ (r z : ℝ), qr r z = -(deriv rho r * c r z + rho r * e r z)
+qze : ∀ (r z : ℝ), qz r z = -rho r * f r z
+sc : ContinuousOn (fun r => |rho r| + |deriv rho r| + |deriv (deriv rho) r|) (Set.Icc 0 2)
+rM : ℝ
+hrM : rM ∈ Set.Icc 0 2
+hmax : IsMaxOn (fun r => |rho r| + |deriv rho r| + |deriv (deriv rho) r|) (Set.Icc 0 2) rM
+C : ℝ := 1 + (|rho rM| + |deriv rho rM| + |deriv (deriv rho) rM|)
+cp : 1 ≤ C
+c0 : 0 ≤ C
+r : ℝ
+hr : r ∈ Set.Icc 0 2
+hh :
+  r ∈
+    {x |
+      (fun x =>
+          (fun r => |rho r| + |deriv rho r| + |deriv (deriv rho) r|) x ≤
+            (fun r => |rho r| + |deriv rho r| + |deriv (deriv rho) r|) rM)
+        x}
+a✝ : 1 + (|rho rM| + |deriv rho rM| + |deriv (deriv rho) rM|) < |deriv rho r|
+⊢ False
+failed
+/local/brk/data/artifacts/attempt_5cee39dac27b4a9d988331ece34497e5/Candidate.lean:332:5: error: linarith failed to find a contradiction
+case right.right
+N : WithTop ℕ∞ := ↑⊤
+qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (r * Real.cos θ) z
+F0 : ℂ → ℂ := fun w => Complex.exp (w ^ 2)
+F1 : ℂ → ℂ := fun w => 2 * w * F0 w
+F2 : ℂ → ℂ := fun w => (2 + 4 * w ^ 2) * F0 w
+F3 : ℂ → ℂ := fun w => (12 * w + 8 * w ^ 3) * F0 w
+K : (ℂ → ℂ) → ℂ → ℝ → ℝ → ℝ := fun f c s z => (c * f (↑s + ↑z * Complex.I)).re
+avg : (ℂ → ℂ) → ℂ → ℕ → ℝ → ℝ → ℝ :=
+  fun f c n r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ ^ n * K f c (r * Real.cos θ) z
+avgBound :
+  ∀ (f w : ℝ → ℝ) (C : ℝ),
+    0 ≤ C → (∀ (θ : ℝ), |w θ| ≤ 1) → (∀ (θ : ℝ), |f θ| ≤ C) → |2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, w θ * f θ| ≤ 2 * C
+E : ℝ → ℝ := fun z => 512 * Real.exp 4 * (1 + z ^ 2) ^ 3 * Real.exp (-z ^ 2)
+ep : ∀ (z : ℝ), 0 ≤ E z
+kb :
+  ∀ (f : ℂ → ℂ) (c : ℂ),
+    ‖c‖ = 1 →
+      (∀ (s z : ℝ), |s| ≤ 2 → ‖f (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2)) →
+        ∀ (n : ℕ), (∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ n| ≤ 1) → ∀ (r z : ℝ), |r| ≤ 2 → |avg f c n r z| ≤ E z
+w0 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 0| ≤ 1
+w1 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 1| ≤ 1
+w2 : ∀ (θ : ℝ), |Real.sin θ ^ 2 * Real.cos θ ^ 2| ≤ 1
+kernel :
+  ∀ (s z : ℝ),
+    |s| ≤ 2 →
+      ‖F1 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2) ∧
+        ‖F2 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2) ∧
+          ‖F3 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2)
+df0 : ∀ (w : ℂ), HasDerivAt F0 (F1 w) w
+df1 : ∀ (w : ℂ), HasDerivAt F1 (F2 w) w
+df2 : ∀ (w : ℂ), HasDerivAt F2 (F3 w) w
+sm0 : ContDiff ℝ 1 F0
+sm1 : ContDiff ℝ 1 F1
+sm2 : ContDiff ℝ 1 F2
+ks :
+  ∀ (f g : ℂ → ℂ),
+    (∀ (w : ℂ), HasDerivAt f (g w) w) → ∀ (c : ℂ) (s z : ℝ), HasDerivAt (fun t => K f c t z) (K g c s z) s
+kz :
+  ∀ (f g : ℂ → ℂ),
+    (∀ (w : ℂ), HasDerivAt f (g w) w) → ∀ (c : ℂ) (s z : ℝ), HasDerivAt (fun t => K f c s t) (K g (c * Complex.I) s z) z
+smoothK : ∀ (f : ℂ → ℂ), ContDiff ℝ 1 f → ∀ (c : ℂ), ContDiff ℝ 1 (Function.uncurry (K f c))
+under :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (x θ : ℝ), HasDerivAt (fun t => f t θ) (g x θ) x) →
+        ∀ (x : ℝ), HasDerivAt (fun t => ∫ (θ : ℝ) in 0..Real.pi, f t θ) (∫ (θ : ℝ) in 0..Real.pi, g x θ) x
+avgReal : (ℝ → ℝ → ℝ) → ℕ → ℝ → ℝ → ℝ :=
+  fun f n r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ ^ n * f (r * Real.cos θ) z
+arr :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (s z : ℝ), HasDerivAt (fun t => f t z) (g s z) s) →
+        ∀ (n : ℕ) (r z : ℝ), HasDerivAt (fun t => avgReal f n t z) (avgReal g (n + 1) r z) r
+azz :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (s z : ℝ), HasDerivAt (f s) (g s z) z) → ∀ (n : ℕ) (r z : ℝ), HasDerivAt (avgReal f n r) (avgReal g n r z) z
+ar :
+  ∀ (f g : ℂ → ℂ),
+    ContDiff ℝ 1 f →
+      (∀ (w : ℂ), HasDerivAt f (g w) w) →
+        ∀ (c : ℂ) (n : ℕ) (r z : ℝ), HasDerivAt (fun t => avg f c n t z) (avg g c (n + 1) r z) r
+az :
+  ∀ (f g : ℂ → ℂ),
+    ContDiff ℝ 1 f →
+      (∀ (w : ℂ), HasDerivAt f (g w) w) →
+        ∀ (c : ℂ) (n : ℕ) (r z : ℝ), HasDerivAt (avg f c n r) (avg g (c * Complex.I) n r z) z
+PG : ∀ (n : ℕ), MeasureTheory.MemLp (fun z => z ^ n * Real.exp (-z ^ 2)) 2 MeasureTheory.volume
+me : MeasureTheory.MemLp E 2 MeasureTheory.volume
+rho : ℝ → ℝ
+hrho : ContDiff ℝ (↑⊤) rho
+heven : Function.Even rho
+hinner : ∀ (r : ℝ), |r| ≤ 1 → rho r = 1
+houter : ∀ (r : ℝ), 2 ≤ |r| → rho r = 0
+y : ℝ → ℝ → ℝ := fun r z => rho r * Y r z
+U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z
+p : ℝ → ℝ → ℝ := fun r z => deriv (fun s => U s z) r
+q : ℝ → ℝ → ℝ := fun r z => deriv (U r) z
+pr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => p s z) r
+pz : ℝ → ℝ → ℝ := fun r z => deriv (p r) z
+qr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => q s z) r
+qz : ℝ → ℝ → ℝ := fun r z => deriv (q r) z
+a : ℝ → ℝ → ℝ := avg F1 Complex.I 0
+b : ℝ → ℝ → ℝ := avg F2 Complex.I 1
+c : ℝ → ℝ → ℝ := avg F2 (Complex.I * Complex.I) 0
+d : ℝ → ℝ → ℝ := avg F3 Complex.I 2
+e : ℝ → ℝ → ℝ := avg F3 (Complex.I * Complex.I) 1
+f : ℝ → ℝ → ℝ := avg F3 (Complex.I * Complex.I * Complex.I) 0
+ye : Y = avg F0 1 0
+yZ : ∀ (r z : ℝ), HasDerivAt (Y r) (a r z) z
+aR : ∀ (r z : ℝ), HasDerivAt (fun t => a t z) (b r z) r
+aZ : ∀ (r z : ℝ), HasDerivAt (a r) (c r z) z
+bR : ∀ (r z : ℝ), HasDerivAt (fun t => b t z) (d r z) r
+bZ : ∀ (r z : ℝ), HasDerivAt (b r) (e r z) z
+cR : ∀ (r z : ℝ), HasDerivAt (fun t => c t z) (e r z) r
+cZ : ∀ (r z : ℝ), HasDerivAt (c r) (f r z) z
+cd : ContDiff ℝ N (deriv rho)
+cdd : ContDiff ℝ N (deriv (deriv rho))
+rhD : ∀ (r : ℝ), HasDerivAt rho (deriv rho r) r
+rhDD : ∀ (r : ℝ), HasDerivAt (deriv rho) (deriv (deriv rho) r) r
+ue : ∀ (r z : ℝ), U r z = -rho r * a r z
+pe : ∀ (r z : ℝ), p r z = -(deriv rho r * a r z + rho r * b r z)
+qe : ∀ (r z : ℝ), q r z = -rho r * c r z
+pre : ∀ (r z : ℝ), pr r z = -(deriv (deriv rho) r * a r z + deriv rho r * b r z + (deriv rho r * b r z + rho r * d r z))
+pze : ∀ (r z : ℝ), pz r z = -(deriv rho r * c r z + rho r * e r z)
+qre : ∀ (r z : ℝ), qr r z = -(deriv rho r * c r z + rho r * e r z)
+qze : ∀ (r z : ℝ), qz r z = -rho r * f r z
+sc : ContinuousOn (fun r => |rho r| + |deriv rho r| + |deriv (deriv rho) r|) (Set.Icc 0 2)
+rM : ℝ
+hrM : rM ∈ Set.Icc 0 2
+hmax : IsMaxOn (fun r => |rho r| + |deriv rho r| + |deriv (deriv rho) r|) (Set.Icc 0 2) rM
+C : ℝ := 1 + (|rho rM| + |deriv rho rM| + |deriv (deriv rho) rM|)
+cp : 1 ≤ C
+c0 : 0 ≤ C
+r : ℝ
+hr : r ∈ Set.Icc 0 2
+hh :
+  r ∈
+    {x |
+      (fun x =>
+          (fun r => |rho r| + |deriv rho r| + |deriv (deriv rho) r|) x ≤
+            (fun r => |rho r| + |deriv rho r| + |deriv (deriv rho) r|) rM)
+        x}
+a✝ : 1 + (|rho rM| + |deriv rho rM| + |deriv (deriv rho) rM|) < |deriv (deriv rho) r|
+⊢ False
+failed
+/local/brk/data/artifacts/attempt_5cee39dac27b4a9d988331ece34497e5/Candidate.lean:363:27: error: Application type mismatch: The argument
+  rr.left
+has type
+  |rho r| ≤ C
+but is expected to have type
+  |deriv rho r| ≤ C
+in the application
+  mb (deriv rho r) (a r z) rr.left
+/local/brk/data/artifacts/attempt_5cee39dac27b4a9d988331ece34497e5/Candidate.lean:363:44: error: Application type mismatch: The argument
+  rr.right.left
+has type
+  |deriv rho r| ≤ C
+but is expected to have type
+  |rho r| ≤ C
+in the application
+  mb (rho r) (b r z) rr.right.left
+/local/brk/data/artifacts/attempt_5cee39dac27b4a9d988331ece34497e5/Candidate.lean:269:26: warning: This simp argument is unused:
+  N
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_5cee39dac27b4a9d988331ece34497e5/Candidate.lean:345:53: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_5cee39dac27b4a9d988331ece34497e5/Candidate.lean:347:53: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_5cee39dac27b4a9d988331ece34497e5/Candidate.lean:348:63: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
