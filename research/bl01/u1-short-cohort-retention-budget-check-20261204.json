@@ -1,0 +1,179 @@
+{
+  "source": "PR222@24bea7056e6d071cd2afe024e542da7befa98ffe",
+  "evidence": "preassigned prefix quotas, directed binomial tail enclosures and exact grid search",
+  "whole_prefix_false_acceptance_limit": "0.01",
+  "joint_power_target": "0.951",
+  "upper_cohort_search_bound": 921470,
+  "minimum_tail_writes_from_convex_bound": 21795000,
+  "relaxed_200000_mixed_failure_lower": "0.107017214771623",
+  "tail_anchor_rows": 576,
+  "short_anchor_rows": 361,
+  "tail_table_sha256": "704e6af2f45be23e798fb9716839b5c49bee27bde4fc1db5de8fbeb376f7fe12",
+  "short_table_sha256": "9ace65ce980ba45fab17b7e8d399c5da0d97c3a0737b7593242bcb91ada28552",
+  "previous_total_expected_write_budgets": {
+    "fixed_16_far": 43872565,
+    "fixed_one_far": 43083390,
+    "zero_post_short_baths": 43195000
+  },
+  "scenarios": [
+    {
+      "minimum_far_windows": 16,
+      "grid_write_budget_lower": 35609500,
+      "dynamic_programming_rows": 1,
+      "plan": {
+        "initial_baths": 496000,
+        "initial_baths_used_in_short_test": 496000,
+        "short_count_thresholds": [
+          266206,
+          246368
+        ],
+        "post_short_new_baths_cap": 285000,
+        "total_bath_preparation_cap": 781000,
+        "max_total_writes": 35609500,
+        "nominal_both_pass_probability_lower": "0.951017337774891",
+        "nominal_extension_given_short_pass_lower": "0.958067360315082",
+        "groups": [
+          {
+            "first_write": 17,
+            "last_write": 28,
+            "old_quota_per_window": 197500,
+            "terminal_baths": 482500,
+            "count_thresholds": [
+              258971,
+              239674
+            ],
+            "old_retention_fraction": "395/992"
+          },
+          {
+            "first_write": 29,
+            "last_write": 29,
+            "old_quota_per_window": 192500,
+            "terminal_baths": 477500,
+            "count_thresholds": [
+              256292,
+              237194
+            ],
+            "old_retention_fraction": "385/992"
+          },
+          {
+            "first_write": 30,
+            "last_write": 48,
+            "old_quota_per_window": 190000,
+            "terminal_baths": 475000,
+            "count_thresholds": [
+              254952,
+              235955
+            ],
+            "old_retention_fraction": "95/248"
+          },
+          {
+            "first_write": 49,
+            "last_write": 64,
+            "old_quota_per_window": 155000,
+            "terminal_baths": 440000,
+            "count_thresholds": [
+              236196,
+              218598
+            ],
+            "old_retention_fraction": "5/16"
+          }
+        ]
+      }
+    },
+    {
+      "minimum_far_windows": 1,
+      "grid_write_budget_lower": 34137000,
+      "dynamic_programming_rows": 0,
+      "plan": {
+        "initial_baths": 496000,
+        "initial_baths_used_in_short_test": 496000,
+        "short_count_thresholds": [
+          266206,
+          246368
+        ],
+        "post_short_new_baths_cap": 167500,
+        "total_bath_preparation_cap": 663500,
+        "max_total_writes": 34137000,
+        "nominal_both_pass_probability_lower": "0.951018968051982",
+        "nominal_extension_given_short_pass_lower": "0.958069002677641",
+        "groups": [
+          {
+            "first_write": 17,
+            "last_write": 44,
+            "old_quota_per_window": 315000,
+            "terminal_baths": 482500,
+            "count_thresholds": [
+              258971,
+              239674
+            ],
+            "old_retention_fraction": "315/496"
+          },
+          {
+            "first_write": 45,
+            "last_write": 63,
+            "old_quota_per_window": 307500,
+            "terminal_baths": 475000,
+            "count_thresholds": [
+              254952,
+              235955
+            ],
+            "old_retention_fraction": "615/992"
+          },
+          {
+            "first_write": 64,
+            "last_write": 64,
+            "old_quota_per_window": 155000,
+            "terminal_baths": 322500,
+            "count_thresholds": [
+              173219,
+              160321
+            ],
+            "old_retention_fraction": "5/16"
+          }
+        ]
+      }
+    },
+    {
+      "minimum_far_windows": 0,
+      "grid_write_budget_lower": 30472500,
+      "dynamic_programming_rows": 0,
+      "plan": {
+        "initial_baths": 470000,
+        "initial_baths_used_in_short_test": 470000,
+        "short_count_thresholds": [
+          252273,
+          233475
+        ],
+        "post_short_new_baths_cap": 0,
+        "total_bath_preparation_cap": 470000,
+        "max_total_writes": 30472500,
+        "nominal_both_pass_probability_lower": "0.951020679223607",
+        "nominal_extension_given_short_pass_lower": "0.963077717639945",
+        "groups": [
+          {
+            "first_write": 17,
+            "last_write": 33,
+            "old_quota_per_window": 470000,
+            "terminal_baths": 470000,
+            "count_thresholds": [
+              252273,
+              233475
+            ],
+            "old_retention_fraction": "1"
+          },
+          {
+            "first_write": 34,
+            "last_write": 64,
+            "old_quota_per_window": 467500,
+            "terminal_baths": 467500,
+            "count_thresholds": [
+              250933,
+              232235
+            ],
+            "old_retention_fraction": "187/188"
+          }
+        ]
+      }
+    }
+  ]
+}
