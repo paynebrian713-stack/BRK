@@ -1,0 +1,29 @@
+let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)
+let qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re
+let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi,(Real.sin θ)^2*qker (r*Real.cos θ) z)
+let L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun f r z =>
+ iteratedDeriv 2 (fun t : ℝ => f t z) r+(3/r)*deriv (fun t : ℝ => f t z) r+iteratedDeriv 2 (f r) z
+∀ rho : ℝ → ℝ, ContDiff ℝ N rho → Function.Even rho →
+(∀ r : ℝ, |r|≤1 → rho r=1) → (∀ r : ℝ, 2≤|r| → rho r=0) →
+let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z
+let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z
+let p : ℝ → ℝ → ℝ := fun r z => deriv (fun s : ℝ => U s z) r
+let q : ℝ → ℝ → ℝ := fun r z => deriv (U r) z
+let pr : ℝ → ℝ → ℝ := fun r z => deriv (fun s : ℝ => p s z) r
+let pz : ℝ → ℝ → ℝ := fun r z => deriv (p r) z
+let qr : ℝ → ℝ → ℝ := fun r z => deriv (fun s : ℝ => q s z) r
+let qz : ℝ → ℝ → ℝ := fun r z => deriv (q r) z
+let Omega : ℝ → ℝ → ℝ := fun r z => if r=0 then 0 else -L5 y r z
+let A3 : ℝ → ℝ → ℝ := fun r z => pr r z+p r z/r+qz r z
+let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)
+let phys : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume
+let n2 : ((ℝ×ℝ) → ℝ) → ℝ := fun f => (MeasureTheory.eLpNorm f 2 phys).toReal
+let Oz : (ℝ×ℝ) → ℝ := fun x => deriv (Omega x.1) x.2
+let AA : (ℝ×ℝ) → ℝ := Function.uncurry A3
+let CC : (ℝ×ℝ) → ℝ := fun x => p x.1 x.2/x.1
+let Tr : ℝ := ∫ z : ℝ, (q 0 z)^2
+((fun x : ℝ×ℝ => L5 U x.1 x.2)=ᵐ[phys] Oz) ∧
+MeasureTheory.MemLp Oz 2 phys ∧ MeasureTheory.MemLp AA 2 phys ∧ MeasureTheory.MemLp CC 2 phys ∧
+MeasureTheory.Integrable (fun z : ℝ => (q 0 z)^2) ∧ 0≤Tr ∧
+n2 Oz^2=n2 AA^2+8*n2 CC^2+2*Tr ∧
+8*n2 CC^2≤n2 Oz^2 ∧ n2 CC≤n2 Oz/Real.sqrt 8

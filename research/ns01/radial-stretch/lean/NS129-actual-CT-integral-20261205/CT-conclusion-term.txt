@@ -1,0 +1,46 @@
+let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)
+let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume
+let n2 : ((ℝ×ℝ) → ℝ) → ℝ := fun p => (MeasureTheory.eLpNorm p 2 mu).toReal
+let a : ℝ := 1/4
+let b : ℝ := 1/2
+let Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop := fun chi C0 C1 =>
+ ContDiff ℝ 1 chi ∧ (∀ r ∈ Set.Icc 0 a, chi r=1) ∧ (∀ r, b ≤ r → chi r=0) ∧
+ 0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ r, 0 ≤ r → |chi r| ≤ C0) ∧ (∀ r, 0 ≤ r → |deriv chi r| ≤ C1)
+let ff : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => chi r/(r^2+d^2)
+let gg : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => -(chi r*Real.log (r^2+d^2))/2
+let A : ℝ → ℝ := fun z => Real.exp (-(z^2))
+let B : ℝ → ℝ := fun z => -2*z*Real.exp (-(z^2))
+let I0 : ℝ := Real.sqrt (Real.pi/2)
+let H : ℝ → ℝ := fun z => (2-4*z^2)*Real.exp (-(z^2))
+let C : ℝ → ℝ := fun z => (12*z-8*z^3)*Real.exp (-(z^2))
+let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)
+let qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re
+let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi,(Real.sin θ)^2*qker (r*Real.cos θ) z)
+let L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun f r z =>
+ iteratedDeriv 2 (fun t : ℝ => f t z) r+(3/r)*deriv (fun t : ℝ => f t z) r+iteratedDeriv 2 (f r) z
+∀ rho : ℝ → ℝ, ContDiff ℝ N rho → Function.Even rho →
+(∀ r : ℝ, |r|≤1 → rho r=1) → (∀ r : ℝ, 2≤|r| → rho r=0) →
+let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z
+let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z
+let p : ℝ → ℝ → ℝ := fun r z => deriv (fun s : ℝ => U s z) r
+let q : ℝ → ℝ → ℝ := fun r z => deriv (U r) z
+let pr : ℝ → ℝ → ℝ := fun r z => deriv (fun s : ℝ => p s z) r
+let pz : ℝ → ℝ → ℝ := fun r z => deriv (p r) z
+let qr : ℝ → ℝ → ℝ := fun r z => deriv (fun s : ℝ => q s z) r
+let qz : ℝ → ℝ → ℝ := fun r z => deriv (q r) z
+let Omega : ℝ → ℝ → ℝ := fun r z => if r=0 then 0 else -L5 y r z
+let Oz : (ℝ×ℝ) → ℝ := fun x => deriv (Omega x.1) x.2
+let O : ℝ := n2 Oz
+∀ chi : ℝ → ℝ, ∀ C0 C1 : ℝ, Hyp chi C0 C1 →
+let Lg : ℝ := (C0^2*b^2/2)*((Real.log b)^2-Real.log b+1/2)
+let CJz : ℝ := Real.sqrt (C0^2*(3*I0)/2+15*I0*Lg)
+let ell : ℝ → ℝ := fun d => (d^4)⁻¹
+let F : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ := fun d gamma sigma r z => gamma*(ff chi d r*A (z/ell d)+sigma*gg chi d r*B z)
+let J : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ := fun d gamma sigma r z => -deriv (F d gamma sigma r) z
+let Jz : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ := fun d gamma sigma r z => deriv (J d gamma sigma r) z
+let CT : ℝ := 2*C0*CJz*O/Real.sqrt 8
+0≤CT ∧
+∀ d : ℝ, 0<d → d≤a → ∀ gamma sigma : ℝ, sigma^2=1 →
+let integrand : (ℝ×ℝ) → ℝ := fun x => (x.1*F d gamma sigma x.1 x.2)*Jz d gamma sigma x.1 x.2*p x.1 x.2
+MeasureTheory.Integrable integrand mu ∧
+|∫ x : ℝ×ℝ, integrand x ∂mu|≤gamma^2*CT

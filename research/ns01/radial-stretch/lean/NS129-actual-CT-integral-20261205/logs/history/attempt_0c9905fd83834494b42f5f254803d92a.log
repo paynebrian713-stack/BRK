@@ -1,0 +1,23 @@
+/local/brk/data/artifacts/attempt_0c9905fd83834494b42f5f254803d92a/Candidate.lean:571:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_0c9905fd83834494b42f5f254803d92a/Candidate.lean:938:36: error: No goals to be solved
+/local/brk/data/artifacts/attempt_0c9905fd83834494b42f5f254803d92a/Candidate.lean:194:13: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.norm_eq_abs, hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_0c9905fd83834494b42f5f254803d92a/Candidate.lean:713:11: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.norm_eq_abs, hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "identity_count": 20,
+  "identities": [
+    "original A derivative",
+    "original B derivative",
+    "original B second derivative",
+    "actual Jz sign and d8 chain factor",
+    "actual utheta and Gamma factorization",
+    "physical squared C weight",
+    "even scaled H",
+    "odd C",
+    "orthogonal cross parity",
+    "actual Gaussian H square moment",
+    "actual Gaussian C square moment",
+    "d12 square scaling",
+    "d10 radial budget",
+    "all real gamma budget constant",
+    "original epsilon calibration",
+    "explicit gamma squared calibration CT",
+    "diagnostic actual product integral factorization",
+    "diagnostic signed integral value",
+    "diagnostic weighted C square",
+    "diagnostic weighted Jz square"
+  ],
+  "negative_controls": {
+    "missing one r in factorization changes actual integrand": true,
+    "using F rather than rF as utheta changes the integral": true,
+    "dropping physical radial density changes the integral": true,
+    "using d4 instead of d8 in Jz is false": true,
+    "reversing background derivative sign is false": true,
+    "gamma without absolute value cannot bound a norm for negative gamma": true,
+    "missing gamma square has wrong amplitude scaling": true,
+    "an unscaled angular integral has a different constant": true
+  },
+  "diagnostic_gaussian": {
+    "actual_integral": "-4*sqrt(3)*sqrt(pi)/81",
+    "Jz_sq": "3*sqrt(2)*sqrt(pi)/8",
+    "C_sq": "sqrt(2)*sqrt(pi)/2",
+    "multiplied_C_sq": "sqrt(pi)/32",
+    "Cauchy_Schwarz_passed": true,
+    "multiplier_M_1_passed": true
+  },
+  "sympy_version": "1.14.0",
+  "scope": "Same-session independent symbolic derivation of original scales/signs/moments/constant, with a distinct diagnostic field. No universal analytic or peer-review certificate, no S0/minimax/NS claim."
+}
