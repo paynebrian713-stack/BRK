@@ -1,0 +1,39 @@
+let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)
+let qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re
+let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi,(Real.sin θ)^2*qker (r*Real.cos θ) z)
+let L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun f r z =>
+ iteratedDeriv 2 (fun t : ℝ => f t z) r+(3/r)*deriv (fun t : ℝ => f t z) r+iteratedDeriv 2 (f r) z
+change ∀ rho : ℝ → ℝ, _
+let RD : ((ℝ×ℝ) → ℝ) → (ℝ×ℝ) → ℝ := fun f x => deriv (fun r : ℝ => f (r,x.2)) x.1
+let ZD : ((ℝ×ℝ) → ℝ) → (ℝ×ℝ) → ℝ := fun f x => deriv (fun z : ℝ => f (x.1,z)) x.2
+have DI (f : (ℝ×ℝ) → ℝ) (hf : ContDiff ℝ N f) : Differentiable ℝ f :=
+ (hf.of_le (by simp [N]) : ContDiff ℝ 1 f).differentiable_one
+have RP (f : (ℝ×ℝ) → ℝ) (hf : ContDiff ℝ N f) (r z : ℝ) :
+ HasDerivAt (fun t : ℝ => f (t,z)) ((fderiv ℝ f (r,z)) (1,0)) r := by
+ simpa only [Function.comp_def] using!
+  (DI f hf (r,z)).hasFDerivAt.comp_hasDerivAt r ((hasDerivAt_id r).prodMk (hasDerivAt_const r z))
+have ZP (f : (ℝ×ℝ) → ℝ) (hf : ContDiff ℝ N f) (r z : ℝ) :
+ HasDerivAt (fun t : ℝ => f (r,t)) ((fderiv ℝ f (r,z)) (0,1)) z := by
+ simpa only [Function.comp_def] using!
+  (DI f hf (r,z)).hasFDerivAt.comp_hasDerivAt z ((hasDerivAt_const z r).prodMk (hasDerivAt_id z))
+have rEq (f : (ℝ×ℝ) → ℝ) (hf : ContDiff ℝ N f) : RD f=(fun x => fderiv ℝ f x (1,0)) :=
+ funext (fun x => (RP f hf x.1 x.2).deriv)
+have zEq (f : (ℝ×ℝ) → ℝ) (hf : ContDiff ℝ N f) : ZD f=(fun x => fderiv ℝ f x (0,1)) :=
+ funext (fun x => (ZP f hf x.1 x.2).deriv)
+have DF (f : (ℝ×ℝ) → ℝ) (hf : ContDiff ℝ N f) : ContDiff ℝ N (fderiv ℝ f) :=
+ (contDiff_infty_iff_fderiv.mp hf).2
+have rs (f : (ℝ×ℝ) → ℝ) (hf : ContDiff ℝ N f) : ContDiff ℝ N (RD f) := by
+ rw [rEq f hf]
+ exact (DF f hf).clm_apply contDiff_const
+have zs (f : (ℝ×ℝ) → ℝ) (hf : ContDiff ℝ N f) : ContDiff ℝ N (ZD f) := by
+ rw [zEq f hf]
+ exact (DF f hf).clm_apply contDiff_const
+have RHD (f : (ℝ×ℝ) → ℝ) (hf : ContDiff ℝ N f) (r z : ℝ) :
+ HasDerivAt (fun t : ℝ => f (t,z)) (RD f (r,z)) r := (RP f hf r z).differentiableAt.hasDerivAt
+have ZHD (f : (ℝ×ℝ) → ℝ) (hf : ContDiff ℝ N f) (r z : ℝ) :
+ HasDerivAt (fun t : ℝ => f (r,t)) (ZD f (r,z)) z := (ZP f hf r z).differentiableAt.hasDerivAt
+have rNeg (f : (ℝ×ℝ) → ℝ) (hf : ContDiff ℝ N f) : RD (fun x => -f x)=(fun x => -RD f x) :=
+ funext (fun x => (RHD f hf x.1 x.2).neg.deriv)
+have zNeg (f : (ℝ×ℝ) → ℝ) (hf : ContDiff ℝ N f) : ZD (fun x => -f x)=(fun x => -ZD f x) :=
+ funext (fun x => (ZHD f hf x.1 x.2).neg.deriv)
+fail "AU_DIAGNOSTIC_BEFORE_EV_NOT_CERTIFICATE"

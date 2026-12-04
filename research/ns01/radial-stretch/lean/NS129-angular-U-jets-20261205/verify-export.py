@@ -1,0 +1,50 @@
+"""Offline bytes and explicit original angular U scope; no Lean execution."""
+import argparse,hashlib,json,os,re
+from pathlib import Path
+ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path);args=ap.parse_args()
+p=Path(__file__).resolve().parent
+if os.name=='nt' and not str(p).startswith('\\\\?\\'):p=Path('\\\\?\\'+str(p))
+def read(n):return json.loads((p/n).read_bytes())
+def sha(b):return hashlib.sha256(b).hexdigest()
+checks=[]
+def ck(n,b):
+    if not b:raise AssertionError(n)
+    checks.append(n)
+for x in read('manifest.json')['files']:
+    b=(p/x['path']).read_bytes();ck('manifest '+x['path'],len(b)==x['bytes'] and sha(b)==x['sha256'])
+t=read('target.json');old=read('initial-six-import-target.json')
+ck('unchanged original math term',t['term']==old['term'])
+ck('only additional trig smoothness import',t['imports']==old['imports']+['Mathlib.Analysis.SpecialFunctions.Integrals.Basic'])
+fr=(p/'FrozenBase.lean').read_bytes().decode();m=re.search(r'let raw : String := ("(?:[^"\\]|\\.)*")',fr)
+ck('exact kernel frozen goal',m is not None and json.loads(m.group(1))==t['term'])
+c=(p/'Candidate.lean').read_bytes().decode();b=(p/'proof-body.txt').read_bytes().decode()
+a=c.index(':= by\n')+len(':= by\n');e=c.index('\nend BRKWorkspace',a)
+ck('exact submitted body',c[a:e].rstrip('\n')=='\n'.join('  '+x for x in b.splitlines()))
+ck('genuine bounded source',len(b.encode())<=65536 and not re.search(r'\b(sorry|admit|axiom|unsafe)\b',b) and 'IO.' not in b)
+f=read('formal-readback.json');r=f['result'];idx=read('formal-index.json')
+ck('accepted current at export',f['state']=='verified-lemma' and f['current'] and r['acceptance_committed'])
+ck('task revision binding',idx['task_id']==f['task_id'] and idx['revision_hash']==f['candidate']['revision_hash'])
+ck('workspace binding',idx['workspace_id']==f['candidate']['workspace_id']=='ws_29b6e4dd56fb43cdb22b0a3d5414e665')
+ck('five successful stages',len(r['stages'])==5 and all(x['run']['exit_code']==0 for x in r['stages']))
+ck('standard actual axioms',set(r['actual_axiom_dependencies'])=={'Classical.choice','Quot.sound','propext'})
+ck('generated source digest',sha(c.encode())==r['generated_source_sha256'])
+ck('original angular kernel',all(x in t['term'] for x in ['Complex.exp','Complex.I','Real.sin θ','Real.cos θ','∀ rho','Function.Even rho']))
+ck('actual derivative definitions',t['term'].count('let U :')==1 and t['term'].count('deriv')>=9)
+ck('no assumed jet/envelope inputs','W : ' not in t['term'] and t['term'].index('ContDiff ℝ N (Function.uncurry U)')>t['term'].index('let Omega'))
+ck('strictly positive link and closed support',all(x in t['term'] for x in ['0<r → L5 U r z=deriv (Omega r) z','2≤r → p r z=0','p 0 z=0','pz r z=qr r z']))
+ck('honest scope flags',idx['actual_angular_U_jets_formal'] and idx['actual_Omega_link_r_positive_formal'] and all(idx[k] is False for k in ['axial_L2_envelope_formal','actual_P02_complete_formal','physical_norm_replayed','actual_CT_formal','actual_S0_formal','whole_paper_formal']))
+h=read('execution-history.json')
+ck('all proof attempts recorded',h['proof_task_count']==h['actual_explore_count']+1==len(h['proof_attempts']))
+ck('two actual preparations',len(h['preparations'])==2)
+ck('unknown model and parent cost',h['model_tokens'] is None and h['parent_cpu_seconds'] is None)
+ck('no resource or host workaround',h['limits_unchanged'] and not h['host_lean_execution'])
+au=read('independent-audit.json');ck('46 exact checks',au['passed'] and au['identity_count']==46)
+ck('five negative controls',len(au['negative_controls'])==5 and all(au['negative_controls'].values()))
+rb=read('research-boundary-readback.json')
+ck('same production head',rb['state']['head']==rb['contract']['head']==rb['frontier']['head']==f['head'])
+ck('five production roots open',len(rb['frontier']['debts'])==5 and all(x['status']=='not-individually-certified' for x in rb['frontier']['debts']))
+ck('no production consumer payment',not rb['state']['consumers'] and not rb['state']['payments'] and not rb['state']['verified_results'])
+out={'passed':True,'check_count':len(checks),'checks':checks,'new_lean_runs':0,'fresh_online_current_check':False,
+ 'scope':'Original angular U kinematics only; axial L2 envelope, complete P02, CT/S0 and whole paper remain open.'}
+if args.output:args.output.write_bytes((json.dumps(out,ensure_ascii=False,indent=2)+'\n').encode())
+print(json.dumps({'passed':True,'checks':len(checks),'new_lean_runs':0}))

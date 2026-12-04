@@ -1,0 +1,61 @@
+/local/brk/data/artifacts/attempt_4aa301572d1e485dbcfda6fba69df7ec/Candidate.lean:28:45: error(lean.invalidField): Invalid field `const_mul`: The environment does not contain `Exists.const_mul`, so it is not possible to project the field `const_mul` from an expression
+  cj
+of type
+  ∃ p, HasFTaylorSeriesUpTo (↑⊤) (fun x => ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (x.1 * Real.cos θ) x.2) p
+/local/brk/data/artifacts/attempt_4aa301572d1e485dbcfda6fba69df7ec/Candidate.lean:29:2: error: AU_DIAGNOSTIC_AFTER_CY_WITH_IMPORT_NOT_CERTIFICATE
+N : WithTop ℕ∞ := ↑⊤
+qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (r * Real.cos θ) z
+L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ :=
+  fun f r z => iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z
+qreal : ∀ (s z : ℝ), qker s z = Real.exp (s ^ 2 - z ^ 2) * Real.cos (2 * s * z)
+cY : ContDiff ℝ N (Function.uncurry Y)
+⊢ ∀ (rho : ℝ → ℝ),
+    ContDiff ℝ (↑⊤) rho →
+      Function.Even rho →
+        (∀ (r : ℝ), |r| ≤ 1 → rho r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → rho r = 0) →
+            have y := fun r z =>
+              rho r *
+                (fun r z =>
+                    2 / Real.pi *
+                      ∫ (θ : ℝ) in 0..Real.pi,
+                        Real.sin θ ^ 2 * (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                  r z;
+            have U := fun r z => -deriv (y r) z;
+            have p := fun r z => deriv (fun t => U t z) r;
+            have q := fun r z => deriv (U r) z;
+            have pr := fun r z => deriv (fun s => p s z) r;
+            have pz := fun r z => deriv (p r) z;
+            have qr := fun r z => deriv (fun s => q s z) r;
+            have qz := fun r z => deriv (q r) z;
+            have Omega := fun r z =>
+              if r = 0 then 0
+              else
+                -(fun f r z =>
+                      iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                    y r z;
+            ContDiff ℝ (↑⊤) (Function.uncurry U) ∧
+              ContDiff ℝ (↑⊤) (Function.uncurry p) ∧
+                ContDiff ℝ (↑⊤) (Function.uncurry q) ∧
+                  ContDiff ℝ (↑⊤) (Function.uncurry pr) ∧
+                    ContDiff ℝ (↑⊤) (Function.uncurry pz) ∧
+                      ContDiff ℝ (↑⊤) (Function.uncurry qr) ∧
+                        ContDiff ℝ (↑⊤) (Function.uncurry qz) ∧
+                          (∀ (r z : ℝ), DifferentiableAt ℝ (fun s => p s z) r) ∧
+                            (∀ (r z : ℝ), DifferentiableAt ℝ (p r) z) ∧
+                              (∀ (r z : ℝ), DifferentiableAt ℝ (fun s => q s z) r) ∧
+                                (∀ (r z : ℝ), DifferentiableAt ℝ (q r) z) ∧
+                                  (∀ (r z : ℝ), pz r z = qr r z) ∧
+                                    (∀ (z : ℝ), p 0 z = 0) ∧
+                                      (∀ (r z : ℝ),
+                                          2 ≤ r →
+                                            p r z = 0 ∧ q r z = 0 ∧ pr r z = 0 ∧ pz r z = 0 ∧ qr r z = 0 ∧ qz r z = 0) ∧
+                                        ∀ (r z : ℝ),
+                                          0 < r →
+                                            (fun f r z =>
+                                                  iteratedDeriv 2 (fun t => f t z) r +
+                                                      3 / r * deriv (fun t => f t z) r +
+                                                    iteratedDeriv 2 (f r) z)
+                                                U r z =
+                                              deriv (Omega r) z
