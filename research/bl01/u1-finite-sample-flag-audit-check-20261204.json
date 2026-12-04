@@ -1,0 +1,59 @@
+{
+  "evidence": "proved rational binomial tail bounds and finite dependent-window examples",
+  "source": "PR213@448256b288ea7e0d1b19b3d462015b8a00bdb5dc",
+  "bad_probability_thresholds": [
+    "107/200",
+    "99/200"
+  ],
+  "nominal_success_probability_lower_bounds": [
+    "69/128",
+    "9947/20000"
+  ],
+  "whole_horizon_false_acceptance_limit": "1/100",
+  "nominal_whole_horizon_rejection_limit": "1/20",
+  "probability_export": "rational tail bounds rounded upward to 12 decimal places",
+  "plans": [
+    {
+      "scoring_rounds": 2,
+      "write_windows_per_bath": 3,
+      "independent_baths": 970000,
+      "mixed_mark_successes": 520135,
+      "slot_product_successes": 481336,
+      "false_whole_horizon_acceptance_upper": "0.009857521227",
+      "nominal_whole_horizon_rejection_upper": "0.049226221204",
+      "write_couplings_without_probes": 2910000
+    },
+    {
+      "scoring_rounds": 16,
+      "write_windows_per_bath": 17,
+      "independent_baths": 1240000,
+      "mixed_mark_successes": 664739,
+      "slot_product_successes": 615140,
+      "false_whole_horizon_acceptance_upper": "0.009891916767",
+      "nominal_whole_horizon_rejection_upper": "0.047409470155",
+      "write_couplings_without_probes": 21080000
+    },
+    {
+      "scoring_rounds": 64,
+      "write_windows_per_bath": 65,
+      "independent_baths": 1430000,
+      "mixed_mark_successes": 766488,
+      "slot_product_successes": 709289,
+      "false_whole_horizon_acceptance_upper": "0.009891601432",
+      "nominal_whole_horizon_rejection_upper": "0.049604096620",
+      "write_couplings_without_probes": 92950000
+    },
+    {
+      "scoring_rounds": 256,
+      "write_windows_per_bath": 257,
+      "independent_baths": 1630000,
+      "mixed_mark_successes": 873585,
+      "slot_product_successes": 808387,
+      "false_whole_horizon_acceptance_upper": "0.009898951381",
+      "nominal_whole_horizon_rejection_upper": "0.048270003806",
+      "write_couplings_without_probes": 418910000
+    }
+  ],
+  "hoeffding_demonstration_L64_baths": 2220000,
+  "finite_dependent_window_laws_checked": 3
+}
