@@ -1,0 +1,148 @@
+/local/brk/data/artifacts/attempt_c8fc25f3b72248af9325ff998c433083/Candidate.lean:331:27: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_withDensity_eq_integral_toReal_smul`
+/local/brk/data/artifacts/attempt_c8fc25f3b72248af9325ff998c433083/Candidate.lean:342:18: error: Application type mismatch: The argument
+  hr
+has type
+  0 < r
+but is expected to have type
+  R ≤ r
+in the application
+  cut r z hr
+/local/brk/data/artifacts/attempt_c8fc25f3b72248af9325ff998c433083/Candidate.lean:346:20: error(lean.invalidField): Invalid field `ne'`: The environment does not contain `Or.ne'`, so it is not possible to project the field `ne'` from an expression
+  hr
+of type `R < r ∨ R = r`
+/local/brk/data/artifacts/attempt_c8fc25f3b72248af9325ff998c433083/Candidate.lean:344:3: error: unsolved goals
+case hz
+B3 : ∀ (a b c w : ℝ), 0 ≤ w → |a| ≤ w → |b| ≤ w → |c| ≤ w → |a + b + c| ≤ 3 * w
+B5 : ∀ (a b c w : ℝ), 0 ≤ w → |a| ≤ w → |b| ≤ w → |c| ≤ w → |a + 3 * b + c| ≤ 5 * w
+BD : ∀ (a b w : ℝ), |a| ≤ w → |b| ≤ w → |2 * a - 2 * b| ≤ 4 * w
+BA : ∀ (a b w : ℝ), |a| ≤ w → |b| ≤ w → |a + b| ≤ 2 * w
+D3 : ∀ (a b : ℝ), 3 * a / b = 3 * (a / b)
+p q : ℝ → ℝ → ℝ
+pr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => p s z) r
+pz : ℝ → ℝ → ℝ := fun r z => deriv (p r) z
+qr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => q s z) r
+qz : ℝ → ℝ → ℝ := fun r z => deriv (q r) z
+R : ℝ
+W : ℝ → ℝ
+hR : 0 < R
+W0 : ∀ (z : ℝ), 0 ≤ W z
+mW : MeasureTheory.MemLp W 2 MeasureTheory.volume
+cp : Continuous (Function.uncurry p)
+cq : Continuous (Function.uncurry q)
+cpr : Continuous (Function.uncurry fun r z => deriv (fun s => p s z) r)
+cpz : Continuous (Function.uncurry fun r z => deriv (p r) z)
+cqr : Continuous (Function.uncurry fun r z => deriv (fun s => q s z) r)
+cqz : Continuous (Function.uncurry fun r z => deriv (q r) z)
+hpR : ∀ (r z : ℝ), DifferentiableAt ℝ (fun s => p s z) r
+hpZ : ∀ (r z : ℝ), DifferentiableAt ℝ (p r) z
+hqR : ∀ (r z : ℝ), DifferentiableAt ℝ (fun s => q s z) r
+hqZ : ∀ (r z : ℝ), DifferentiableAt ℝ (q r) z
+hp0 : ∀ (z : ℝ), p 0 z = 0
+hc : ∀ (r z : ℝ), pz r z = qr r z
+cut : ∀ (r z : ℝ), R ≤ r → p r z = 0 ∧ q r z = 0 ∧ pr r z = 0 ∧ pz r z = 0 ∧ qr r z = 0 ∧ qz r z = 0
+env :
+  ∀ r ∈ Set.Icc 0 R,
+    ∀ (z : ℝ), |p r z| ≤ W z ∧ |q r z| ≤ W z ∧ |pr r z| ≤ W z ∧ |pz r z| ≤ W z ∧ |qr r z| ≤ W z ∧ |qz r z| ≤ W z
+A3 : ℝ → ℝ → ℝ := fun r z => pr r z + p r z / r + qz r z
+L5 : ℝ → ℝ → ℝ := fun r z => pr r z + 3 * p r z / r + qz r z
+FL : ℝ × ℝ → ℝ := fun x => x.1 * L5 x.1 x.2 ^ 2
+FA : ℝ × ℝ → ℝ := fun x => x.1 * A3 x.1 x.2 ^ 2
+FC : ℝ × ℝ → ℝ := fun x => p x.1 x.2 ^ 2 / x.1
+mr : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioc 0 R)
+mu : MeasureTheory.Measure (ℝ × ℝ) := mr.prod MeasureTheory.volume
+Lsq : ℝ := ∫ (z : ℝ), ∫ (r : ℝ) in Set.Ioi 0, FL (r, z)
+Asq : ℝ := ∫ (z : ℝ), ∫ (r : ℝ) in Set.Ioi 0, FA (r, z)
+Csq : ℝ := ∫ (z : ℝ), ∫ (r : ℝ) in Set.Ioi 0, FC (r, z)
+Tr : ℝ := ∫ (z : ℝ), q 0 z ^ 2
+KR : ℝ → ℝ → ℝ := fun r z => 2 * p r z * pr r z - 2 * q r z * qr r z
+KZ : ℝ → ℝ → ℝ := fun r z => pz r z * q r z + p r z * qz r z
+cKR : Continuous (Function.uncurry KR)
+cKZ : Continuous (Function.uncurry KZ)
+dr : ∀ (r z : ℝ), HasDerivAt (fun s => p s z ^ 2 - q s z ^ 2) (KR r z) r
+dz : ∀ (r z : ℝ), HasDerivAt (fun s => p r s * q r s) (KZ r z) z
+point : ∀ (r z : ℝ), r ≠ 0 → FL (r, z) - FA (r, z) - 8 * FC (r, z) = 2 * KR r z + 4 * KZ r z
+aeR : ∀ᵐ (x : ℝ × ℝ) ∂mu, x.1 ∈ Set.Ioc 0 R
+DOM :
+  ∀ (f : ℝ × ℝ → ℝ),
+    Measurable f →
+      ∀ (C : ℝ), 0 ≤ C → (∀ r ∈ Set.Ioc 0 R, ∀ (z : ℝ), |f (r, z)| ≤ C * W z ^ 2) → MeasureTheory.Integrable f mu
+AX :
+  ∀ (f : ℝ → ℝ),
+    Measurable f → ∀ (C : ℝ), 0 ≤ C → (∀ (z : ℝ), |f z| ≤ C * W z ^ 2) → MeasureTheory.Integrable f MeasureTheory.volume
+SQB : ∀ (a b : ℝ), 0 ≤ b → |a| ≤ b → a ^ 2 ≤ b ^ 2
+MB : ∀ (z a b : ℝ), |a| ≤ W z → |b| ≤ W z → |a * b| ≤ W z ^ 2
+ratio : ∀ r ∈ Set.Ioc 0 R, ∀ (z : ℝ), |p r z / r| ≤ W z
+absA : ∀ r ∈ Set.Ioc 0 R, ∀ (z : ℝ), |A3 r z| ≤ 5 * W z
+absL : ∀ r ∈ Set.Ioc 0 R, ∀ (z : ℝ), |L5 r z| ≤ 5 * W z
+ISQ :
+  ∀ (f : ℝ → ℝ → ℝ),
+    Measurable (Function.uncurry f) →
+      (∀ r ∈ Set.Ioc 0 R, ∀ (z : ℝ), |f r z| ≤ 5 * W z) → MeasureTheory.Integrable (fun x => x.1 * f x.1 x.2 ^ 2) mu
+ml : Measurable (Function.uncurry L5)
+ma : Measurable (Function.uncurry A3)
+iFL : MeasureTheory.Integrable FL mu
+iFA : MeasureTheory.Integrable FA mu
+iFC : MeasureTheory.Integrable FC mu
+bKR : ∀ r ∈ Set.Icc 0 R, ∀ (z : ℝ), |KR r z| ≤ 4 * W z ^ 2
+bKZ : ∀ r ∈ Set.Icc 0 R, ∀ (z : ℝ), |KZ r z| ≤ 2 * W z ^ 2
+iKR : MeasureTheory.Integrable (Function.uncurry KR) mu
+iKZ : MeasureTheory.Integrable (Function.uncurry KZ) mu
+iTrace : MeasureTheory.Integrable (fun z => q 0 z ^ 2) MeasureTheory.volume
+axialZero : ∀ r ∈ Set.Icc 0 R, ∫ (z : ℝ), KZ r z = 0
+rEval : ∫ (x : ℝ × ℝ), KR x.1 x.2 ∂mu = Tr
+zEval : ∫ (x : ℝ × ℝ), KZ x.1 x.2 ∂mu = 0
+cutIntegral : ∀ (h : ℝ → ℝ), (∀ (r : ℝ), R ≤ r → h r = 0) → ∫ (r : ℝ) in Set.Ioi 0, h r = ∫ (r : ℝ) in Set.Ioc 0 R, h r
+lift :
+  ∀ (f : ℝ × ℝ → ℝ),
+    MeasureTheory.Integrable f mu →
+      (∀ (r z : ℝ), R ≤ r → f (r, z) = 0) → ∫ (x : ℝ × ℝ), f x ∂mu = ∫ (z : ℝ), ∫ (r : ℝ) in Set.Ioi 0, f (r, z)
+cl : ∀ (r z : ℝ), R ≤ r → L5 r z = 0
+ca : ∀ (r z : ℝ), R ≤ r → A3 r z = 0
+vL : ∫ (x : ℝ × ℝ), FL x ∂mu = Lsq
+vA : ∫ (x : ℝ × ℝ), FA x ∂mu = Asq
+vC : ∫ (x : ℝ × ℝ), FC x ∂mu = Csq
+same : (fun x => FL x - FA x - 8 * FC x) =ᵐ[mu] fun x => 2 * KR x.1 x.2 + 4 * KZ x.1 x.2
+left :
+  ∫ (x : ℝ × ℝ), FL x - FA x - 8 * FC x ∂mu =
+    ∫ (x : ℝ × ℝ), FL x ∂mu - ∫ (x : ℝ × ℝ), FA x ∂mu - 8 * ∫ (x : ℝ × ℝ), FC x ∂mu
+right :
+  ∫ (x : ℝ × ℝ), 2 * KR x.1 x.2 + 4 * KZ x.1 x.2 ∂mu =
+    2 * ∫ (x : ℝ × ℝ), KR x.1 x.2 ∂mu + 4 * ∫ (x : ℝ × ℝ), KZ x.1 x.2 ∂mu
+energy : Lsq = Asq + 8 * Csq + 2 * Tr
+aPos : 0 ≤ Asq
+cPos : 0 ≤ Csq
+tPos : 0 ≤ Tr
+bound : 8 * Csq ≤ Lsq
+radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r
+phys : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+n2 : (ℝ × ℝ → ℝ) → ℝ := fun f => (MeasureTheory.eLpNorm f 2 phys).toReal
+LL : ℝ × ℝ → ℝ := Function.uncurry L5
+AA : ℝ × ℝ → ℝ := Function.uncurry A3
+CC : ℝ × ℝ → ℝ := fun x => p x.1 x.2 / x.1
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+nu : MeasureTheory.Measure (ℝ × ℝ) := m0.prod MeasureTheory.volume
+flat : MeasureTheory.Measure (ℝ × ℝ) := MeasureTheory.volume.prod MeasureTheory.volume
+aeNu : ∀ᵐ (x : ℝ × ℝ) ∂nu, 0 < x.1
+physEq : phys = nu.withDensity fun x => ENNReal.ofReal x.1
+fullInt :
+  ∀ (F : ℝ × ℝ → ℝ), MeasureTheory.Integrable F mu → (∀ (r z : ℝ), R ≤ r → F (r, z) = 0) → MeasureTheory.Integrable F nu
+NORM : ∀ (f : ℝ × ℝ → ℝ), Measurable f → MeasureTheory.MemLp f 2 phys → n2 f ^ 2 = ∫ (x : ℝ × ℝ), f x ^ 2 ∂phys
+PHYS :
+  ∀ (f F : ℝ × ℝ → ℝ),
+    Measurable f →
+      MeasureTheory.Integrable F mu →
+        (∀ (r z : ℝ), R ≤ r → F (r, z) = 0) →
+          (∀ (r z : ℝ), 0 < r → F (r, z) = r * f (r, z) ^ 2) →
+            MeasureTheory.MemLp f 2 phys ∧ n2 f ^ 2 = ∫ (z : ℝ), ∫ (r : ℝ) in Set.Ioi 0, F (r, z)
+lc : MeasureTheory.MemLp LL 2 phys ∧ n2 LL ^ 2 = Lsq
+ac : MeasureTheory.MemLp AA 2 phys ∧ n2 AA ^ 2 = Asq
+r z : ℝ
+hr : R ≤ r
+⊢ p r z ^ 2 / r = 0
+/local/brk/data/artifacts/attempt_c8fc25f3b72248af9325ff998c433083/Candidate.lean:315:11: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.norm_eq_abs, hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
