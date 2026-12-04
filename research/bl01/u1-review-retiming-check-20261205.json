@@ -1,0 +1,287 @@
+{
+  "fine_source": "PR232@3d3682668a835315f15314c2c9d95d3651669f81",
+  "comparison_price": 100000,
+  "tested_path_pairs": 256,
+  "allowed_single_moves": [
+    -5000,
+    -2500,
+    -1000,
+    -500,
+    500,
+    1000,
+    2500,
+    5000
+  ],
+  "refinements": 2,
+  "result": {
+    "write_cap": 30288000,
+    "preparation_cap": 467000,
+    "look_states_checked": 228,
+    "first_neighborhood_size": 91,
+    "feasible_degree_one_count": 144,
+    "feasible_degree_two_count": 222,
+    "coarse_reference_priced_upper": "26667826.300554090847500",
+    "original_review_times_degree_one": {
+      "planned_reviews": [
+        335000,
+        370000,
+        390000,
+        405000,
+        415000,
+        425000,
+        435000,
+        445000,
+        455000,
+        467000
+      ],
+      "planned_review_cap": 10,
+      "expected_writes_upper": "26075258.340972035847000",
+      "expected_reviews_upper": "6.056989027507128",
+      "priced_expectation_upper": "26680957.243722748647000",
+      "nominal_joint_pass_lower": "0.951003228375508",
+      "nominal_extension_given_short_pass_lower": "0.963116058598395"
+    },
+    "original_review_times_degree_two": {
+      "planned_reviews": [
+        335000,
+        370000,
+        390000,
+        405000,
+        415000,
+        425000,
+        435000,
+        445000,
+        455000,
+        467000
+      ],
+      "planned_review_cap": 10,
+      "expected_writes_upper": "26046342.177915691037000",
+      "expected_reviews_upper": "6.034213783791069",
+      "priced_expectation_upper": "26649763.556294797937000",
+      "nominal_joint_pass_lower": "0.951155039676577",
+      "nominal_extension_given_short_pass_lower": "0.963269803504378"
+    },
+    "lowest_cost_degree_one": {
+      "planned_reviews": [
+        335000,
+        367500,
+        387500,
+        402500,
+        415000,
+        425000,
+        435000,
+        445000,
+        455000,
+        467000
+      ],
+      "planned_review_cap": 10,
+      "expected_writes_upper": "26059559.974247106437000",
+      "expected_reviews_upper": "6.122327823167205",
+      "priced_expectation_upper": "26671792.756563826937000",
+      "nominal_joint_pass_lower": "0.951000915603473",
+      "nominal_extension_given_short_pass_lower": "0.963114288407287"
+    },
+    "lowest_cost_degree_two": {
+      "planned_reviews": [
+        335000,
+        367500,
+        387500,
+        402500,
+        415000,
+        425000,
+        435000,
+        445000,
+        455000,
+        467000
+      ],
+      "planned_review_cap": 10,
+      "expected_writes_upper": "26030060.824760340643000",
+      "expected_reviews_upper": "6.098239534092962",
+      "priced_expectation_upper": "26639884.778169636843000",
+      "nominal_joint_pass_lower": "0.951152738824521",
+      "nominal_extension_given_short_pass_lower": "0.963268045476396"
+    },
+    "degree_two_at_comparison_prices": {
+      "50000": {
+        "planned_reviews": [
+          335000,
+          352500,
+          370000,
+          390000,
+          405000,
+          415000,
+          425000,
+          435000,
+          445000,
+          455000,
+          467000
+        ],
+        "planned_review_cap": 11,
+        "expected_writes_upper": "25965536.199562722430500",
+        "expected_reviews_upper": "7.027736273114804",
+        "priced_expectation_upper": "26316923.013218462630500",
+        "nominal_joint_pass_lower": "0.951180444756567",
+        "nominal_extension_given_short_pass_lower": "0.963289289603719"
+      },
+      "100000": {
+        "planned_reviews": [
+          335000,
+          367500,
+          387500,
+          402500,
+          415000,
+          425000,
+          435000,
+          445000,
+          455000,
+          467000
+        ],
+        "planned_review_cap": 10,
+        "expected_writes_upper": "26030060.824760340643000",
+        "expected_reviews_upper": "6.098239534092962",
+        "priced_expectation_upper": "26639884.778169636843000",
+        "nominal_joint_pass_lower": "0.951152738824521",
+        "nominal_extension_given_short_pass_lower": "0.963268045476396"
+      },
+      "250000": {
+        "planned_reviews": [
+          335000,
+          370000,
+          390000,
+          405000,
+          425000,
+          435000,
+          445000,
+          455000,
+          467000
+        ],
+        "planned_review_cap": 9,
+        "expected_writes_upper": "26119615.273392491536000",
+        "expected_reviews_upper": "5.556573456246954",
+        "priced_expectation_upper": "27508758.637454230036000",
+        "nominal_joint_pass_lower": "0.951067214942224",
+        "nominal_extension_given_short_pass_lower": "0.963202296280067"
+      }
+    },
+    "tested_schedules_sha256": "c5acdc1e0ac9ccf1b2fac97a520288efe001976b5c9cb33f7fb0e64a29b5fd50"
+  },
+  "cap_preserving": {
+    "coarse": {
+      "planned_reviews": [
+        335000,
+        370000,
+        390000,
+        405000,
+        415000,
+        425000,
+        435000,
+        445000,
+        455000,
+        467500
+      ],
+      "planned_review_cap": 10,
+      "expected_writes_upper": "26031172.443929474937500",
+      "expected_reviews_upper": "6.037402076623601",
+      "priced_expectation_upper": "26634912.651591835037500",
+      "nominal_joint_pass_lower": "0.951186161751996",
+      "nominal_extension_given_short_pass_lower": "0.963185217659162"
+    },
+    "coarse_repriced_write_cap": 30292500,
+    "cap_preserving_plan": {
+      "initial_baths": 467500,
+      "initial_baths_used_in_short_test": 467500,
+      "post_short_new_baths_cap": 0,
+      "total_bath_preparation_cap": 467500,
+      "short_count_thresholds": [
+        250933,
+        232235
+      ],
+      "groups": [
+        {
+          "first_write": 17,
+          "last_write": 50,
+          "old_quota_per_window": 467500,
+          "terminal_baths": 467500,
+          "count_thresholds": [
+            250933,
+            232235
+          ]
+        },
+        {
+          "first_write": 51,
+          "last_write": 51,
+          "old_quota_per_window": 463000,
+          "terminal_baths": 463000,
+          "count_thresholds": [
+            248522,
+            230004
+          ]
+        },
+        {
+          "first_write": 52,
+          "last_write": 52,
+          "old_quota_per_window": 462500,
+          "terminal_baths": 462500,
+          "count_thresholds": [
+            248254,
+            229756
+          ]
+        },
+        {
+          "first_write": 53,
+          "last_write": 64,
+          "old_quota_per_window": 460000,
+          "terminal_baths": 460000,
+          "count_thresholds": [
+            246914,
+            228516
+          ]
+        }
+      ],
+      "max_total_writes": 30288000
+    },
+    "allocation_profiles_tested": 23,
+    "allocation_profiles_feasible": 23,
+    "fixed_schedule_choice": {
+      "planned_reviews": [
+        335000,
+        370000,
+        390000,
+        405000,
+        415000,
+        425000,
+        435000,
+        445000,
+        455000,
+        467500
+      ],
+      "planned_review_cap": 10,
+      "expected_writes_upper": "26030547.493426991075000",
+      "expected_reviews_upper": "6.036197846939235",
+      "priced_expectation_upper": "26634167.278120914575000",
+      "nominal_joint_pass_lower": "0.951109769630811",
+      "nominal_extension_given_short_pass_lower": "0.963107861864019"
+    },
+    "retimed_choice": {
+      "planned_reviews": [
+        335000,
+        370000,
+        389000,
+        402500,
+        415000,
+        425000,
+        435000,
+        445000,
+        455000,
+        467500
+      ],
+      "planned_review_cap": 10,
+      "expected_writes_upper": "26017337.835884830383500",
+      "expected_reviews_upper": "6.097377935923808",
+      "priced_expectation_upper": "26627075.629477211183500",
+      "nominal_joint_pass_lower": "0.951108531604921",
+      "nominal_extension_given_short_pass_lower": "0.963106759367589"
+    },
+    "retiming_schedules_tested": 142
+  }
+}
