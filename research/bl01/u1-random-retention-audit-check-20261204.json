@@ -1,0 +1,51 @@
+{
+  "evidence": "exact continuation, resource and probability arithmetic using pinned binomial bounds",
+  "source": "PR216@1a9f714cb651550ba0ef39aa959021db274bdbdd",
+  "whole_prefix_false_acceptance_limit": "1/100",
+  "nominal_budgets": {
+    "nominal_retention_fraction": "325/1024",
+    "expected_old_continuations": "393554.687500000000",
+    "expected_old_core_samples": 310000,
+    "old_variance_weight_per_bath": "32/105",
+    "old_variance_equivalent_samples_lower_floor": 377904,
+    "old_core_shortfall_probability_upper": "0.000092313278",
+    "plans": [
+      {
+        "required_core_samples": 1370000,
+        "counts": [
+          734355,
+          679558
+        ],
+        "fresh_bath_hard_cap": 1062400,
+        "conditional_expected_fresh_preparations_upper": 1060000,
+        "conditional_pass_probability_lower": "0.950912877592",
+        "both_stages_pass_probability_lower": "0.913042029623",
+        "nominal_expected_additional_writes_upper": 87790625,
+        "nominal_conditional_expected_additional_writes_upper": 88574079,
+        "all_fresh_additional_writes": 89050000,
+        "uniform_quarter_expected_additional_writes_upper": 83780000
+      },
+      {
+        "required_core_samples": 1600000,
+        "counts": [
+          857518,
+          793522
+        ],
+        "fresh_bath_hard_cap": 1292400,
+        "conditional_expected_fresh_preparations_upper": 1290000,
+        "conditional_pass_probability_lower": "0.989877713578",
+        "both_stages_pass_probability_lower": "0.950455223760",
+        "nominal_expected_additional_writes_upper": 102740625,
+        "nominal_conditional_expected_additional_writes_upper": 103524079,
+        "all_fresh_additional_writes": 104000000,
+        "uniform_quarter_expected_additional_writes_upper": 98730000
+      }
+    ]
+  },
+  "toy_checks": {
+    "true_late_probability": "0.53",
+    "naive_retained_success_probability": "159/254",
+    "corrected_late_mean": "0.53",
+    "conditional_tail_states_exactly_checked": 182
+  }
+}
