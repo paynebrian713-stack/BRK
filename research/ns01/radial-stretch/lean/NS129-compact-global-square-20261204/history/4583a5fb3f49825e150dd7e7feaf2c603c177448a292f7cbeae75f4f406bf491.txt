@@ -1,0 +1,267 @@
+intro p q
+let pr : ℝ → ℝ → ℝ := fun r z => deriv (fun s : ℝ => p s z) r
+let pz : ℝ → ℝ → ℝ := fun r z => deriv (p r) z
+let qr : ℝ → ℝ → ℝ := fun r z => deriv (fun s : ℝ => q s z) r
+let qz : ℝ → ℝ → ℝ := fun r z => deriv (q r) z
+change ∀ R : ℝ, ∀ W : ℝ → ℝ, _
+intro R W hR W0 mW cp cq cpr cpz cqr cqz hpR hpZ hqR hqZ hc hp0 cut env
+change ∀ r z : ℝ, pz r z=qr r z at hc
+change ∀ r z : ℝ, R≤r → p r z=0 ∧ q r z=0 ∧ pr r z=0 ∧ pz r z=0 ∧ qr r z=0 ∧ qz r z=0 at cut
+change ∀ r ∈ Set.Icc 0 R, ∀ z : ℝ, |p r z|≤W z ∧ |q r z|≤W z ∧ |pr r z|≤W z ∧ |pz r z|≤W z ∧ |qr r z|≤W z ∧ |qz r z|≤W z at env
+let A3 : ℝ → ℝ → ℝ := fun r z => pr r z+p r z/r+qz r z
+let L5 : ℝ → ℝ → ℝ := fun r z => pr r z+3*p r z/r+qz r z
+let FL : (ℝ×ℝ) → ℝ := fun x => x.1*(L5 x.1 x.2)^2
+let FA : (ℝ×ℝ) → ℝ := fun x => x.1*(A3 x.1 x.2)^2
+let FC : (ℝ×ℝ) → ℝ := fun x => (p x.1 x.2)^2/x.1
+let mr : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioc 0 R)
+let mu : MeasureTheory.Measure (ℝ×ℝ) := mr.prod MeasureTheory.volume
+let Lsq : ℝ := ∫ z : ℝ, ∫ r in Set.Ioi (0:ℝ), FL (r,z)
+let Asq : ℝ := ∫ z : ℝ, ∫ r in Set.Ioi (0:ℝ), FA (r,z)
+let Csq : ℝ := ∫ z : ℝ, ∫ r in Set.Ioi (0:ℝ), FC (r,z)
+let Tr : ℝ := ∫ z : ℝ, (q 0 z)^2
+change MeasureTheory.Integrable FL mu ∧ _
+let KR : ℝ → ℝ → ℝ := fun r z => 2*p r z*pr r z-2*q r z*qr r z
+let KZ : ℝ → ℝ → ℝ := fun r z => pz r z*q r z+p r z*qz r z
+have cKR : Continuous (Function.uncurry KR) := ((cp.const_mul 2).mul cpr).sub ((cq.const_mul 2).mul cqr)
+have cKZ : Continuous (Function.uncurry KZ) := (cpz.mul cq).add (cp.mul cqz)
+have dr (r z : ℝ) : HasDerivAt (fun s : ℝ => (p s z)^2-(q s z)^2) (KR r z) r := by
+ convert ((hpR r z).hasDerivAt.pow 2).sub ((hqR r z).hasDerivAt.pow 2) using 1
+ <;> (try ext s) <;> (try dsimp only [KR,pr,qr]) <;> norm_num <;> ring
+have dz (r z : ℝ) : HasDerivAt (fun s : ℝ => p r s*q r s) (KZ r z) z := by
+ simpa only [KZ,pz,qz] using! (hpZ r z).hasDerivAt.mul (hqZ r z).hasDerivAt
+have point (r z : ℝ) (hr : r≠0) :
+ FL (r,z)-FA (r,z)-8*FC (r,z)=2*KR r z+4*KZ r z := by
+ dsimp only [FL,FA,FC,L5,A3,KR,KZ]
+ rw [hc r z]
+ field_simp [hr]
+ <;> ring
+have aeR : ∀ᵐ x : ℝ×ℝ ∂mu,x.1∈Set.Ioc (0:ℝ) R := by
+ have ar : ∀ᵐ r : ℝ ∂mr,r∈Set.Ioc (0:ℝ) R :=
+  MeasureTheory.ae_restrict_mem (μ:=MeasureTheory.volume) (s:=Set.Ioc (0:ℝ) R) measurableSet_Ioc
+ have aa : ∀ᵐ r : ℝ ∂mr,∀ᵐ z : ℝ ∂MeasureTheory.volume,r∈Set.Ioc (0:ℝ) R :=
+  ar.mono (fun r hr => Filter.Eventually.of_forall (fun z : ℝ => hr))
+ exact (MeasureTheory.Measure.ae_prod_iff_ae_ae (μ:=mr) (ν:=MeasureTheory.volume)
+  (p:=fun x : ℝ×ℝ => x.1∈Set.Ioc (0:ℝ) R) (measurableSet_Ioc.preimage measurable_fst)).mpr aa
+have DOM (f : (ℝ×ℝ) → ℝ) (mf : Measurable f) (C : ℝ) (hC : 0≤C)
+ (hb : ∀ r ∈ Set.Ioc (0:ℝ) R, ∀ z : ℝ, |f (r,z)|≤C*(W z)^2) : MeasureTheory.Integrable f mu := by
+ as_aux_lemma =>
+  have ir : MeasureTheory.Integrable (fun r : ℝ => C) mr := by
+   change MeasureTheory.IntegrableOn (fun r : ℝ => C) (Set.Ioc (0:ℝ) R)
+   exact ((continuous_const : Continuous (fun r : ℝ => C)).integrableOn_Icc (a:=(0:ℝ)) (b:=R)).mono_set Set.Ioc_subset_Icc_self
+  have ig : MeasureTheory.Integrable (fun x : ℝ×ℝ => C*(W x.2)^2) mu :=
+   ir.mul_prod mW.integrable_sq
+  apply ig.mono' mf.aestronglyMeasurable
+  filter_upwards [aeR] with x hx
+  simpa only [Real.norm_eq_abs] using hb x.1 hx x.2
+have AX (f : ℝ → ℝ) (mf : Measurable f) (C : ℝ) (hC : 0≤C)
+ (hb : ∀ z : ℝ, |f z|≤C*(W z)^2) : MeasureTheory.Integrable f := by
+ as_aux_lemma =>
+  apply (mW.integrable_sq.const_mul C).mono' mf.aestronglyMeasurable
+  filter_upwards [] with z
+  simpa only [Real.norm_eq_abs] using hb z
+have SQB (a b : ℝ) (hb : 0≤b) (hab : |a|≤b) : a^2≤b^2 := by
+ simpa only [sq_abs] using (sq_le_sq₀ (abs_nonneg a) hb).mpr hab
+have MB (z a b : ℝ) (ha : |a|≤W z) (hb : |b|≤W z) : |a*b|≤(W z)^2 := by
+ rw [abs_mul]
+ calc
+  _ ≤ W z*W z := mul_le_mul ha hb (abs_nonneg b) (W0 z)
+  _ = _ := by ring
+have ratio (r : ℝ) (hr : r∈Set.Ioc (0:ℝ) R) (z : ℝ) : |p r z/r|≤W z := by
+ as_aux_lemma =>
+  have cv : Continuous (fun s : ℝ => pr s z) := cpr.comp (continuous_id.prodMk continuous_const)
+  have val : p r z=(∫ s in (0:ℝ)..r, pr s z) := by
+   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun s _ => show HasDerivAt (fun t : ℝ => p t z) (pr s z) s from (hpR s z).hasDerivAt)
+    (cv.intervalIntegrable 0 r),hp0]
+   ring
+  have hi := intervalIntegral.norm_integral_le_of_norm_le_const
+   (a:=(0:ℝ)) (b:=r) (C:=W z) (f:=fun s : ℝ => pr s z) (fun s hs => by
+    rw [Set.uIoc_of_le hr.1.le] at hs
+    simpa only [Real.norm_eq_abs] using (env s ⟨hs.1.le,hs.2.trans hr.2⟩ z).2.2.1)
+  have hb : |p r z|≤W z*r := by
+   rw [val]
+   simpa only [Real.norm_eq_abs,sub_zero,abs_of_pos hr.1] using hi
+  rw [abs_div,abs_of_pos hr.1]
+  exact (div_le_iff₀ hr.1).mpr hb
+have absA (r : ℝ) (hr : r∈Set.Ioc (0:ℝ) R) (z : ℝ) : |A3 r z|≤5*W z := by
+ as_aux_lemma =>
+  have hh := env r ⟨hr.1.le,hr.2⟩ z
+  dsimp only [A3]
+  calc
+   _ ≤ |pr r z+p r z/r|+|qz r z| := abs_add_le _ _
+   _ ≤ (|pr r z|+|p r z/r|)+|qz r z| := add_le_add_right (abs_add_le _ _) _
+   _ ≤ (W z+W z)+W z := add_le_add (add_le_add hh.2.2.1 (ratio r hr z)) hh.2.2.2.2.2
+   _ ≤ 5*W z := by linarith only [W0 z]
+have absL (r : ℝ) (hr : r∈Set.Ioc (0:ℝ) R) (z : ℝ) : |L5 r z|≤5*W z := by
+ as_aux_lemma =>
+  have hh := env r ⟨hr.1.le,hr.2⟩ z
+  have h3 : |3*(p r z/r)|≤3*W z := by
+   rw [abs_mul]
+   rw [show |(3:ℝ)|=3 by norm_num]
+   exact mul_le_mul_of_nonneg_left (ratio r hr z) (by norm_num : (0:ℝ)≤3)
+  have ex : L5 r z=pr r z+3*(p r z/r)+qz r z := by dsimp only [L5];ring
+  rw [ex]
+  calc
+   _ ≤ |pr r z+3*(p r z/r)|+|qz r z| := abs_add_le _ _
+   _ ≤ (|pr r z|+|3*(p r z/r)|)+|qz r z| := add_le_add_right (abs_add_le _ _) _
+   _ ≤ (W z+3*W z)+W z := add_le_add (add_le_add hh.2.2.1 h3) hh.2.2.2.2.2
+   _ = 5*W z := by ring
+have ISQ (f : ℝ → ℝ → ℝ) (mf : Measurable (Function.uncurry f))
+ (hb : ∀ r ∈ Set.Ioc (0:ℝ) R, ∀ z : ℝ, |f r z|≤5*W z) :
+ MeasureTheory.Integrable (fun x : ℝ×ℝ => x.1*(f x.1 x.2)^2) mu := by
+ as_aux_lemma =>
+  apply DOM _ (measurable_fst.mul (mf.pow_const 2)) (25*R) (by positivity)
+  intro r hr z
+  have hs := SQB (f r z) (5*W z) (by positivity) (hb r hr z)
+  change |r*(f r z)^2|≤(25*R)*(W z)^2
+  rw [abs_of_nonneg (mul_nonneg hr.1.le (sq_nonneg _))]
+  calc
+   _ ≤ r*(5*W z)^2 := mul_le_mul_of_nonneg_left hs hr.1.le
+   _ ≤ R*(5*W z)^2 := mul_le_mul_of_nonneg_right hr.2 (sq_nonneg _)
+   _ = _ := by ring
+have ml : Measurable (Function.uncurry L5) :=
+ (cpr.measurable.add ((cp.measurable.const_mul 3).div measurable_fst)).add cqz.measurable
+have ma : Measurable (Function.uncurry A3) :=
+ (cpr.measurable.add (cp.measurable.div measurable_fst)).add cqz.measurable
+have iFL : MeasureTheory.Integrable FL mu := ISQ L5 ml absL
+have iFA : MeasureTheory.Integrable FA mu := ISQ A3 ma absA
+have iFC : MeasureTheory.Integrable FC mu := by
+ as_aux_lemma =>
+  apply DOM _ ((cp.measurable.pow_const 2).div measurable_fst) R hR.le
+  intro r hr z
+  have hs := SQB (p r z/r) (W z) (W0 z) (ratio r hr z)
+  have he : (p r z)^2/r=r*(p r z/r)^2 := by field_simp <;> ring
+  change |(p r z)^2/r|≤R*(W z)^2
+  rw [he,abs_of_nonneg (mul_nonneg hr.1.le (sq_nonneg _))]
+  exact (mul_le_mul_of_nonneg_left hs hr.1.le).trans
+   (mul_le_mul_of_nonneg_right hr.2 (sq_nonneg _))
+have bKR (r : ℝ) (hr : r∈Set.Icc (0:ℝ) R) (z : ℝ) : |KR r z|≤4*(W z)^2 := by
+ as_aux_lemma =>
+  have hh := env r hr z
+  have a := MB z (p r z) (pr r z) hh.1 hh.2.2.1
+  have b := MB z (q r z) (qr r z) hh.2.1 hh.2.2.2.2.1
+  calc
+   _ = |2*(p r z*pr r z)+ -(2*(q r z*qr r z))| := by congr 1;dsimp only [KR];ring
+   _ ≤ |2*(p r z*pr r z)|+|-(2*(q r z*qr r z))| := abs_add_le _ _
+   _ = 2*|p r z*pr r z|+2*|q r z*qr r z| := by rw [abs_neg,abs_mul,abs_mul];norm_num
+   _ ≤ 4*(W z)^2 := by linarith only [a,b]
+have bKZ (r : ℝ) (hr : r∈Set.Icc (0:ℝ) R) (z : ℝ) : |KZ r z|≤2*(W z)^2 := by
+ as_aux_lemma =>
+  have hh := env r hr z
+  have a := MB z (pz r z) (q r z) hh.2.2.2.1 hh.2.1
+  have b := MB z (p r z) (qz r z) hh.1 hh.2.2.2.2.2
+  exact (abs_add_le (pz r z*q r z) (p r z*qz r z)).trans (by linarith only [a,b])
+have iKR : MeasureTheory.Integrable (Function.uncurry KR) mu :=
+ DOM _ cKR.measurable 4 (by norm_num) (fun r hr z => bKR r ⟨hr.1.le,hr.2⟩ z)
+have iKZ : MeasureTheory.Integrable (Function.uncurry KZ) mu :=
+ DOM _ cKZ.measurable 2 (by norm_num) (fun r hr z => bKZ r ⟨hr.1.le,hr.2⟩ z)
+have iTrace : MeasureTheory.Integrable (fun z : ℝ => (q 0 z)^2) := by
+ as_aux_lemma =>
+  apply AX _ ((cq.comp (continuous_const.prodMk continuous_id)).measurable.pow_const 2) 1 (by norm_num)
+  intro z
+  change |(q 0 z)^2|≤1*(W z)^2
+  have hh := SQB (q 0 z) (W z) (W0 z) (env 0 ⟨le_refl _,hR.le⟩ z).2.1
+  simpa only [abs_of_nonneg (sq_nonneg (q 0 z)),one_mul] using hh
+have axialZero (r : ℝ) (hr : r∈Set.Icc (0:ℝ) R) : (∫ z : ℝ, KZ r z)=0 := by
+ as_aux_lemma =>
+  have ipq : MeasureTheory.Integrable (fun z : ℝ => p r z*q r z) := by
+   apply AX _ (((cp.comp (continuous_const.prodMk continuous_id)).mul
+     (cq.comp (continuous_const.prodMk continuous_id))).measurable) 1 (by norm_num)
+   intro z
+   change |p r z*q r z|≤1*(W z)^2
+   simpa only [one_mul] using MB z (p r z) (q r z) (env r hr z).1 (env r hr z).2.1
+  have ik : MeasureTheory.Integrable (fun z : ℝ => KZ r z) :=
+   AX _ (cKZ.comp (continuous_const.prodMk continuous_id)).measurable 2 (by norm_num) (bKZ r hr)
+  exact MeasureTheory.integral_eq_zero_of_hasDerivAt_of_integrable (dz r) ik ipq
+have rEval : (∫ x : ℝ×ℝ, KR x.1 x.2 ∂mu)=Tr := by
+ as_aux_lemma =>
+  change (∫ x : ℝ×ℝ, Function.uncurry KR x ∂(mr.prod MeasureTheory.volume))=_
+  rw [MeasureTheory.integral_prod_symm _ iKR]
+  apply MeasureTheory.integral_congr_ae
+  filter_upwards [] with z
+  change (∫ r in Set.Ioc (0:ℝ) R, KR r z)=(q 0 z)^2
+  rw [← intervalIntegral.integral_of_le hR.le]
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun r _ => dr r z)
+   ((cKR.comp (continuous_id.prodMk continuous_const)).intervalIntegrable 0 R)]
+  rw [(cut R z (le_refl _)).1,(cut R z (le_refl _)).2.1,hp0]
+  ring
+have zEval : (∫ x : ℝ×ℝ, KZ x.1 x.2 ∂mu)=0 := by
+ as_aux_lemma =>
+  change (∫ x : ℝ×ℝ, Function.uncurry KZ x ∂(mr.prod MeasureTheory.volume))=_
+  rw [MeasureTheory.integral_prod _ iKZ]
+  change (∫ r in Set.Ioc (0:ℝ) R, ∫ z : ℝ, KZ r z)=0
+  calc
+   _ = (∫ r in Set.Ioc (0:ℝ) R, (0:ℝ)) := by
+    apply MeasureTheory.setIntegral_congr_fun measurableSet_Ioc
+    intro r hr
+    exact axialZero r ⟨hr.1.le,hr.2⟩
+   _ = 0 := by simp
+have cutIntegral (h : ℝ → ℝ) (hz : ∀ r : ℝ, R≤r → h r=0) :
+ (∫ r in Set.Ioi (0:ℝ),h r)=(∫ r in Set.Ioc (0:ℝ) R,h r) := by
+ as_aux_lemma =>
+  apply MeasureTheory.setIntegral_eq_of_subset_of_forall_sdiff_eq_zero measurableSet_Ioi
+  · intro r hr;exact hr.1
+  · intro r hr
+    have hh : R≤r := by by_contra hn;exact hr.2 ⟨hr.1,le_of_lt (lt_of_not_ge hn)⟩
+    exact hz r hh
+have lift (f : (ℝ×ℝ) → ℝ) (fi : MeasureTheory.Integrable f mu)
+ (hz : ∀ r z : ℝ, R≤r → f (r,z)=0) :
+ (∫ x : ℝ×ℝ,f x ∂mu)=(∫ z : ℝ, ∫ r in Set.Ioi (0:ℝ),f (r,z)) := by
+ as_aux_lemma =>
+  change (∫ x : ℝ×ℝ,f x ∂(mr.prod MeasureTheory.volume))=_
+  rw [MeasureTheory.integral_prod_symm _ fi]
+  apply MeasureTheory.integral_congr_ae
+  filter_upwards [] with z
+  exact (cutIntegral (fun r => f (r,z)) (fun r hr => hz r z hr)).symm
+have cl (r z : ℝ) (hr : R≤r) : L5 r z=0 := by
+ as_aux_lemma =>
+  dsimp only [L5]
+  rw [(cut r z hr).1,(cut r z hr).2.2.1,(cut r z hr).2.2.2.2.2]
+  simp
+have ca (r z : ℝ) (hr : R≤r) : A3 r z=0 := by
+ as_aux_lemma =>
+  dsimp only [A3]
+  rw [(cut r z hr).1,(cut r z hr).2.2.1,(cut r z hr).2.2.2.2.2]
+  simp
+have vL : (∫ x : ℝ×ℝ,FL x ∂mu)=Lsq :=
+ lift FL iFL (fun r z hr => by dsimp only [FL];rw [cl r z hr];simp)
+have vA : (∫ x : ℝ×ℝ,FA x ∂mu)=Asq :=
+ lift FA iFA (fun r z hr => by dsimp only [FA];rw [ca r z hr];simp)
+have vC : (∫ x : ℝ×ℝ,FC x ∂mu)=Csq :=
+ lift FC iFC (fun r z hr => by dsimp only [FC];rw [(cut r z hr).1];simp)
+have same : (fun x : ℝ×ℝ => FL x-FA x-8*FC x)=ᵐ[mu]
+ (fun x => 2*KR x.1 x.2+4*KZ x.1 x.2) := by
+ filter_upwards [aeR] with x hx
+ exact point x.1 x.2 hx.1.ne'
+have left : (∫ x : ℝ×ℝ,FL x-FA x-8*FC x ∂mu)=
+ (∫ x : ℝ×ℝ,FL x ∂mu)-(∫ x : ℝ×ℝ,FA x ∂mu)-8*(∫ x : ℝ×ℝ,FC x ∂mu) := by
+ as_aux_lemma =>
+  have h1 := MeasureTheory.integral_sub (iFL.sub iFA) (iFC.const_mul 8)
+  have h2 := MeasureTheory.integral_sub iFL iFA
+  simp only [Pi.sub_apply] at h1 h2
+  rw [h1,h2,MeasureTheory.integral_const_mul]
+have right : (∫ x : ℝ×ℝ,2*KR x.1 x.2+4*KZ x.1 x.2 ∂mu)=
+ 2*(∫ x : ℝ×ℝ,KR x.1 x.2 ∂mu)+4*(∫ x : ℝ×ℝ,KZ x.1 x.2 ∂mu) := by
+ as_aux_lemma =>
+  calc
+   _ = (∫ x : ℝ×ℝ,2*KR x.1 x.2 ∂mu)+(∫ x : ℝ×ℝ,4*KZ x.1 x.2 ∂mu) := by
+    simpa only [Function.uncurry] using! MeasureTheory.integral_add (iKR.const_mul 2) (iKZ.const_mul 4)
+   _ = _ := by rw [MeasureTheory.integral_const_mul,MeasureTheory.integral_const_mul]
+have energy : Lsq=Asq+8*Csq+2*Tr := by
+ as_aux_lemma =>
+  have hh := MeasureTheory.integral_congr_ae same
+  rw [left,right,rEval,zEval,vL,vA,vC] at hh
+  linarith only [hh]
+have aPos : 0≤Asq := by
+ rw [← vA]
+ apply MeasureTheory.integral_nonneg_of_ae
+ filter_upwards [aeR] with x hx
+ exact mul_nonneg hx.1.le (sq_nonneg _)
+have cPos : 0≤Csq := by
+ rw [← vC]
+ apply MeasureTheory.integral_nonneg_of_ae
+ filter_upwards [aeR] with x hx
+ exact div_nonneg (sq_nonneg _) hx.1.le
+have tPos : 0≤Tr := MeasureTheory.integral_nonneg (fun z => sq_nonneg (q 0 z))
+have bound : 8*Csq≤Lsq := by linarith only [energy,aPos,tPos]
+exact ⟨iFL,iFA,iFC,iTrace,energy,aPos,cPos,tPos,bound⟩

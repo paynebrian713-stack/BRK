@@ -1,0 +1,9 @@
+/local/brk/data/artifacts/attempt_569626bb003646e49c63ea6a5a695d9b/Candidate.lean:7:25: error: Type mismatch
+  add_le_add_right (abs_add_le ?m.99 ?m.100) ?m.101
+has type
+  ?m.101 + |?m.99 + ?m.100| ≤ ?m.101 + (|?m.99| + |?m.100|)
+but is expected to have type
+  |a + b| + |c| ≤ |a| + |b| + |c|
+/local/brk/data/artifacts/attempt_569626bb003646e49c63ea6a5a695d9b/Candidate.lean:10:2: error: GL_DIAGNOSTIC_STOP_AFTER_B3_V11_NOT_CERTIFICATE
+B3 : ∀ (a b c w : ℝ), 0 ≤ w → |a| ≤ w → |b| ≤ w → |c| ≤ w → |a + b + c| ≤ 3 * w
+⊢ target

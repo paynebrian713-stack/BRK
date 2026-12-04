@@ -1,0 +1,28 @@
+have B3 (a b c w : ℝ) (hw : 0≤w) (ha : |a|≤w) (hb : |b|≤w) (hc : |c|≤w) : |a+b+c|≤3*w := by
+ calc
+  _ ≤ |a+b|+|c| := abs_add_le _ _
+  _ ≤ (|a|+|b|)+|c| := add_le_add_right (abs_add_le _ _) _
+  _ ≤ (w+w)+w := add_le_add (add_le_add ha hb) hc
+  _ = _ := by ring
+have B5 (a b c w : ℝ) (hw : 0≤w) (ha : |a|≤w) (hb : |b|≤w) (hc : |c|≤w) : |a+3*b+c|≤5*w := by
+ have hb3 : |3*b|≤3*w := by
+  rw [abs_mul,show |(3:ℝ)|=3 by norm_num]
+  exact mul_le_mul_of_nonneg_left hb (by norm_num : (0:ℝ)≤3)
+ calc
+  _ ≤ |a+3*b|+|c| := abs_add_le _ _
+  _ ≤ (|a|+|3*b|)+|c| := add_le_add_right (abs_add_le _ _) _
+  _ ≤ (w+3*w)+w := add_le_add (add_le_add ha hb3) hc
+  _ = _ := by ring
+have BD (a b w : ℝ) (ha : |a|≤w) (hb : |b|≤w) : |2*a-2*b|≤4*w := by
+ calc
+  _ ≤ |2*a|+|2*b| := by simpa only [sub_eq_add_neg,abs_neg] using abs_add_le (2*a) (-(2*b))
+  _ = 2*|a|+2*|b| := by simp only [abs_mul,abs_ofNat]
+  _ ≤ 2*w+2*w := add_le_add (mul_le_mul_of_nonneg_left ha (by norm_num : (0:ℝ)≤2)) (mul_le_mul_of_nonneg_left hb (by norm_num : (0:ℝ)≤2))
+  _ = _ := by ring
+have BA (a b w : ℝ) (ha : |a|≤w) (hb : |b|≤w) : |a+b|≤2*w := by
+ calc
+  _ ≤ |a|+|b| := abs_add_le _ _
+  _ ≤ w+w := add_le_add ha hb
+  _ = _ := by ring
+have D3 (a b : ℝ) : 3*a/b=3*(a/b) := by ring
+fail "GL_DIAGNOSTIC_STOP_AFTER_SCALARS_V10_NOT_CERTIFICATE"

@@ -1,0 +1,7 @@
+have B3 (a b c w : ℝ) (hw : 0≤w) (ha : |a|≤w) (hb : |b|≤w) (hc : |c|≤w) : |a+b+c|≤3*w := by
+ calc
+  _ ≤ |a+b|+|c| := abs_add_le _ _
+  _ ≤ (|a|+|b|)+|c| := add_le_add_right (abs_add_le _ _) _
+  _ ≤ (w+w)+w := add_le_add (add_le_add ha hb) hc
+  _ = _ := by ring
+fail "GL_DIAGNOSTIC_STOP_AFTER_B3_V11_NOT_CERTIFICATE"
