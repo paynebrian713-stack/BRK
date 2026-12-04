@@ -1,0 +1,91 @@
+{
+  "evidence": "binomial tail enclosures, exact rational selection example and KL bounds",
+  "source": "PR215@26f9d2e97774019a68c958a946f03d9f0935e323",
+  "whole_prefix_false_acceptance_limit": "1/100",
+  "extension_plans": {
+    "short_scoring_rounds": 16,
+    "long_scoring_rounds": 64,
+    "added_write_windows": 48,
+    "short_bath_preparations": 1240000,
+    "short_counts": [
+      664739,
+      615140
+    ],
+    "short_pass_probability_lower": "0.960178406768",
+    "plans": [
+      {
+        "samples_per_added_window": 1370000,
+        "counts": [
+          734355,
+          679558
+        ],
+        "null_tail_uppers": [
+          "0.008066594302",
+          "0.008083486446"
+        ],
+        "suffix_miss_upper": "0.047036377145",
+        "conditional_power_if_all_fresh_lower": "0.952963622855",
+        "conditional_power_under_reuse_lower": "0.951012877593",
+        "joint_power_under_arbitrary_dependence_lower": "0.913142029623",
+        "discarded_tails": {
+          "usable_old_baths": 0,
+          "additional_bath_preparations": 1370000,
+          "additional_write_couplings_if_old_suffixes_unmeasured": 89050000,
+          "additional_write_couplings_if_old_suffixes_already_measured": 89050000,
+          "writes_in_old_suffixes": 0
+        },
+        "usable_unchanged_old_trajectories": {
+          "usable_old_baths": 1240000,
+          "additional_bath_preparations": 130000,
+          "additional_write_couplings_if_old_suffixes_unmeasured": 67970000,
+          "additional_write_couplings_if_old_suffixes_already_measured": 8450000,
+          "writes_in_old_suffixes": 59520000
+        }
+      },
+      {
+        "samples_per_added_window": 1600000,
+        "counts": [
+          857518,
+          793522
+        ],
+        "null_tail_uppers": [
+          "0.008078105988",
+          "0.008068305148"
+        ],
+        "suffix_miss_upper": "0.009623183008",
+        "conditional_power_if_all_fresh_lower": "0.990376816992",
+        "conditional_power_under_reuse_lower": "0.989977713579",
+        "joint_power_under_arbitrary_dependence_lower": "0.950555223760",
+        "discarded_tails": {
+          "usable_old_baths": 0,
+          "additional_bath_preparations": 1600000,
+          "additional_write_couplings_if_old_suffixes_unmeasured": 104000000,
+          "additional_write_couplings_if_old_suffixes_already_measured": 104000000,
+          "writes_in_old_suffixes": 0
+        },
+        "usable_unchanged_old_trajectories": {
+          "usable_old_baths": 1240000,
+          "additional_bath_preparations": 360000,
+          "additional_write_couplings_if_old_suffixes_unmeasured": 82920000,
+          "additional_write_couplings_if_old_suffixes_already_measured": 23400000,
+          "writes_in_old_suffixes": 59520000
+        }
+      }
+    ]
+  },
+  "selective_followup_example": {
+    "later_mark_true_success_probability": "53/100",
+    "later_mark_success_probability_after_same_bath_selection": "53/54",
+    "null_tail_of_the_fixed_eight_successes_rule_upper": "0.006711664765",
+    "gapped_rule_false_acceptance_lower": "0.617501486623",
+    "first_eight_rule_false_acceptance_upper": "0.006225969042"
+  },
+  "information_budget": {
+    "observation_law": "synthetic class with arbitrary dependence allowed within a bath",
+    "nominal_certification_probability": "0.95",
+    "false_certification_limit": "0.01",
+    "necessary_expected_observations_lower": 378000,
+    "individual_observation_information_upper": "0.000011046105",
+    "certificate_event_information_lower": "4.176898950135"
+  }
+}
