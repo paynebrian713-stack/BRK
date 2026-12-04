@@ -1,0 +1,112 @@
+/local/brk/data/artifacts/attempt_a819ed84bdcd4d86bd2ee0cd46e38d08/Candidate.lean:199:26: error: unexpected token 'let'; expected ')', ',' or ':'
+/local/brk/data/artifacts/attempt_a819ed84bdcd4d86bd2ee0cd46e38d08/Candidate.lean:77:5: error: Type mismatch: After simplification, term
+  MeasureTheory.MemLp.const_mul (MeasureTheory.MemLp.add mu' (MeasureTheory.MemLp.const_mul mv' sigma)) gamma
+ has type
+  @MeasureTheory.MemLp (ℝ × ℝ) ℝ Prod.instMeasurableSpace SeminormedAddGroup.toESeminormedAddMonoid.toENorm
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (fun x => gamma * ((fun x => p x.1 * a x.2) + fun x => sigma * (q x.1 * b x.2)) x) 2 μ
+but is expected to have type
+  @MeasureTheory.MemLp (ℝ × ℝ) ℝ Prod.instMeasurableSpace SeminormedAddGroup.toESeminormedAddMonoid.toENorm
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun x => gamma * (p x.1 * a x.2 + sigma * (q x.1 * b x.2))) 2 μ
+/local/brk/data/artifacts/attempt_a819ed84bdcd4d86bd2ee0cd46e38d08/Candidate.lean:108:5: error: Type mismatch: After simplification, term
+  MeasureTheory.Integrable.add (MeasureTheory.MemLp.integrable_sq mu') (MeasureTheory.MemLp.integrable_sq mv')
+ has type
+  @MeasureTheory.Integrable ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm (ℝ × ℝ) Prod.instMeasurableSpace
+    ((fun x => u x ^ 2) + fun x => v x ^ 2) μ
+but is expected to have type
+  @MeasureTheory.Integrable ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm (ℝ × ℝ) Prod.instMeasurableSpace
+    (fun x => u x ^ 2 + v x ^ 2) μ
+/local/brk/data/artifacts/attempt_a819ed84bdcd4d86bd2ee0cd46e38d08/Candidate.lean:110:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : ℝ × ℝ), gamma ^ 2 * (u a ^ 2 + v a ^ 2) + 2 * gamma ^ 2 * sigma * (u * v) a ∂μ
+in the target expression
+  ∫ (x : ℝ × ℝ), gamma ^ 2 * (u x ^ 2 + v x ^ 2) + 2 * gamma ^ 2 * sigma * (u x * v x) ∂μ =
+    gamma ^ 2 * (((∫ (r : ℝ), p r ^ 2 ∂ν) * ∫ (z : ℝ), a z ^ 2) + (∫ (r : ℝ), q r ^ 2 ∂ν) * ∫ (z : ℝ), b z ^ 2)
+
+GI :
+  ∀ (b : ℝ), 0 < b → ∀ (n : ℕ), MeasureTheory.Integrable (fun z => z ^ n * Real.exp (-b * z ^ 2)) MeasureTheory.volume
+PG : ∀ (b : ℝ), 0 < b → ∀ (n : ℕ), MeasureTheory.MemLp (fun z => z ^ n * Real.exp (-b * z ^ 2)) 2 MeasureTheory.volume
+CM :
+  let radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  ∀ (p : ℝ → ℝ), Continuous p → ∀ (B : ℝ), (∀ (r : ℝ), B ≤ r → p r = 0) → MeasureTheory.MemLp p 2 radial
+PL :
+  ∀ (ν κ : MeasureTheory.Measure ℝ) [MeasureTheory.SigmaFinite ν] [MeasureTheory.SigmaFinite κ] (p q : ℝ → ℝ),
+    MeasureTheory.MemLp p 2 ν → MeasureTheory.MemLp q 2 κ → MeasureTheory.MemLp (fun x => p x.1 * q x.2) 2 (ν.prod κ)
+NSQ :
+  ∀ (μ : MeasureTheory.Measure (ℝ × ℝ)) (p : ℝ × ℝ → ℝ),
+    MeasureTheory.MemLp p 2 μ → (MeasureTheory.eLpNorm p 2 μ).toReal ^ 2 = ∫ (x : ℝ × ℝ), p x ^ 2 ∂μ
+ν : MeasureTheory.Measure ℝ
+inst✝ : MeasureTheory.SigmaFinite ν
+p q a b : ℝ → ℝ
+hp : MeasureTheory.MemLp p 2 ν
+hq : MeasureTheory.MemLp q 2 ν
+ha : MeasureTheory.MemLp a 2 MeasureTheory.volume
+hb : MeasureTheory.MemLp b 2 MeasureTheory.volume
+ho : ∀ (z : ℝ), a (-z) * b (-z) = -(a z * b z)
+gamma sigma : ℝ
+hs : sigma ^ 2 = 1
+μ : MeasureTheory.Measure (ℝ × ℝ) := ν.prod MeasureTheory.volume
+u : ℝ × ℝ → ℝ := fun x => p x.1 * a x.2
+v : ℝ × ℝ → ℝ := fun x => q x.1 * b x.2
+w : ℝ × ℝ → ℝ := fun x => gamma * (p x.1 * a x.2 + sigma * q x.1 * b x.2)
+mu' : MeasureTheory.MemLp u 2 μ
+mv' : MeasureTheory.MemLp v 2 μ
+mw : MeasureTheory.MemLp w 2 μ
+cross : ∫ (x : ℝ × ℝ), u x * v x ∂μ = 0
+uval : ∫ (x : ℝ × ℝ), u x ^ 2 ∂μ = (∫ (r : ℝ), p r ^ 2 ∂ν) * ∫ (z : ℝ), a z ^ 2
+vval : ∫ (x : ℝ × ℝ), v x ^ 2 ∂μ = (∫ (r : ℝ), q r ^ 2 ∂ν) * ∫ (z : ℝ), b z ^ 2
+he : (fun x => w x ^ 2) = fun x => gamma ^ 2 * (u x ^ 2 + v x ^ 2) + 2 * gamma ^ 2 * sigma * (u x * v x)
+isum : MeasureTheory.Integrable (fun x => u x ^ 2 + v x ^ 2) μ
+icross : MeasureTheory.Integrable (u * v) μ
+⊢ ∫ (x : ℝ × ℝ), gamma ^ 2 * (u x ^ 2 + v x ^ 2) + 2 * gamma ^ 2 * sigma * (u x * v x) ∂μ =
+    gamma ^ 2 * (((∫ (r : ℝ), p r ^ 2 ∂ν) * ∫ (z : ℝ), a z ^ 2) + (∫ (r : ℝ), q r ^ 2 ∂ν) * ∫ (z : ℝ), b z ^ 2)
+/local/brk/data/artifacts/attempt_a819ed84bdcd4d86bd2ee0cd46e38d08/Candidate.lean:196:2: error(lean.unknownIdentifier): Unknown identifier `run_tac`
+/local/brk/data/artifacts/attempt_a819ed84bdcd4d86bd2ee0cd46e38d08/Candidate.lean:189:7: error: Missing cases:
+/local/brk/data/artifacts/attempt_a819ed84bdcd4d86bd2ee0cd46e38d08/Candidate.lean:3:43: error: unsolved goals
+GI :
+  ∀ (b : ℝ), 0 < b → ∀ (n : ℕ), MeasureTheory.Integrable (fun z => z ^ n * Real.exp (-b * z ^ 2)) MeasureTheory.volume
+PG : ∀ (b : ℝ), 0 < b → ∀ (n : ℕ), MeasureTheory.MemLp (fun z => z ^ n * Real.exp (-b * z ^ 2)) 2 MeasureTheory.volume
+CM :
+  let radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  ∀ (p : ℝ → ℝ), Continuous p → ∀ (B : ℝ), (∀ (r : ℝ), B ≤ r → p r = 0) → MeasureTheory.MemLp p 2 radial
+PL :
+  ∀ (ν κ : MeasureTheory.Measure ℝ) [MeasureTheory.SigmaFinite ν] [MeasureTheory.SigmaFinite κ] (p q : ℝ → ℝ),
+    MeasureTheory.MemLp p 2 ν → MeasureTheory.MemLp q 2 κ → MeasureTheory.MemLp (fun x => p x.1 * q x.2) 2 (ν.prod κ)
+NSQ :
+  ∀ (μ : MeasureTheory.Measure (ℝ × ℝ)) (p : ℝ × ℝ → ℝ),
+    MeasureTheory.MemLp p 2 μ → (MeasureTheory.eLpNorm p 2 μ).toReal ^ 2 = ∫ (x : ℝ × ℝ), p x ^ 2 ∂μ
+ORTH :
+  ∀ (ν : MeasureTheory.Measure ℝ) [MeasureTheory.SigmaFinite ν] (p q a b : ℝ → ℝ),
+    MeasureTheory.MemLp p 2 ν →
+      MeasureTheory.MemLp q 2 ν →
+        MeasureTheory.MemLp a 2 MeasureTheory.volume →
+          MeasureTheory.MemLp b 2 MeasureTheory.volume →
+            (∀ (z : ℝ), a (-z) * b (-z) = -(a z * b z)) →
+              ∀ (gamma sigma : ℝ),
+                sigma ^ 2 = 1 →
+                  let μ := ν.prod MeasureTheory.volume;
+                  let w := fun x => gamma * (p x.1 * a x.2 + sigma * q x.1 * b x.2);
+                  MeasureTheory.MemLp w 2 μ ∧
+                    (MeasureTheory.eLpNorm w 2 μ).toReal ^ 2 =
+                      gamma ^ 2 *
+                        (((∫ (r : ℝ), p r ^ 2 ∂ν) * ∫ (z : ℝ), a z ^ 2) + (∫ (r : ℝ), q r ^ 2 ∂ν) * ∫ (z : ℝ), b z ^ 2)
+M0 :
+  let B := fun z => -2 * z * Real.exp (-z ^ 2);
+  let H := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2);
+  let I0 := √(Real.pi / 2);
+  (MeasureTheory.Integrable (fun z => B z ^ 2) MeasureTheory.volume ∧ ∫ (z : ℝ), B z ^ 2 = I0) ∧
+    (MeasureTheory.Integrable (fun z => H z ^ 2) MeasureTheory.volume ∧ ∫ (z : ℝ), H z ^ 2 = 3 * I0) ∧
+      0 < I0 ∧ 0 < 3 * I0
+RAD :
+  let a := 1 / 4;
+  let b := 1 / 2;
+  let Hyp := fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1;
+  let ff := fun chi d r => chi r / (r ^ 2 + d ^ 2);
+  let gg := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2;
+  sorry
+⊢ target
