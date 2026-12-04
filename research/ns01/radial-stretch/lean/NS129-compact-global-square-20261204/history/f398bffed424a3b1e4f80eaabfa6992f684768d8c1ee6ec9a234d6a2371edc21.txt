@@ -1,0 +1,110 @@
+have B3 (a b c w : ℝ) (hw : 0≤w) (ha : |a|≤w) (hb : |b|≤w) (hc : |c|≤w) : |a+b+c|≤3*w := by
+ calc
+  _ ≤ |a+b|+|c| := abs_add_le _ _
+  _ ≤ (|a|+|b|)+|c| := add_le_add_right (abs_add_le _ _) _
+  _ ≤ (w+w)+w := add_le_add (add_le_add ha hb) hc
+  _ = _ := by ring
+have B5 (a b c w : ℝ) (hw : 0≤w) (ha : |a|≤w) (hb : |b|≤w) (hc : |c|≤w) : |a+3*b+c|≤5*w := by
+ have hb3 : |3*b|≤3*w := by
+  rw [abs_mul,show |(3:ℝ)|=3 by norm_num]
+  exact mul_le_mul_of_nonneg_left hb (by norm_num : (0:ℝ)≤3)
+ calc
+  _ ≤ |a+3*b|+|c| := abs_add_le _ _
+  _ ≤ (|a|+|3*b|)+|c| := add_le_add_right (abs_add_le _ _) _
+  _ ≤ (w+3*w)+w := add_le_add (add_le_add ha hb3) hc
+  _ = _ := by ring
+have BD (a b w : ℝ) (ha : |a|≤w) (hb : |b|≤w) : |2*a-2*b|≤4*w := by
+ calc
+  _ ≤ |2*a|+|2*b| := by simpa only [sub_eq_add_neg,abs_neg] using abs_add_le (2*a) (-(2*b))
+  _ = 2*|a|+2*|b| := by simp only [abs_mul,abs_ofNat]
+  _ ≤ 2*w+2*w := add_le_add (mul_le_mul_of_nonneg_left ha (by norm_num : (0:ℝ)≤2)) (mul_le_mul_of_nonneg_left hb (by norm_num : (0:ℝ)≤2))
+  _ = _ := by ring
+have BA (a b w : ℝ) (ha : |a|≤w) (hb : |b|≤w) : |a+b|≤2*w := by
+ calc
+  _ ≤ |a|+|b| := abs_add_le _ _
+  _ ≤ w+w := add_le_add ha hb
+  _ = _ := by ring
+have D3 (a b : ℝ) : 3*a/b=3*(a/b) := by ring
+intro p q
+let pr : ℝ → ℝ → ℝ := fun r z => deriv (fun s : ℝ => p s z) r
+let pz : ℝ → ℝ → ℝ := fun r z => deriv (p r) z
+let qr : ℝ → ℝ → ℝ := fun r z => deriv (fun s : ℝ => q s z) r
+let qz : ℝ → ℝ → ℝ := fun r z => deriv (q r) z
+change ∀ R : ℝ, ∀ W : ℝ → ℝ, _
+intro R W hR W0 mW cp cq cpr cpz cqr cqz hpR hpZ hqR hqZ hc hp0 cut env
+change ∀ r z : ℝ, pz r z=qr r z at hc
+change ∀ r z : ℝ, R≤r → p r z=0 ∧ q r z=0 ∧ pr r z=0 ∧ pz r z=0 ∧ qr r z=0 ∧ qz r z=0 at cut
+change ∀ r ∈ Set.Icc 0 R, ∀ z : ℝ, |p r z|≤W z ∧ |q r z|≤W z ∧ |pr r z|≤W z ∧ |pz r z|≤W z ∧ |qr r z|≤W z ∧ |qz r z|≤W z at env
+let A3 : ℝ → ℝ → ℝ := fun r z => pr r z+p r z/r+qz r z
+let L5 : ℝ → ℝ → ℝ := fun r z => pr r z+3*p r z/r+qz r z
+let FL : (ℝ×ℝ) → ℝ := fun x => x.1*(L5 x.1 x.2)^2
+let FA : (ℝ×ℝ) → ℝ := fun x => x.1*(A3 x.1 x.2)^2
+let FC : (ℝ×ℝ) → ℝ := fun x => (p x.1 x.2)^2/x.1
+let mr : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioc 0 R)
+let mu : MeasureTheory.Measure (ℝ×ℝ) := mr.prod MeasureTheory.volume
+let Lsq : ℝ := ∫ z : ℝ, ∫ r in Set.Ioi (0:ℝ), FL (r,z)
+let Asq : ℝ := ∫ z : ℝ, ∫ r in Set.Ioi (0:ℝ), FA (r,z)
+let Csq : ℝ := ∫ z : ℝ, ∫ r in Set.Ioi (0:ℝ), FC (r,z)
+let Tr : ℝ := ∫ z : ℝ, (q 0 z)^2
+change MeasureTheory.Integrable FL mu ∧ _
+let KR : ℝ → ℝ → ℝ := fun r z => 2*p r z*pr r z-2*q r z*qr r z
+let KZ : ℝ → ℝ → ℝ := fun r z => pz r z*q r z+p r z*qz r z
+have cKR : Continuous (Function.uncurry KR) := ((cp.const_mul 2).mul cpr).sub ((cq.const_mul 2).mul cqr)
+have cKZ : Continuous (Function.uncurry KZ) := (cpz.mul cq).add (cp.mul cqz)
+have dr (r z : ℝ) : HasDerivAt (fun s : ℝ => (p s z)^2-(q s z)^2) (KR r z) r := by
+ convert ((hpR r z).hasDerivAt.pow 2).sub ((hqR r z).hasDerivAt.pow 2) using 1
+ <;> (try ext s) <;> (try dsimp only [KR,pr,qr]) <;> norm_num <;> ring
+have dz (r z : ℝ) : HasDerivAt (fun s : ℝ => p r s*q r s) (KZ r z) z := by
+ simpa only [KZ,pz,qz] using! (hpZ r z).hasDerivAt.mul (hqZ r z).hasDerivAt
+have point (r z : ℝ) (hr : r≠0) :
+ FL (r,z)-FA (r,z)-8*FC (r,z)=2*KR r z+4*KZ r z := by
+ dsimp only [FL,FA,FC,L5,A3,KR,KZ]
+ rw [hc r z]
+ field_simp [hr]
+ <;> ring
+have aeR : ∀ᵐ x : ℝ×ℝ ∂mu,x.1∈Set.Ioc (0:ℝ) R := by
+ have ar : ∀ᵐ r : ℝ ∂mr,r∈Set.Ioc (0:ℝ) R :=
+  MeasureTheory.ae_restrict_mem (μ:=MeasureTheory.volume) (s:=Set.Ioc (0:ℝ) R) measurableSet_Ioc
+ have aa : ∀ᵐ r : ℝ ∂mr,∀ᵐ z : ℝ ∂MeasureTheory.volume,r∈Set.Ioc (0:ℝ) R :=
+  ar.mono (fun r hr => Filter.Eventually.of_forall (fun z : ℝ => hr))
+ exact (MeasureTheory.Measure.ae_prod_iff_ae_ae (μ:=mr) (ν:=MeasureTheory.volume)
+  (p:=fun x : ℝ×ℝ => x.1∈Set.Ioc (0:ℝ) R) (measurableSet_Ioc.preimage measurable_fst)).mpr aa
+have DOM (f : (ℝ×ℝ) → ℝ) (mf : Measurable f) (C : ℝ) (hC : 0≤C)
+ (hb : ∀ r ∈ Set.Ioc (0:ℝ) R, ∀ z : ℝ, |f (r,z)|≤C*(W z)^2) : MeasureTheory.Integrable f mu := by
+ have ir : MeasureTheory.Integrable (fun r : ℝ => C) mr := by
+  change MeasureTheory.IntegrableOn (fun r : ℝ => C) (Set.Ioc (0:ℝ) R)
+  exact ((continuous_const : Continuous (fun r : ℝ => C)).integrableOn_Icc (a:=(0:ℝ)) (b:=R)).mono_set Set.Ioc_subset_Icc_self
+ have ig : MeasureTheory.Integrable (fun x : ℝ×ℝ => C*(W x.2)^2) mu :=
+  ir.mul_prod mW.integrable_sq
+ apply ig.mono' mf.aestronglyMeasurable
+ filter_upwards [aeR] with x hx
+ simpa only [Real.norm_eq_abs] using hb x.1 hx x.2
+have AX (f : ℝ → ℝ) (mf : Measurable f) (C : ℝ) (hC : 0≤C)
+ (hb : ∀ z : ℝ, |f z|≤C*(W z)^2) : MeasureTheory.Integrable f := by
+ apply (mW.integrable_sq.const_mul C).mono' mf.aestronglyMeasurable
+ filter_upwards [] with z
+ simpa only [Real.norm_eq_abs] using hb z
+have SQB (a b : ℝ) (hb : 0≤b) (hab : |a|≤b) : a^2≤b^2 := by
+ simpa only [sq_abs] using (sq_le_sq₀ (abs_nonneg a) hb).mpr hab
+have MB (z a b : ℝ) (ha : |a|≤W z) (hb : |b|≤W z) : |a*b|≤(W z)^2 := by
+ rw [abs_mul]
+ calc
+  _ ≤ W z*W z := mul_le_mul ha hb (abs_nonneg b) (W0 z)
+  _ = _ := by ring
+have ratio (r : ℝ) (hr : r∈Set.Ioc (0:ℝ) R) (z : ℝ) : |p r z/r|≤W z := by
+ have cv : Continuous (fun s : ℝ => pr s z) := cpr.comp (continuous_id.prodMk continuous_const)
+ have val : p r z=(∫ s in (0:ℝ)..r, pr s z) := by
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
+   (fun s _ => show HasDerivAt (fun t : ℝ => p t z) (pr s z) s from (hpR s z).hasDerivAt)
+   (cv.intervalIntegrable 0 r),hp0]
+  ring
+ have hi := intervalIntegral.norm_integral_le_of_norm_le_const
+  (a:=(0:ℝ)) (b:=r) (C:=W z) (f:=fun s : ℝ => pr s z) (fun s hs => by
+   rw [Set.uIoc_of_le hr.1.le] at hs
+   simpa only [Real.norm_eq_abs] using (env s ⟨hs.1.le,hs.2.trans hr.2⟩ z).2.2.1)
+ have hb : |p r z|≤W z*r := by
+  rw [val]
+  simpa only [Real.norm_eq_abs,sub_zero,abs_of_pos hr.1] using hi
+ rw [abs_div,abs_of_pos hr.1]
+ exact (div_le_iff₀ hr.1).mpr hb
+fail "GL_DIAGNOSTIC_STOP_BEFORE_ABS_A_V9_NOT_CERTIFICATE"
