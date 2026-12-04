@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "identity_count": 19,
+  "identities": [
+    "signed L5 U = Omega_z on r>0",
+    "actual mixed partial compatibility",
+    "squared point identity including mixed defect",
+    "radial primitive",
+    "axial primitive",
+    "physical C square",
+    "L5 coefficient placement",
+    "angular normalization",
+    "angular second moment",
+    "original U axis value",
+    "original q axis value",
+    "classical regular L5 axis",
+    "raw Lean division-zero axis",
+    "raw axis obstruction at z=1",
+    "actual angular U positive trace",
+    "actual angular U twice-trace term",
+    "diagnostic Gaussian exact physical norm identity",
+    "diagnostic C square normalization",
+    "diagnostic trace normalization"
+  ],
+  "negative_controls": {
+    "reversing Omega sign breaks actual operator link": true,
+    "dropping axis trace changes exact norm identity": true,
+    "using dr dz changes C square weight": true,
+    "adding 2pi to norms alone breaks trace coefficient": true,
+    "discarding mixed derivative condition leaves defect": true,
+    "pointwise extension to axis is false": true,
+    "zero axis mass does not imply zero axis trace": true,
+    "same-name norm without ae equality is insufficient": true
+  },
+  "sympy_version": "1.14.0",
+  "original_trace_analytic": "3*sqrt(2)*sqrt(pi)/2",
+  "original_twice_trace_analytic": "3*sqrt(2)*sqrt(pi)",
+  "diagnostic_Gaussian_norms": {
+    "Lsq": "55*sqrt(2)*sqrt(pi)/8",
+    "Asq": "15*sqrt(2)*sqrt(pi)/8",
+    "Csq": "sqrt(2)*sqrt(pi)/2",
+    "Tr": "sqrt(2)*sqrt(pi)/2"
+  },
+  "scope": "Independent symbolic recalculation within the same session. Exact trace value is an analytic audit only, not an output of the new Lean conditional join. No general Schwartz, NS, external peer review or originality claim."
+}
