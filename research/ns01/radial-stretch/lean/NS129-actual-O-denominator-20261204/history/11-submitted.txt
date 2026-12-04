@@ -1,0 +1,86 @@
+have KB : (let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s : ℂ)+(z : ℂ)*Complex.I)^2)).re
+let S : ℝ → ℝ → ℝ := fun s z => Real.exp (s^2-z^2)*(2*s*Real.cos (2*s*z)-2*z*Real.sin (2*s*z))
+let Z : ℝ → ℝ → ℝ := fun s z => Real.exp (s^2-z^2)*(-2*z*Real.cos (2*s*z)-2*s*Real.sin (2*s*z))
+let X : ℝ → ℝ → ℝ := fun s z => Real.exp (s^2-z^2)*
+  (-8*s*z*Real.cos (2*s*z)+(4*z^2-4*s^2-2)*Real.sin (2*s*z))
+∀ s z : ℝ, |s| ≤2 →
+ |q s z| ≤32*(1+z^2)*Real.exp (4-z^2) ∧
+ |S s z| ≤32*(1+z^2)*Real.exp (4-z^2) ∧
+ |Z s z| ≤32*(1+z^2)*Real.exp (4-z^2) ∧
+ |X s z| ≤32*(1+z^2)*Real.exp (4-z^2)
+) := by
+  as_aux_lemma =>
+  let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s : ℂ)+(z : ℂ)*Complex.I)^2)).re
+  let S : ℝ → ℝ → ℝ := fun s z => Real.exp (s^2-z^2)*(2*s*Real.cos (2*s*z)-2*z*Real.sin (2*s*z))
+  let Z : ℝ → ℝ → ℝ := fun s z => Real.exp (s^2-z^2)*(-2*z*Real.cos (2*s*z)-2*s*Real.sin (2*s*z))
+  let X : ℝ → ℝ → ℝ := fun s z => Real.exp (s^2-z^2)*
+    (-8*s*z*Real.cos (2*s*z)+(4*z^2-4*s^2-2)*Real.sin (2*s*z))
+  have qreal (s z : ℝ) : q s z = Real.exp (s^2-z^2)*Real.cos (2*s*z) := by
+    have hr : ((((s:ℂ)+(z:ℂ)*Complex.I)^2)).re = s^2-z^2 := by
+      simp only [pow_two, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,
+        Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+      ring
+    have hi : ((((s:ℂ)+(z:ℂ)*Complex.I)^2)).im = 2*s*z := by
+      simp only [pow_two, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,
+        Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+      ring
+    dsimp [q]
+    rw [Complex.exp_re, hr, hi]
+  have trigBound (a b t : ℝ) : |a*Real.cos t+b*Real.sin t| ≤ |a| + |b| := by
+    calc
+      _ ≤ |a*Real.cos t| + |b*Real.sin t| := abs_add_le _ _
+      _ ≤ |a| *1+ |b| *1 := by
+        simp only [abs_mul]
+        exact add_le_add (mul_le_mul_of_nonneg_left (Real.abs_cos_le_one t) (abs_nonneg a))
+          (mul_le_mul_of_nonneg_left (Real.abs_sin_le_one t) (abs_nonneg b))
+      _ = _ := by ring
+  have kernelBound (s z : ℝ) (hs : |s| ≤2) :
+      |q s z| ≤32*(1+z^2)*Real.exp (4-z^2) ∧
+      |S s z| ≤32*(1+z^2)*Real.exp (4-z^2) ∧
+      |Z s z| ≤32*(1+z^2)*Real.exp (4-z^2) ∧
+      |X s z| ≤32*(1+z^2)*Real.exp (4-z^2) := by
+    as_aux_lemma =>
+      have hs2 : s^2≤4 := by simpa only [sq_abs,show (2:ℝ)^2=4 by norm_num] using
+        (sq_le_sq₀ (abs_nonneg s) (by norm_num : (0:ℝ)≤2)).mpr hs
+      have hz2 : 2* |z| ≤1+z^2 := by nlinarith only [sq_nonneg (|z| -1),sq_abs z]
+      have he : Real.exp (s^2-z^2)≤Real.exp (4-z^2) := Real.exp_le_exp.mpr (by linarith only [hs2])
+      have mulBound (p : ℝ) (hp : |p| ≤32*(1+z^2)) :
+          |Real.exp (s^2-z^2)*p| ≤32*(1+z^2)*Real.exp (4-z^2) := by
+        rw [abs_mul,abs_of_pos (Real.exp_pos _)]
+        exact (mul_le_mul he hp (abs_nonneg _) (by positivity)).trans_eq (mul_comm _ _)
+      have aS : |2*s| =2* |s| := by rw [abs_mul];norm_num
+      have bS : |(-2*z)| =2* |z| := by rw [abs_mul];norm_num
+      have aZ : |(-2*z)| =2* |z| := bS
+      have bZ : |(-2*s)| =2* |s| := by rw [abs_mul];norm_num
+      have sb : |2*s*Real.cos (2*s*z)-2*z*Real.sin (2*s*z)| ≤32*(1+z^2) := by
+        have ht := trigBound (2*s) (-2*z) (2*s*z)
+        rw [aS,bS] at ht
+        have hh : 2*s*Real.cos (2*s*z)-2*z*Real.sin (2*s*z)=
+            (2*s)*Real.cos (2*s*z)+(-2*z)*Real.sin (2*s*z) := by ring
+        rw [hh]
+        exact ht.trans (by nlinarith only [hs,hz2,sq_nonneg z])
+      have zb : |(-2*z*Real.cos (2*s*z)-2*s*Real.sin (2*s*z))| ≤32*(1+z^2) := by
+        have ht := trigBound (-2*z) (-2*s) (2*s*z)
+        rw [aZ,bZ] at ht
+        have hh : -2*z*Real.cos (2*s*z)-2*s*Real.sin (2*s*z)=
+            (-2*z)*Real.cos (2*s*z)+(-2*s)*Real.sin (2*s*z) := by ring
+        rw [hh]
+        exact ht.trans (by nlinarith only [hs,hz2,sq_nonneg z])
+      have xb : |(-8*s*z*Real.cos (2*s*z)+(4*z^2-4*s^2-2)*Real.sin (2*s*z))| ≤32*(1+z^2) := by
+        have ht := trigBound (-8*s*z) (4*z^2-4*s^2-2) (2*s*z)
+        have hab : |4*z^2-4*s^2-2| ≤4*z^2+4*s^2+2 := by
+          calc
+            _ ≤ |4*z^2-4*s^2| + |2| := abs_sub _ _
+            _ ≤ (|4*z^2| + |4*s^2|)+ |2| := add_le_add (abs_sub _ _) (le_refl _)
+            _ = _ := by rw [abs_of_nonneg (by positivity : 0≤4*z^2),
+              abs_of_nonneg (by positivity : 0≤4*s^2)];norm_num
+        have ha : |(-8*s*z)| =8* |s| * |z| := by simp only [abs_mul];norm_num
+        rw [ha] at ht
+        have hm := mul_le_mul_of_nonneg_left hs (show 0≤8* |z| by positivity)
+        nlinarith only [ht,hab,hm,hs2,hz2,sq_nonneg z]
+      refine ⟨?_,mulBound _ sb,mulBound _ zb,mulBound _ xb⟩
+      rw [qreal]
+      apply mulBound
+      exact (Real.abs_cos_le_one _).trans (by nlinarith only [sq_nonneg z])
+  exact kernelBound
+fail "OD_COARSE_COMPLETE"

@@ -1,0 +1,133 @@
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:160:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:194:8: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [← hz]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:335:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:443:14: warning: `ext` did not consume the patterns `t`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:445:12: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:445:44: warning: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:734:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:819:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:878:46: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.MemLp.congr`
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:890:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:903:15: error(lean.invalidField): Invalid field `congr`: The environment does not contain `WithTop.LT.congr`, so it is not possible to project the field `congr` from an expression
+  mslice
+of type
+  WithTop.LT (MeasureTheory.eLpNorm (Omega r) 2 MeasureTheory.volume) ⊤
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:906:8: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hfinite
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+OD_TIME 0 385289549
+OD_TIME 1 385289921
+OD_TIME 2 385290074
+OD_TIME 3 385290379
+OD_TIME 4 385290913
+OD_TIME 5 385292273
+OD_TIME 6 385292916
+OD_TIME 7 385306428
+OD_TIME 8 385308969
+OD_TIME 9 385310480
+OD_TIME 10 385310558
+OD_TIME 11 385311528
+OD_TIME 12 385311621
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:356:19: warning: This simp argument is unused:
+  zero_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_zero, sub_zero, neg_zero, Real.exp_zero, mul_one, zero_sub, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:356:37: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_pow, mul_zero, neg_zero, Real.exp_zero, mul_one, zero_sub, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:356:46: warning: This simp argument is unused:
+  neg_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_pow, mul_zero, sub_zero, Real.exp_zero, mul_one, zero_sub, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:356:55: warning: This simp argument is unused:
+  Real.exp_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_pow, mul_zero, sub_zero, neg_zero, mul_one, zero_sub, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:356:69: warning: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_pow, mul_zero, sub_zero, neg_zero, Real.exp_zero, zero_sub, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:356:86: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_pow, mul_zero, sub_zero, neg_zero, Real.exp_zero, mul_one, zero_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:416:56: warning: This simp argument is unused:
+  Pi.neg_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.pow_apply, id_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_7e9065b20fa54407a4bdc3fe23c0d957/Candidate.lean:727:57: warning: This simp argument is unused:
+  N
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

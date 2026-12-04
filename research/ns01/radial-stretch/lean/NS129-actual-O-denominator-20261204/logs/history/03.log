@@ -1,0 +1,63 @@
+/local/brk/data/artifacts/attempt_fcdedf25b4b642e99ebe2a732f7e5f73/Candidate.lean:592:18: error: expected no space before
+/local/brk/data/artifacts/attempt_fcdedf25b4b642e99ebe2a732f7e5f73/Candidate.lean:74:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_fcdedf25b4b642e99ebe2a732f7e5f73/Candidate.lean:108:8: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [← hz]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/local/brk/data/artifacts/attempt_fcdedf25b4b642e99ebe2a732f7e5f73/Candidate.lean:170:14: warning: `ext` did not consume the patterns `t`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/local/brk/data/artifacts/attempt_fcdedf25b4b642e99ebe2a732f7e5f73/Candidate.lean:172:12: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/local/brk/data/artifacts/attempt_fcdedf25b4b642e99ebe2a732f7e5f73/Candidate.lean:172:44: warning: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_fcdedf25b4b642e99ebe2a732f7e5f73/Candidate.lean:452:8: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [F] at frneg
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/local/brk/data/artifacts/attempt_fcdedf25b4b642e99ebe2a732f7e5f73/Candidate.lean:456:8: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [F, d3] at frneg
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/local/brk/data/artifacts/attempt_fcdedf25b4b642e99ebe2a732f7e5f73/Candidate.lean:583:31: error: Type mismatch: After simplification, term
+  (sq_le_sq₀ (abs_nonneg s)
+        (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+          (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl true))).mpr
+    hs
+ has type
+  s ^ 2 ≤ 2 ^ 2
+but is expected to have type
+  s ^ 2 ≤ 4
+/local/brk/data/artifacts/attempt_fcdedf25b4b642e99ebe2a732f7e5f73/Candidate.lean:592:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddGroup Prop
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/local/brk/data/artifacts/attempt_fcdedf25b4b642e99ebe2a732f7e5f73/Candidate.lean:592:13: error: Missing cases:
+/local/brk/data/artifacts/attempt_fcdedf25b4b642e99ebe2a732f7e5f73/Candidate.lean:582:6: error: Cannot abstract term into auxiliary lemma because there are open goals.

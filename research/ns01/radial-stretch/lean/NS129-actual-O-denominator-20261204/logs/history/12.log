@@ -1,0 +1,125 @@
+/local/brk/data/artifacts/attempt_d7e3d985040b4053b2ffee3f50a11bec/Candidate.lean:74:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_d7e3d985040b4053b2ffee3f50a11bec/Candidate.lean:108:8: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [← hz]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/local/brk/data/artifacts/attempt_d7e3d985040b4053b2ffee3f50a11bec/Candidate.lean:249:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_d7e3d985040b4053b2ffee3f50a11bec/Candidate.lean:297:2: error: OD_SWIRL_V3_COMPLETE
+GI :
+  ∀ (b : ℝ), 0 < b → ∀ (n : ℕ), MeasureTheory.Integrable (fun z => z ^ n * Real.exp (-b * z ^ 2)) MeasureTheory.volume
+PG : ∀ (b : ℝ), 0 < b → ∀ (n : ℕ), MeasureTheory.MemLp (fun z => z ^ n * Real.exp (-b * z ^ 2)) 2 MeasureTheory.volume
+CM :
+  let radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  ∀ (p : ℝ → ℝ), Continuous p → ∀ (B : ℝ), (∀ (r : ℝ), B ≤ r → p r = 0) → MeasureTheory.MemLp p 2 radial
+RG :
+  let radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  MeasureTheory.MemLp (fun r => Real.exp (-r ^ 2)) 2 radial
+PL :
+  ∀ (ν κ : MeasureTheory.Measure ℝ) [MeasureTheory.SigmaFinite ν] [MeasureTheory.SigmaFinite κ] (p q : ℝ → ℝ),
+    MeasureTheory.MemLp p 2 ν → MeasureTheory.MemLp q 2 κ → MeasureTheory.MemLp (fun x => p x.1 * q x.2) 2 (ν.prod κ)
+WZERO :
+  let radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  ∀ (G : ℝ → ℝ → ℝ),
+    (∀ (z : ℝ), ContinuousOn (fun r => G r z) (Set.Ioi 0)) →
+      (∀ (r : ℝ), 0 < r → Continuous (G r)) →
+        (fun x => G x.1 x.2) =ᵐ[radial.prod MeasureTheory.volume] 0 → ∀ (r : ℝ), 0 < r → ∀ (z : ℝ), G r z = 0
+NZ :
+  ∀ (μ : MeasureTheory.Measure (ℝ × ℝ)) (f : ℝ × ℝ → ℝ),
+    MeasureTheory.MemLp f 2 μ → ¬f =ᵐ[μ] 0 → 0 < (MeasureTheory.eLpNorm f 2 μ).toReal
+CONST : ∀ (f : ℝ → ℝ), (∀ (z : ℝ), HasDerivAt f 0 z) → ∀ (z : ℝ), f z = f 0
+SWIRL :
+  let radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  let mu := radial.prod MeasureTheory.volume;
+  ∀ (O : ℝ),
+    0 < O →
+      let a := 1 / 4;
+      let b := 1 / 2;
+      let Hyp := fun chi C0 C1 =>
+        ContDiff ℝ 1 chi ∧
+          (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+            (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+              0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1;
+      let ff := fun chi d r => chi r / (r ^ 2 + d ^ 2);
+      let gg := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2;
+      let A := fun z => Real.exp (-z ^ 2);
+      let B := fun z => -2 * z * Real.exp (-z ^ 2);
+      ∀ (chi : ℝ → ℝ) (C0 C1 : ℝ),
+        Hyp chi C0 C1 →
+          ∀ (d : ℝ),
+            0 < d →
+              d ≤ a →
+                ∀ (gamma sigma : ℝ),
+                  sigma ^ 2 = 1 →
+                    let ell := (d ^ 4)⁻¹;
+                    let Al := fun z => A (z / ell);
+                    let F := fun r z => gamma * (ff chi d r * Al z + sigma * gg chi d r * B z);
+                    let J := fun r z => -deriv (F r) z;
+                    let jr := fun x => deriv (fun r => J r x.2) x.1;
+                    let jz := fun x => deriv (J x.1) x.2;
+                    let D := fun eps =>
+                      eps * ((MeasureTheory.eLpNorm jr 2 mu).toReal + (MeasureTheory.eLpNorm jz 2 mu).toReal) * O;
+                    MeasureTheory.MemLp jr 2 mu ∧
+                      MeasureTheory.MemLp jz 2 mu ∧
+                        jz (1 / 8, 0) = 2 * gamma * d ^ 8 / ((1 / 8) ^ 2 + d ^ 2) ∧
+                          (gamma ≠ 0 → 0 < (MeasureTheory.eLpNorm jz 2 mu).toReal) ∧
+                            (∀ (eps : ℝ), 0 < eps → eps ≤ 1 → gamma ≠ 0 → 0 < D eps) ∧
+                              ∀ (eps : ℝ), 0 < eps → eps ≤ 1 → gamma = eps / (2 * C0) → 0 < D eps
+⊢ target
+/local/brk/data/artifacts/attempt_d7e3d985040b4053b2ffee3f50a11bec/Candidate.lean:270:19: warning: This simp argument is unused:
+  zero_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_zero, sub_zero, neg_zero, Real.exp_zero, mul_one, zero_sub, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_d7e3d985040b4053b2ffee3f50a11bec/Candidate.lean:270:37: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_pow, mul_zero, neg_zero, Real.exp_zero, mul_one, zero_sub, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_d7e3d985040b4053b2ffee3f50a11bec/Candidate.lean:270:46: warning: This simp argument is unused:
+  neg_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_pow, mul_zero, sub_zero, Real.exp_zero, mul_one, zero_sub, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_d7e3d985040b4053b2ffee3f50a11bec/Candidate.lean:270:55: warning: This simp argument is unused:
+  Real.exp_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_pow, mul_zero, sub_zero, neg_zero, mul_one, zero_sub, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_d7e3d985040b4053b2ffee3f50a11bec/Candidate.lean:270:69: warning: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_pow, mul_zero, sub_zero, neg_zero, Real.exp_zero, zero_sub, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_d7e3d985040b4053b2ffee3f50a11bec/Candidate.lean:270:86: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_pow, mul_zero, sub_zero, neg_zero, Real.exp_zero, mul_one, zero_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
