@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "identity_count": 17,
+  "identities": [
+    "local identity including curl defect",
+    "local identity for compatible jets",
+    "actual finite rectangle 1",
+    "actual finite rectangle 2",
+    "actual finite rectangle 3",
+    "actual finite rectangle 4",
+    "actual Schwartz Gaussian energy 1",
+    "actual Gaussian axis gap 1",
+    "actual Schwartz Gaussian energy 2",
+    "actual Gaussian axis gap 2",
+    "actual Schwartz Gaussian energy 3",
+    "actual Gaussian axis gap 3",
+    "actual Schwartz Gaussian energy 4",
+    "actual Gaussian axis gap 4",
+    "original witness axis contribution",
+    "original C_T scalar coefficient",
+    "actual physical integrand factorization"
+  ],
+  "finite_rectangles": [
+    {
+      "case": 1,
+      "lhs": "1120/81",
+      "radial_flux": "-39445/2592",
+      "axial_flux": "8365/288"
+    },
+    {
+      "case": 2,
+      "lhs": "96163045/2239488",
+      "radial_flux": "-28893925/1119744",
+      "axial_flux": "5701885/82944"
+    },
+    {
+      "case": 3,
+      "lhs": "10157/972",
+      "radial_flux": "-581/54",
+      "axial_flux": "20615/972"
+    },
+    {
+      "case": 4,
+      "lhs": "140/3",
+      "radial_flux": "70/3",
+      "axial_flux": "70/3"
+    }
+  ],
+  "schwartz_gaussian_diagnostics": [
+    {
+      "case": 1,
+      "L_squared_over_I": "55/4",
+      "A_squared_over_I": "15/4",
+      "Ur_over_r_squared_over_I": "1",
+      "axis_contribution_over_I": "2"
+    },
+    {
+      "case": 2,
+      "L_squared_over_I": "91/16",
+      "A_squared_over_I": "35/16",
+      "Ur_over_r_squared_over_I": "1/4",
+      "axis_contribution_over_I": "3/2"
+    },
+    {
+      "case": 3,
+      "L_squared_over_I": "273/16",
+      "A_squared_over_I": "121/16",
+      "Ur_over_r_squared_over_I": "3/4",
+      "axis_contribution_over_I": "7/2"
+    },
+    {
+      "case": 4,
+      "L_squared_over_I": "2105/16",
+      "A_squared_over_I": "641/16",
+      "Ur_over_r_squared_over_I": "35/4",
+      "axis_contribution_over_I": "43/2"
+    }
+  ],
+  "negative_controls": {
+    "dropping axis term breaks Schwartz identity": true,
+    "dropping axial edges breaks finite rectangle": true,
+    "dropping radial edges breaks finite rectangle": true,
+    "omitting mixed derivative compatibility is detected": true,
+    "replacing eight by four fails": true
+  },
+  "sympy_version": "1.14.0",
+  "scope": "Finite algebra/integral and explicit Gaussian diagnostics only; no universal Schwartz limit, independent peer review, originality or full-paper certification."
+}
