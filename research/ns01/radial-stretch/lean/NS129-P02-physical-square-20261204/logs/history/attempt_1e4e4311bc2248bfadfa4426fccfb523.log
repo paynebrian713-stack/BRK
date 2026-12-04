@@ -1,0 +1,8 @@
+/local/brk/data/artifacts/attempt_1e4e4311bc2248bfadfa4426fccfb523/Candidate.lean:27:68: error(lean.invalidField): Invalid field `div_const`: The environment does not contain `HasFDerivAtFilter.div_const`, so it is not possible to project the field `div_const` from an expression
+  HasDerivAt.sub (HasDerivAt.sub (HasDerivAt.pow (HasDerivAt.add h1 h2) 2) (HasDerivAt.pow h1 2)) (HasDerivAt.pow h2 2)
+of type
+  HasFDerivAtFilter ((p r + q r) ^ 2 - p r ^ 2 - q r ^ 2)
+    (ContinuousLinearMap.toSpanSingleton ℝ
+      (↑2 * (p r + q r) z ^ (2 - 1) * (deriv (p r) z + deriv (q r) z) - ↑2 * p r z ^ (2 - 1) * deriv (p r) z -
+        ↑2 * q r z ^ (2 - 1) * deriv (q r) z))
+    (nhds z ×ˢ pure z)

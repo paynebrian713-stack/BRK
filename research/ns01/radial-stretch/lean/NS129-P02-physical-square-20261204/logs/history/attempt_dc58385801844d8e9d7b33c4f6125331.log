@@ -1,0 +1,198 @@
+/local/brk/data/artifacts/attempt_dc58385801844d8e9d7b33c4f6125331/Candidate.lean:21:33: error(lean.invalidField): Invalid field `pow`: The environment does not contain `HasFDerivAtFilter.pow`, so it is not possible to project the field `pow` from an expression
+  DifferentiableAt.hasDerivAt (hpR r z)
+of type
+  HasFDerivAtFilter (fun s => p s z) (ContinuousLinearMap.toSpanSingleton ℝ (deriv (fun s => p s z) r))
+    (nhds r ×ˢ pure r)
+/local/brk/data/artifacts/attempt_dc58385801844d8e9d7b33c4f6125331/Candidate.lean:24:56: error(lean.invalidField): Invalid field `mul`: The environment does not contain `HasFDerivAtFilter.mul`, so it is not possible to project the field `mul` from an expression
+  DifferentiableAt.hasDerivAt (hpZ r z)
+of type
+  HasFDerivAtFilter (p r) (ContinuousLinearMap.toSpanSingleton ℝ (deriv (p r) z)) (nhds z ×ˢ pure z)
+/local/brk/data/artifacts/attempt_dc58385801844d8e9d7b33c4f6125331/Candidate.lean:28:7: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun r z => deriv (p r) z) r z
+in the target expression
+  r * (pr r z + 3 * p r z / r + qz r z) ^ 2 - r * (pr r z + p r z / r + qz r z) ^ 2 - 8 * p r z ^ 2 / r =
+    2 * (2 * p r z * pr r z - 2 * q r z * qr r z) + 4 * (pz r z * q r z + p r z * qz r z)
+
+p q : ℝ → ℝ → ℝ
+pr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => p s z) r
+pz : ℝ → ℝ → ℝ := fun r z => deriv (p r) z
+qr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => q s z) r
+qz : ℝ → ℝ → ℝ := fun r z => deriv (q r) z
+A3 : ℝ → ℝ → ℝ := fun r z => pr r z + p r z / r + qz r z
+L5 : ℝ → ℝ → ℝ := fun r z => pr r z + 3 * p r z / r + qz r z
+RF : ℝ → ℝ → ℝ := fun r z => p r z ^ 2 - q r z ^ 2
+ZF : ℝ → ℝ → ℝ := fun r z => p r z * q r z
+cp : Continuous (Function.uncurry p)
+cq : Continuous (Function.uncurry q)
+cpr : Continuous (Function.uncurry fun r z => deriv (fun s => p s z) r)
+cpz : Continuous (Function.uncurry fun r z => deriv (p r) z)
+cqr : Continuous (Function.uncurry fun r z => deriv (fun s => q s z) r)
+cqz : Continuous (Function.uncurry fun r z => deriv (q r) z)
+hpR : ∀ (r z : ℝ), DifferentiableAt ℝ (fun s => p s z) r
+hpZ : ∀ (r z : ℝ), DifferentiableAt ℝ (p r) z
+hqR : ∀ (r z : ℝ), DifferentiableAt ℝ (fun s => q s z) r
+hqZ : ∀ (r z : ℝ), DifferentiableAt ℝ (q r) z
+hc : ∀ (r z : ℝ), (fun r z => deriv (p r) z) r z = (fun r z => deriv (fun s => q s z) r) r z
+KR : ℝ → ℝ → ℝ := fun r z => 2 * p r z * pr r z - 2 * q r z * qr r z
+KZ : ℝ → ℝ → ℝ := fun r z => pz r z * q r z + p r z * qz r z
+cKR : Continuous (Function.uncurry KR)
+cKZ : Continuous (Function.uncurry KZ)
+dr : ∀ (r z : ℝ), HasDerivAt (fun s => RF s z) (KR r z) r
+dz : ∀ (r z : ℝ), HasDerivAt (ZF r) (KZ r z) z
+r z : ℝ
+hr : r ≠ 0
+⊢ r * (pr r z + 3 * p r z / r + qz r z) ^ 2 - r * (pr r z + p r z / r + qz r z) ^ 2 - 8 * p r z ^ 2 / r =
+    2 * (2 * p r z * pr r z - 2 * q r z * qr r z) + 4 * (pz r z * q r z + p r z * qz r z)
+/local/brk/data/artifacts/attempt_dc58385801844d8e9d7b33c4f6125331/Candidate.lean:57:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (z : ℝ × ℝ), Function.uncurry KR z ∂mr.prod mz
+in the target expression
+  ∫ (x : ℝ × ℝ), KR x.1 x.2 ∂μ = ∫ (z : ℝ) in -ell..ell, RF R z - RF a z
+
+p q : ℝ → ℝ → ℝ
+pr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => p s z) r
+pz : ℝ → ℝ → ℝ := fun r z => deriv (p r) z
+qr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => q s z) r
+qz : ℝ → ℝ → ℝ := fun r z => deriv (q r) z
+A3 : ℝ → ℝ → ℝ := fun r z => pr r z + p r z / r + qz r z
+L5 : ℝ → ℝ → ℝ := fun r z => pr r z + 3 * p r z / r + qz r z
+RF : ℝ → ℝ → ℝ := fun r z => p r z ^ 2 - q r z ^ 2
+ZF : ℝ → ℝ → ℝ := fun r z => p r z * q r z
+cp : Continuous (Function.uncurry p)
+cq : Continuous (Function.uncurry q)
+cpr : Continuous (Function.uncurry fun r z => deriv (fun s => p s z) r)
+cpz : Continuous (Function.uncurry fun r z => deriv (p r) z)
+cqr : Continuous (Function.uncurry fun r z => deriv (fun s => q s z) r)
+cqz : Continuous (Function.uncurry fun r z => deriv (q r) z)
+hpR : ∀ (r z : ℝ), DifferentiableAt ℝ (fun s => p s z) r
+hpZ : ∀ (r z : ℝ), DifferentiableAt ℝ (p r) z
+hqR : ∀ (r z : ℝ), DifferentiableAt ℝ (fun s => q s z) r
+hqZ : ∀ (r z : ℝ), DifferentiableAt ℝ (q r) z
+hc : ∀ (r z : ℝ), (fun r z => deriv (p r) z) r z = (fun r z => deriv (fun s => q s z) r) r z
+KR : ℝ → ℝ → ℝ := fun r z => 2 * p r z * pr r z - 2 * q r z * qr r z
+KZ : ℝ → ℝ → ℝ := fun r z => pz r z * q r z + p r z * qz r z
+cKR : Continuous (Function.uncurry KR)
+cKZ : Continuous (Function.uncurry KZ)
+dr : ∀ (r z : ℝ), HasDerivAt (fun s => RF s z) (KR r z) r
+dz : ∀ (r z : ℝ), HasDerivAt (ZF r) (KZ r z) z
+point : ∀ (r z : ℝ), r ≠ 0 → r * L5 r z ^ 2 - r * A3 r z ^ 2 - 8 * p r z ^ 2 / r = 2 * KR r z + 4 * KZ r z
+a R ell : ℝ
+ha : 0 < a
+hAR : a ≤ R
+hl : 0 < ell
+mr : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioc a R)
+mz : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioc (-ell) ell)
+μ : MeasureTheory.Measure (ℝ × ℝ) := mr.prod mz
+hll : -ell ≤ ell
+intRect : ∀ (w : ℝ × ℝ → ℝ), Continuous w → MeasureTheory.Integrable w μ
+iKR : MeasureTheory.Integrable (Function.uncurry KR) μ
+iKZ : MeasureTheory.Integrable (Function.uncurry KZ) μ
+ir : ∀ (z : ℝ), IntervalIntegrable (fun r => KR r z) MeasureTheory.volume a R
+iz : ∀ (r : ℝ), IntervalIntegrable (fun z => KZ r z) MeasureTheory.volume (-ell) ell
+vR : ∀ (z : ℝ), ∫ (r : ℝ) in a..R, KR r z = RF R z - RF a z
+vZ : ∀ (r : ℝ), ∫ (z : ℝ) in -ell..ell, KZ r z = ZF r ell - ZF r (-ell)
+⊢ ∫ (x : ℝ × ℝ), KR x.1 x.2 ∂μ = ∫ (z : ℝ) in -ell..ell, RF R z - RF a z
+/local/brk/data/artifacts/attempt_dc58385801844d8e9d7b33c4f6125331/Candidate.lean:65:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (z : ℝ × ℝ), Function.uncurry KZ z ∂mr.prod mz
+in the target expression
+  ∫ (x : ℝ × ℝ), KZ x.1 x.2 ∂μ = ∫ (r : ℝ) in a..R, ZF r ell - ZF r (-ell)
+
+p q : ℝ → ℝ → ℝ
+pr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => p s z) r
+pz : ℝ → ℝ → ℝ := fun r z => deriv (p r) z
+qr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => q s z) r
+qz : ℝ → ℝ → ℝ := fun r z => deriv (q r) z
+A3 : ℝ → ℝ → ℝ := fun r z => pr r z + p r z / r + qz r z
+L5 : ℝ → ℝ → ℝ := fun r z => pr r z + 3 * p r z / r + qz r z
+RF : ℝ → ℝ → ℝ := fun r z => p r z ^ 2 - q r z ^ 2
+ZF : ℝ → ℝ → ℝ := fun r z => p r z * q r z
+cp : Continuous (Function.uncurry p)
+cq : Continuous (Function.uncurry q)
+cpr : Continuous (Function.uncurry fun r z => deriv (fun s => p s z) r)
+cpz : Continuous (Function.uncurry fun r z => deriv (p r) z)
+cqr : Continuous (Function.uncurry fun r z => deriv (fun s => q s z) r)
+cqz : Continuous (Function.uncurry fun r z => deriv (q r) z)
+hpR : ∀ (r z : ℝ), DifferentiableAt ℝ (fun s => p s z) r
+hpZ : ∀ (r z : ℝ), DifferentiableAt ℝ (p r) z
+hqR : ∀ (r z : ℝ), DifferentiableAt ℝ (fun s => q s z) r
+hqZ : ∀ (r z : ℝ), DifferentiableAt ℝ (q r) z
+hc : ∀ (r z : ℝ), (fun r z => deriv (p r) z) r z = (fun r z => deriv (fun s => q s z) r) r z
+KR : ℝ → ℝ → ℝ := fun r z => 2 * p r z * pr r z - 2 * q r z * qr r z
+KZ : ℝ → ℝ → ℝ := fun r z => pz r z * q r z + p r z * qz r z
+cKR : Continuous (Function.uncurry KR)
+cKZ : Continuous (Function.uncurry KZ)
+dr : ∀ (r z : ℝ), HasDerivAt (fun s => RF s z) (KR r z) r
+dz : ∀ (r z : ℝ), HasDerivAt (ZF r) (KZ r z) z
+point : ∀ (r z : ℝ), r ≠ 0 → r * L5 r z ^ 2 - r * A3 r z ^ 2 - 8 * p r z ^ 2 / r = 2 * KR r z + 4 * KZ r z
+a R ell : ℝ
+ha : 0 < a
+hAR : a ≤ R
+hl : 0 < ell
+mr : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioc a R)
+mz : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioc (-ell) ell)
+μ : MeasureTheory.Measure (ℝ × ℝ) := mr.prod mz
+hll : -ell ≤ ell
+intRect : ∀ (w : ℝ × ℝ → ℝ), Continuous w → MeasureTheory.Integrable w μ
+iKR : MeasureTheory.Integrable (Function.uncurry KR) μ
+iKZ : MeasureTheory.Integrable (Function.uncurry KZ) μ
+ir : ∀ (z : ℝ), IntervalIntegrable (fun r => KR r z) MeasureTheory.volume a R
+iz : ∀ (r : ℝ), IntervalIntegrable (fun z => KZ r z) MeasureTheory.volume (-ell) ell
+vR : ∀ (z : ℝ), ∫ (r : ℝ) in a..R, KR r z = RF R z - RF a z
+vZ : ∀ (r : ℝ), ∫ (z : ℝ) in -ell..ell, KZ r z = ZF r ell - ZF r (-ell)
+rEval : ∫ (x : ℝ × ℝ), KR x.1 x.2 ∂μ = ∫ (z : ℝ) in -ell..ell, RF R z - RF a z
+⊢ ∫ (x : ℝ × ℝ), KZ x.1 x.2 ∂μ = ∫ (r : ℝ) in a..R, ZF r ell - ZF r (-ell)
+/local/brk/data/artifacts/attempt_dc58385801844d8e9d7b33c4f6125331/Candidate.lean:88:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : ℝ × ℝ), 2 * Function.uncurry KR a + 4 * Function.uncurry KZ a ∂μ
+in the target expression
+  ∫ (x : ℝ × ℝ), 2 * KR x.1 x.2 + 4 * KZ x.1 x.2 ∂μ =
+    2 * ∫ (x : ℝ × ℝ), KR x.1 x.2 ∂μ + 4 * ∫ (x : ℝ × ℝ), KZ x.1 x.2 ∂μ
+
+p q : ℝ → ℝ → ℝ
+pr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => p s z) r
+pz : ℝ → ℝ → ℝ := fun r z => deriv (p r) z
+qr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => q s z) r
+qz : ℝ → ℝ → ℝ := fun r z => deriv (q r) z
+A3 : ℝ → ℝ → ℝ := fun r z => pr r z + p r z / r + qz r z
+L5 : ℝ → ℝ → ℝ := fun r z => pr r z + 3 * p r z / r + qz r z
+RF : ℝ → ℝ → ℝ := fun r z => p r z ^ 2 - q r z ^ 2
+ZF : ℝ → ℝ → ℝ := fun r z => p r z * q r z
+cp : Continuous (Function.uncurry p)
+cq : Continuous (Function.uncurry q)
+cpr : Continuous (Function.uncurry fun r z => deriv (fun s => p s z) r)
+cpz : Continuous (Function.uncurry fun r z => deriv (p r) z)
+cqr : Continuous (Function.uncurry fun r z => deriv (fun s => q s z) r)
+cqz : Continuous (Function.uncurry fun r z => deriv (q r) z)
+hpR : ∀ (r z : ℝ), DifferentiableAt ℝ (fun s => p s z) r
+hpZ : ∀ (r z : ℝ), DifferentiableAt ℝ (p r) z
+hqR : ∀ (r z : ℝ), DifferentiableAt ℝ (fun s => q s z) r
+hqZ : ∀ (r z : ℝ), DifferentiableAt ℝ (q r) z
+hc : ∀ (r z : ℝ), (fun r z => deriv (p r) z) r z = (fun r z => deriv (fun s => q s z) r) r z
+KR : ℝ → ℝ → ℝ := fun r z => 2 * p r z * pr r z - 2 * q r z * qr r z
+KZ : ℝ → ℝ → ℝ := fun r z => pz r z * q r z + p r z * qz r z
+cKR : Continuous (Function.uncurry KR)
+cKZ : Continuous (Function.uncurry KZ)
+dr : ∀ (r z : ℝ), HasDerivAt (fun s => RF s z) (KR r z) r
+dz : ∀ (r z : ℝ), HasDerivAt (ZF r) (KZ r z) z
+point : ∀ (r z : ℝ), r ≠ 0 → r * L5 r z ^ 2 - r * A3 r z ^ 2 - 8 * p r z ^ 2 / r = 2 * KR r z + 4 * KZ r z
+a R ell : ℝ
+ha : 0 < a
+hAR : a ≤ R
+hl : 0 < ell
+mr : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioc a R)
+mz : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioc (-ell) ell)
+μ : MeasureTheory.Measure (ℝ × ℝ) := mr.prod mz
+hll : -ell ≤ ell
+intRect : ∀ (w : ℝ × ℝ → ℝ), Continuous w → MeasureTheory.Integrable w μ
+iKR : MeasureTheory.Integrable (Function.uncurry KR) μ
+iKZ : MeasureTheory.Integrable (Function.uncurry KZ) μ
+ir : ∀ (z : ℝ), IntervalIntegrable (fun r => KR r z) MeasureTheory.volume a R
+iz : ∀ (r : ℝ), IntervalIntegrable (fun z => KZ r z) MeasureTheory.volume (-ell) ell
+vR : ∀ (z : ℝ), ∫ (r : ℝ) in a..R, KR r z = RF R z - RF a z
+vZ : ∀ (r : ℝ), ∫ (z : ℝ) in -ell..ell, KZ r z = ZF r ell - ZF r (-ell)
+rEval : ∫ (x : ℝ × ℝ), KR x.1 x.2 ∂μ = ∫ (z : ℝ) in -ell..ell, RF R z - RF a z
+zEval : ∫ (x : ℝ × ℝ), KZ x.1 x.2 ∂μ = ∫ (r : ℝ) in a..R, ZF r ell - ZF r (-ell)
+aePos : ∀ᵐ (x : ℝ × ℝ) ∂μ, 0 < x.1
+same :
+  (fun x => x.1 * L5 x.1 x.2 ^ 2 - x.1 * A3 x.1 x.2 ^ 2 - 8 * p x.1 x.2 ^ 2 / x.1) =ᵐ[μ] fun x =>
+    2 * KR x.1 x.2 + 4 * KZ x.1 x.2
+⊢ ∫ (x : ℝ × ℝ), 2 * KR x.1 x.2 + 4 * KZ x.1 x.2 ∂μ =
+    2 * ∫ (x : ℝ × ℝ), KR x.1 x.2 ∂μ + 4 * ∫ (x : ℝ × ℝ), KZ x.1 x.2 ∂μ
