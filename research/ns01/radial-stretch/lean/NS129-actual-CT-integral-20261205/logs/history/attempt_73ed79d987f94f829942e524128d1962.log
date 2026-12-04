@@ -1,0 +1,975 @@
+/local/brk/data/artifacts/attempt_73ed79d987f94f829942e524128d1962/Candidate.lean:930:29: error: unexpected token '|*'; expected '|' or '|ₘ'
+/local/brk/data/artifacts/attempt_73ed79d987f94f829942e524128d1962/Candidate.lean:571:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_73ed79d987f94f829942e524128d1962/Candidate.lean:930:7: error: Missing cases:
+/local/brk/data/artifacts/attempt_73ed79d987f94f829942e524128d1962/Candidate.lean:3:43: error: unsolved goals
+JETS :
+  have N := ↑⊤;
+  have qker := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  have Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (r * Real.cos θ) z;
+  have L5 := fun f r z =>
+    iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z;
+  ∀ (rho : ℝ → ℝ),
+    ContDiff ℝ N rho →
+      Function.Even rho →
+        (∀ (r : ℝ), |r| ≤ 1 → rho r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → rho r = 0) →
+            have y := fun r z => rho r * Y r z;
+            have U := fun r z => -deriv (y r) z;
+            have p := fun r z => deriv (fun t => U t z) r;
+            have q := fun r z => deriv (U r) z;
+            have pr := fun r z => deriv (fun s => p s z) r;
+            have pz := fun r z => deriv (p r) z;
+            have qr := fun r z => deriv (fun s => q s z) r;
+            have qz := fun r z => deriv (q r) z;
+            have Omega := fun r z => if r = 0 then 0 else -L5 y r z;
+            ContDiff ℝ N (Function.uncurry U) ∧
+              ContDiff ℝ N (Function.uncurry p) ∧
+                ContDiff ℝ N (Function.uncurry q) ∧
+                  ContDiff ℝ N (Function.uncurry pr) ∧
+                    ContDiff ℝ N (Function.uncurry pz) ∧
+                      ContDiff ℝ N (Function.uncurry qr) ∧
+                        ContDiff ℝ N (Function.uncurry qz) ∧
+                          (∀ (r z : ℝ), DifferentiableAt ℝ (fun s => p s z) r) ∧
+                            (∀ (r z : ℝ), DifferentiableAt ℝ (p r) z) ∧
+                              (∀ (r z : ℝ), DifferentiableAt ℝ (fun s => q s z) r) ∧
+                                (∀ (r z : ℝ), DifferentiableAt ℝ (q r) z) ∧
+                                  (∀ (r z : ℝ), pz r z = qr r z) ∧
+                                    (∀ (z : ℝ), p 0 z = 0) ∧
+                                      (∀ (r z : ℝ),
+                                          2 ≤ r →
+                                            p r z = 0 ∧ q r z = 0 ∧ pr r z = 0 ∧ pz r z = 0 ∧ qr r z = 0 ∧ qz r z = 0) ∧
+                                        ∀ (r z : ℝ), 0 < r → L5 U r z = deriv (Omega r) z
+ENV :
+  have N := ↑⊤;
+  have qker := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  have Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (r * Real.cos θ) z;
+  ∀ (rho : ℝ → ℝ),
+    ContDiff ℝ N rho →
+      Function.Even rho →
+        (∀ (r : ℝ), |r| ≤ 1 → rho r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → rho r = 0) →
+            have y := fun r z => rho r * Y r z;
+            have U := fun r z => -deriv (y r) z;
+            have p := fun r z => deriv (fun t => U t z) r;
+            have q := fun r z => deriv (U r) z;
+            have pr := fun r z => deriv (fun s => p s z) r;
+            have pz := fun r z => deriv (p r) z;
+            have qr := fun r z => deriv (fun s => q s z) r;
+            have qz := fun r z => deriv (q r) z;
+            ∃ C,
+              1 ≤ C ∧
+                have W := fun z => 2048 * C * Real.exp 4 * (1 + z ^ 2) ^ 3 * Real.exp (-z ^ 2);
+                (∀ (z : ℝ), 0 ≤ W z) ∧
+                  MeasureTheory.MemLp W 2 MeasureTheory.volume ∧
+                    ∀ r ∈ Set.Icc 0 2,
+                      ∀ (z : ℝ),
+                        |p r z| ≤ W z ∧
+                          |q r z| ≤ W z ∧ |pr r z| ≤ W z ∧ |pz r z| ≤ W z ∧ |qr r z| ≤ W z ∧ |qz r z| ≤ W z
+PHYS :
+  ∀ (p q : ℝ → ℝ → ℝ),
+    have pr := fun r z => deriv (fun s => p s z) r;
+    have pz := fun r z => deriv (p r) z;
+    have qr := fun r z => deriv (fun s => q s z) r;
+    have qz := fun r z => deriv (q r) z;
+    ∀ (R : ℝ) (W : ℝ → ℝ),
+      0 < R →
+        (∀ (z : ℝ), 0 ≤ W z) →
+          MeasureTheory.MemLp W 2 MeasureTheory.volume →
+            Continuous (Function.uncurry p) →
+              Continuous (Function.uncurry q) →
+                Continuous (Function.uncurry pr) →
+                  Continuous (Function.uncurry pz) →
+                    Continuous (Function.uncurry qr) →
+                      Continuous (Function.uncurry qz) →
+                        (∀ (r z : ℝ), DifferentiableAt ℝ (fun s => p s z) r) →
+                          (∀ (r z : ℝ), DifferentiableAt ℝ (p r) z) →
+                            (∀ (r z : ℝ), DifferentiableAt ℝ (fun s => q s z) r) →
+                              (∀ (r z : ℝ), DifferentiableAt ℝ (q r) z) →
+                                (∀ (r z : ℝ), pz r z = qr r z) →
+                                  (∀ (z : ℝ), p 0 z = 0) →
+                                    (∀ (r z : ℝ),
+                                        R ≤ r →
+                                          p r z = 0 ∧ q r z = 0 ∧ pr r z = 0 ∧ pz r z = 0 ∧ qr r z = 0 ∧ qz r z = 0) →
+                                      (∀ r ∈ Set.Icc 0 R,
+                                          ∀ (z : ℝ),
+                                            |p r z| ≤ W z ∧
+                                              |q r z| ≤ W z ∧
+                                                |pr r z| ≤ W z ∧ |pz r z| ≤ W z ∧ |qr r z| ≤ W z ∧ |qz r z| ≤ W z) →
+                                        have A3 := fun r z => pr r z + p r z / r + qz r z;
+                                        have L5 := fun r z => pr r z + 3 * p r z / r + qz r z;
+                                        have FL := fun x => x.1 * L5 x.1 x.2 ^ 2;
+                                        have FA := fun x => x.1 * A3 x.1 x.2 ^ 2;
+                                        have FC := fun x => p x.1 x.2 ^ 2 / x.1;
+                                        have mr := MeasureTheory.volume.restrict (Set.Ioc 0 R);
+                                        have mu := mr.prod MeasureTheory.volume;
+                                        have Lsq := ∫ (z : ℝ), ∫ (r : ℝ) in Set.Ioi 0, FL (r, z);
+                                        have Asq := ∫ (z : ℝ), ∫ (r : ℝ) in Set.Ioi 0, FA (r, z);
+                                        have Csq := ∫ (z : ℝ), ∫ (r : ℝ) in Set.Ioi 0, FC (r, z);
+                                        have Tr := ∫ (z : ℝ), q 0 z ^ 2;
+                                        MeasureTheory.Integrable FL mu ∧
+                                          MeasureTheory.Integrable FA mu ∧
+                                            MeasureTheory.Integrable FC mu ∧
+                                              MeasureTheory.Integrable (fun z => q 0 z ^ 2) MeasureTheory.volume ∧
+                                                Lsq = Asq + 8 * Csq + 2 * Tr ∧
+                                                  0 ≤ Asq ∧
+                                                    0 ≤ Csq ∧
+                                                      0 ≤ Tr ∧
+                                                        8 * Csq ≤ Lsq ∧
+                                                          have radial :=
+                                                            (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity
+                                                              fun r => ENNReal.ofReal r;
+                                                          have phys := radial.prod MeasureTheory.volume;
+                                                          have n2 := fun f => (MeasureTheory.eLpNorm f 2 phys).toReal;
+                                                          have LL := Function.uncurry L5;
+                                                          have AA := Function.uncurry A3;
+                                                          have CC := fun x => p x.1 x.2 / x.1;
+                                                          ⋯ ∧ ⋯
+BASE :
+  let N := ↑⊤;
+  let qker := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  let Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (r * Real.cos θ) z;
+  let L5 := fun f r z =>
+    iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z;
+  ∀ (rho : ℝ → ℝ),
+    ContDiff ℝ N rho →
+      Function.Even rho →
+        (∀ (r : ℝ), |r| ≤ 1 → rho r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → rho r = 0) →
+            let y := fun r z => rho r * Y r z;
+            let U := fun r z => -deriv (y r) z;
+            let p := fun r z => deriv (fun s => U s z) r;
+            let q := fun r z => deriv (U r) z;
+            let pr := fun r z => deriv (fun s => p s z) r;
+            let pz := fun r z => deriv (p r) z;
+            let qr := fun r z => deriv (fun s => q s z) r;
+            let qz := fun r z => deriv (q r) z;
+            let Omega := fun r z => if r = 0 then 0 else -L5 y r z;
+            let A3 := fun r z => pr r z + p r z / r + qz r z;
+            let radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+            let phys := radial.prod MeasureTheory.volume;
+            let n2 := fun f => (MeasureTheory.eLpNorm f 2 phys).toReal;
+            let Oz := fun x => deriv (Omega x.1) x.2;
+            let AA := Function.uncurry A3;
+            let CC := fun x => p x.1 x.2 / x.1;
+            let Tr := ∫ (z : ℝ), q 0 z ^ 2;
+            (fun x => L5 U x.1 x.2) =ᵐ[phys] Oz ∧
+              MeasureTheory.MemLp Oz 2 phys ∧
+                MeasureTheory.MemLp AA 2 phys ∧
+                  MeasureTheory.MemLp CC 2 phys ∧
+                    MeasureTheory.Integrable (fun z => q 0 z ^ 2) MeasureTheory.volume ∧
+                      0 ≤ Tr ∧
+                        n2 Oz ^ 2 = n2 AA ^ 2 + 8 * n2 CC ^ 2 + 2 * Tr ∧ 8 * n2 CC ^ 2 ≤ n2 Oz ^ 2 ∧ n2 CC ≤ n2 Oz / √8
+JZ :
+  let radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  let mu := radial.prod MeasureTheory.volume;
+  let n2 := fun p => (MeasureTheory.eLpNorm p 2 mu).toReal;
+  let a := 1 / 4;
+  let b := 1 / 2;
+  let Hyp := fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1;
+  let ff := fun chi d r => chi r / (r ^ 2 + d ^ 2);
+  let gg := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2;
+  let A := fun z => Real.exp (-z ^ 2);
+  let B := fun z => -2 * z * Real.exp (-z ^ 2);
+  let I0 := √(Real.pi / 2);
+  let H := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2);
+  let C := fun z => (12 * z - 8 * z ^ 3) * Real.exp (-z ^ 2);
+  ∀ (chi : ℝ → ℝ) (C0 C1 : ℝ),
+    Hyp chi C0 C1 →
+      let Lg := C0 ^ 2 * b ^ 2 / 2 * (Real.log b ^ 2 - Real.log b + 1 / 2);
+      let CJz := √(C0 ^ 2 * (3 * I0) / 2 + 15 * I0 * Lg);
+      let ell := fun d => (d ^ 4)⁻¹;
+      let F := fun d gamma sigma r z => gamma * (ff chi d r * A (z / ell d) + sigma * gg chi d r * B z);
+      let J := fun d gamma sigma r z => -deriv (F d gamma sigma r) z;
+      let Jz := fun d gamma sigma r z => deriv (J d gamma sigma r) z;
+      let NZ := fun d gamma sigma => n2 fun x => Jz d gamma sigma x.1 x.2;
+      ∀ (d : ℝ),
+        0 < d →
+          d ≤ a →
+            ∀ (gamma sigma : ℝ),
+              sigma ^ 2 = 1 →
+                (∀ (r z : ℝ),
+                    Jz d gamma sigma r z = gamma * (ff chi d r * d ^ 8 * H (d ^ 4 * z) - sigma * gg chi d r * C z)) ∧
+                  MeasureTheory.MemLp (fun x => Jz d gamma sigma x.1 x.2) 2 mu ∧
+                    ∫ (r : ℝ), ff chi d r ^ 2 ∂radial ≤ C0 ^ 2 / (2 * d ^ 2) ∧
+                      ∫ (r : ℝ), gg chi d r ^ 2 ∂radial ≤ Lg ∧
+                        NZ d gamma sigma ^ 2 =
+                            gamma ^ 2 *
+                              (d ^ 12 * (3 * I0) * ∫ (r : ℝ), ff chi d r ^ 2 ∂radial +
+                                15 * I0 * ∫ (r : ℝ), gg chi d r ^ 2 ∂radial) ∧
+                          NZ d gamma sigma ^ 2 ≤ gamma ^ 2 * (C0 ^ 2 * (3 * I0) / 2 * d ^ 10 + 15 * I0 * Lg) ∧
+                            NZ d gamma sigma ≤ |gamma| * CJz
+EM : ∀ (t : ℝ), 0 ≤ t → |Real.exp (-t)| ≤ 1
+BM : ∀ (z : ℝ), |-2 * z * Real.exp (-z ^ 2)| ≤ 1
+SM : ∀ (s : ℝ), s ^ 2 = 1 → |s| = 1
+NSQ :
+  ∀ (mu : MeasureTheory.Measure (ℝ × ℝ)) (f : ℝ × ℝ → ℝ),
+    MeasureTheory.MemLp f 2 mu → (MeasureTheory.eLpNorm f 2 mu).toReal ^ 2 = ∫ (x : ℝ × ℝ), f x ^ 2 ∂mu
+MULT :
+  ∀ (mu : MeasureTheory.Measure (ℝ × ℝ)) (g h : ℝ × ℝ → ℝ) (M : ℝ),
+    0 ≤ M →
+      MeasureTheory.AEStronglyMeasurable g mu →
+        MeasureTheory.MemLp h 2 mu →
+          (∀ᵐ (x : ℝ × ℝ) ∂mu, |g x| ≤ M) →
+            let v := fun x => g x * h x;
+            MeasureTheory.MemLp v 2 mu ∧
+              (MeasureTheory.eLpNorm v 2 mu).toReal ≤ M * (MeasureTheory.eLpNorm h 2 mu).toReal
+HOLDER :
+  ∀ (mu : MeasureTheory.Measure (ℝ × ℝ)) (f g : ℝ × ℝ → ℝ),
+    MeasureTheory.MemLp f 2 mu →
+      MeasureTheory.MemLp g 2 mu →
+        MeasureTheory.Integrable (fun x => f x * g x) mu ∧
+          |∫ (x : ℝ × ℝ), f x * g x ∂mu| ≤ (MeasureTheory.eLpNorm f 2 mu).toReal * (MeasureTheory.eLpNorm g 2 mu).toReal
+radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+n2 : (ℝ × ℝ → ℝ) → ℝ := fun p => (MeasureTheory.eLpNorm p 2 mu).toReal
+a : ℝ := 1 / 4
+b : ℝ := 1 / 2
+Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+  fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+ff : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => chi r / (r ^ 2 + d ^ 2)
+gg : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2
+A : ℝ → ℝ := fun z => Real.exp (-z ^ 2)
+B : ℝ → ℝ := fun z => -2 * z * Real.exp (-z ^ 2)
+I0 : ℝ := √(Real.pi / 2)
+H : ℝ → ℝ := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2)
+C : ℝ → ℝ := fun z => (12 * z - 8 * z ^ 3) * Real.exp (-z ^ 2)
+N : WithTop ℕ∞ := ↑⊤
+qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (r * Real.cos θ) z
+L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ :=
+  fun f r z => iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z
+rho : ℝ → ℝ
+hrho : ContDiff ℝ (↑⊤) rho
+heven : Function.Even rho
+hinner : ∀ (r : ℝ), |r| ≤ 1 → rho r = 1
+houter : ∀ (r : ℝ), 2 ≤ |r| → rho r = 0
+y : ℝ → ℝ → ℝ := fun r z => rho r * Y r z
+U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z
+p : ℝ → ℝ → ℝ := fun r z => deriv (fun s => U s z) r
+q : ℝ → ℝ → ℝ := fun r z => deriv (U r) z
+pr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => p s z) r
+pz : ℝ → ℝ → ℝ := fun r z => deriv (p r) z
+qr : ℝ → ℝ → ℝ := fun r z => deriv (fun s => q s z) r
+qz : ℝ → ℝ → ℝ := fun r z => deriv (q r) z
+Omega : ℝ → ℝ → ℝ := fun r z => if r = 0 then 0 else -L5 y r z
+Oz : ℝ × ℝ → ℝ := fun x => deriv (Omega x.1) x.2
+O : ℝ := n2 Oz
+rawSame :
+  (fun x =>
+      (fun f r z => iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+        (fun r z =>
+          -deriv
+              ((fun r z =>
+                  rho r *
+                    (fun r z =>
+                        2 / Real.pi *
+                          ∫ (θ : ℝ) in 0..Real.pi,
+                            Real.sin θ ^ 2 *
+                              (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                      r z)
+                r)
+              z)
+        x.1
+        x.2) =ᵐ[((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+      MeasureTheory.volume]
+    fun x =>
+    deriv
+      ((fun r z =>
+          if r = 0 then 0
+          else
+            -(fun f r z =>
+                  iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                (fun r z =>
+                  rho r *
+                    (fun r z =>
+                        2 / Real.pi *
+                          ∫ (θ : ℝ) in 0..Real.pi,
+                            Real.sin θ ^ 2 *
+                              (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                      r z)
+                r z)
+        x.1)
+      x.2
+mOz :
+  MeasureTheory.MemLp
+    (fun x =>
+      deriv
+        ((fun r z =>
+            if r = 0 then 0
+            else
+              -(fun f r z =>
+                    iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                  (fun r z =>
+                    rho r *
+                      (fun r z =>
+                          2 / Real.pi *
+                            ∫ (θ : ℝ) in 0..Real.pi,
+                              Real.sin θ ^ 2 *
+                                (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                        r z)
+                  r z)
+          x.1)
+        x.2)
+    2 (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+mAA :
+  MeasureTheory.MemLp
+    (Function.uncurry fun r z =>
+      (fun r z =>
+              deriv
+                (fun s =>
+                  (fun r z =>
+                      deriv
+                        (fun s =>
+                          (fun r z =>
+                              -deriv
+                                  ((fun r z =>
+                                      rho r *
+                                        (fun r z =>
+                                            2 / Real.pi *
+                                              ∫ (θ : ℝ) in 0..Real.pi,
+                                                Real.sin θ ^ 2 *
+                                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re)
+                                                    (r * Real.cos θ) z)
+                                          r z)
+                                    r)
+                                  z)
+                            s z)
+                        r)
+                    s z)
+                r)
+            r z +
+          (fun r z =>
+                deriv
+                  (fun s =>
+                    (fun r z =>
+                        -deriv
+                            ((fun r z =>
+                                rho r *
+                                  (fun r z =>
+                                      2 / Real.pi *
+                                        ∫ (θ : ℝ) in 0..Real.pi,
+                                          Real.sin θ ^ 2 *
+                                            (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ)
+                                              z)
+                                    r z)
+                              r)
+                            z)
+                      s z)
+                  r)
+              r z /
+            r +
+        (fun r z =>
+            deriv
+              ((fun r z =>
+                  deriv
+                    ((fun r z =>
+                        -deriv
+                            ((fun r z =>
+                                rho r *
+                                  (fun r z =>
+                                      2 / Real.pi *
+                                        ∫ (θ : ℝ) in 0..Real.pi,
+                                          Real.sin θ ^ 2 *
+                                            (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ)
+                                              z)
+                                    r z)
+                              r)
+                            z)
+                      r)
+                    z)
+                r)
+              z)
+          r z)
+    2 (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+mCC :
+  MeasureTheory.MemLp
+    (fun x =>
+      (fun r z =>
+            deriv
+              (fun s =>
+                (fun r z =>
+                    -deriv
+                        ((fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          r)
+                        z)
+                  s z)
+              r)
+          x.1 x.2 /
+        x.1)
+    2 (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+iTrace :
+  MeasureTheory.Integrable
+    (fun z =>
+      (fun r z =>
+            deriv
+              ((fun r z =>
+                  -deriv
+                      ((fun r z =>
+                          rho r *
+                            (fun r z =>
+                                2 / Real.pi *
+                                  ∫ (θ : ℝ) in 0..Real.pi,
+                                    Real.sin θ ^ 2 *
+                                      (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                              r z)
+                        r)
+                      z)
+                r)
+              z)
+          0 z ^
+        2)
+    MeasureTheory.volume
+tPos :
+  0 ≤
+    ∫ (z : ℝ),
+      (fun r z =>
+            deriv
+              ((fun r z =>
+                  -deriv
+                      ((fun r z =>
+                          rho r *
+                            (fun r z =>
+                                2 / Real.pi *
+                                  ∫ (θ : ℝ) in 0..Real.pi,
+                                    Real.sin θ ^ 2 *
+                                      (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                              r z)
+                        r)
+                      z)
+                r)
+              z)
+          0 z ^
+        2
+energy :
+  ((fun f =>
+          (MeasureTheory.eLpNorm f 2
+              (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                MeasureTheory.volume)).toReal)
+        fun x =>
+        deriv
+          ((fun r z =>
+              if r = 0 then 0
+              else
+                -(fun f r z =>
+                      iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                    (fun r z =>
+                      rho r *
+                        (fun r z =>
+                            2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 *
+                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                          r z)
+                    r z)
+            x.1)
+          x.2) ^
+      2 =
+    (fun f =>
+              (MeasureTheory.eLpNorm f 2
+                  (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                    MeasureTheory.volume)).toReal)
+            (Function.uncurry fun r z =>
+              (fun r z =>
+                      deriv
+                        (fun s =>
+                          (fun r z =>
+                              deriv
+                                (fun s =>
+                                  (fun r z =>
+                                      -deriv
+                                          ((fun r z =>
+                                              rho r *
+                                                (fun r z =>
+                                                    2 / Real.pi *
+                                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                                        Real.sin θ ^ 2 *
+                                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re)
+                                                            (r * Real.cos θ) z)
+                                                  r z)
+                                            r)
+                                          z)
+                                    s z)
+                                r)
+                            s z)
+                        r)
+                    r z +
+                  (fun r z =>
+                        deriv
+                          (fun s =>
+                            (fun r z =>
+                                -deriv
+                                    ((fun r z =>
+                                        rho r *
+                                          (fun r z =>
+                                              2 / Real.pi *
+                                                ∫ (θ : ℝ) in 0..Real.pi,
+                                                  Real.sin θ ^ 2 *
+                                                    (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re)
+                                                      (r * Real.cos θ) z)
+                                            r z)
+                                      r)
+                                    z)
+                              s z)
+                          r)
+                      r z /
+                    r +
+                (fun r z =>
+                    deriv
+                      ((fun r z =>
+                          deriv
+                            ((fun r z =>
+                                -deriv
+                                    ((fun r z =>
+                                        rho r *
+                                          (fun r z =>
+                                              2 / Real.pi *
+                                                ∫ (θ : ℝ) in 0..Real.pi,
+                                                  Real.sin θ ^ 2 *
+                                                    (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re)
+                                                      (r * Real.cos θ) z)
+                                            r z)
+                                      r)
+                                    z)
+                              r)
+                            z)
+                        r)
+                      z)
+                  r z) ^
+          2 +
+        8 *
+          ((fun f =>
+                (MeasureTheory.eLpNorm f 2
+                    (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                      MeasureTheory.volume)).toReal)
+              fun x =>
+              (fun r z =>
+                    deriv
+                      (fun s =>
+                        (fun r z =>
+                            -deriv
+                                ((fun r z =>
+                                    rho r *
+                                      (fun r z =>
+                                          2 / Real.pi *
+                                            ∫ (θ : ℝ) in 0..Real.pi,
+                                              Real.sin θ ^ 2 *
+                                                (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re)
+                                                  (r * Real.cos θ) z)
+                                        r z)
+                                  r)
+                                z)
+                          s z)
+                      r)
+                  x.1 x.2 /
+                x.1) ^
+            2 +
+      2 *
+        ∫ (z : ℝ),
+          (fun r z =>
+                deriv
+                  ((fun r z =>
+                      -deriv
+                          ((fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            r)
+                          z)
+                    r)
+                  z)
+              0 z ^
+            2
+budget :
+  8 *
+      ((fun f =>
+            (MeasureTheory.eLpNorm f 2
+                (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                  MeasureTheory.volume)).toReal)
+          fun x =>
+          (fun r z =>
+                deriv
+                  (fun s =>
+                    (fun r z =>
+                        -deriv
+                            ((fun r z =>
+                                rho r *
+                                  (fun r z =>
+                                      2 / Real.pi *
+                                        ∫ (θ : ℝ) in 0..Real.pi,
+                                          Real.sin θ ^ 2 *
+                                            (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ)
+                                              z)
+                                    r z)
+                              r)
+                            z)
+                      s z)
+                  r)
+              x.1 x.2 /
+            x.1) ^
+        2 ≤
+    ((fun f =>
+          (MeasureTheory.eLpNorm f 2
+              (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                MeasureTheory.volume)).toReal)
+        fun x =>
+        deriv
+          ((fun r z =>
+              if r = 0 then 0
+              else
+                -(fun f r z =>
+                      iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                    (fun r z =>
+                      rho r *
+                        (fun r z =>
+                            2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 *
+                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                          r z)
+                    r z)
+            x.1)
+          x.2) ^
+      2
+elliptic :
+  ((fun f =>
+        (MeasureTheory.eLpNorm f 2
+            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+              MeasureTheory.volume)).toReal)
+      fun x =>
+      (fun r z =>
+            deriv
+              (fun s =>
+                (fun r z =>
+                    -deriv
+                        ((fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          r)
+                        z)
+                  s z)
+              r)
+          x.1 x.2 /
+        x.1) ≤
+    ((fun f =>
+          (MeasureTheory.eLpNorm f 2
+              (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                MeasureTheory.volume)).toReal)
+        fun x =>
+        deriv
+          ((fun r z =>
+              if r = 0 then 0
+              else
+                -(fun f r z =>
+                      iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                    (fun r z =>
+                      rho r *
+                        (fun r z =>
+                            2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 *
+                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                          r z)
+                    r z)
+            x.1)
+          x.2) /
+      √8
+chi : ℝ → ℝ
+C0 C1 : ℝ
+hc : Hyp chi C0 C1
+Lg : ℝ := C0 ^ 2 * b ^ 2 / 2 * (Real.log b ^ 2 - Real.log b + 1 / 2)
+CJz : ℝ := √(C0 ^ 2 * (3 * I0) / 2 + 15 * I0 * Lg)
+ell : ℝ → ℝ := fun d => (d ^ 4)⁻¹
+F : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ := fun d gamma sigma r z => gamma * (ff chi d r * A (z / ell d) + sigma * gg chi d r * B z)
+J : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ := fun d gamma sigma r z => -deriv (F d gamma sigma r) z
+Jz : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ := fun d gamma sigma r z => deriv (J d gamma sigma r) z
+CT : ℝ := 2 * C0 * CJz * O / √8
+C0n : 0 ≤ C0
+d : ℝ
+hd : 0 < d
+hdmax : d ≤ 1 / 4
+gamma sigma : ℝ
+hs : sigma ^ 2 = 1
+integrand : ℝ × ℝ → ℝ := fun x => x.1 * F d gamma sigma x.1 x.2 * Jz d gamma sigma x.1 x.2 * p x.1 x.2
+jformula :
+  ∀ (r z : ℝ),
+    (fun d gamma sigma r z =>
+          deriv
+            ((fun d gamma sigma r z =>
+                -deriv
+                    ((fun d gamma sigma r z =>
+                        gamma *
+                          ((fun chi d r => chi r / (r ^ 2 + d ^ 2)) chi d r *
+                              (fun z => Real.exp (-z ^ 2)) (z / (fun d => (d ^ 4)⁻¹) d) +
+                            sigma * (fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) chi d r *
+                              (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                      d gamma sigma r)
+                    z)
+              d gamma sigma r)
+            z)
+        d gamma sigma r z =
+      gamma *
+        ((fun chi d r => chi r / (r ^ 2 + d ^ 2)) chi d r * d ^ 8 *
+            (fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2)) (d ^ 4 * z) -
+          sigma * (fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) chi d r *
+            (fun z => (12 * z - 8 * z ^ 3) * Real.exp (-z ^ 2)) z)
+mJz :
+  MeasureTheory.MemLp
+    (fun x =>
+      (fun d gamma sigma r z =>
+          deriv
+            ((fun d gamma sigma r z =>
+                -deriv
+                    ((fun d gamma sigma r z =>
+                        gamma *
+                          ((fun chi d r => chi r / (r ^ 2 + d ^ 2)) chi d r *
+                              (fun z => Real.exp (-z ^ 2)) (z / (fun d => (d ^ 4)⁻¹) d) +
+                            sigma * (fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) chi d r *
+                              (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                      d gamma sigma r)
+                    z)
+              d gamma sigma r)
+            z)
+        d gamma sigma x.1 x.2)
+    2 (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+rf :
+  (∫ (r : ℝ),
+      (fun chi d r => chi r / (r ^ 2 + d ^ 2)) chi d r ^
+        2 ∂(MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r) ≤
+    C0 ^ 2 / (2 * d ^ 2)
+rg :
+  (∫ (r : ℝ),
+      (fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) chi d r ^
+        2 ∂(MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r) ≤
+    C0 ^ 2 * (1 / 2) ^ 2 / 2 * (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2)
+jsquare :
+  (fun d gamma sigma =>
+          (fun p =>
+              (MeasureTheory.eLpNorm p 2
+                  (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                    MeasureTheory.volume)).toReal)
+            fun x =>
+            (fun d gamma sigma r z =>
+                deriv
+                  ((fun d gamma sigma r z =>
+                      -deriv
+                          ((fun d gamma sigma r z =>
+                              gamma *
+                                ((fun chi d r => chi r / (r ^ 2 + d ^ 2)) chi d r *
+                                    (fun z => Real.exp (-z ^ 2)) (z / (fun d => (d ^ 4)⁻¹) d) +
+                                  sigma * (fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) chi d r *
+                                    (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                            d gamma sigma r)
+                          z)
+                    d gamma sigma r)
+                  z)
+              d gamma sigma x.1 x.2)
+        d gamma sigma ^
+      2 =
+    gamma ^ 2 *
+      ((d ^ 12 * (3 * √(Real.pi / 2)) *
+          ∫ (r : ℝ),
+            (fun chi d r => chi r / (r ^ 2 + d ^ 2)) chi d r ^
+              2 ∂(MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r) +
+        15 * √(Real.pi / 2) *
+          ∫ (r : ℝ),
+            (fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) chi d r ^
+              2 ∂(MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r)
+jbudget :
+  (fun d gamma sigma =>
+          (fun p =>
+              (MeasureTheory.eLpNorm p 2
+                  (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                    MeasureTheory.volume)).toReal)
+            fun x =>
+            (fun d gamma sigma r z =>
+                deriv
+                  ((fun d gamma sigma r z =>
+                      -deriv
+                          ((fun d gamma sigma r z =>
+                              gamma *
+                                ((fun chi d r => chi r / (r ^ 2 + d ^ 2)) chi d r *
+                                    (fun z => Real.exp (-z ^ 2)) (z / (fun d => (d ^ 4)⁻¹) d) +
+                                  sigma * (fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) chi d r *
+                                    (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                            d gamma sigma r)
+                          z)
+                    d gamma sigma r)
+                  z)
+              d gamma sigma x.1 x.2)
+        d gamma sigma ^
+      2 ≤
+    gamma ^ 2 *
+      (C0 ^ 2 * (3 * √(Real.pi / 2)) / 2 * d ^ 10 +
+        15 * √(Real.pi / 2) * (C0 ^ 2 * (1 / 2) ^ 2 / 2 * (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2)))
+jbound :
+  (fun d gamma sigma =>
+        (fun p =>
+            (MeasureTheory.eLpNorm p 2
+                (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                  MeasureTheory.volume)).toReal)
+          fun x =>
+          (fun d gamma sigma r z =>
+              deriv
+                ((fun d gamma sigma r z =>
+                    -deriv
+                        ((fun d gamma sigma r z =>
+                            gamma *
+                              ((fun chi d r => chi r / (r ^ 2 + d ^ 2)) chi d r *
+                                  (fun z => Real.exp (-z ^ 2)) (z / (fun d => (d ^ 4)⁻¹) d) +
+                                sigma * (fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) chi d r *
+                                  (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                          d gamma sigma r)
+                        z)
+                  d gamma sigma r)
+                z)
+            d gamma sigma x.1 x.2)
+      d gamma sigma ≤
+    |gamma| *
+      √(C0 ^ 2 * (3 * √(Real.pi / 2)) / 2 +
+          15 * √(Real.pi / 2) * (C0 ^ 2 * (1 / 2) ^ 2 / 2 * (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2)))
+f : ℝ → ℝ := ff chi d
+g : ℝ → ℝ := gg chi d
+Al : ℝ → ℝ := fun z => A (z / ell d)
+dp : ∀ (r : ℝ), 0 < r ^ 2 + d ^ 2
+fz : ∀ (r : ℝ), b ≤ r → f r = 0
+gz : ∀ (r : ℝ), b ≤ r → g r = 0
+points : ∀ (r : ℝ), 0 ≤ r → |r ^ 2 * f r| ≤ C0 ∧ |r ^ 2 * g r| ≤ C0
+sigmaabs : |sigma| = 1
+abound : ∀ (z : ℝ), |Al z| ≤ 1
+bbound : ∀ (z : ℝ), |B z| ≤ 1
+point : ∀ (r : ℝ), 0 ≤ r → ∀ (z : ℝ), |r ^ 2 * F d gamma sigma r z| ≤ 2 * C0 * |gamma|
+Gam : ℝ × ℝ → ℝ := fun x => x.1 ^ 2 * F d gamma sigma x.1 x.2
+CC : ℝ × ℝ → ℝ := fun x => p x.1 x.2 / x.1
+JZX : ℝ × ℝ → ℝ := fun x => Jz d gamma sigma x.1 x.2
+v : ℝ × ℝ → ℝ := fun x => Gam x * CC x
+M0 : ℝ := 2 * C0 * |gamma|
+M0n : 0 ≤ M0
+cchi : Continuous fun x => chi x.1
+cdn : Continuous fun x => x.1 ^ 2 + d ^ 2
+cf : Continuous fun x => f x.1
+cg : Continuous fun x => g x.1
+cAl : Continuous fun x => Al x.2
+cB : Continuous fun x => B x.2
+cF : Continuous fun x => F d gamma sigma x.1 x.2
+cGam : Continuous Gam
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+nu : MeasureTheory.Measure (ℝ × ℝ) := m0.prod MeasureTheory.volume
+aeNu : ∀ᵐ (x : ℝ × ℝ) ∂nu, 0 < x.1
+muEq : mu = nu.withDensity fun x => ENNReal.ofReal x.1
+aeR : ∀ᵐ (x : ℝ × ℝ) ∂mu, 0 < x.1
+gbound : ∀ᵐ (x : ℝ × ℝ) ∂mu, |Gam x| ≤ M0
+mv :
+  let v := fun x => Gam x * CC x;
+  MeasureTheory.MemLp v 2 mu ∧ (MeasureTheory.eLpNorm v 2 mu).toReal ≤ M0 * (MeasureTheory.eLpNorm CC 2 mu).toReal
+hh :
+  MeasureTheory.Integrable (fun x => JZX x * v x) mu ∧
+    |∫ (x : ℝ × ℝ), JZX x * v x ∂mu| ≤ (MeasureTheory.eLpNorm JZX 2 mu).toReal * (MeasureTheory.eLpNorm v 2 mu).toReal
+same : integrand =ᵐ[mu] fun x => JZX x * v x
+actualInt : MeasureTheory.Integrable integrand mu
+vbound : n2 v ≤ M0 * (O / √8)
+jupper : n2 JZX ≤ |gamma|
+⊢ |∫ (x : ℝ × ℝ),
+        (fun x =>
+            x.1 *
+                  (fun d gamma sigma r z =>
+                      gamma *
+                        ((fun chi d r => chi r / (r ^ 2 + d ^ 2)) chi d r *
+                            (fun z => Real.exp (-z ^ 2)) (z / (fun d => (d ^ 4)⁻¹) d) +
+                          sigma * (fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) chi d r *
+                            (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                    d gamma sigma x.1 x.2 *
+                (fun d gamma sigma r z =>
+                    deriv
+                      ((fun d gamma sigma r z =>
+                          -deriv
+                              ((fun d gamma sigma r z =>
+                                  gamma *
+                                    ((fun chi d r => chi r / (r ^ 2 + d ^ 2)) chi d r *
+                                        (fun z => Real.exp (-z ^ 2)) (z / (fun d => (d ^ 4)⁻¹) d) +
+                                      sigma * (fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) chi d r *
+                                        (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                                d gamma sigma r)
+                              z)
+                        d gamma sigma r)
+                      z)
+                  d gamma sigma x.1 x.2 *
+              (fun r z =>
+                  deriv
+                    (fun t =>
+                      (fun r z =>
+                          -deriv
+                              ((fun r z =>
+                                  rho r *
+                                    (fun r z =>
+                                        2 / Real.pi *
+                                          ∫ (θ : ℝ) in 0..Real.pi,
+                                            Real.sin θ ^ 2 *
+                                              (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ)
+                                                z)
+                                      r z)
+                                r)
+                              z)
+                        t z)
+                    r)
+                x.1 x.2)
+          x ∂((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+          MeasureTheory.volume| ≤
+    gamma ^ 2 *
+      ((2 * C0 *
+            √(C0 ^ 2 * (3 * √(Real.pi / 2)) / 2 +
+                15 * √(Real.pi / 2) * (C0 ^ 2 * (1 / 2) ^ 2 / 2 * (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2))) *
+          (fun f =>
+              (MeasureTheory.eLpNorm f 2
+                  (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                    MeasureTheory.volume)).toReal)
+            fun x =>
+            deriv
+              ((fun r z =>
+                  if r = 0 then 0
+                  else
+                    -(fun f r z =>
+                          iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r +
+                            iteratedDeriv 2 (f r) z)
+                        (fun r z =>
+                          rho r *
+                            (fun r z =>
+                                2 / Real.pi *
+                                  ∫ (θ : ℝ) in 0..Real.pi,
+                                    Real.sin θ ^ 2 *
+                                      (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                              r z)
+                        r z)
+                x.1)
+              x.2) /
+        √8)
