@@ -1,0 +1,542 @@
+{
+  "source": "PR219@7abc1cb70da6c21c672ea12c8ec34bd63bed202f",
+  "evidence": "directed integer binomial enclosures, convex relaxation and exact integer search",
+  "rank_grid_size": 496,
+  "far_rank": 155,
+  "sample_grid_step": 2500,
+  "simultaneous_old_count_buffer": 2500,
+  "simultaneous_shortfall_upper": "0.000083764775350",
+  "sample_sizes_checked": 701,
+  "small_exact_binomial_tails_checked": 468,
+  "small_exact_profile_comparisons": 2016,
+  "far_700000_relaxed_mark_failure_lower": "0.063166696823867",
+  "tail_grid_sha256": "66395a1001218958a2e3a1c3947b544bb0b17c3873dc5008402b51003658f501",
+  "grid_results": [
+    {
+      "suffix_failure_target": "9404041461/200000000000",
+      "previous_write_budget": 82164531,
+      "scenarios": [
+        {
+          "minimum_far_windows": 16,
+          "certified_grid_budget_lower": 81897565,
+          "two_depth_grid_budget_lower": 81917565,
+          "two_depth_plan": {
+            "groups": [
+              {
+                "first_write": 17,
+                "last_write": 48,
+                "uniform_rank_cut": 201,
+                "terminal_baths": 1417500,
+                "terminal_success_counts": [
+                  759791,
+                  703095
+                ]
+              },
+              {
+                "first_write": 49,
+                "last_write": 64,
+                "uniform_rank_cut": 155,
+                "terminal_baths": 1305000,
+                "terminal_success_counts": [
+                  699546,
+                  647349
+                ]
+              }
+            ],
+            "far_terminal_baths": 1305000,
+            "expected_new_baths_budget": 917501,
+            "new_bath_cap": 920000,
+            "expected_write_budget": 81917565,
+            "suffix_nominal_failure_upper": "0.046993494215920",
+            "nominal_conditional_power_lower": "0.950957539010794",
+            "nominal_joint_power_lower": "0.913084912552080"
+          },
+          "three_depth_grid_budget_lower": 81902565,
+          "three_depth_plan": {
+            "groups": [
+              {
+                "first_write": 17,
+                "last_write": 34,
+                "uniform_rank_cut": 203,
+                "terminal_baths": 1422500,
+                "terminal_success_counts": [
+                  762469,
+                  705572
+                ]
+              },
+              {
+                "first_write": 35,
+                "last_write": 48,
+                "uniform_rank_cut": 198,
+                "terminal_baths": 1410000,
+                "terminal_success_counts": [
+                  755775,
+                  699378
+                ]
+              },
+              {
+                "first_write": 49,
+                "last_write": 64,
+                "uniform_rank_cut": 155,
+                "terminal_baths": 1305000,
+                "terminal_success_counts": [
+                  699546,
+                  647349
+                ]
+              }
+            ],
+            "far_terminal_baths": 1305000,
+            "expected_new_baths_budget": 917501,
+            "new_bath_cap": 920000,
+            "expected_write_budget": 81902565,
+            "suffix_nominal_failure_upper": "0.047005942459974",
+            "nominal_conditional_power_lower": "0.950944574499235",
+            "nominal_joint_power_lower": "0.913072464308026"
+          },
+          "best_plan": {
+            "groups": [
+              {
+                "first_write": 17,
+                "last_write": 40,
+                "uniform_rank_cut": 204,
+                "terminal_baths": 1422500,
+                "terminal_success_counts": [
+                  762469,
+                  705572
+                ]
+              },
+              {
+                "first_write": 41,
+                "last_write": 41,
+                "uniform_rank_cut": 200,
+                "terminal_baths": 1412500,
+                "terminal_success_counts": [
+                  757114,
+                  700617
+                ]
+              },
+              {
+                "first_write": 42,
+                "last_write": 48,
+                "uniform_rank_cut": 199,
+                "terminal_baths": 1410000,
+                "terminal_success_counts": [
+                  755775,
+                  699378
+                ]
+              },
+              {
+                "first_write": 49,
+                "last_write": 64,
+                "uniform_rank_cut": 155,
+                "terminal_baths": 1302500,
+                "terminal_success_counts": [
+                  698207,
+                  646110
+                ]
+              }
+            ],
+            "far_terminal_baths": 1302500,
+            "expected_new_baths_budget": 915001,
+            "new_bath_cap": 917500,
+            "expected_write_budget": 81897565,
+            "suffix_nominal_failure_upper": "0.047015916403134",
+            "nominal_conditional_power_lower": "0.950934186905544",
+            "nominal_joint_power_lower": "0.913062490364866"
+          },
+          "extra_grid_rows_checked_for_three_depths": 2,
+          "extra_grid_rows_checked_by_dynamic_programming": 1
+        },
+        {
+          "minimum_far_windows": 1,
+          "certified_grid_budget_lower": 77477565,
+          "two_depth_grid_budget_lower": 77487565,
+          "two_depth_plan": {
+            "groups": [
+              {
+                "first_write": 17,
+                "last_write": 63,
+                "uniform_rank_cut": 345,
+                "terminal_baths": 1422500,
+                "terminal_success_counts": [
+                  762469,
+                  705572
+                ]
+              },
+              {
+                "first_write": 64,
+                "last_write": 64,
+                "uniform_rank_cut": 155,
+                "terminal_baths": 950000,
+                "terminal_success_counts": [
+                  509420,
+                  471423
+                ]
+              }
+            ],
+            "far_terminal_baths": 950000,
+            "expected_new_baths_budget": 562501,
+            "new_bath_cap": 565000,
+            "expected_write_budget": 77487565,
+            "suffix_nominal_failure_upper": "0.046991299133801",
+            "nominal_conditional_power_lower": "0.950959825129815",
+            "nominal_joint_power_lower": "0.913087107634199"
+          },
+          "three_depth_grid_budget_lower": 77480065,
+          "three_depth_plan": {
+            "groups": [
+              {
+                "first_write": 17,
+                "last_write": 48,
+                "uniform_rank_cut": 341,
+                "terminal_baths": 1422500,
+                "terminal_success_counts": [
+                  762469,
+                  705572
+                ]
+              },
+              {
+                "first_write": 49,
+                "last_write": 63,
+                "uniform_rank_cut": 336,
+                "terminal_baths": 1410000,
+                "terminal_success_counts": [
+                  755775,
+                  699378
+                ]
+              },
+              {
+                "first_write": 64,
+                "last_write": 64,
+                "uniform_rank_cut": 155,
+                "terminal_baths": 960000,
+                "terminal_success_counts": [
+                  514776,
+                  476379
+                ]
+              }
+            ],
+            "far_terminal_baths": 960000,
+            "expected_new_baths_budget": 572501,
+            "new_bath_cap": 575000,
+            "expected_write_budget": 77480065,
+            "suffix_nominal_failure_upper": "0.047005867577793",
+            "nominal_conditional_power_lower": "0.950944652487013",
+            "nominal_joint_power_lower": "0.913072539190207"
+          },
+          "best_plan": {
+            "groups": [
+              {
+                "first_write": 17,
+                "last_write": 51,
+                "uniform_rank_cut": 342,
+                "terminal_baths": 1422500,
+                "terminal_success_counts": [
+                  762469,
+                  705572
+                ]
+              },
+              {
+                "first_write": 52,
+                "last_write": 53,
+                "uniform_rank_cut": 338,
+                "terminal_baths": 1412500,
+                "terminal_success_counts": [
+                  757114,
+                  700617
+                ]
+              },
+              {
+                "first_write": 54,
+                "last_write": 63,
+                "uniform_rank_cut": 337,
+                "terminal_baths": 1410000,
+                "terminal_success_counts": [
+                  755775,
+                  699378
+                ]
+              },
+              {
+                "first_write": 64,
+                "last_write": 64,
+                "uniform_rank_cut": 155,
+                "terminal_baths": 957500,
+                "terminal_success_counts": [
+                  513437,
+                  475140
+                ]
+              }
+            ],
+            "far_terminal_baths": 957500,
+            "expected_new_baths_budget": 570001,
+            "new_bath_cap": 572500,
+            "expected_write_budget": 77477565,
+            "suffix_nominal_failure_upper": "0.047019109400207",
+            "nominal_conditional_power_lower": "0.950930861484924",
+            "nominal_joint_power_lower": "0.913059297367793"
+          },
+          "extra_grid_rows_checked_for_three_depths": 2,
+          "extra_grid_rows_checked_by_dynamic_programming": 1
+        }
+      ]
+    },
+    {
+      "suffix_failure_target": "299589283/31250000000",
+      "previous_write_budget": 97114531,
+      "scenarios": [
+        {
+          "minimum_far_windows": 16,
+          "certified_grid_budget_lower": 96887565,
+          "two_depth_grid_budget_lower": 96937565,
+          "two_depth_plan": {
+            "groups": [
+              {
+                "first_write": 17,
+                "last_write": 47,
+                "uniform_rank_cut": 195,
+                "terminal_baths": 1642500,
+                "terminal_success_counts": [
+                  880275,
+                  814579
+                ]
+              },
+              {
+                "first_write": 48,
+                "last_write": 64,
+                "uniform_rank_cut": 155,
+                "terminal_baths": 1545000,
+                "terminal_success_counts": [
+                  828067,
+                  766270
+                ]
+              }
+            ],
+            "far_terminal_baths": 1545000,
+            "expected_new_baths_budget": 1157501,
+            "new_bath_cap": 1160000,
+            "expected_write_budget": 96937565,
+            "suffix_nominal_failure_upper": "0.009580661950985",
+            "nominal_conditional_power_lower": "0.989921998116752",
+            "nominal_joint_power_lower": "0.950497744817015"
+          },
+          "three_depth_grid_budget_lower": 96887565,
+          "three_depth_plan": {
+            "groups": [
+              {
+                "first_write": 17,
+                "last_write": 42,
+                "uniform_rank_cut": 202,
+                "terminal_baths": 1650000,
+                "terminal_success_counts": [
+                  884291,
+                  818295
+                ]
+              },
+              {
+                "first_write": 43,
+                "last_write": 48,
+                "uniform_rank_cut": 198,
+                "terminal_baths": 1640000,
+                "terminal_success_counts": [
+                  878937,
+                  813340
+                ]
+              },
+              {
+                "first_write": 49,
+                "last_write": 64,
+                "uniform_rank_cut": 155,
+                "terminal_baths": 1535000,
+                "terminal_success_counts": [
+                  822712,
+                  761315
+                ]
+              }
+            ],
+            "far_terminal_baths": 1535000,
+            "expected_new_baths_budget": 1147501,
+            "new_bath_cap": 1150000,
+            "expected_write_budget": 96887565,
+            "suffix_nominal_failure_upper": "0.009584352850738",
+            "nominal_conditional_power_lower": "0.989918154143874",
+            "nominal_joint_power_lower": "0.950494053917262"
+          },
+          "best_plan": {
+            "groups": [
+              {
+                "first_write": 17,
+                "last_write": 42,
+                "uniform_rank_cut": 202,
+                "terminal_baths": 1650000,
+                "terminal_success_counts": [
+                  884291,
+                  818295
+                ]
+              },
+              {
+                "first_write": 43,
+                "last_write": 48,
+                "uniform_rank_cut": 198,
+                "terminal_baths": 1640000,
+                "terminal_success_counts": [
+                  878937,
+                  813340
+                ]
+              },
+              {
+                "first_write": 49,
+                "last_write": 64,
+                "uniform_rank_cut": 155,
+                "terminal_baths": 1535000,
+                "terminal_success_counts": [
+                  822712,
+                  761315
+                ]
+              }
+            ],
+            "far_terminal_baths": 1535000,
+            "expected_new_baths_budget": 1147501,
+            "new_bath_cap": 1150000,
+            "expected_write_budget": 96887565,
+            "suffix_nominal_failure_upper": "0.009584352850738",
+            "nominal_conditional_power_lower": "0.989918154143874",
+            "nominal_joint_power_lower": "0.950494053917262"
+          },
+          "extra_grid_rows_checked_for_three_depths": 0,
+          "extra_grid_rows_checked_by_dynamic_programming": 0
+        },
+        {
+          "minimum_far_windows": 1,
+          "certified_grid_budget_lower": 92712565,
+          "two_depth_grid_budget_lower": 92732565,
+          "two_depth_plan": {
+            "groups": [
+              {
+                "first_write": 17,
+                "last_write": 63,
+                "uniform_rank_cut": 324,
+                "terminal_baths": 1642500,
+                "terminal_success_counts": [
+                  880275,
+                  814579
+                ]
+              },
+              {
+                "first_write": 64,
+                "last_write": 64,
+                "uniform_rank_cut": 155,
+                "terminal_baths": 1222500,
+                "terminal_success_counts": [
+                  655364,
+                  606468
+                ]
+              }
+            ],
+            "far_terminal_baths": 1222500,
+            "expected_new_baths_budget": 835001,
+            "new_bath_cap": 837500,
+            "expected_write_budget": 92732565,
+            "suffix_nominal_failure_upper": "0.009583784071470",
+            "nominal_conditional_power_lower": "0.989918746512193",
+            "nominal_joint_power_lower": "0.950494622696530"
+          },
+          "three_depth_grid_budget_lower": 92715065,
+          "three_depth_plan": {
+            "groups": [
+              {
+                "first_write": 17,
+                "last_write": 53,
+                "uniform_rank_cut": 333,
+                "terminal_baths": 1650000,
+                "terminal_success_counts": [
+                  884291,
+                  818295
+                ]
+              },
+              {
+                "first_write": 54,
+                "last_write": 63,
+                "uniform_rank_cut": 329,
+                "terminal_baths": 1640000,
+                "terminal_success_counts": [
+                  878937,
+                  813340
+                ]
+              },
+              {
+                "first_write": 64,
+                "last_write": 64,
+                "uniform_rank_cut": 155,
+                "terminal_baths": 1207500,
+                "terminal_success_counts": [
+                  647331,
+                  599034
+                ]
+              }
+            ],
+            "far_terminal_baths": 1207500,
+            "expected_new_baths_budget": 820001,
+            "new_bath_cap": 822500,
+            "expected_write_budget": 92715065,
+            "suffix_nominal_failure_upper": "0.009581721192569",
+            "nominal_conditional_power_lower": "0.989920894945116",
+            "nominal_joint_power_lower": "0.950496685575431"
+          },
+          "best_plan": {
+            "groups": [
+              {
+                "first_write": 17,
+                "last_write": 17,
+                "uniform_rank_cut": 336,
+                "terminal_baths": 1657500,
+                "terminal_success_counts": [
+                  888307,
+                  822011
+                ]
+              },
+              {
+                "first_write": 18,
+                "last_write": 52,
+                "uniform_rank_cut": 333,
+                "terminal_baths": 1650000,
+                "terminal_success_counts": [
+                  884291,
+                  818295
+                ]
+              },
+              {
+                "first_write": 53,
+                "last_write": 63,
+                "uniform_rank_cut": 329,
+                "terminal_baths": 1640000,
+                "terminal_success_counts": [
+                  878937,
+                  813340
+                ]
+              },
+              {
+                "first_write": 64,
+                "last_write": 64,
+                "uniform_rank_cut": 155,
+                "terminal_baths": 1207500,
+                "terminal_success_counts": [
+                  647331,
+                  599034
+                ]
+              }
+            ],
+            "far_terminal_baths": 1207500,
+            "expected_new_baths_budget": 820001,
+            "new_bath_cap": 822500,
+            "expected_write_budget": 92712565,
+            "suffix_nominal_failure_upper": "0.009584465546900",
+            "nominal_conditional_power_lower": "0.989918036773851",
+            "nominal_joint_power_lower": "0.950493941221100"
+          },
+          "extra_grid_rows_checked_for_three_depths": 3,
+          "extra_grid_rows_checked_by_dynamic_programming": 1
+        }
+      ]
+    }
+  ]
+}
