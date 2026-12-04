@@ -1,0 +1,82 @@
+{
+  "source": "PR218@85ed9d9a0bd9fa0254213bcefebce1bf3d385330",
+  "evidence": "exact survival-mask identities, directed binomial enclosures and resource inequalities",
+  "whole_prefix_false_acceptance_limit": "1/100",
+  "finite_checks": {
+    "nested_core_label_laws_checked": 4,
+    "fixed_full_path_variance_identities_checked": 8,
+    "physical_rank_cases_checked": 8192,
+    "last_gate_only_correction_counterexample": "16/25"
+  },
+  "nominal_variance_savings": {
+    "near_x18_per_bath_lower": "0.049333502549",
+    "far_x50_per_bath_lower": "0.008610399455",
+    "far_z49_per_bath_lower": "0.000073882932"
+  },
+  "budgets": {
+    "reserved_near_count_mean": "871875/2",
+    "reserved_far_count_mean": "387500",
+    "cap_shortfall_probability_upper": "0.000093216235",
+    "expected_old_extra_near_writes": "1143125/256",
+    "plans": [
+      {
+        "near_anchor": [
+          1387000,
+          743458,
+          687982
+        ],
+        "near_null_tail_uppers": [
+          "0.008092476661",
+          "0.008072437066"
+        ],
+        "far_anchor": [
+          1341500,
+          719092,
+          665436
+        ],
+        "far_null_tail_uppers": [
+          "0.008097753306",
+          "0.008075204111"
+        ],
+        "suffix_nominal_miss_upper_without_cap": "0.047020207305",
+        "conditional_certificate_probability_lower": "0.950929718047",
+        "joint_certificate_probability_lower": "0.913058199463",
+        "expected_new_bath_preparations_upper": 954001,
+        "new_bath_preparation_cap": 956400,
+        "expected_additional_writes_upper": 82164531,
+        "conditional_expected_additional_writes_upper": 82164716,
+        "reduction_in_new_bath_expectation_budget": 28499,
+        "reduction_in_expected_write_budget": 297969
+      },
+      {
+        "near_anchor": [
+          1617000,
+          866621,
+          801945
+        ],
+        "near_null_tail_uppers": [
+          "0.008079525497",
+          "0.008070444160"
+        ],
+        "far_anchor": [
+          1571500,
+          842257,
+          779400
+        ],
+        "far_null_tail_uppers": [
+          "0.008075402435",
+          "0.008099657929"
+        ],
+        "suffix_nominal_miss_upper_without_cap": "0.009586857056",
+        "conditional_certificate_probability_lower": "0.989915546081",
+        "joint_certificate_probability_lower": "0.950491549712",
+        "expected_new_bath_preparations_upper": 1184001,
+        "new_bath_preparation_cap": 1186400,
+        "expected_additional_writes_upper": 97114531,
+        "conditional_expected_additional_writes_upper": 97114716,
+        "reduction_in_new_bath_expectation_budget": 28499,
+        "reduction_in_expected_write_budget": 297969
+      }
+    ]
+  }
+}
