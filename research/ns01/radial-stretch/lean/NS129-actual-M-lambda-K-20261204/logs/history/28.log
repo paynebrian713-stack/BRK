@@ -1,0 +1,476 @@
+/local/brk/data/artifacts/attempt_2cfd8fb6882746ebac7a50e3d5e01ea8/Candidate.lean:480:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_2cfd8fb6882746ebac7a50e3d5e01ea8/Candidate.lean:612:6: error: intentional actual lambda application stop
+GI :
+  ∀ (b : ℝ), 0 < b → ∀ (n : ℕ), MeasureTheory.Integrable (fun z => z ^ n * Real.exp (-b * z ^ 2)) MeasureTheory.volume
+PG : ∀ (b : ℝ), 0 < b → ∀ (n : ℕ), MeasureTheory.MemLp (fun z => z ^ n * Real.exp (-b * z ^ 2)) 2 MeasureTheory.volume
+CM :
+  let radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  ∀ (p : ℝ → ℝ), Continuous p → ∀ (B : ℝ), (∀ (r : ℝ), B ≤ r → p r = 0) → MeasureTheory.MemLp p 2 radial
+PL :
+  ∀ (ν κ : MeasureTheory.Measure ℝ) [MeasureTheory.SigmaFinite ν] [MeasureTheory.SigmaFinite κ] (p q : ℝ → ℝ),
+    MeasureTheory.MemLp p 2 ν → MeasureTheory.MemLp q 2 κ → MeasureTheory.MemLp (fun x => p x.1 * q x.2) 2 (ν.prod κ)
+NSQ :
+  ∀ (μ : MeasureTheory.Measure (ℝ × ℝ)) (p : ℝ × ℝ → ℝ),
+    MeasureTheory.MemLp p 2 μ → (MeasureTheory.eLpNorm p 2 μ).toReal ^ 2 = ∫ (x : ℝ × ℝ), p x ^ 2 ∂μ
+ORTH :
+  ∀ (ν : MeasureTheory.Measure ℝ) [MeasureTheory.SigmaFinite ν] (p q a b : ℝ → ℝ),
+    MeasureTheory.MemLp p 2 ν →
+      MeasureTheory.MemLp q 2 ν →
+        MeasureTheory.MemLp a 2 MeasureTheory.volume →
+          MeasureTheory.MemLp b 2 MeasureTheory.volume →
+            (∀ (z : ℝ), a (-z) * b (-z) = -(a z * b z)) →
+              ∀ (gamma sigma : ℝ),
+                sigma ^ 2 = 1 →
+                  let μ := ν.prod MeasureTheory.volume;
+                  let w := fun x => gamma * (p x.1 * a x.2 + sigma * q x.1 * b x.2);
+                  MeasureTheory.MemLp w 2 μ ∧
+                    (MeasureTheory.eLpNorm w 2 μ).toReal ^ 2 =
+                      gamma ^ 2 *
+                        (((∫ (r : ℝ), p r ^ 2 ∂ν) * ∫ (z : ℝ), a z ^ 2) + (∫ (r : ℝ), q r ^ 2 ∂ν) * ∫ (z : ℝ), b z ^ 2)
+ALG :
+  ∀ (I0 C0 Lg CF CJ CL d gamma nF nJ rfv rgv : ℝ),
+    0 < I0 →
+      0 ≤ C0 →
+        0 ≤ Lg →
+          0 ≤ CF →
+            0 ≤ CJ →
+              0 ≤ CL →
+                0 < d →
+                  d ≤ 1 →
+                    0 ≤ nF →
+                      0 ≤ nJ →
+                        CF ^ 2 = C0 ^ 2 * I0 / 2 + I0 * Lg →
+                          CJ ^ 2 = C0 ^ 2 * I0 / 2 + 3 * I0 * Lg →
+                            CL ^ 2 = CF * CJ →
+                              rfv ≤ C0 ^ 2 / (2 * d ^ 2) →
+                                rgv ≤ Lg →
+                                  nF ^ 2 = gamma ^ 2 * (I0 / d ^ 4 * rfv + I0 * rgv) →
+                                    nJ ^ 2 = gamma ^ 2 * (d ^ 4 * I0 * rfv + 3 * I0 * rgv) →
+                                      nF ≤ |gamma| * CF / d ^ 3 ∧
+                                        nJ ≤ |gamma| * CJ ∧ √(nF * nJ) ≤ |gamma| * CL * √(1 / d ^ 3)
+M0 :
+  let B := fun z => -2 * z * Real.exp (-z ^ 2);
+  let H := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2);
+  let I0 := √(Real.pi / 2);
+  (MeasureTheory.Integrable (fun z => B z ^ 2) MeasureTheory.volume ∧ ∫ (z : ℝ), B z ^ 2 = I0) ∧
+    (MeasureTheory.Integrable (fun z => H z ^ 2) MeasureTheory.volume ∧ ∫ (z : ℝ), H z ^ 2 = 3 * I0) ∧
+      0 < I0 ∧ 0 < 3 * I0
+RAD :
+  let a := 1 / 4;
+  let b := 1 / 2;
+  let Hyp := fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1;
+  let ff := fun chi d r => chi r / (r ^ 2 + d ^ 2);
+  let gg := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2;
+  let radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  ∀ (chi : ℝ → ℝ) (C0 C1 : ℝ),
+    Hyp chi C0 C1 →
+      ∀ (d : ℝ),
+        0 < d →
+          d ≤ a →
+            let f := ff chi d;
+            let g := gg chi d;
+            let Lg := C0 ^ 2 * b ^ 2 / 2 * (Real.log b ^ 2 - Real.log b + 1 / 2);
+            MeasureTheory.MemLp f 2 radial ∧
+              MeasureTheory.MemLp g 2 radial ∧
+                ∫ (r : ℝ), f r ^ 2 ∂radial ≤ C0 ^ 2 / (2 * d ^ 2) ∧
+                  ∫ (r : ℝ), g r ^ 2 ∂radial ≤ Lg ∧ ∀ (r : ℝ), 0 ≤ r → |r ^ 2 * f r| ≤ C0 ∧ |r ^ 2 * g r| ≤ C0
+radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+n2 : (ℝ × ℝ → ℝ) → ℝ := fun p => (MeasureTheory.eLpNorm p 2 mu).toReal
+a : ℝ := 1 / 4
+b : ℝ := 1 / 2
+Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+  fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+ff : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => chi r / (r ^ 2 + d ^ 2)
+gg : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2
+A : ℝ → ℝ := fun z => Real.exp (-z ^ 2)
+B : ℝ → ℝ := fun z => -2 * z * Real.exp (-z ^ 2)
+I0 : ℝ := √(Real.pi / 2)
+chi : ℝ → ℝ
+C0 C1 : ℝ
+hc : Hyp chi C0 C1
+Lg : ℝ := C0 ^ 2 * b ^ 2 / 2 * (Real.log b ^ 2 - Real.log b + 1 / 2)
+CF : ℝ := √(C0 ^ 2 * I0 / 2 + I0 * Lg)
+CJ : ℝ := √(C0 ^ 2 * I0 / 2 + 3 * I0 * Lg)
+CL : ℝ := √(CF * CJ)
+ell : ℝ → ℝ := fun d => (d ^ 4)⁻¹
+F : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ := fun d gamma sigma r z => gamma * (ff chi d r * A (z / ell d) + sigma * gg chi d r * B z)
+J : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ := fun d gamma sigma r z => -deriv (F d gamma sigma r) z
+NF : ℝ → ℝ → ℝ → ℝ := fun d gamma sigma => n2 fun x => F d gamma sigma x.1 x.2
+NJ : ℝ → ℝ → ℝ → ℝ := fun d gamma sigma => n2 fun x => J d gamma sigma x.1 x.2
+Lam : ℝ → ℝ → ℝ → ℝ := fun d gamma sigma => √(NF d gamma sigma * NJ d gamma sigma)
+Gam : ℝ → ℝ → ℝ → ℝ × ℝ → ℝ := fun d gamma sigma x => x.1 ^ 2 * F d gamma sigma x.1 x.2
+M : ℝ → ℝ → ℝ → ℝ := fun d gamma sigma => (MeasureTheory.eLpNorm (Gam d gamma sigma) ⊤ mu).toReal
+this : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal id
+C0n : 0 ≤ C0
+C0one : 1 ≤ C0
+C0pos : 0 < C0
+Ipos : 0 < I0
+Lgn : 0 ≤ Lg
+CFpos : 0 < CF
+CJpos : 0 < CJ
+CLpos : 0 < CL
+CFsq : CF ^ 2 = C0 ^ 2 * I0 / 2 + I0 * Lg
+CJsq : CJ ^ 2 = C0 ^ 2 * I0 / 2 + 3 * I0 * Lg
+CLsq : CL ^ 2 = CF * CJ
+d : ℝ
+hd : 0 < d
+hdmax : d ≤ a
+gamma sigma : ℝ
+hs : sigma ^ 2 = 1
+f : ℝ → ℝ := ff chi d
+g : ℝ → ℝ := gg chi d
+mf :
+  MeasureTheory.MemLp ((fun chi d r => chi r / (r ^ 2 + d ^ 2)) chi d) 2
+    ((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r)
+mg :
+  MeasureTheory.MemLp ((fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) chi d) 2
+    ((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r)
+rf :
+  (∫ (r : ℝ),
+      (fun chi d r => chi r / (r ^ 2 + d ^ 2)) chi d r ^
+        2 ∂(MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r) ≤
+    C0 ^ 2 / (2 * d ^ 2)
+rg :
+  (∫ (r : ℝ),
+      (fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) chi d r ^
+        2 ∂(MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r) ≤
+    C0 ^ 2 * (1 / 2) ^ 2 / 2 * (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2)
+points :
+  ∀ (r : ℝ),
+    0 ≤ r →
+      |r ^ 2 * (fun chi d r => chi r / (r ^ 2 + d ^ 2)) chi d r| ≤ C0 ∧
+        |r ^ 2 * (fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) chi d r| ≤ C0
+dp : ∀ (r : ℝ), 0 < r ^ 2 + d ^ 2
+cf : Continuous f
+cg : Continuous g
+Al : ℝ → ℝ := fun z => A (z / ell d)
+Ad : ℝ → ℝ := fun z => d ^ 4 * B (d ^ 4 * z)
+H : ℝ → ℝ := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2)
+hd4 : 0 < d ^ 4
+he : ∀ (z : ℝ), z / ell d = d ^ 4 * z
+da : ∀ (z : ℝ), HasDerivAt Al (Ad z) z
+db : ∀ (z : ℝ), HasDerivAt B (-H z) z
+ca : Continuous Al
+cb : Continuous B
+ma : MeasureTheory.MemLp A 2 MeasureTheory.volume
+masq : ∫ (z : ℝ), A z ^ 2 = I0
+alfun : Al = fun z => A (d ^ 4 * z)
+mAl : MeasureTheory.MemLp Al 2 MeasureTheory.volume
+alval : ∫ (z : ℝ), Al z ^ 2 = I0 / d ^ 4
+mB : MeasureTheory.MemLp B 2 MeasureTheory.volume
+mH : MeasureTheory.MemLp H 2 MeasureTheory.volume
+iad : MeasureTheory.Integrable (fun z => Ad z ^ 2) MeasureTheory.volume
+mAd : MeasureTheory.MemLp Ad 2 MeasureTheory.volume
+adval : ∫ (z : ℝ), Ad z ^ 2 = d ^ 4 * I0
+jf : ∀ (x : ℝ × ℝ), J d gamma sigma x.1 x.2 = gamma * (-f x.1 * Ad x.2 + sigma * g x.1 * H x.2)
+oF :
+  let μ := radial.prod MeasureTheory.volume;
+  let w := fun x => gamma * (f x.1 * Al x.2 + sigma * g x.1 * B x.2);
+  MeasureTheory.MemLp w 2 μ ∧
+    (MeasureTheory.eLpNorm w 2 μ).toReal ^ 2 =
+      gamma ^ 2 *
+        (((∫ (r : ℝ), f r ^ 2 ∂radial) * ∫ (z : ℝ), Al z ^ 2) + (∫ (r : ℝ), g r ^ 2 ∂radial) * ∫ (z : ℝ), B z ^ 2)
+memF : MeasureTheory.MemLp (fun x => F d gamma sigma x.1 x.2) 2 mu
+fsquare : NF d gamma sigma ^ 2 = gamma ^ 2 * (I0 / d ^ 4 * ∫ (r : ℝ), f r ^ 2 ∂radial + I0 * ∫ (r : ℝ), g r ^ 2 ∂radial)
+oJ :
+  let μ := radial.prod MeasureTheory.volume;
+  let w := fun x => gamma * (-f x.1 * Ad x.2 + sigma * g x.1 * H x.2);
+  MeasureTheory.MemLp w 2 μ ∧
+    (MeasureTheory.eLpNorm w 2 μ).toReal ^ 2 =
+      gamma ^ 2 *
+        (((∫ (r : ℝ), (-f r) ^ 2 ∂radial) * ∫ (z : ℝ), Ad z ^ 2) + (∫ (r : ℝ), g r ^ 2 ∂radial) * ∫ (z : ℝ), H z ^ 2)
+jfun : (fun x => J d gamma sigma x.1 x.2) = fun x => gamma * (-f x.1 * Ad x.2 + sigma * g x.1 * H x.2)
+memJ : MeasureTheory.MemLp (fun x => J d gamma sigma x.1 x.2) 2 mu
+jsquare :
+  NJ d gamma sigma ^ 2 = gamma ^ 2 * (d ^ 4 * I0 * ∫ (r : ℝ), f r ^ 2 ∂radial + 3 * I0 * ∫ (r : ℝ), g r ^ 2 ∂radial)
+d1 : d ≤ 1
+nf0 : 0 ≤ NF d gamma sigma
+nj0 : 0 ≤ NJ d gamma sigma
+fnorm : NF d gamma sigma ≤ |gamma| * CF / d ^ 3
+jnorm : NJ d gamma sigma ≤ |gamma| * CJ
+lnorm : √(NF d gamma sigma * NJ d gamma sigma) ≤ |gamma| * CL * √(1 / d ^ 3)
+⊢ MeasureTheory.MemLp (fun x => F d gamma sigma x.1 x.2) 2 mu ∧
+    MeasureTheory.MemLp (fun x => J d gamma sigma x.1 x.2) 2 mu ∧
+      ∫ (r : ℝ), ff chi d r ^ 2 ∂radial ≤ C0 ^ 2 / (2 * d ^ 2) ∧
+        ∫ (r : ℝ), gg chi d r ^ 2 ∂radial ≤ Lg ∧
+          NF d gamma sigma ^ 2 =
+              gamma ^ 2 * (I0 / d ^ 4 * ∫ (r : ℝ), ff chi d r ^ 2 ∂radial + I0 * ∫ (r : ℝ), gg chi d r ^ 2 ∂radial) ∧
+            NJ d gamma sigma ^ 2 =
+                gamma ^ 2 *
+                  (d ^ 4 * I0 * ∫ (r : ℝ), ff chi d r ^ 2 ∂radial + 3 * I0 * ∫ (r : ℝ), gg chi d r ^ 2 ∂radial) ∧
+              NF d gamma sigma ≤ |gamma| * CF / d ^ 3 ∧
+                NJ d gamma sigma ≤ |gamma| * CJ ∧
+                  Lam d gamma sigma ≤ |gamma| * CL * √(1 / d ^ 3) ∧
+                    (∀ (r : ℝ), 0 ≤ r → ∀ (z : ℝ), |r ^ 2 * F d gamma sigma r z| ≤ 2 * C0 * |gamma|) ∧
+                      MeasureTheory.MemLp (Gam d gamma sigma) ⊤ mu ∧
+                        M d gamma sigma ≤ 2 * C0 * |gamma| ∧
+                          ∀ (eps : ℝ), 0 < eps → eps ≤ 1 → gamma = eps / (2 * C0) → M d gamma sigma ≤ eps
+/local/brk/data/artifacts/attempt_2cfd8fb6882746ebac7a50e3d5e01ea8/Candidate.lean:3:43: error: unsolved goals
+GI :
+  ∀ (b : ℝ), 0 < b → ∀ (n : ℕ), MeasureTheory.Integrable (fun z => z ^ n * Real.exp (-b * z ^ 2)) MeasureTheory.volume
+PG : ∀ (b : ℝ), 0 < b → ∀ (n : ℕ), MeasureTheory.MemLp (fun z => z ^ n * Real.exp (-b * z ^ 2)) 2 MeasureTheory.volume
+CM :
+  let radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  ∀ (p : ℝ → ℝ), Continuous p → ∀ (B : ℝ), (∀ (r : ℝ), B ≤ r → p r = 0) → MeasureTheory.MemLp p 2 radial
+PL :
+  ∀ (ν κ : MeasureTheory.Measure ℝ) [MeasureTheory.SigmaFinite ν] [MeasureTheory.SigmaFinite κ] (p q : ℝ → ℝ),
+    MeasureTheory.MemLp p 2 ν → MeasureTheory.MemLp q 2 κ → MeasureTheory.MemLp (fun x => p x.1 * q x.2) 2 (ν.prod κ)
+NSQ :
+  ∀ (μ : MeasureTheory.Measure (ℝ × ℝ)) (p : ℝ × ℝ → ℝ),
+    MeasureTheory.MemLp p 2 μ → (MeasureTheory.eLpNorm p 2 μ).toReal ^ 2 = ∫ (x : ℝ × ℝ), p x ^ 2 ∂μ
+ORTH :
+  ∀ (ν : MeasureTheory.Measure ℝ) [MeasureTheory.SigmaFinite ν] (p q a b : ℝ → ℝ),
+    MeasureTheory.MemLp p 2 ν →
+      MeasureTheory.MemLp q 2 ν →
+        MeasureTheory.MemLp a 2 MeasureTheory.volume →
+          MeasureTheory.MemLp b 2 MeasureTheory.volume →
+            (∀ (z : ℝ), a (-z) * b (-z) = -(a z * b z)) →
+              ∀ (gamma sigma : ℝ),
+                sigma ^ 2 = 1 →
+                  let μ := ν.prod MeasureTheory.volume;
+                  let w := fun x => gamma * (p x.1 * a x.2 + sigma * q x.1 * b x.2);
+                  MeasureTheory.MemLp w 2 μ ∧
+                    (MeasureTheory.eLpNorm w 2 μ).toReal ^ 2 =
+                      gamma ^ 2 *
+                        (((∫ (r : ℝ), p r ^ 2 ∂ν) * ∫ (z : ℝ), a z ^ 2) + (∫ (r : ℝ), q r ^ 2 ∂ν) * ∫ (z : ℝ), b z ^ 2)
+ALG :
+  ∀ (I0 C0 Lg CF CJ CL d gamma nF nJ rfv rgv : ℝ),
+    0 < I0 →
+      0 ≤ C0 →
+        0 ≤ Lg →
+          0 ≤ CF →
+            0 ≤ CJ →
+              0 ≤ CL →
+                0 < d →
+                  d ≤ 1 →
+                    0 ≤ nF →
+                      0 ≤ nJ →
+                        CF ^ 2 = C0 ^ 2 * I0 / 2 + I0 * Lg →
+                          CJ ^ 2 = C0 ^ 2 * I0 / 2 + 3 * I0 * Lg →
+                            CL ^ 2 = CF * CJ →
+                              rfv ≤ C0 ^ 2 / (2 * d ^ 2) →
+                                rgv ≤ Lg →
+                                  nF ^ 2 = gamma ^ 2 * (I0 / d ^ 4 * rfv + I0 * rgv) →
+                                    nJ ^ 2 = gamma ^ 2 * (d ^ 4 * I0 * rfv + 3 * I0 * rgv) →
+                                      nF ≤ |gamma| * CF / d ^ 3 ∧
+                                        nJ ≤ |gamma| * CJ ∧ √(nF * nJ) ≤ |gamma| * CL * √(1 / d ^ 3)
+M0 :
+  let B := fun z => -2 * z * Real.exp (-z ^ 2);
+  let H := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2);
+  let I0 := √(Real.pi / 2);
+  (MeasureTheory.Integrable (fun z => B z ^ 2) MeasureTheory.volume ∧ ∫ (z : ℝ), B z ^ 2 = I0) ∧
+    (MeasureTheory.Integrable (fun z => H z ^ 2) MeasureTheory.volume ∧ ∫ (z : ℝ), H z ^ 2 = 3 * I0) ∧
+      0 < I0 ∧ 0 < 3 * I0
+RAD :
+  let a := 1 / 4;
+  let b := 1 / 2;
+  let Hyp := fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1;
+  let ff := fun chi d r => chi r / (r ^ 2 + d ^ 2);
+  let gg := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2;
+  let radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  ∀ (chi : ℝ → ℝ) (C0 C1 : ℝ),
+    Hyp chi C0 C1 →
+      ∀ (d : ℝ),
+        0 < d →
+          d ≤ a →
+            let f := ff chi d;
+            let g := gg chi d;
+            let Lg := C0 ^ 2 * b ^ 2 / 2 * (Real.log b ^ 2 - Real.log b + 1 / 2);
+            MeasureTheory.MemLp f 2 radial ∧
+              MeasureTheory.MemLp g 2 radial ∧
+                ∫ (r : ℝ), f r ^ 2 ∂radial ≤ C0 ^ 2 / (2 * d ^ 2) ∧
+                  ∫ (r : ℝ), g r ^ 2 ∂radial ≤ Lg ∧ ∀ (r : ℝ), 0 ≤ r → |r ^ 2 * f r| ≤ C0 ∧ |r ^ 2 * g r| ≤ C0
+radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+n2 : (ℝ × ℝ → ℝ) → ℝ := fun p => (MeasureTheory.eLpNorm p 2 mu).toReal
+a : ℝ := 1 / 4
+b : ℝ := 1 / 2
+Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+  fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+ff : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => chi r / (r ^ 2 + d ^ 2)
+gg : (ℝ → ℝ) → ℝ → ℝ → ℝ := fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2
+A : ℝ → ℝ := fun z => Real.exp (-z ^ 2)
+B : ℝ → ℝ := fun z => -2 * z * Real.exp (-z ^ 2)
+I0 : ℝ := √(Real.pi / 2)
+chi : ℝ → ℝ
+C0 C1 : ℝ
+hc : Hyp chi C0 C1
+Lg : ℝ := C0 ^ 2 * b ^ 2 / 2 * (Real.log b ^ 2 - Real.log b + 1 / 2)
+CF : ℝ := √(C0 ^ 2 * I0 / 2 + I0 * Lg)
+CJ : ℝ := √(C0 ^ 2 * I0 / 2 + 3 * I0 * Lg)
+CL : ℝ := √(CF * CJ)
+ell : ℝ → ℝ := fun d => (d ^ 4)⁻¹
+F : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ := fun d gamma sigma r z => gamma * (ff chi d r * A (z / ell d) + sigma * gg chi d r * B z)
+J : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ := fun d gamma sigma r z => -deriv (F d gamma sigma r) z
+NF : ℝ → ℝ → ℝ → ℝ := fun d gamma sigma => n2 fun x => F d gamma sigma x.1 x.2
+NJ : ℝ → ℝ → ℝ → ℝ := fun d gamma sigma => n2 fun x => J d gamma sigma x.1 x.2
+Lam : ℝ → ℝ → ℝ → ℝ := fun d gamma sigma => √(NF d gamma sigma * NJ d gamma sigma)
+Gam : ℝ → ℝ → ℝ → ℝ × ℝ → ℝ := fun d gamma sigma x => x.1 ^ 2 * F d gamma sigma x.1 x.2
+M : ℝ → ℝ → ℝ → ℝ := fun d gamma sigma => (MeasureTheory.eLpNorm (Gam d gamma sigma) ⊤ mu).toReal
+this : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal id
+C0n : 0 ≤ C0
+C0one : 1 ≤ C0
+C0pos : 0 < C0
+Ipos : 0 < I0
+Lgn : 0 ≤ Lg
+CFpos : 0 < CF
+CJpos : 0 < CJ
+CLpos : 0 < CL
+CFsq : CF ^ 2 = C0 ^ 2 * I0 / 2 + I0 * Lg
+CJsq : CJ ^ 2 = C0 ^ 2 * I0 / 2 + 3 * I0 * Lg
+CLsq : CL ^ 2 = CF * CJ
+BUD :
+  ∀ (d : ℝ),
+    0 < d →
+      d ≤ a →
+        ∀ (gamma sigma : ℝ),
+          sigma ^ 2 = 1 →
+            MeasureTheory.MemLp (fun x => F d gamma sigma x.1 x.2) 2 mu ∧
+              MeasureTheory.MemLp (fun x => J d gamma sigma x.1 x.2) 2 mu ∧
+                ∫ (r : ℝ), ff chi d r ^ 2 ∂radial ≤ C0 ^ 2 / (2 * d ^ 2) ∧
+                  ∫ (r : ℝ), gg chi d r ^ 2 ∂radial ≤ Lg ∧
+                    NF d gamma sigma ^ 2 =
+                        gamma ^ 2 *
+                          (I0 / d ^ 4 * ∫ (r : ℝ), ff chi d r ^ 2 ∂radial + I0 * ∫ (r : ℝ), gg chi d r ^ 2 ∂radial) ∧
+                      NJ d gamma sigma ^ 2 =
+                          gamma ^ 2 *
+                            (d ^ 4 * I0 * ∫ (r : ℝ), ff chi d r ^ 2 ∂radial +
+                              3 * I0 * ∫ (r : ℝ), gg chi d r ^ 2 ∂radial) ∧
+                        NF d gamma sigma ≤ |gamma| * CF / d ^ 3 ∧
+                          NJ d gamma sigma ≤ |gamma| * CJ ∧
+                            Lam d gamma sigma ≤ |gamma| * CL * √(1 / d ^ 3) ∧
+                              (∀ (r : ℝ), 0 ≤ r → ∀ (z : ℝ), |r ^ 2 * F d gamma sigma r z| ≤ 2 * C0 * |gamma|) ∧
+                                MeasureTheory.MemLp (Gam d gamma sigma) ⊤ mu ∧
+                                  M d gamma sigma ≤ 2 * C0 * |gamma| ∧
+                                    ∀ (eps : ℝ), 0 < eps → eps ≤ 1 → gamma = eps / (2 * C0) → M d gamma sigma ≤ eps
+⊢ have Lg := C0 ^ 2 * (1 / 2) ^ 2 / 2 * (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2);
+  have CF := √(C0 ^ 2 * √(Real.pi / 2) / 2 + √(Real.pi / 2) * Lg);
+  have CJ := √(C0 ^ 2 * √(Real.pi / 2) / 2 + 3 * √(Real.pi / 2) * Lg);
+  have CL := √(CF * CJ);
+  have ell := fun d => (d ^ 4)⁻¹;
+  have F := fun d gamma sigma r z =>
+    gamma *
+      ((fun chi d r => chi r / (r ^ 2 + d ^ 2)) chi d r * (fun z => Real.exp (-z ^ 2)) (z / ell d) +
+        sigma * (fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) chi d r *
+          (fun z => -2 * z * Real.exp (-z ^ 2)) z);
+  have J := fun d gamma sigma r z => -deriv (F d gamma sigma r) z;
+  have NF := fun d gamma sigma =>
+    (fun p =>
+        (MeasureTheory.eLpNorm p 2
+            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+              MeasureTheory.volume)).toReal)
+      fun x => F d gamma sigma x.1 x.2;
+  have NJ := fun d gamma sigma =>
+    (fun p =>
+        (MeasureTheory.eLpNorm p 2
+            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+              MeasureTheory.volume)).toReal)
+      fun x => J d gamma sigma x.1 x.2;
+  have Lam := fun d gamma sigma => √(NF d gamma sigma * NJ d gamma sigma);
+  have Gam := fun d gamma sigma x => x.1 ^ 2 * F d gamma sigma x.1 x.2;
+  have M := fun d gamma sigma =>
+    (MeasureTheory.eLpNorm (Gam d gamma sigma) ⊤
+        (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+          MeasureTheory.volume)).toReal;
+  (∀ (d : ℝ),
+      0 < d →
+        d ≤ 1 / 4 →
+          ∀ (gamma sigma : ℝ),
+            sigma ^ 2 = 1 →
+              MeasureTheory.MemLp (fun x => F d gamma sigma x.1 x.2) 2
+                  (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                    MeasureTheory.volume) ∧
+                MeasureTheory.MemLp (fun x => J d gamma sigma x.1 x.2) 2
+                    (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                      MeasureTheory.volume) ∧
+                  (∫ (r : ℝ),
+                        (fun chi d r => chi r / (r ^ 2 + d ^ 2)) chi d r ^
+                          2 ∂(MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r) ≤
+                      C0 ^ 2 / (2 * d ^ 2) ∧
+                    (∫ (r : ℝ),
+                          (fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) chi d r ^
+                            2 ∂(MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r) ≤
+                        Lg ∧
+                      NF d gamma sigma ^ 2 =
+                          gamma ^ 2 *
+                            ((√(Real.pi / 2) / d ^ 4 *
+                                ∫ (r : ℝ),
+                                  (fun chi d r => chi r / (r ^ 2 + d ^ 2)) chi d r ^
+                                    2 ∂(MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r =>
+                                    ENNReal.ofReal r) +
+                              √(Real.pi / 2) *
+                                ∫ (r : ℝ),
+                                  (fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) chi d r ^
+                                    2 ∂(MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r =>
+                                    ENNReal.ofReal r) ∧
+                        NJ d gamma sigma ^ 2 =
+                            gamma ^ 2 *
+                              ((d ^ 4 * √(Real.pi / 2) *
+                                  ∫ (r : ℝ),
+                                    (fun chi d r => chi r / (r ^ 2 + d ^ 2)) chi d r ^
+                                      2 ∂(MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r =>
+                                      ENNReal.ofReal r) +
+                                3 * √(Real.pi / 2) *
+                                  ∫ (r : ℝ),
+                                    (fun chi d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) chi d r ^
+                                      2 ∂(MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r =>
+                                      ENNReal.ofReal r) ∧
+                          NF d gamma sigma ≤ |gamma| * CF / d ^ 3 ∧
+                            NJ d gamma sigma ≤ |gamma| * CJ ∧
+                              Lam d gamma sigma ≤ |gamma| * CL * √(1 / d ^ 3) ∧
+                                (∀ (r : ℝ), 0 ≤ r → ∀ (z : ℝ), |r ^ 2 * F d gamma sigma r z| ≤ 2 * C0 * |gamma|) ∧
+                                  MeasureTheory.MemLp (Gam d gamma sigma) ⊤
+                                      (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r =>
+                                            ENNReal.ofReal r).prod
+                                        MeasureTheory.volume) ∧
+                                    M d gamma sigma ≤ 2 * C0 * |gamma| ∧
+                                      ∀ (eps : ℝ), 0 < eps → eps ≤ 1 → gamma = eps / (2 * C0) → M d gamma sigma ≤ eps) ∧
+    ∀ (S0 : ℝ),
+      max 1 (Real.log 4) ≤ S0 →
+        have c0 := (2 * C0)⁻¹;
+        have Cs := max 0 (2 / 3 * Real.log (c0 * CL));
+        have K0 := Real.exp (max (3 / 2 * (S0 + Cs)) (3 * Cs));
+        1 < K0 ∧
+          ∀ (eps : ℝ),
+            0 < eps →
+              eps ≤ 1 →
+                ∀ (K : ℝ),
+                  K0 ≤ K →
+                    ∀ (sigma : ℝ),
+                      sigma ^ 2 = 1 →
+                        have S := 2 / 3 * Real.log K - Cs;
+                        have d := Real.exp (-S);
+                        have gamma := c0 * eps;
+                        0 < d ∧
+                          d ≤ 1 / 4 ∧ S0 ≤ S ∧ Real.log K / 3 ≤ S ∧ M d gamma sigma ≤ eps ∧ Lam d gamma sigma ≤ eps * K
+/local/brk/data/artifacts/attempt_2cfd8fb6882746ebac7a50e3d5e01ea8/Candidate.lean:58:11: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.norm_eq_abs, hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

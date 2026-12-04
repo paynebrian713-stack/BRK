@@ -1,0 +1,9 @@
+/local/brk/data/artifacts/attempt_a01b3a0d6e3f46fa9ca339d99a50ed6f/Candidate.lean:28:26: error: unexpected token 'let'; expected ')', ',' or ':'
+/local/brk/data/artifacts/attempt_a01b3a0d6e3f46fa9ca339d99a50ed6f/Candidate.lean:25:13: error(lean.unknownIdentifier): Unknown identifier `run_tac`
+/local/brk/data/artifacts/attempt_a01b3a0d6e3f46fa9ca339d99a50ed6f/Candidate.lean:25:7: error: Missing cases:
+/local/brk/data/artifacts/attempt_a01b3a0d6e3f46fa9ca339d99a50ed6f/Candidate.lean:3:43: error: unsolved goals
+GI :
+  ∀ (b : ℝ), 0 < b → ∀ (n : ℕ), MeasureTheory.Integrable (fun z => z ^ n * Real.exp (-b * z ^ 2)) MeasureTheory.volume
+PG : ∀ (b : ℝ), 0 < b → ∀ (n : ℕ), MeasureTheory.MemLp (fun z => z ^ n * Real.exp (-b * z ^ 2)) 2 MeasureTheory.volume
+CM : sorry
+⊢ target
