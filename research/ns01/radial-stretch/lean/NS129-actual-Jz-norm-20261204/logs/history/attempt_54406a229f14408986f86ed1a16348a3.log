@@ -1,0 +1,19 @@
+/local/brk/data/artifacts/attempt_54406a229f14408986f86ed1a16348a3/Candidate.lean:470:42: error: `dsimp` made no progress
+/local/brk/data/artifacts/attempt_54406a229f14408986f86ed1a16348a3/Candidate.lean:498:56: error: failed to synthesize
+  HasDistribNeg ℝ
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/local/brk/data/artifacts/attempt_54406a229f14408986f86ed1a16348a3/Candidate.lean:499:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MeasureTheory.SigmaFinite radial
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/local/brk/data/artifacts/attempt_54406a229f14408986f86ed1a16348a3/Candidate.lean:58:11: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.norm_eq_abs, hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

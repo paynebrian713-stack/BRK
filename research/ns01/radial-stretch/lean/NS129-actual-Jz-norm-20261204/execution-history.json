@@ -1,0 +1,6928 @@
+{
+  "tasks": [
+    {
+      "id": "lean_79b516eb626b4cc989d6ce09998ece02",
+      "task_id": "lean_79b516eb626b4cc989d6ce09998ece02",
+      "research": "NS_INTERACTION_DEV_V01",
+      "request": "NS129-jz-20261204-v1-explore",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+      "state": "unverified",
+      "current": false,
+      "current_attempt": "attempt_54406a229f14408986f86ed1a16348a3",
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "f8413b99e0129bb73a28361cbc75f2def7d57d93658f26b4d60714d2e6212fe1",
+        "workspace_id": "ws_c51f5eb6225c412cbce1c00f5f9982a4"
+      },
+      "statement": "BRKWorkspace.candidate : BRKWorkspace.target (actual goal frozen by kernel inspection)",
+      "source_preview": "import FrozenBase\nnamespace BRKWorkspace\ntheorem candidate : BRKWorkspace.target := by\n  have GI (b : ℝ) (hb : 0<b) (n : ℕ) :\n      MeasureTheory.Integrable (fun z : ℝ => z^n*Real.exp (-b*z^2)) := by\n    simpa only [Real.rpow_natCast] using\n      (integrable_rpow_mul_exp_neg_mul_sq (b:=b) hb (s:=(n:ℝ))\n        (lt_of_lt_of_le (by norm_num : (-1:ℝ)<0) (Nat.cast_nonneg n)))\n  have PG (b : ℝ) (hb : 0<b) (n : ℕ) :\n      MeasureTheory.MemLp (fun z : ℝ => z^n*Real.exp (-b*z^2)) 2 MeasureTheory.volume := by\n    as_aux_lemma =>\n      apply (MeasureTheory.memLp_two_iff_integrable_sq (by fun_prop)).2\n      have he : (fun z : ℝ => (z^n*Real.exp (-b*z^2))^2)=\n          (fun z : ℝ => z^(2*n)*Real.exp (-(2*b)*z^2)) := by\n        funext z\n        rw [mul_pow]\n        congr 1\n        · rw [Nat.mul_comm 2 n,pow_mul]\n        · rw [pow_two,← Real.exp_add]\n          congr 1\n          ring\n      rw [he]\n      exact GI (2*b) (by positivity) (2*n)\n  have CM : (let radial : MeasureTheory.Measure ℝ :=\n      (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\n      ∀ p : ℝ → ℝ, Continuous p → ∀ B : ℝ, (∀ r : ℝ, B≤r → p r=0) →\n        MeasureTheory.MemLp p 2 radial) := by\n    as_aux_lemma =>\n      dsimp only\n      intro p cp B hz\n      apply (MeasureTheory.memLp_two_iff_integrable_sq cp.aestronglyMeasurable).2\n      rw [MeasureTheory.integrable_withDensity_iff_integrable_smul'\n        (by fun_prop) (Filter.Eventually.of_forall (fun r => ENNReal.ofReal_lt_top))]\n      have hi := (continuous_id.mul (cp.pow 2)).integrableOn_Icc (μ:=MeasureTheory.volume) (a:=0) (b:=B)\n      apply (hi.integrable_indicator measurableSet_Icc).restrict.congr\n      filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with r hr\n      by_cases hh : r ∈ Set.Icc 0 B\n      · simp [hh,ENNReal.toReal_ofReal hr.le,smul_eq_mul]\n      · have hb : B≤r := by by_contra hn;exact hh ⟨hr.le,le_of_lt (lt_of_not_ge hn)⟩\n        simp [hh,hz r hb]\n  have PL (ν κ : MeasureTheory.Measure ℝ) [",
+      "complete_evidence": "get_lean_attempts then read_lean_artifact",
+      "result": {
+        "acceptance_committed": false,
+        "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+        "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+        "actual_axiom_dependencies": null,
+        "attempt_id": "attempt_54406a229f14408986f86ed1a16348a3",
+        "consumer_binding_status": "not-established",
+        "context_cache_reused": true,
+        "cumulative_limits_enforced": false,
+        "debt_settlement": false,
+        "diagnostics": [
+          {
+            "column": 42,
+            "file": "Candidate.lean",
+            "line": 470,
+            "message": "`dsimp` made no progress",
+            "severity": "error"
+          },
+          {
+            "column": 56,
+            "file": "Candidate.lean",
+            "line": 498,
+            "message": "failed to synthesize",
+            "severity": "error"
+          },
+          {
+            "column": 11,
+            "file": "Candidate.lean",
+            "line": 58,
+            "message": "This simp argument is unused:",
+            "severity": "warning"
+          }
+        ],
+        "diagnostics_authority": "compiler stdout is untrusted diagnostic text; process exit/kernel inspection determine status",
+        "execution_mode": "continuous-research",
+        "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+        "gateway_policy": "m5-linux-container-frozen-workspace-v1",
+        "generated_source_sha256": "b9a9c97d0a9ec9517a08e646d39548230f0221ca4a5f8f415d0aba04da7adc9f",
+        "is_mathematical_counterexample": false,
+        "isolation": "fresh Linux container per stage; readonly SDK and frozen imports; network disabled; cgroup memory/CPU and seccomp single-process restrictions; trusted wait4 measurements",
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "measured_completed_stage_user_cpu_seconds": 21.75087,
+        "measured_user_cpu_seconds": 21.75087,
+        "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+        "model_tokens": null,
+        "package_binding": {
+          "mode": "explore",
+          "revision_hash": "f8413b99e0129bb73a28361cbc75f2def7d57d93658f26b4d60714d2e6212fe1",
+          "target_digest": "473eb09c81b115c88b3dd9da7746216d2cd7ef2d7c34f1a7b1c570e3621d69f6",
+          "underlying_package": null,
+          "workspace_id": "ws_c51f5eb6225c412cbce1c00f5f9982a4"
+        },
+        "parent_cpu_seconds": null,
+        "policy": "m5-workspace-explore",
+        "reason": "stage failed: candidate-build",
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e",
+        "stages": [
+          {
+            "log_sha256": "942bba52a4a5e2693e4a71e9afdbd70ab23eedc2e25d134aefb46cfc7727ec41",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 1,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 2.262986,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4014206976,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 21.75087,
+              "wall_seconds": 23.163027968024835,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          }
+        ],
+        "verification_wall_seconds": 25.94273752096342,
+        "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+      },
+      "binding": {
+        "budget_version": "analytic-budget-binding-not-established",
+        "context_version": "intuition-dev-01",
+        "package_binding": {
+          "mode": "explore",
+          "revision_hash": "f8413b99e0129bb73a28361cbc75f2def7d57d93658f26b4d60714d2e6212fe1",
+          "target_digest": "473eb09c81b115c88b3dd9da7746216d2cd7ef2d7c34f1a7b1c570e3621d69f6",
+          "underlying_package": null,
+          "workspace_id": "ws_c51f5eb6225c412cbce1c00f5f9982a4"
+        },
+        "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+      },
+      "debt_settlement": false,
+      "validity": {
+        "proof_record": "not-accepted",
+        "policy_recognition": "same-policy",
+        "package_and_target_current": true,
+        "context_current": true,
+        "evidence_integrity": false,
+        "consumer_binding": "not-established"
+      },
+      "verification_backend": "m5-linux"
+    },
+    {
+      "id": "lean_d9cab79e58994e38834af40b97628bb6",
+      "task_id": "lean_d9cab79e58994e38834af40b97628bb6",
+      "research": "NS_INTERACTION_DEV_V01",
+      "request": "NS129-jz-20261204-v2-explore",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+      "state": "exploration-compiled",
+      "current": false,
+      "current_attempt": "attempt_cd7cc44a197344db971d7ef045211b9b",
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "2fff9654c68ebec05f69865b77f098f5c9d0c3f0b7e1ddbf346ef39109c459ae",
+        "workspace_id": "ws_c51f5eb6225c412cbce1c00f5f9982a4"
+      },
+      "statement": "BRKWorkspace.candidate : BRKWorkspace.target (actual goal frozen by kernel inspection)",
+      "source_preview": "import FrozenBase\nnamespace BRKWorkspace\ntheorem candidate : BRKWorkspace.target := by\n  have GI (b : ℝ) (hb : 0<b) (n : ℕ) :\n      MeasureTheory.Integrable (fun z : ℝ => z^n*Real.exp (-b*z^2)) := by\n    simpa only [Real.rpow_natCast] using\n      (integrable_rpow_mul_exp_neg_mul_sq (b:=b) hb (s:=(n:ℝ))\n        (lt_of_lt_of_le (by norm_num : (-1:ℝ)<0) (Nat.cast_nonneg n)))\n  have PG (b : ℝ) (hb : 0<b) (n : ℕ) :\n      MeasureTheory.MemLp (fun z : ℝ => z^n*Real.exp (-b*z^2)) 2 MeasureTheory.volume := by\n    as_aux_lemma =>\n      apply (MeasureTheory.memLp_two_iff_integrable_sq (by fun_prop)).2\n      have he : (fun z : ℝ => (z^n*Real.exp (-b*z^2))^2)=\n          (fun z : ℝ => z^(2*n)*Real.exp (-(2*b)*z^2)) := by\n        funext z\n        rw [mul_pow]\n        congr 1\n        · rw [Nat.mul_comm 2 n,pow_mul]\n        · rw [pow_two,← Real.exp_add]\n          congr 1\n          ring\n      rw [he]\n      exact GI (2*b) (by positivity) (2*n)\n  have CM : (let radial : MeasureTheory.Measure ℝ :=\n      (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\n      ∀ p : ℝ → ℝ, Continuous p → ∀ B : ℝ, (∀ r : ℝ, B≤r → p r=0) →\n        MeasureTheory.MemLp p 2 radial) := by\n    as_aux_lemma =>\n      dsimp only\n      intro p cp B hz\n      apply (MeasureTheory.memLp_two_iff_integrable_sq cp.aestronglyMeasurable).2\n      rw [MeasureTheory.integrable_withDensity_iff_integrable_smul'\n        (by fun_prop) (Filter.Eventually.of_forall (fun r => ENNReal.ofReal_lt_top))]\n      have hi := (continuous_id.mul (cp.pow 2)).integrableOn_Icc (μ:=MeasureTheory.volume) (a:=0) (b:=B)\n      apply (hi.integrable_indicator measurableSet_Icc).restrict.congr\n      filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with r hr\n      by_cases hh : r ∈ Set.Icc 0 B\n      · simp [hh,ENNReal.toReal_ofReal hr.le,smul_eq_mul]\n      · have hb : B≤r := by by_contra hn;exact hh ⟨hr.le,le_of_lt (lt_of_not_ge hn)⟩\n        simp [hh,hz r hb]\n  have PL (ν κ : MeasureTheory.Measure ℝ) [",
+      "complete_evidence": "get_lean_attempts then read_lean_artifact",
+      "result": {
+        "acceptance_committed": false,
+        "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+        "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+        "actual_axiom_dependencies": null,
+        "attempt_id": "attempt_cd7cc44a197344db971d7ef045211b9b",
+        "consumer_binding_status": "not-established",
+        "context_cache_reused": true,
+        "cumulative_limits_enforced": false,
+        "debt_settlement": false,
+        "diagnostic_log": "candidate-build.log",
+        "diagnostics": [
+          {
+            "column": 2,
+            "file": "Candidate.lean",
+            "line": 435,
+            "message": "Try this: ",
+            "severity": "warning"
+          },
+          {
+            "column": 11,
+            "file": "Candidate.lean",
+            "line": 58,
+            "message": "This simp argument is unused:",
+            "severity": "warning"
+          },
+          {
+            "column": 123,
+            "file": "Candidate.lean",
+            "line": 152,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 144,
+            "file": "Candidate.lean",
+            "line": 153,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 16,
+            "file": "Candidate.lean",
+            "line": 177,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 46,
+            "file": "Candidate.lean",
+            "line": 216,
+            "message": "Unused tactic linter: `change (0 : ℝ) < Real.sqrt (Real.pi / 2)` does not change the goal.",
+            "severity": "warning"
+          },
+          {
+            "column": 96,
+            "file": "Candidate.lean",
+            "line": 216,
+            "message": "Unused tactic linter: `change (0 : ℝ) < 3 * Real.sqrt (Real.pi / 2)` does not change the goal.",
+            "severity": "warning"
+          },
+          {
+            "column": 79,
+            "file": "Candidate.lean",
+            "line": 280,
+            "message": "Unused tactic linter: `<;>` can be removed.",
+            "severity": "warning"
+          },
+          {
+            "column": 83,
+            "file": "Candidate.lean",
+            "line": 280,
+            "message": "Unused tactic linter: `ring` is never executed.",
+            "severity": "warning"
+          },
+          {
+            "column": 27,
+            "file": "Candidate.lean",
+            "line": 286,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 31,
+            "file": "Candidate.lean",
+            "line": 286,
+            "message": "Unused tactic linter: `(try ext t)` does not change the goal.",
+            "severity": "warning"
+          },
+          {
+            "column": 43,
+            "file": "Candidate.lean",
+            "line": 286,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 58,
+            "file": "Candidate.lean",
+            "line": 286,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 8,
+            "file": "Candidate.lean",
+            "line": 292,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 28,
+            "file": "Candidate.lean",
+            "line": 301,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 79,
+            "file": "Candidate.lean",
+            "line": 325,
+            "message": "Unused tactic linter: `<;>` can be removed.",
+            "severity": "warning"
+          },
+          {
+            "column": 83,
+            "file": "Candidate.lean",
+            "line": 325,
+            "message": "Unused tactic linter: `ring` is never executed.",
+            "severity": "warning"
+          },
+          {
+            "column": 27,
+            "file": "Candidate.lean",
+            "line": 329,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 87,
+            "file": "Candidate.lean",
+            "line": 329,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 100,
+            "file": "Candidate.lean",
+            "line": 329,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 144,
+            "file": "Candidate.lean",
+            "line": 329,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 47,
+            "file": "Candidate.lean",
+            "line": 335,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 27,
+            "file": "Candidate.lean",
+            "line": 336,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 46,
+            "file": "Candidate.lean",
+            "line": 336,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 59,
+            "file": "Candidate.lean",
+            "line": 336,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 68,
+            "file": "Candidate.lean",
+            "line": 444,
+            "message": "Unused tactic linter: `<;>` can be removed.",
+            "severity": "warning"
+          },
+          {
+            "column": 72,
+            "file": "Candidate.lean",
+            "line": 444,
+            "message": "Unused tactic linter: `ring` is never executed.",
+            "severity": "warning"
+          },
+          {
+            "column": 132,
+            "file": "Candidate.lean",
+            "line": 447,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 26,
+            "file": "Candidate.lean",
+            "line": 450,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 48,
+            "file": "Candidate.lean",
+            "line": 450,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 115,
+            "file": "Candidate.lean",
+            "line": 454,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 128,
+            "file": "Candidate.lean",
+            "line": 454,
+            "message": "Unused tactic linter: `<;>` can be removed.",
+            "severity": "warning"
+          }
+        ],
+        "diagnostics_authority": "compiler stdout is untrusted diagnostic text; process exit/kernel inspection determine status",
+        "execution_mode": "continuous-research",
+        "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+        "gateway_policy": "m5-linux-container-frozen-workspace-v1",
+        "generated_source_sha256": "5cae4fec86c413dae939b5c8d792ae019aefae040b96c1d3daed13143687919f",
+        "is_mathematical_counterexample": false,
+        "isolation": "fresh Linux container per stage; readonly SDK and frozen imports; network disabled; cgroup memory/CPU and seccomp single-process restrictions; trusted wait4 measurements",
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathematical_certificate": false,
+        "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "measured_completed_stage_user_cpu_seconds": 23.309835,
+        "measured_user_cpu_seconds": 23.309835,
+        "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+        "model_tokens": null,
+        "package_binding": {
+          "mode": "explore",
+          "revision_hash": "2fff9654c68ebec05f69865b77f098f5c9d0c3f0b7e1ddbf346ef39109c459ae",
+          "target_digest": "473eb09c81b115c88b3dd9da7746216d2cd7ef2d7c34f1a7b1c570e3621d69f6",
+          "underlying_package": null,
+          "workspace_id": "ws_c51f5eb6225c412cbce1c00f5f9982a4"
+        },
+        "parent_cpu_seconds": null,
+        "policy": "m5-workspace-explore",
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e",
+        "stages": [
+          {
+            "log_sha256": "8f01f750da61949c05aa388758cf94cfdee8f62590616a4291fa855b763f12a5",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 2.097075,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4032876544,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 23.309835,
+              "wall_seconds": 24.268956659012474,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          }
+        ],
+        "verification_wall_seconds": 26.873711419000756,
+        "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+      },
+      "binding": {
+        "budget_version": "analytic-budget-binding-not-established",
+        "context_version": "intuition-dev-01",
+        "package_binding": {
+          "mode": "explore",
+          "revision_hash": "2fff9654c68ebec05f69865b77f098f5c9d0c3f0b7e1ddbf346ef39109c459ae",
+          "target_digest": "473eb09c81b115c88b3dd9da7746216d2cd7ef2d7c34f1a7b1c570e3621d69f6",
+          "underlying_package": null,
+          "workspace_id": "ws_c51f5eb6225c412cbce1c00f5f9982a4"
+        },
+        "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+      },
+      "debt_settlement": false,
+      "validity": {
+        "proof_record": "not-accepted",
+        "policy_recognition": "same-policy",
+        "package_and_target_current": true,
+        "context_current": true,
+        "evidence_integrity": false,
+        "consumer_binding": "not-established"
+      },
+      "verification_backend": "m5-linux"
+    },
+    {
+      "id": "lean_b2d1adf422e74dc1b3fa8dc29fd9e1ed",
+      "task_id": "lean_b2d1adf422e74dc1b3fa8dc29fd9e1ed",
+      "research": "NS_INTERACTION_DEV_V01",
+      "request": "NS129-jz-20261204-v2-formal",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+      "state": "verified-lemma",
+      "current": true,
+      "current_attempt": "attempt_bf95ef590b57406e905fa21320feca3f",
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "formal",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "2fff9654c68ebec05f69865b77f098f5c9d0c3f0b7e1ddbf346ef39109c459ae",
+        "workspace_id": "ws_c51f5eb6225c412cbce1c00f5f9982a4"
+      },
+      "statement": "BRKWorkspace.candidate : BRKWorkspace.target (actual goal frozen by kernel inspection)",
+      "source_preview": "import FrozenBase\nnamespace BRKWorkspace\ntheorem candidate : BRKWorkspace.target := by\n  have GI (b : ℝ) (hb : 0<b) (n : ℕ) :\n      MeasureTheory.Integrable (fun z : ℝ => z^n*Real.exp (-b*z^2)) := by\n    simpa only [Real.rpow_natCast] using\n      (integrable_rpow_mul_exp_neg_mul_sq (b:=b) hb (s:=(n:ℝ))\n        (lt_of_lt_of_le (by norm_num : (-1:ℝ)<0) (Nat.cast_nonneg n)))\n  have PG (b : ℝ) (hb : 0<b) (n : ℕ) :\n      MeasureTheory.MemLp (fun z : ℝ => z^n*Real.exp (-b*z^2)) 2 MeasureTheory.volume := by\n    as_aux_lemma =>\n      apply (MeasureTheory.memLp_two_iff_integrable_sq (by fun_prop)).2\n      have he : (fun z : ℝ => (z^n*Real.exp (-b*z^2))^2)=\n          (fun z : ℝ => z^(2*n)*Real.exp (-(2*b)*z^2)) := by\n        funext z\n        rw [mul_pow]\n        congr 1\n        · rw [Nat.mul_comm 2 n,pow_mul]\n        · rw [pow_two,← Real.exp_add]\n          congr 1\n          ring\n      rw [he]\n      exact GI (2*b) (by positivity) (2*n)\n  have CM : (let radial : MeasureTheory.Measure ℝ :=\n      (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\n      ∀ p : ℝ → ℝ, Continuous p → ∀ B : ℝ, (∀ r : ℝ, B≤r → p r=0) →\n        MeasureTheory.MemLp p 2 radial) := by\n    as_aux_lemma =>\n      dsimp only\n      intro p cp B hz\n      apply (MeasureTheory.memLp_two_iff_integrable_sq cp.aestronglyMeasurable).2\n      rw [MeasureTheory.integrable_withDensity_iff_integrable_smul'\n        (by fun_prop) (Filter.Eventually.of_forall (fun r => ENNReal.ofReal_lt_top))]\n      have hi := (continuous_id.mul (cp.pow 2)).integrableOn_Icc (μ:=MeasureTheory.volume) (a:=0) (b:=B)\n      apply (hi.integrable_indicator measurableSet_Icc).restrict.congr\n      filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with r hr\n      by_cases hh : r ∈ Set.Icc 0 B\n      · simp [hh,ENNReal.toReal_ofReal hr.le,smul_eq_mul]\n      · have hb : B≤r := by by_contra hn;exact hh ⟨hr.le,le_of_lt (lt_of_not_ge hn)⟩\n        simp [hh,hz r hb]\n  have PL (ν κ : MeasureTheory.Measure ℝ) [",
+      "complete_evidence": "get_lean_attempts then read_lean_artifact",
+      "result": {
+        "acceptance_committed": true,
+        "acceptance_evidence_identity": "37ed6fad6a1aad91e6196febbb3f74eb2efedf0432fc50f425037ca2ac9adc03",
+        "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+        "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+        "actual_axiom_dependencies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "actual_axiom_dependencies_by_declaration": {
+          "BRKWorkspace.candidate": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "attempt_id": "attempt_bf95ef590b57406e905fa21320feca3f",
+        "audit_artifact": "audit-0cc7faa52fb744afa756d20096c3652c.json",
+        "audit_artifact_sha256": "a833d767799eea0c41f73c7ee3f3955818961eb1a408c47cf21baa25a97d5d39",
+        "audit_response_contains_full_dependency_graph": false,
+        "checked_statement": {
+          "format": "lean-expression-dag-v1",
+          "level_params": [],
+          "nodes": {
+            "0": [
+              "const",
+              "BRKWorkspace.target",
+              []
+            ]
+          },
+          "root": 0
+        },
+        "consumer_binding_status": "not-established",
+        "context_cache_reused": true,
+        "cumulative_limits_enforced": false,
+        "debt_settlement": false,
+        "dependency_manifest_sha256": "aa016d366e89243c89fa827b782e4b9996ddd51c04a1257ecf9b1c33b1b96a8b",
+        "diagnostics": [
+          {
+            "column": 2,
+            "file": "Candidate.lean",
+            "line": 435,
+            "message": "Try this: ",
+            "severity": "warning"
+          },
+          {
+            "column": 11,
+            "file": "Candidate.lean",
+            "line": 58,
+            "message": "This simp argument is unused:",
+            "severity": "warning"
+          },
+          {
+            "column": 123,
+            "file": "Candidate.lean",
+            "line": 152,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 144,
+            "file": "Candidate.lean",
+            "line": 153,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 16,
+            "file": "Candidate.lean",
+            "line": 177,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 46,
+            "file": "Candidate.lean",
+            "line": 216,
+            "message": "Unused tactic linter: `change (0 : ℝ) < Real.sqrt (Real.pi / 2)` does not change the goal.",
+            "severity": "warning"
+          },
+          {
+            "column": 96,
+            "file": "Candidate.lean",
+            "line": 216,
+            "message": "Unused tactic linter: `change (0 : ℝ) < 3 * Real.sqrt (Real.pi / 2)` does not change the goal.",
+            "severity": "warning"
+          },
+          {
+            "column": 79,
+            "file": "Candidate.lean",
+            "line": 280,
+            "message": "Unused tactic linter: `<;>` can be removed.",
+            "severity": "warning"
+          },
+          {
+            "column": 83,
+            "file": "Candidate.lean",
+            "line": 280,
+            "message": "Unused tactic linter: `ring` is never executed.",
+            "severity": "warning"
+          },
+          {
+            "column": 27,
+            "file": "Candidate.lean",
+            "line": 286,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 31,
+            "file": "Candidate.lean",
+            "line": 286,
+            "message": "Unused tactic linter: `(try ext t)` does not change the goal.",
+            "severity": "warning"
+          },
+          {
+            "column": 43,
+            "file": "Candidate.lean",
+            "line": 286,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 58,
+            "file": "Candidate.lean",
+            "line": 286,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 8,
+            "file": "Candidate.lean",
+            "line": 292,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 28,
+            "file": "Candidate.lean",
+            "line": 301,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 79,
+            "file": "Candidate.lean",
+            "line": 325,
+            "message": "Unused tactic linter: `<;>` can be removed.",
+            "severity": "warning"
+          },
+          {
+            "column": 83,
+            "file": "Candidate.lean",
+            "line": 325,
+            "message": "Unused tactic linter: `ring` is never executed.",
+            "severity": "warning"
+          },
+          {
+            "column": 27,
+            "file": "Candidate.lean",
+            "line": 329,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 87,
+            "file": "Candidate.lean",
+            "line": 329,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 100,
+            "file": "Candidate.lean",
+            "line": 329,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 144,
+            "file": "Candidate.lean",
+            "line": 329,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 47,
+            "file": "Candidate.lean",
+            "line": 335,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 27,
+            "file": "Candidate.lean",
+            "line": 336,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 46,
+            "file": "Candidate.lean",
+            "line": 336,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 59,
+            "file": "Candidate.lean",
+            "line": 336,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 68,
+            "file": "Candidate.lean",
+            "line": 444,
+            "message": "Unused tactic linter: `<;>` can be removed.",
+            "severity": "warning"
+          },
+          {
+            "column": 72,
+            "file": "Candidate.lean",
+            "line": 444,
+            "message": "Unused tactic linter: `ring` is never executed.",
+            "severity": "warning"
+          },
+          {
+            "column": 132,
+            "file": "Candidate.lean",
+            "line": 447,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 26,
+            "file": "Candidate.lean",
+            "line": 450,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 48,
+            "file": "Candidate.lean",
+            "line": 450,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 115,
+            "file": "Candidate.lean",
+            "line": 454,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 128,
+            "file": "Candidate.lean",
+            "line": 454,
+            "message": "Unused tactic linter: `<;>` can be removed.",
+            "severity": "warning"
+          }
+        ],
+        "diagnostics_authority": "compiler stdout is untrusted diagnostic text; process exit/kernel inspection determine status",
+        "execution_mode": "continuous-research",
+        "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+        "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+        "frozen_definition_identity": "e14fc4b897634927a51e8c0fec82a05482b196e2671cc6bae815dbc0ee420956",
+        "gateway_policy": "m5-linux-container-frozen-workspace-v1",
+        "generated_source_sha256": "5cae4fec86c413dae939b5c8d792ae019aefae040b96c1d3daed13143687919f",
+        "is_mathematical_counterexample": false,
+        "isolation": "fresh Linux container per stage; readonly SDK and frozen imports; network disabled; cgroup memory/CPU and seccomp single-process restrictions; trusted wait4 measurements",
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "leanchecker_scope": "candidate and frozen-base modules replayed against trusted installed imports; not a fresh recheck of all mathlib",
+        "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "measured_completed_stage_user_cpu_seconds": 47.806405,
+        "measured_user_cpu_seconds": 47.806405,
+        "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+        "model_tokens": null,
+        "package_binding": {
+          "mode": "formal",
+          "revision_hash": "2fff9654c68ebec05f69865b77f098f5c9d0c3f0b7e1ddbf346ef39109c459ae",
+          "target_digest": "473eb09c81b115c88b3dd9da7746216d2cd7ef2d7c34f1a7b1c570e3621d69f6",
+          "underlying_package": null,
+          "workspace_id": "ws_c51f5eb6225c412cbce1c00f5f9982a4"
+        },
+        "parent_cpu_seconds": null,
+        "policy": "m5-workspace-formal",
+        "proof_build_identity": "90d727ecf551b4de6e1fc101b7f03020ffafbc46485f5b7f60c797c2315cb252",
+        "proof_dependency_basis": "pure JSON expressions reconstructed and kernel checked in a fixed program; extraction is untrusted; not a minimized proof DAG",
+        "proposition_identity": "b5a04476ff4e35616bbe42adc62c30b250dbe7563de0a12e19310dc72ef8aab3",
+        "pure_proof_data_sha256": "d742b49fd1f4bdb1d126728fbd7c71e68f0c6d5f12093aa6c8a6fb370da90ff8",
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e",
+        "stages": [
+          {
+            "log_sha256": "69245a3eff7bc3e645ca4650b902ee15efae6ef93d0b9039551b017bc05875fc",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 2.004712,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4031479808,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 22.980698,
+              "wall_seconds": 24.14721427502809,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          },
+          {
+            "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "8",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-kernel-recheck",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.289809,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3413073920,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.962272,
+              "wall_seconds": 7.288780560018495,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-kernel-recheck"
+          },
+          {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-data-extract-untrusted",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 0.769127,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 1718079488,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 3.957656,
+              "wall_seconds": 3.954935710004065,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-data-extract-untrusted"
+          },
+          {
+            "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "independent-environment-audit",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.773085,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 5883371520,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 14.888146,
+              "wall_seconds": 18.920546771027148,
+              "watchdog_violation": null
+            },
+            "stage": "independent-environment-audit"
+          },
+          {
+            "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "trusted-artifact-kernel-recheck",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.531433,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3416514560,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 3.017633,
+              "wall_seconds": 7.5775764909922145,
+              "watchdog_violation": null
+            },
+            "stage": "trusted-artifact-kernel-recheck"
+          }
+        ],
+        "statement_audit_level": "actual Lean constants and frozen definition closure, wrapper theorem checked by kernel addDeclCore",
+        "target_bundle_digest": "473eb09c81b115c88b3dd9da7746216d2cd7ef2d7c34f1a7b1c570e3621d69f6",
+        "verification_wall_seconds": 83.42885545495665,
+        "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+      },
+      "binding": {
+        "budget_version": "analytic-budget-binding-not-established",
+        "context_version": "intuition-dev-01",
+        "package_binding": {
+          "mode": "formal",
+          "revision_hash": "2fff9654c68ebec05f69865b77f098f5c9d0c3f0b7e1ddbf346ef39109c459ae",
+          "target_digest": "473eb09c81b115c88b3dd9da7746216d2cd7ef2d7c34f1a7b1c570e3621d69f6",
+          "underlying_package": null,
+          "workspace_id": "ws_c51f5eb6225c412cbce1c00f5f9982a4"
+        },
+        "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+      },
+      "debt_settlement": false,
+      "validity": {
+        "proof_record": "accepted-at-recorded-policy",
+        "policy_recognition": "same-policy",
+        "package_and_target_current": true,
+        "context_current": true,
+        "evidence_integrity": true,
+        "consumer_binding": "not-established"
+      },
+      "verification_backend": "m5-linux"
+    }
+  ],
+  "proof_task_count": 3,
+  "proof_attempts": [
+    {
+      "id": "attempt_54406a229f14408986f86ed1a16348a3",
+      "ordinal": 1,
+      "state": "unverified",
+      "started": 1796395197.481362,
+      "lease_until": 1796395242.272304,
+      "ended": 1796395223.5609043,
+      "reserved_wall": 240,
+      "reserved_cpu": 180,
+      "charged_wall": 26.09956817602506,
+      "charged_cpu": 21.75087,
+      "measurement_complete": 1,
+      "result_summary": {
+        "reason": "stage failed: candidate-build",
+        "acceptance_committed": false,
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e"
+      },
+      "stages": [
+        {
+          "sequence": 1,
+          "name": "candidate-build",
+          "state": "finished",
+          "started": 1796395197.6096923,
+          "record": {
+            "log_sha256": "942bba52a4a5e2693e4a71e9afdbd70ab23eedc2e25d134aefb46cfc7727ec41",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 1,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 2.262986,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4014206976,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 21.75087,
+              "wall_seconds": 23.163027968024835,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_1d965968fa1e18faad25e97057a036a8",
+          "size_bytes": 45392,
+          "sha256": "f0e02321ddfc2b0460383186dca93765ab52b27a9d54e751f01efffa887aa59c",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 1172,
+          "sha256": "942bba52a4a5e2693e4a71e9afdbd70ab23eedc2e25d134aefb46cfc7727ec41",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 33369,
+          "sha256": "b9a9c97d0a9ec9517a08e646d39548230f0221ca4a5f8f415d0aba04da7adc9f",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_4a2c2110ddc5c2da94f831f0dab23cd4",
+          "size_bytes": 3581,
+          "sha256": "dff2e69c164ddefd4c4456fa43532775a1b4a38bb2d70a18eeef73299268e87e",
+          "chunk_bytes": 65536,
+          "label": "verification-result.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_78e369f2dec738a598fd1d251d24ecd8",
+          "size_bytes": 1657,
+          "sha256": "86e7d258e7366592fd9d32562578a0ff5ac4393c2937120405390d71dc23dfc5",
+          "chunk_bytes": 65536,
+          "label": "progress.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 5212,
+          "sha256": "e9a7502ced3cc83653fd19d2ee902e07c988f043182ca9787fce96af079fda98",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_a4bde701bf05df1d5b05976ec2cddbd9",
+          "size_bytes": 3168,
+          "sha256": "4a878947ba5667e486884d027fad68810fe3d93cdd1ba3f1f6c9d06d1c828180",
+          "chunk_bytes": 65536,
+          "label": "Statements.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_b0fe4e3829842d1f27fa923a8c8d6bb8",
+          "size_bytes": 443,
+          "sha256": "114291c128f82d9ec0da5b9ae8aece488feecdaaa4f719975f38c0054debe04a",
+          "chunk_bytes": 65536,
+          "label": "complete.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_df9551fd455034c1deb59d62c2db6752",
+          "size_bytes": 2735,
+          "sha256": "606b1482849ca4e8c57133cce78903e0359f1e73b59ffdaa76c32f50892157f3",
+          "chunk_bytes": 65536,
+          "label": "receipt.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_fe9505fc95016257fb54cb61b316cf10",
+          "size_bytes": 70,
+          "sha256": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b",
+          "chunk_bytes": 65536,
+          "label": "Statements.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "id": "attempt_2dd6dd6c2bfc46f9bac8e4965922c23d",
+      "ordinal": 1,
+      "state": "interrupted-unverified",
+      "started": 1796395353.3294485,
+      "lease_until": 1796395400.26223,
+      "ended": 1796395380.571093,
+      "reserved_wall": 240,
+      "reserved_cpu": 180,
+      "charged_wall": 240,
+      "charged_cpu": 180,
+      "measurement_complete": 0,
+      "result_summary": {
+        "reason": "verification unavailable: RuntimeError: container control failed: Error response from daemon: Could not find the file /run/brk-metrics/result.json in container brk-d494c803fa4749aca3b71b730f7beccc\n",
+        "acceptance_committed": false,
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e"
+      },
+      "stages": [
+        {
+          "sequence": 1,
+          "name": "candidate-build",
+          "state": "running",
+          "started": 1796395353.4742846,
+          "record": null
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_1d965968fa1e18faad25e97057a036a8",
+          "size_bytes": 45392,
+          "sha256": "f0e02321ddfc2b0460383186dca93765ab52b27a9d54e751f01efffa887aa59c",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 20165,
+          "sha256": "2bd07de281fcc12ee49ef231f67bd39d636b6ef1a21596eeb251854b67a00fd4",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 33545,
+          "sha256": "5cae4fec86c413dae939b5c8d792ae019aefae040b96c1d3daed13143687919f",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_4a2c2110ddc5c2da94f831f0dab23cd4",
+          "size_bytes": 6505,
+          "sha256": "a3355f88d45244b4276cfb583e3dfceab2c7b1544a350b165f849212c02a76b6",
+          "chunk_bytes": 65536,
+          "label": "verification-result.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 5212,
+          "sha256": "e9a7502ced3cc83653fd19d2ee902e07c988f043182ca9787fce96af079fda98",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_a4bde701bf05df1d5b05976ec2cddbd9",
+          "size_bytes": 3168,
+          "sha256": "4a878947ba5667e486884d027fad68810fe3d93cdd1ba3f1f6c9d06d1c828180",
+          "chunk_bytes": 65536,
+          "label": "Statements.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_b0fe4e3829842d1f27fa923a8c8d6bb8",
+          "size_bytes": 443,
+          "sha256": "114291c128f82d9ec0da5b9ae8aece488feecdaaa4f719975f38c0054debe04a",
+          "chunk_bytes": 65536,
+          "label": "complete.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_dc8e7a72f597a11f511e4a2bfadaf211",
+          "size_bytes": 2623880,
+          "sha256": "9dcb44b717021a5ca404950860bb45bcb4e4f1a683572628be0d7ed440c475a1",
+          "chunk_bytes": 65536,
+          "label": "Candidate.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_df9551fd455034c1deb59d62c2db6752",
+          "size_bytes": 5659,
+          "sha256": "f597f0a31d43ffc8f40cdf0f9a48fc3278bf10c4ee5932c984b48e4eae956261",
+          "chunk_bytes": 65536,
+          "label": "receipt.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_fe9505fc95016257fb54cb61b316cf10",
+          "size_bytes": 70,
+          "sha256": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b",
+          "chunk_bytes": 65536,
+          "label": "Statements.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "id": "attempt_cd7cc44a197344db971d7ef045211b9b",
+      "ordinal": 2,
+      "state": "exploration-compiled",
+      "started": 1796395420.083176,
+      "lease_until": 1796395467.0654068,
+      "ended": 1796395447.1515036,
+      "reserved_wall": 240,
+      "reserved_cpu": 180,
+      "charged_wall": 27.08891561301425,
+      "charged_cpu": 23.309835,
+      "measurement_complete": 1,
+      "result_summary": {
+        "acceptance_committed": false,
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e"
+      },
+      "stages": [
+        {
+          "sequence": 1,
+          "name": "candidate-build",
+          "state": "finished",
+          "started": 1796395420.2166722,
+          "record": {
+            "log_sha256": "8f01f750da61949c05aa388758cf94cfdee8f62590616a4291fa855b763f12a5",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 2.097075,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4032876544,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 23.309835,
+              "wall_seconds": 24.268956659012474,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_1d965968fa1e18faad25e97057a036a8",
+          "size_bytes": 45392,
+          "sha256": "f0e02321ddfc2b0460383186dca93765ab52b27a9d54e751f01efffa887aa59c",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 20165,
+          "sha256": "8f01f750da61949c05aa388758cf94cfdee8f62590616a4291fa855b763f12a5",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 33545,
+          "sha256": "5cae4fec86c413dae939b5c8d792ae019aefae040b96c1d3daed13143687919f",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_4a2c2110ddc5c2da94f831f0dab23cd4",
+          "size_bytes": 8445,
+          "sha256": "3b426cd54ecc70ba28bf1651a302fd242015206835065c3c2253a99af41f9613",
+          "chunk_bytes": 65536,
+          "label": "verification-result.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_78e369f2dec738a598fd1d251d24ecd8",
+          "size_bytes": 1658,
+          "sha256": "f42a75ca0395a5bb24515537e2bf882ce4d213dc4f857a3c599cfef713da20a1",
+          "chunk_bytes": 65536,
+          "label": "progress.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 5212,
+          "sha256": "e9a7502ced3cc83653fd19d2ee902e07c988f043182ca9787fce96af079fda98",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_a4bde701bf05df1d5b05976ec2cddbd9",
+          "size_bytes": 3168,
+          "sha256": "4a878947ba5667e486884d027fad68810fe3d93cdd1ba3f1f6c9d06d1c828180",
+          "chunk_bytes": 65536,
+          "label": "Statements.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_b0fe4e3829842d1f27fa923a8c8d6bb8",
+          "size_bytes": 443,
+          "sha256": "114291c128f82d9ec0da5b9ae8aece488feecdaaa4f719975f38c0054debe04a",
+          "chunk_bytes": 65536,
+          "label": "complete.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_dc8e7a72f597a11f511e4a2bfadaf211",
+          "size_bytes": 2623880,
+          "sha256": "6c0c3561fa6b2eacb8e30fa9c6dd9d75a8fc838492d628c126f45d0f8f458188",
+          "chunk_bytes": 65536,
+          "label": "Candidate.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_df9551fd455034c1deb59d62c2db6752",
+          "size_bytes": 7599,
+          "sha256": "0fd686ca11d7cd81f479fca5ffd745319197270c3ac977cb15e1696759948ad8",
+          "chunk_bytes": 65536,
+          "label": "receipt.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_fe9505fc95016257fb54cb61b316cf10",
+          "size_bytes": 70,
+          "sha256": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b",
+          "chunk_bytes": 65536,
+          "label": "Statements.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "id": "attempt_bf95ef590b57406e905fa21320feca3f",
+      "ordinal": 1,
+      "state": "verified-lemma",
+      "started": 1796395473.2271261,
+      "lease_until": 1796395575.066307,
+      "ended": 1796395557.054382,
+      "reserved_wall": 240,
+      "reserved_cpu": 180,
+      "charged_wall": 83.84275694499956,
+      "charged_cpu": 47.806405,
+      "measurement_complete": 1,
+      "result_summary": {
+        "acceptance_committed": true,
+        "proposition_identity": "b5a04476ff4e35616bbe42adc62c30b250dbe7563de0a12e19310dc72ef8aab3",
+        "proof_build_identity": "90d727ecf551b4de6e1fc101b7f03020ffafbc46485f5b7f60c797c2315cb252",
+        "acceptance_evidence_identity": "37ed6fad6a1aad91e6196febbb3f74eb2efedf0432fc50f425037ca2ac9adc03",
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e"
+      },
+      "stages": [
+        {
+          "sequence": 1,
+          "name": "candidate-build",
+          "state": "finished",
+          "started": 1796395473.3956938,
+          "record": {
+            "log_sha256": "69245a3eff7bc3e645ca4650b902ee15efae6ef93d0b9039551b017bc05875fc",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 2.004712,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4031479808,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 22.980698,
+              "wall_seconds": 24.14721427502809,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          }
+        },
+        {
+          "sequence": 2,
+          "name": "candidate-kernel-recheck",
+          "state": "finished",
+          "started": 1796395500.4871135,
+          "record": {
+            "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "8",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-kernel-recheck",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.289809,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3413073920,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.962272,
+              "wall_seconds": 7.288780560018495,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-kernel-recheck"
+          }
+        },
+        {
+          "sequence": 3,
+          "name": "candidate-data-extract-untrusted",
+          "state": "finished",
+          "started": 1796395510.3506489,
+          "record": {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-data-extract-untrusted",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 0.769127,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 1718079488,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 3.957656,
+              "wall_seconds": 3.954935710004065,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-data-extract-untrusted"
+          }
+        },
+        {
+          "sequence": 4,
+          "name": "independent-environment-audit",
+          "state": "finished",
+          "started": 1796395517.2292013,
+          "record": {
+            "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "independent-environment-audit",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.773085,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 5883371520,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 14.888146,
+              "wall_seconds": 18.920546771027148,
+              "watchdog_violation": null
+            },
+            "stage": "independent-environment-audit"
+          }
+        },
+        {
+          "sequence": 5,
+          "name": "trusted-artifact-kernel-recheck",
+          "state": "finished",
+          "started": 1796395539.1219325,
+          "record": {
+            "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "trusted-artifact-kernel-recheck",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.531433,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3416514560,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 3.017633,
+              "wall_seconds": 7.5775764909922145,
+              "watchdog_violation": null
+            },
+            "stage": "trusted-artifact-kernel-recheck"
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_1d965968fa1e18faad25e97057a036a8",
+          "size_bytes": 45392,
+          "sha256": "f0e02321ddfc2b0460383186dca93765ab52b27a9d54e751f01efffa887aa59c",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 20165,
+          "sha256": "69245a3eff7bc3e645ca4650b902ee15efae6ef93d0b9039551b017bc05875fc",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 33545,
+          "sha256": "5cae4fec86c413dae939b5c8d792ae019aefae040b96c1d3daed13143687919f",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_48babf5bdc222e71b0c2050c29910e84",
+          "size_bytes": 24414,
+          "sha256": "e5db78963ac167598060f012beeac0349463f658bc08ae74b966d1ba99c58706",
+          "chunk_bytes": 65536,
+          "label": "audit-0cc7faa52fb744afa756d20096c3652c.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_49c665f81d18d34ce0a53eba8096db81",
+          "size_bytes": 28,
+          "sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+          "chunk_bytes": 65536,
+          "label": "trusted-artifact-kernel-recheck.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_4a2c2110ddc5c2da94f831f0dab23cd4",
+          "size_bytes": 458567,
+          "sha256": "b958f2cce18dd598e0233e60d64b04c7703ff7b87da08756f9d1f7e06b923b33",
+          "chunk_bytes": 65536,
+          "label": "verification-result.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_6459e1bc36aa2d677055d6f60fca6b71",
+          "size_bytes": 204,
+          "sha256": "f082d7af5937a0dd86b5c8bd74ff9c2dd39a8a80ca04218c4a9a1e6a144ddb04",
+          "chunk_bytes": 65536,
+          "label": "audit-0cc7faa52fb744afa756d20096c3652c.request.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_6f0a30c0ef18265690b53dc3a7d94476",
+          "size_bytes": 6570494,
+          "sha256": "a833d767799eea0c41f73c7ee3f3955818961eb1a408c47cf21baa25a97d5d39",
+          "chunk_bytes": 65536,
+          "label": "audit-0cc7faa52fb744afa756d20096c3652c.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_78e369f2dec738a598fd1d251d24ecd8",
+          "size_bytes": 7304,
+          "sha256": "a20f6079a5e7de51c527e9d82e0808f85113941943f1c8863a011026d3c7f7e2",
+          "chunk_bytes": 65536,
+          "label": "progress.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_8053b863897a65bde24f3f8731d386a6",
+          "size_bytes": 2623880,
+          "sha256": "79507d2d368b80142108a717e669bca5d1363f55c80edc4d21773b5e5f8c25a7",
+          "chunk_bytes": 65536,
+          "label": "Candidate.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_89194247902b6ade437274408ee65742",
+          "size_bytes": 2469920,
+          "sha256": "4144fedbd52049301c6ea1b3ee9fb5ed8aadcf3912e1677262ae69b1caf87f65",
+          "chunk_bytes": 65536,
+          "label": "VerifiedCandidate.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_8f6b6be71fa4796a8cad57c7fb66a776",
+          "size_bytes": 150,
+          "sha256": "53070636caed40e8dfce7c96cfdc807249a636e45fc313d7887fe6ad53a8f6c7",
+          "chunk_bytes": 65536,
+          "label": "extract-proof-request.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_92ad8ba1500e69ac0508ea53b82c7c99",
+          "size_bytes": 16238,
+          "sha256": "e99b824066c092151f859f27bfcbae0699fbe463fb5ea71ed8061e3d0f4d4281",
+          "chunk_bytes": 65536,
+          "label": "extract-proof.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 5212,
+          "sha256": "e9a7502ced3cc83653fd19d2ee902e07c988f043182ca9787fce96af079fda98",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_a08bbcdc26513326bd4d06a951c80d9b",
+          "size_bytes": 1343004,
+          "sha256": "d742b49fd1f4bdb1d126728fbd7c71e68f0c6d5f12093aa6c8a6fb370da90ff8",
+          "chunk_bytes": 65536,
+          "label": "untrusted-proof-data.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_a4bde701bf05df1d5b05976ec2cddbd9",
+          "size_bytes": 3168,
+          "sha256": "4a878947ba5667e486884d027fad68810fe3d93cdd1ba3f1f6c9d06d1c828180",
+          "chunk_bytes": 65536,
+          "label": "Statements.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_b0fe4e3829842d1f27fa923a8c8d6bb8",
+          "size_bytes": 443,
+          "sha256": "114291c128f82d9ec0da5b9ae8aece488feecdaaa4f719975f38c0054debe04a",
+          "chunk_bytes": 65536,
+          "label": "complete.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_cbfd233366ac16145f2c7383409eacb3",
+          "size_bytes": 20,
+          "sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+          "chunk_bytes": 65536,
+          "label": "candidate-kernel-recheck.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_d13e5501e3fdea867f31d5e69bf1c339",
+          "size_bytes": 57,
+          "sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+          "chunk_bytes": 65536,
+          "label": "independent-environment-audit.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_d819b55a89d041e333967a1ec2a213f0",
+          "size_bytes": 2469920,
+          "sha256": "4144fedbd52049301c6ea1b3ee9fb5ed8aadcf3912e1677262ae69b1caf87f65",
+          "chunk_bytes": 65536,
+          "label": "audit-0cc7faa52fb744afa756d20096c3652c.json.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_dc8e7a72f597a11f511e4a2bfadaf211",
+          "size_bytes": 2623880,
+          "sha256": "79507d2d368b80142108a717e669bca5d1363f55c80edc4d21773b5e5f8c25a7",
+          "chunk_bytes": 65536,
+          "label": "Candidate.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_dd108ece2796a060d3262a01475e9574",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "candidate-data-extract-untrusted.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_df9551fd455034c1deb59d62c2db6752",
+          "size_bytes": 458004,
+          "sha256": "d2d52f3a43797395bfa46c2c2ac65f5a87bdef56add0a6612e50a119169d8ee4",
+          "chunk_bytes": 65536,
+          "label": "receipt.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_fe9505fc95016257fb54cb61b316cf10",
+          "size_bytes": 70,
+          "sha256": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b",
+          "chunk_bytes": 65536,
+          "label": "Statements.lean",
+          "encoding": "base64"
+        }
+      ]
+    }
+  ],
+  "source_and_logs": [
+    {
+      "task_id": "lean_79b516eb626b4cc989d6ce09998ece02",
+      "attempt_id": "attempt_54406a229f14408986f86ed1a16348a3",
+      "attempt_state": "unverified",
+      "revision": "f8413b99e0129bb73a28361cbc75f2def7d57d93658f26b4d60714d2e6212fe1",
+      "source_path": "history/f8413b99e0129bb73a28361cbc75f2def7d57d93658f26b4d60714d2e6212fe1.txt",
+      "source_sha256": "4e8f3970935aa3b2bf19d5b6059a6d3d767dca0d42a09c889e1688fd907de318",
+      "log_path": "logs/history/attempt_54406a229f14408986f86ed1a16348a3.log",
+      "log_sha256": "942bba52a4a5e2693e4a71e9afdbd70ab23eedc2e25d134aefb46cfc7727ec41",
+      "evidence_level": "development only",
+      "is_mathematical_counterexample": false
+    },
+    {
+      "task_id": "lean_d9cab79e58994e38834af40b97628bb6",
+      "attempt_id": "attempt_2dd6dd6c2bfc46f9bac8e4965922c23d",
+      "attempt_state": "interrupted-unverified",
+      "revision": "2fff9654c68ebec05f69865b77f098f5c9d0c3f0b7e1ddbf346ef39109c459ae",
+      "source_path": "history/2fff9654c68ebec05f69865b77f098f5c9d0c3f0b7e1ddbf346ef39109c459ae.txt",
+      "source_sha256": "82f0ad382d079e4f7ecdea9b80355a57d462595eb0daa2a781d00fbeb99a2157",
+      "log_path": "logs/history/attempt_2dd6dd6c2bfc46f9bac8e4965922c23d.log",
+      "log_sha256": "2bd07de281fcc12ee49ef231f67bd39d636b6ef1a21596eeb251854b67a00fd4",
+      "evidence_level": "development only",
+      "is_mathematical_counterexample": false
+    },
+    {
+      "task_id": "lean_d9cab79e58994e38834af40b97628bb6",
+      "attempt_id": "attempt_cd7cc44a197344db971d7ef045211b9b",
+      "attempt_state": "exploration-compiled",
+      "revision": "2fff9654c68ebec05f69865b77f098f5c9d0c3f0b7e1ddbf346ef39109c459ae",
+      "source_path": "history/2fff9654c68ebec05f69865b77f098f5c9d0c3f0b7e1ddbf346ef39109c459ae.txt",
+      "source_sha256": "82f0ad382d079e4f7ecdea9b80355a57d462595eb0daa2a781d00fbeb99a2157",
+      "log_path": "logs/history/attempt_cd7cc44a197344db971d7ef045211b9b.log",
+      "log_sha256": "8f01f750da61949c05aa388758cf94cfdee8f62590616a4291fa855b763f12a5",
+      "evidence_level": "development only",
+      "is_mathematical_counterexample": false
+    },
+    {
+      "task_id": "lean_b2d1adf422e74dc1b3fa8dc29fd9e1ed",
+      "attempt_id": "attempt_bf95ef590b57406e905fa21320feca3f",
+      "attempt_state": "verified-lemma",
+      "revision": "2fff9654c68ebec05f69865b77f098f5c9d0c3f0b7e1ddbf346ef39109c459ae",
+      "source_path": "history/2fff9654c68ebec05f69865b77f098f5c9d0c3f0b7e1ddbf346ef39109c459ae.txt",
+      "source_sha256": "82f0ad382d079e4f7ecdea9b80355a57d462595eb0daa2a781d00fbeb99a2157",
+      "log_path": "logs/history/attempt_bf95ef590b57406e905fa21320feca3f.log",
+      "log_sha256": "69245a3eff7bc3e645ca4650b902ee15efae6ef93d0b9039551b017bc05875fc",
+      "evidence_level": "formal accepted",
+      "is_mathematical_counterexample": false
+    }
+  ],
+  "preparation": {
+    "id": "lean_f010a9b817704219aa645e98541dac36",
+    "task_id": "lean_f010a9b817704219aa645e98541dac36",
+    "research": "NS_INTERACTION_DEV_V01",
+    "request": "m5p_c51f5eb6225c412cbce1c00f5f9982a4",
+    "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+    "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+    "state": "goal-prepared",
+    "current": false,
+    "current_attempt": "attempt_16a4bfe761e14d359ef9d425e89353a1",
+    "candidate": {
+      "kind": "workspace_revision",
+      "mode": "prepare",
+      "research_id": "NS_INTERACTION_DEV_V01",
+      "revision_hash": null,
+      "workspace_id": "ws_c51f5eb6225c412cbce1c00f5f9982a4"
+    },
+    "statement": "BRKWorkspace.candidate : BRKWorkspace.target (actual goal frozen by kernel inspection)",
+    "source_preview": "import FrozenBase\n-- target preparation only\n",
+    "complete_evidence": "get_lean_attempts then read_lean_artifact",
+    "result": {
+      "acceptance_committed": false,
+      "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+      "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+      "actual_axiom_dependencies": null,
+      "actual_goal": {
+        "actual_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "goal": "M2Targets.goal0",
+        "nodes": [
+          [
+            "const",
+            "BRKWorkspace.target",
+            []
+          ],
+          [
+            "const",
+            "MeasureTheory.Measure",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "const",
+            "Real",
+            []
+          ],
+          [
+            "app",
+            1,
+            2
+          ],
+          [
+            "const",
+            "Real.measurableSpace",
+            []
+          ],
+          [
+            "app",
+            3,
+            4
+          ],
+          [
+            "const",
+            "MeasureTheory.Measure.withDensity",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            6,
+            2
+          ],
+          [
+            "const",
+            "MeasureTheory.MeasureSpace.toMeasurableSpace",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            8,
+            2
+          ],
+          [
+            "const",
+            "Real.measureSpace",
+            []
+          ],
+          [
+            "app",
+            9,
+            10
+          ],
+          [
+            "app",
+            7,
+            11
+          ],
+          [
+            "const",
+            "MeasureTheory.Measure.restrict",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            13,
+            2
+          ],
+          [
+            "app",
+            14,
+            11
+          ],
+          [
+            "const",
+            "MeasureTheory.MeasureSpace.volume",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            16,
+            2
+          ],
+          [
+            "app",
+            17,
+            10
+          ],
+          [
+            "app",
+            15,
+            18
+          ],
+          [
+            "const",
+            "Set.Ioi",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            20,
+            2
+          ],
+          [
+            "const",
+            "Real.instPreorder",
+            []
+          ],
+          [
+            "app",
+            21,
+            22
+          ],
+          [
+            "const",
+            "OfNat.ofNat",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            24,
+            2
+          ],
+          [
+            "nat",
+            "0"
+          ],
+          [
+            "app",
+            25,
+            26
+          ],
+          [
+            "const",
+            "Zero.toOfNat0",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            28,
+            2
+          ],
+          [
+            "const",
+            "Real.instZero",
+            []
+          ],
+          [
+            "app",
+            29,
+            30
+          ],
+          [
+            "app",
+            27,
+            31
+          ],
+          [
+            "app",
+            23,
+            32
+          ],
+          [
+            "app",
+            19,
+            33
+          ],
+          [
+            "app",
+            12,
+            34
+          ],
+          [
+            "const",
+            "ENNReal.ofReal",
+            []
+          ],
+          [
+            "bvar",
+            0
+          ],
+          [
+            "app",
+            36,
+            37
+          ],
+          [
+            "lam",
+            "r",
+            "Lean.BinderInfo.default",
+            2,
+            38
+          ],
+          [
+            "app",
+            35,
+            39
+          ],
+          [
+            "const",
+            "Prod",
+            [
+              "Lean.Level.zero",
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            41,
+            2
+          ],
+          [
+            "app",
+            42,
+            2
+          ],
+          [
+            "app",
+            1,
+            43
+          ],
+          [
+            "const",
+            "Prod.instMeasurableSpace",
+            [
+              "Lean.Level.zero",
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            45,
+            2
+          ],
+          [
+            "app",
+            46,
+            2
+          ],
+          [
+            "app",
+            47,
+            4
+          ],
+          [
+            "app",
+            48,
+            4
+          ],
+          [
+            "app",
+            44,
+            49
+          ],
+          [
+            "const",
+            "MeasureTheory.Measure.prod",
+            [
+              "Lean.Level.zero",
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            51,
+            2
+          ],
+          [
+            "app",
+            52,
+            2
+          ],
+          [
+            "app",
+            53,
+            4
+          ],
+          [
+            "app",
+            54,
+            4
+          ],
+          [
+            "app",
+            55,
+            37
+          ],
+          [
+            "app",
+            56,
+            18
+          ],
+          [
+            "forall",
+            "a._@._internal._hyg.0",
+            "Lean.BinderInfo.default",
+            43,
+            2
+          ],
+          [
+            "forall",
+            "a._@._internal._hyg.0",
+            "Lean.BinderInfo.default",
+            58,
+            2
+          ],
+          [
+            "const",
+            "ENNReal.toReal",
+            []
+          ],
+          [
+            "const",
+            "MeasureTheory.eLpNorm",
+            [
+              "Lean.Level.zero",
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            61,
+            43
+          ],
+          [
+            "app",
+            62,
+            2
+          ],
+          [
+            "const",
+            "ContinuousENorm.toENorm",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            64,
+            2
+          ],
+          [
+            "const",
+            "UniformSpace.toTopologicalSpace",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            66,
+            2
+          ],
+          [
+            "const",
+            "PseudoMetricSpace.toUniformSpace",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            68,
+            2
+          ],
+          [
+            "const",
+            "SeminormedAddGroup.toPseudoMetricSpace",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            70,
+            2
+          ],
+          [
+            "const",
+            "SeminormedAddCommGroup.toSeminormedAddGroup",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            72,
+            2
+          ],
+          [
+            "const",
+            "NonUnitalSeminormedRing.toSeminormedAddCommGroup",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            74,
+            2
+          ],
+          [
+            "const",
+            "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            76,
+            2
+          ],
+          [
+            "const",
+            "SeminormedCommRing.toNonUnitalSeminormedCommRing",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            78,
+            2
+          ],
+          [
+            "const",
+            "NormedCommRing.toSeminormedCommRing",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            80,
+            2
+          ],
+          [
+            "const",
+            "Real.normedCommRing",
+            []
+          ],
+          [
+            "app",
+            81,
+            82
+          ],
+          [
+            "app",
+            79,
+            83
+          ],
+          [
+            "app",
+            77,
+            84
+          ],
+          [
+            "app",
+            75,
+            85
+          ],
+          [
+            "app",
+            73,
+            86
+          ],
+          [
+            "app",
+            71,
+            87
+          ],
+          [
+            "app",
+            69,
+            88
+          ],
+          [
+            "app",
+            67,
+            89
+          ],
+          [
+            "app",
+            65,
+            90
+          ],
+          [
+            "const",
+            "ESeminormedAddMonoid.toContinuousENorm",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            92,
+            2
+          ],
+          [
+            "app",
+            93,
+            90
+          ],
+          [
+            "const",
+            "SeminormedAddGroup.toESeminormedAddMonoid",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            95,
+            2
+          ],
+          [
+            "app",
+            96,
+            87
+          ],
+          [
+            "app",
+            94,
+            97
+          ],
+          [
+            "app",
+            91,
+            98
+          ],
+          [
+            "app",
+            63,
+            99
+          ],
+          [
+            "const",
+            "Real.pseudoMetricSpace",
+            []
+          ],
+          [
+            "app",
+            69,
+            101
+          ],
+          [
+            "app",
+            67,
+            102
+          ],
+          [
+            "app",
+            100,
+            103
+          ],
+          [
+            "app",
+            104,
+            49
+          ],
+          [
+            "app",
+            105,
+            37
+          ],
+          [
+            "const",
+            "ENNReal",
+            []
+          ],
+          [
+            "app",
+            24,
+            107
+          ],
+          [
+            "nat",
+            "2"
+          ],
+          [
+            "app",
+            108,
+            109
+          ],
+          [
+            "const",
+            "instOfNatAtLeastTwo",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            111,
+            107
+          ],
+          [
+            "app",
+            112,
+            109
+          ],
+          [
+            "const",
+            "AddMonoidWithOne.toNatCast",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            114,
+            107
+          ],
+          [
+            "const",
+            "AddCommMonoidWithOne.toAddMonoidWithOne",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            116,
+            107
+          ],
+          [
+            "const",
+            "ENNReal.instAddCommMonoidWithOne",
+            []
+          ],
+          [
+            "app",
+            117,
+            118
+          ],
+          [
+            "app",
+            115,
+            119
+          ],
+          [
+            "app",
+            113,
+            120
+          ],
+          [
+            "const",
+            "BRKWorkspace.target._proof_1",
+            []
+          ],
+          [
+            "app",
+            121,
+            122
+          ],
+          [
+            "app",
+            110,
+            123
+          ],
+          [
+            "app",
+            106,
+            124
+          ],
+          [
+            "bvar",
+            1
+          ],
+          [
+            "app",
+            125,
+            126
+          ],
+          [
+            "app",
+            60,
+            127
+          ],
+          [
+            "lam",
+            "p",
+            "Lean.BinderInfo.default",
+            58,
+            128
+          ],
+          [
+            "const",
+            "HDiv.hDiv",
+            [
+              "Lean.Level.zero",
+              "Lean.Level.zero",
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            130,
+            2
+          ],
+          [
+            "app",
+            131,
+            2
+          ],
+          [
+            "app",
+            132,
+            2
+          ],
+          [
+            "const",
+            "instHDiv",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            134,
+            2
+          ],
+          [
+            "const",
+            "DivInvMonoid.toDiv",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            136,
+            2
+          ],
+          [
+            "const",
+            "Real.instDivInvMonoid",
+            []
+          ],
+          [
+            "app",
+            137,
+            138
+          ],
+          [
+            "app",
+            135,
+            139
+          ],
+          [
+            "app",
+            133,
+            140
+          ],
+          [
+            "nat",
+            "1"
+          ],
+          [
+            "app",
+            25,
+            142
+          ],
+          [
+            "const",
+            "One.toOfNat1",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            144,
+            2
+          ],
+          [
+            "const",
+            "Real.instOne",
+            []
+          ],
+          [
+            "app",
+            145,
+            146
+          ],
+          [
+            "app",
+            143,
+            147
+          ],
+          [
+            "app",
+            141,
+            148
+          ],
+          [
+            "nat",
+            "4"
+          ],
+          [
+            "app",
+            25,
+            150
+          ],
+          [
+            "app",
+            111,
+            2
+          ],
+          [
+            "app",
+            152,
+            150
+          ],
+          [
+            "const",
+            "Real.instNatCast",
+            []
+          ],
+          [
+            "app",
+            153,
+            154
+          ],
+          [
+            "const",
+            "BRKWorkspace.target._proof_2",
+            []
+          ],
+          [
+            "app",
+            155,
+            156
+          ],
+          [
+            "app",
+            151,
+            157
+          ],
+          [
+            "app",
+            149,
+            158
+          ],
+          [
+            "app",
+            25,
+            109
+          ],
+          [
+            "app",
+            152,
+            109
+          ],
+          [
+            "app",
+            161,
+            154
+          ],
+          [
+            "app",
+            162,
+            122
+          ],
+          [
+            "app",
+            160,
+            163
+          ],
+          [
+            "app",
+            149,
+            164
+          ],
+          [
+            "forall",
+            "a._@._internal._hyg.0",
+            "Lean.BinderInfo.default",
+            2,
+            2
+          ],
+          [
+            "sort",
+            "Lean.Level.zero"
+          ],
+          [
+            "forall",
+            "a._@._internal._hyg.0",
+            "Lean.BinderInfo.default",
+            2,
+            167
+          ],
+          [
+            "forall",
+            "a._@._internal._hyg.0",
+            "Lean.BinderInfo.default",
+            2,
+            168
+          ],
+          [
+            "forall",
+            "a._@._internal._hyg.0",
+            "Lean.BinderInfo.default",
+            166,
+            169
+          ],
+          [
+            "const",
+            "And",
+            []
+          ],
+          [
+            "const",
+            "ContDiff",
+            [
+              "Lean.Level.zero",
+              "Lean.Level.zero",
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            172,
+            2
+          ],
+          [
+            "const",
+            "DenselyNormedField.toNontriviallyNormedField",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            174,
+            2
+          ],
+          [
+            "const",
+            "Real.denselyNormedField",
+            []
+          ],
+          [
+            "app",
+            175,
+            176
+          ],
+          [
+            "app",
+            173,
+            177
+          ],
+          [
+            "app",
+            178,
+            2
+          ],
+          [
+            "const",
+            "Real.normedAddCommGroup",
+            []
+          ],
+          [
+            "app",
+            179,
+            180
+          ],
+          [
+            "const",
+            "InnerProductSpace.toNormedSpace",
+            [
+              "Lean.Level.zero",
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            182,
+            2
+          ],
+          [
+            "app",
+            183,
+            2
+          ],
+          [
+            "const",
+            "Real.instRCLike",
+            []
+          ],
+          [
+            "app",
+            184,
+            185
+          ],
+          [
+            "const",
+            "NormedAddCommGroup.toSeminormedAddCommGroup",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            187,
+            2
+          ],
+          [
+            "app",
+            188,
+            180
+          ],
+          [
+            "app",
+            186,
+            189
+          ],
+          [
+            "const",
+            "RCLike.toInnerProductSpaceReal",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            191,
+            2
+          ],
+          [
+            "app",
+            192,
+            185
+          ],
+          [
+            "app",
+            190,
+            193
+          ],
+          [
+            "app",
+            181,
+            194
+          ],
+          [
+            "app",
+            195,
+            2
+          ],
+          [
+            "app",
+            196,
+            180
+          ],
+          [
+            "app",
+            197,
+            194
+          ],
+          [
+            "const",
+            "WithTop",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "const",
+            "ENat",
+            []
+          ],
+          [
+            "app",
+            199,
+            200
+          ],
+          [
+            "app",
+            24,
+            201
+          ],
+          [
+            "app",
+            202,
+            142
+          ],
+          [
+            "app",
+            144,
+            201
+          ],
+          [
+            "const",
+            "WithTop.one",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            205,
+            200
+          ],
+          [
+            "const",
+            "instOneENat",
+            []
+          ],
+          [
+            "app",
+            206,
+            207
+          ],
+          [
+            "app",
+            204,
+            208
+          ],
+          [
+            "app",
+            203,
+            209
+          ],
+          [
+            "app",
+            198,
+            210
+          ],
+          [
+            "bvar",
+            2
+          ],
+          [
+            "app",
+            211,
+            212
+          ],
+          [
+            "app",
+            171,
+            213
+          ],
+          [
+            "const",
+            "Membership.mem",
+            [
+              "Lean.Level.zero",
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            215,
+            2
+          ],
+          [
+            "const",
+            "Set",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            217,
+            2
+          ],
+          [
+            "app",
+            216,
+            218
+          ],
+          [
+            "const",
+            "Set.instMembership",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            220,
+            2
+          ],
+          [
+            "app",
+            219,
+            221
+          ],
+          [
+            "const",
+            "Set.Icc",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            223,
+            2
+          ],
+          [
+            "app",
+            224,
+            22
+          ],
+          [
+            "app",
+            225,
+            32
+          ],
+          [
+            "bvar",
+            5
+          ],
+          [
+            "app",
+            226,
+            227
+          ],
+          [
+            "app",
+            222,
+            228
+          ],
+          [
+            "app",
+            229,
+            37
+          ],
+          [
+            "const",
+            "Eq",
+            [
+              "Lean.Level.succ (Lean.Level.zero)"
+            ]
+          ],
+          [
+            "app",
+            231,
+            2
+          ],
+          [
+            "bvar",
+            4
+          ],
+          [
+            "app",
+            233,
+            126
+          ],
+          [
+            "app",
+            232,
+            234
+          ],
+          [
+            "app",
+            235,
+            148
+          ],
+          [
+            "forall",
+            "a._@._internal._hyg.0",
+            "Lean.BinderInfo.default",
+            230,
+            236
+          ],
+          [
+            "forall",
+            "r",
+            "Lean.BinderInfo.default",
+            2,
+            237
+          ],
+          [
+            "app",
+            171,
+            238
+          ],
+          [
+            "const",
+            "LE.le",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            240,
+            2
+          ],
+          [
+            "const",
+            "Real.instLE",
+            []
+          ],
+          [
+            "app",
+            241,
+            242
+          ],
+          [
+            "app",
+            243,
+            233
+          ],
+          [
+            "app",
+            244,
+            37
+          ],
+          [
+            "app",
+            235,
+            32
+          ],
+          [
+            "forall",
+            "a._@._internal._hyg.0",
+            "Lean.BinderInfo.default",
+            245,
+            246
+          ],
+          [
+            "forall",
+            "r",
+            "Lean.BinderInfo.default",
+            2,
+            247
+          ],
+          [
+            "app",
+            171,
+            248
+          ],
+          [
+            "app",
+            243,
+            32
+          ],
+          [
+            "app",
+            250,
+            126
+          ],
+          [
+            "app",
+            171,
+            251
+          ],
+          [
+            "app",
+            250,
+            37
+          ],
+          [
+            "app",
+            171,
+            253
+          ],
+          [
+            "const",
+            "abs",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            255,
+            2
+          ],
+          [
+            "const",
+            "Real.lattice",
+            []
+          ],
+          [
+            "app",
+            256,
+            257
+          ],
+          [
+            "const",
+            "Real.instAddGroup",
+            []
+          ],
+          [
+            "app",
+            258,
+            259
+          ],
+          [
+            "app",
+            260,
+            234
+          ],
+          [
+            "app",
+            243,
+            261
+          ],
+          [
+            "bvar",
+            3
+          ],
+          [
+            "app",
+            262,
+            263
+          ],
+          [
+            "forall",
+            "a._@._internal._hyg.0",
+            "Lean.BinderInfo.default",
+            253,
+            264
+          ],
+          [
+            "forall",
+            "r",
+            "Lean.BinderInfo.default",
+            2,
+            265
+          ],
+          [
+            "app",
+            171,
+            266
+          ],
+          [
+            "const",
+            "deriv",
+            [
+              "Lean.Level.zero",
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            268,
+            2
+          ],
+          [
+            "app",
+            269,
+            177
+          ],
+          [
+            "app",
+            270,
+            2
+          ],
+          [
+            "const",
+            "Real.instAddCommGroup",
+            []
+          ],
+          [
+            "app",
+            271,
+            272
+          ],
+          [
+            "const",
+            "Semiring.toModule",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            274,
+            2
+          ],
+          [
+            "const",
+            "CommSemiring.toSemiring",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            276,
+            2
+          ],
+          [
+            "const",
+            "Semifield.toCommSemiring",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            278,
+            2
+          ],
+          [
+            "const",
+            "Field.toSemifield",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            280,
+            2
+          ],
+          [
+            "const",
+            "NormedField.toField",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            282,
+            2
+          ],
+          [
+            "const",
+            "NontriviallyNormedField.toNormedField",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            284,
+            2
+          ],
+          [
+            "app",
+            285,
+            177
+          ],
+          [
+            "app",
+            283,
+            286
+          ],
+          [
+            "app",
+            281,
+            287
+          ],
+          [
+            "app",
+            279,
+            288
+          ],
+          [
+            "app",
+            277,
+            289
+          ],
+          [
+            "app",
+            275,
+            290
+          ],
+          [
+            "app",
+            273,
+            291
+          ],
+          [
+            "app",
+            292,
+            103
+          ],
+          [
+            "app",
+            293,
+            233
+          ],
+          [
+            "app",
+            294,
+            126
+          ],
+          [
+            "app",
+            260,
+            295
+          ],
+          [
+            "app",
+            243,
+            296
+          ],
+          [
+            "app",
+            297,
+            212
+          ],
+          [
+            "forall",
+            "a._@._internal._hyg.0",
+            "Lean.BinderInfo.default",
+            253,
+            298
+          ],
+          [
+            "forall",
+            "r",
+            "Lean.BinderInfo.default",
+            2,
+            299
+          ],
+          [
+            "app",
+            267,
+            300
+          ],
+          [
+            "app",
+            254,
+            301
+          ],
+          [
+            "app",
+            252,
+            302
+          ],
+          [
+            "app",
+            249,
+            303
+          ],
+          [
+            "app",
+            239,
+            304
+          ],
+          [
+            "app",
+            214,
+            305
+          ],
+          [
+            "lam",
+            "C1",
+            "Lean.BinderInfo.default",
+            2,
+            306
+          ],
+          [
+            "lam",
+            "C0",
+            "Lean.BinderInfo.default",
+            2,
+            307
+          ],
+          [
+            "lam",
+            "chi",
+            "Lean.BinderInfo.default",
+            166,
+            308
+          ],
+          [
+            "forall",
+            "a._@._internal._hyg.0",
+            "Lean.BinderInfo.default",
+            2,
+            166
+          ],
+          [
+            "forall",
+            "a._@._internal._hyg.0",
+            "Lean.BinderInfo.default",
+            166,
+            310
+          ],
+          [
+            "app",
+            212,
+            37
+          ],
+          [
+            "app",
+            141,
+            312
+          ],
+          [
+            "const",
+            "HAdd.hAdd",
+            [
+              "Lean.Level.zero",
+              "Lean.Level.zero",
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            314,
+            2
+          ],
+          [
+            "app",
+            315,
+            2
+          ],
+          [
+            "app",
+            316,
+            2
+          ],
+          [
+            "const",
+            "instHAdd",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            318,
+            2
+          ],
+          [
+            "const",
+            "Real.instAdd",
+            []
+          ],
+          [
+            "app",
+            319,
+            320
+          ],
+          [
+            "app",
+            317,
+            321
+          ],
+          [
+            "const",
+            "HPow.hPow",
+            [
+              "Lean.Level.zero",
+              "Lean.Level.zero",
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            323,
+            2
+          ],
+          [
+            "const",
+            "Nat",
+            []
+          ],
+          [
+            "app",
+            324,
+            325
+          ],
+          [
+            "app",
+            326,
+            2
+          ],
+          [
+            "const",
+            "instHPow",
+            [
+              "Lean.Level.zero",
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            328,
+            2
+          ],
+          [
+            "app",
+            329,
+            325
+          ],
+          [
+            "const",
+            "NPow.toPow",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            331,
+            2
+          ],
+          [
+            "const",
+            "Monoid.toNPow",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            333,
+            2
+          ],
+          [
+            "const",
+            "Real.instMonoid",
+            []
+          ],
+          [
+            "app",
+            334,
+            335
+          ],
+          [
+            "app",
+            332,
+            336
+          ],
+          [
+            "app",
+            330,
+            337
+          ],
+          [
+            "app",
+            327,
+            338
+          ],
+          [
+            "app",
+            339,
+            37
+          ],
+          [
+            "app",
+            24,
+            325
+          ],
+          [
+            "app",
+            341,
+            109
+          ],
+          [
+            "const",
+            "instOfNatNat",
+            []
+          ],
+          [
+            "app",
+            343,
+            109
+          ],
+          [
+            "app",
+            342,
+            344
+          ],
+          [
+            "app",
+            340,
+            345
+          ],
+          [
+            "app",
+            322,
+            346
+          ],
+          [
+            "app",
+            339,
+            126
+          ],
+          [
+            "app",
+            348,
+            345
+          ],
+          [
+            "app",
+            347,
+            349
+          ],
+          [
+            "app",
+            313,
+            350
+          ],
+          [
+            "lam",
+            "r",
+            "Lean.BinderInfo.default",
+            2,
+            351
+          ],
+          [
+            "lam",
+            "d",
+            "Lean.BinderInfo.default",
+            2,
+            352
+          ],
+          [
+            "lam",
+            "chi",
+            "Lean.BinderInfo.default",
+            166,
+            353
+          ],
+          [
+            "const",
+            "Neg.neg",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            355,
+            2
+          ],
+          [
+            "const",
+            "Real.instNeg",
+            []
+          ],
+          [
+            "app",
+            356,
+            357
+          ],
+          [
+            "const",
+            "HMul.hMul",
+            [
+              "Lean.Level.zero",
+              "Lean.Level.zero",
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            359,
+            2
+          ],
+          [
+            "app",
+            360,
+            2
+          ],
+          [
+            "app",
+            361,
+            2
+          ],
+          [
+            "const",
+            "instHMul",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            363,
+            2
+          ],
+          [
+            "const",
+            "Real.instMul",
+            []
+          ],
+          [
+            "app",
+            364,
+            365
+          ],
+          [
+            "app",
+            362,
+            366
+          ],
+          [
+            "app",
+            367,
+            312
+          ],
+          [
+            "const",
+            "Real.log",
+            []
+          ],
+          [
+            "app",
+            369,
+            350
+          ],
+          [
+            "app",
+            368,
+            370
+          ],
+          [
+            "app",
+            358,
+            371
+          ],
+          [
+            "app",
+            141,
+            372
+          ],
+          [
+            "app",
+            373,
+            164
+          ],
+          [
+            "lam",
+            "r",
+            "Lean.BinderInfo.default",
+            2,
+            374
+          ],
+          [
+            "lam",
+            "d",
+            "Lean.BinderInfo.default",
+            2,
+            375
+          ],
+          [
+            "lam",
+            "chi",
+            "Lean.BinderInfo.default",
+            166,
+            376
+          ],
+          [
+            "const",
+            "Real.exp",
+            []
+          ],
+          [
+            "app",
+            358,
+            346
+          ],
+          [
+            "app",
+            378,
+            379
+          ],
+          [
+            "lam",
+            "z",
+            "Lean.BinderInfo.default",
+            2,
+            380
+          ],
+          [
+            "app",
+            358,
+            164
+          ],
+          [
+            "app",
+            367,
+            382
+          ],
+          [
+            "app",
+            383,
+            37
+          ],
+          [
+            "app",
+            367,
+            384
+          ],
+          [
+            "app",
+            385,
+            380
+          ],
+          [
+            "lam",
+            "z",
+            "Lean.BinderInfo.default",
+            2,
+            386
+          ],
+          [
+            "const",
+            "Real.sqrt",
+            []
+          ],
+          [
+            "const",
+            "Real.pi",
+            []
+          ],
+          [
+            "app",
+            141,
+            389
+          ],
+          [
+            "app",
+            390,
+            164
+          ],
+          [
+            "app",
+            388,
+            391
+          ],
+          [
+            "const",
+            "HSub.hSub",
+            [
+              "Lean.Level.zero",
+              "Lean.Level.zero",
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            393,
+            2
+          ],
+          [
+            "app",
+            394,
+            2
+          ],
+          [
+            "app",
+            395,
+            2
+          ],
+          [
+            "const",
+            "instHSub",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            397,
+            2
+          ],
+          [
+            "const",
+            "Real.instSub",
+            []
+          ],
+          [
+            "app",
+            398,
+            399
+          ],
+          [
+            "app",
+            396,
+            400
+          ],
+          [
+            "app",
+            401,
+            164
+          ],
+          [
+            "app",
+            367,
+            158
+          ],
+          [
+            "app",
+            403,
+            346
+          ],
+          [
+            "app",
+            402,
+            404
+          ],
+          [
+            "app",
+            367,
+            405
+          ],
+          [
+            "app",
+            406,
+            380
+          ],
+          [
+            "lam",
+            "z",
+            "Lean.BinderInfo.default",
+            2,
+            407
+          ],
+          [
+            "nat",
+            "12"
+          ],
+          [
+            "app",
+            25,
+            409
+          ],
+          [
+            "app",
+            152,
+            409
+          ],
+          [
+            "app",
+            411,
+            154
+          ],
+          [
+            "const",
+            "BRKWorkspace.target._proof_3",
+            []
+          ],
+          [
+            "app",
+            412,
+            413
+          ],
+          [
+            "app",
+            410,
+            414
+          ],
+          [
+            "app",
+            367,
+            415
+          ],
+          [
+            "app",
+            416,
+            37
+          ],
+          [
+            "app",
+            401,
+            417
+          ],
+          [
+            "nat",
+            "8"
+          ],
+          [
+            "app",
+            25,
+            419
+          ],
+          [
+            "app",
+            152,
+            419
+          ],
+          [
+            "app",
+            421,
+            154
+          ],
+          [
+            "const",
+            "BRKWorkspace.target._proof_4",
+            []
+          ],
+          [
+            "app",
+            422,
+            423
+          ],
+          [
+            "app",
+            420,
+            424
+          ],
+          [
+            "app",
+            367,
+            425
+          ],
+          [
+            "nat",
+            "3"
+          ],
+          [
+            "app",
+            341,
+            427
+          ],
+          [
+            "app",
+            343,
+            427
+          ],
+          [
+            "app",
+            428,
+            429
+          ],
+          [
+            "app",
+            340,
+            430
+          ],
+          [
+            "app",
+            426,
+            431
+          ],
+          [
+            "app",
+            418,
+            432
+          ],
+          [
+            "app",
+            367,
+            433
+          ],
+          [
+            "app",
+            434,
+            380
+          ],
+          [
+            "lam",
+            "z",
+            "Lean.BinderInfo.default",
+            2,
+            435
+          ],
+          [
+            "bvar",
+            10
+          ],
+          [
+            "app",
+            437,
+            212
+          ],
+          [
+            "app",
+            438,
+            126
+          ],
+          [
+            "app",
+            439,
+            37
+          ],
+          [
+            "app",
+            339,
+            212
+          ],
+          [
+            "app",
+            441,
+            345
+          ],
+          [
+            "app",
+            367,
+            442
+          ],
+          [
+            "bvar",
+            12
+          ],
+          [
+            "app",
+            339,
+            444
+          ],
+          [
+            "app",
+            445,
+            345
+          ],
+          [
+            "app",
+            443,
+            446
+          ],
+          [
+            "app",
+            141,
+            447
+          ],
+          [
+            "app",
+            448,
+            164
+          ],
+          [
+            "app",
+            367,
+            449
+          ],
+          [
+            "app",
+            369,
+            444
+          ],
+          [
+            "app",
+            339,
+            451
+          ],
+          [
+            "app",
+            452,
+            345
+          ],
+          [
+            "app",
+            401,
+            453
+          ],
+          [
+            "app",
+            454,
+            451
+          ],
+          [
+            "app",
+            322,
+            455
+          ],
+          [
+            "app",
+            456,
+            165
+          ],
+          [
+            "app",
+            450,
+            457
+          ],
+          [
+            "app",
+            339,
+            263
+          ],
+          [
+            "app",
+            459,
+            345
+          ],
+          [
+            "app",
+            367,
+            460
+          ],
+          [
+            "app",
+            25,
+            427
+          ],
+          [
+            "app",
+            152,
+            427
+          ],
+          [
+            "app",
+            463,
+            154
+          ],
+          [
+            "const",
+            "BRKWorkspace.target._proof_5",
+            []
+          ],
+          [
+            "app",
+            464,
+            465
+          ],
+          [
+            "app",
+            462,
+            466
+          ],
+          [
+            "app",
+            367,
+            467
+          ],
+          [
+            "bvar",
+            7
+          ],
+          [
+            "app",
+            468,
+            469
+          ],
+          [
+            "app",
+            461,
+            470
+          ],
+          [
+            "app",
+            141,
+            471
+          ],
+          [
+            "app",
+            472,
+            164
+          ],
+          [
+            "app",
+            322,
+            473
+          ],
+          [
+            "nat",
+            "15"
+          ],
+          [
+            "app",
+            25,
+            475
+          ],
+          [
+            "app",
+            152,
+            475
+          ],
+          [
+            "app",
+            477,
+            154
+          ],
+          [
+            "const",
+            "BRKWorkspace.target._proof_6",
+            []
+          ],
+          [
+            "app",
+            478,
+            479
+          ],
+          [
+            "app",
+            476,
+            480
+          ],
+          [
+            "app",
+            367,
+            481
+          ],
+          [
+            "app",
+            482,
+            469
+          ],
+          [
+            "app",
+            367,
+            483
+          ],
+          [
+            "app",
+            484,
+            37
+          ],
+          [
+            "app",
+            474,
+            485
+          ],
+          [
+            "app",
+            388,
+            486
+          ],
+          [
+            "const",
+            "Inv.inv",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            488,
+            2
+          ],
+          [
+            "const",
+            "Real.instInv",
+            []
+          ],
+          [
+            "app",
+            489,
+            490
+          ],
+          [
+            "app",
+            341,
+            150
+          ],
+          [
+            "app",
+            343,
+            150
+          ],
+          [
+            "app",
+            492,
+            493
+          ],
+          [
+            "app",
+            340,
+            494
+          ],
+          [
+            "app",
+            491,
+            495
+          ],
+          [
+            "lam",
+            "d",
+            "Lean.BinderInfo.default",
+            2,
+            496
+          ],
+          [
+            "forall",
+            "a._@._internal._hyg.0",
+            "Lean.BinderInfo.default",
+            2,
+            310
+          ],
+          [
+            "forall",
+            "a._@._internal._hyg.0",
+            "Lean.BinderInfo.default",
+            2,
+            498
+          ],
+          [
+            "forall",
+            "a._@._internal._hyg.0",
+            "Lean.BinderInfo.default",
+            2,
+            499
+          ],
+          [
+            "app",
+            367,
+            263
+          ],
+          [
+            "bvar",
+            18
+          ],
+          [
+            "bvar",
+            11
+          ],
+          [
+            "app",
+            502,
+            503
+          ],
+          [
+            "app",
+            504,
+            233
+          ],
+          [
+            "app",
+            505,
+            126
+          ],
+          [
+            "app",
+            367,
+            506
+          ],
+          [
+            "bvar",
+            16
+          ],
+          [
+            "app",
+            141,
+            37
+          ],
+          [
+            "app",
+            227,
+            233
+          ],
+          [
+            "app",
+            509,
+            510
+          ],
+          [
+            "app",
+            508,
+            511
+          ],
+          [
+            "app",
+            507,
+            512
+          ],
+          [
+            "app",
+            322,
+            513
+          ],
+          [
+            "app",
+            367,
+            212
+          ],
+          [
+            "bvar",
+            17
+          ],
+          [
+            "app",
+            516,
+            503
+          ],
+          [
+            "app",
+            517,
+            233
+          ],
+          [
+            "app",
+            518,
+            126
+          ],
+          [
+            "app",
+            515,
+            519
+          ],
+          [
+            "app",
+            367,
+            520
+          ],
+          [
+            "bvar",
+            15
+          ],
+          [
+            "app",
+            522,
+            37
+          ],
+          [
+            "app",
+            521,
+            523
+          ],
+          [
+            "app",
+            514,
+            524
+          ],
+          [
+            "app",
+            501,
+            525
+          ],
+          [
+            "lam",
+            "z",
+            "Lean.BinderInfo.default",
+            2,
+            526
+          ],
+          [
+            "lam",
+            "r",
+            "Lean.BinderInfo.default",
+            2,
+            527
+          ],
+          [
+            "lam",
+            "sigma",
+            "Lean.BinderInfo.default",
+            2,
+            528
+          ],
+          [
+            "lam",
+            "gamma",
+            "Lean.BinderInfo.default",
+            2,
+            529
+          ],
+          [
+            "lam",
+            "d",
+            "Lean.BinderInfo.default",
+            2,
+            530
+          ],
+          [
+            "app",
+            510,
+            263
+          ],
+          [
+            "app",
+            532,
+            212
+          ],
+          [
+            "app",
+            533,
+            126
+          ],
+          [
+            "app",
+            293,
+            534
+          ],
+          [
+            "app",
+            535,
+            37
+          ],
+          [
+            "app",
+            358,
+            536
+          ],
+          [
+            "lam",
+            "z",
+            "Lean.BinderInfo.default",
+            2,
+            537
+          ],
+          [
+            "lam",
+            "r",
+            "Lean.BinderInfo.default",
+            2,
+            538
+          ],
+          [
+            "lam",
+            "sigma",
+            "Lean.BinderInfo.default",
+            2,
+            539
+          ],
+          [
+            "lam",
+            "gamma",
+            "Lean.BinderInfo.default",
+            2,
+            540
+          ],
+          [
+            "lam",
+            "d",
+            "Lean.BinderInfo.default",
+            2,
+            541
+          ],
+          [
+            "lam",
+            "z",
+            "Lean.BinderInfo.default",
+            2,
+            536
+          ],
+          [
+            "lam",
+            "r",
+            "Lean.BinderInfo.default",
+            2,
+            543
+          ],
+          [
+            "lam",
+            "sigma",
+            "Lean.BinderInfo.default",
+            2,
+            544
+          ],
+          [
+            "lam",
+            "gamma",
+            "Lean.BinderInfo.default",
+            2,
+            545
+          ],
+          [
+            "lam",
+            "d",
+            "Lean.BinderInfo.default",
+            2,
+            546
+          ],
+          [
+            "bvar",
+            23
+          ],
+          [
+            "app",
+            233,
+            263
+          ],
+          [
+            "app",
+            549,
+            212
+          ],
+          [
+            "app",
+            550,
+            126
+          ],
+          [
+            "const",
+            "Prod.fst",
+            [
+              "Lean.Level.zero",
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            552,
+            2
+          ],
+          [
+            "app",
+            553,
+            2
+          ],
+          [
+            "app",
+            554,
+            37
+          ],
+          [
+            "app",
+            551,
+            555
+          ],
+          [
+            "const",
+            "Prod.snd",
+            [
+              "Lean.Level.zero",
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            557,
+            2
+          ],
+          [
+            "app",
+            558,
+            2
+          ],
+          [
+            "app",
+            559,
+            37
+          ],
+          [
+            "app",
+            556,
+            560
+          ],
+          [
+            "lam",
+            "x",
+            "Lean.BinderInfo.default",
+            43,
+            561
+          ],
+          [
+            "app",
+            548,
+            562
+          ],
+          [
+            "lam",
+            "sigma",
+            "Lean.BinderInfo.default",
+            2,
+            563
+          ],
+          [
+            "lam",
+            "gamma",
+            "Lean.BinderInfo.default",
+            2,
+            564
+          ],
+          [
+            "lam",
+            "d",
+            "Lean.BinderInfo.default",
+            2,
+            565
+          ],
+          [
+            "const",
+            "LT.lt",
+            [
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            567,
+            2
+          ],
+          [
+            "const",
+            "Real.instLT",
+            []
+          ],
+          [
+            "app",
+            568,
+            569
+          ],
+          [
+            "app",
+            570,
+            32
+          ],
+          [
+            "app",
+            571,
+            37
+          ],
+          [
+            "app",
+            243,
+            126
+          ],
+          [
+            "bvar",
+            22
+          ],
+          [
+            "app",
+            573,
+            574
+          ],
+          [
+            "app",
+            232,
+            346
+          ],
+          [
+            "app",
+            576,
+            148
+          ],
+          [
+            "bvar",
+            9
+          ],
+          [
+            "app",
+            578,
+            469
+          ],
+          [
+            "app",
+            579,
+            233
+          ],
+          [
+            "app",
+            580,
+            263
+          ],
+          [
+            "app",
+            581,
+            126
+          ],
+          [
+            "app",
+            582,
+            37
+          ],
+          [
+            "app",
+            232,
+            583
+          ],
+          [
+            "app",
+            367,
+            233
+          ],
+          [
+            "bvar",
+            25
+          ],
+          [
+            "app",
+            586,
+            502
+          ],
+          [
+            "app",
+            587,
+            469
+          ],
+          [
+            "app",
+            588,
+            126
+          ],
+          [
+            "app",
+            367,
+            589
+          ],
+          [
+            "app",
+            339,
+            469
+          ],
+          [
+            "app",
+            341,
+            419
+          ],
+          [
+            "app",
+            343,
+            419
+          ],
+          [
+            "app",
+            592,
+            593
+          ],
+          [
+            "app",
+            591,
+            594
+          ],
+          [
+            "app",
+            590,
+            595
+          ],
+          [
+            "app",
+            367,
+            596
+          ],
+          [
+            "bvar",
+            20
+          ],
+          [
+            "app",
+            591,
+            494
+          ],
+          [
+            "app",
+            367,
+            599
+          ],
+          [
+            "app",
+            600,
+            37
+          ],
+          [
+            "app",
+            598,
+            601
+          ],
+          [
+            "app",
+            597,
+            602
+          ],
+          [
+            "app",
+            401,
+            603
+          ],
+          [
+            "bvar",
+            24
+          ],
+          [
+            "app",
+            605,
+            502
+          ],
+          [
+            "app",
+            606,
+            469
+          ],
+          [
+            "app",
+            607,
+            126
+          ],
+          [
+            "app",
+            501,
+            608
+          ],
+          [
+            "app",
+            367,
+            609
+          ],
+          [
+            "bvar",
+            19
+          ],
+          [
+            "app",
+            611,
+            37
+          ],
+          [
+            "app",
+            610,
+            612
+          ],
+          [
+            "app",
+            604,
+            613
+          ],
+          [
+            "app",
+            585,
+            614
+          ],
+          [
+            "app",
+            584,
+            615
+          ],
+          [
+            "forall",
+            "z",
+            "Lean.BinderInfo.default",
+            2,
+            616
+          ],
+          [
+            "forall",
+            "r",
+            "Lean.BinderInfo.default",
+            2,
+            617
+          ],
+          [
+            "app",
+            171,
+            618
+          ],
+          [
+            "const",
+            "MeasureTheory.MemLp",
+            [
+              "Lean.Level.zero",
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            620,
+            43
+          ],
+          [
+            "app",
+            621,
+            2
+          ],
+          [
+            "app",
+            622,
+            49
+          ],
+          [
+            "app",
+            623,
+            99
+          ],
+          [
+            "app",
+            624,
+            103
+          ],
+          [
+            "bvar",
+            8
+          ],
+          [
+            "bvar",
+            6
+          ],
+          [
+            "app",
+            626,
+            627
+          ],
+          [
+            "app",
+            628,
+            263
+          ],
+          [
+            "app",
+            629,
+            212
+          ],
+          [
+            "app",
+            630,
+            555
+          ],
+          [
+            "app",
+            631,
+            560
+          ],
+          [
+            "lam",
+            "x",
+            "Lean.BinderInfo.default",
+            43,
+            632
+          ],
+          [
+            "app",
+            625,
+            633
+          ],
+          [
+            "app",
+            634,
+            124
+          ],
+          [
+            "bvar",
+            28
+          ],
+          [
+            "app",
+            635,
+            636
+          ],
+          [
+            "app",
+            171,
+            637
+          ],
+          [
+            "const",
+            "MeasureTheory.integral",
+            [
+              "Lean.Level.zero",
+              "Lean.Level.zero"
+            ]
+          ],
+          [
+            "app",
+            639,
+            2
+          ],
+          [
+            "app",
+            640,
+            2
+          ],
+          [
+            "app",
+            641,
+            180
+          ],
+          [
+            "app",
+            642,
+            194
+          ],
+          [
+            "app",
+            643,
+            4
+          ],
+          [
+            "bvar",
+            29
+          ],
+          [
+            "app",
+            644,
+            645
+          ],
+          [
+            "app",
+            605,
+            516
+          ],
+          [
+            "app",
+            647,
+            627
+          ],
+          [
+            "app",
+            648,
+            37
+          ],
+          [
+            "app",
+            339,
+            649
+          ],
+          [
+            "app",
+            650,
+            345
+          ],
+          [
+            "lam",
+            "r",
+            "Lean.BinderInfo.default",
+            2,
+            651
+          ],
+          [
+            "app",
+            646,
+            652
+          ],
+          [
+            "app",
+            243,
+            653
+          ],
+          [
+            "app",
+            339,
+            522
+          ],
+          [
+            "app",
+            655,
+            345
+          ],
+          [
+            "app",
+            141,
+            656
+          ],
+          [
+            "app",
+            367,
+            164
+          ],
+          [
+            "app",
+            339,
+            227
+          ],
+          [
+            "app",
+            659,
+            345
+          ],
+          [
+            "app",
+            658,
+            660
+          ],
+          [
+            "app",
+            657,
+            661
+          ],
+          [
+            "app",
+            654,
+            662
+          ],
+          [
+            "app",
+            171,
+            663
+          ],
+          [
+            "app",
+            548,
+            516
+          ],
+          [
+            "app",
+            665,
+            627
+          ],
+          [
+            "app",
+            666,
+            37
+          ],
+          [
+            "app",
+            339,
+            667
+          ],
+          [
+            "app",
+            668,
+            345
+          ],
+          [
+            "lam",
+            "r",
+            "Lean.BinderInfo.default",
+            2,
+            669
+          ],
+          [
+            "app",
+            646,
+            670
+          ],
+          [
+            "app",
+            243,
+            671
+          ],
+          [
+            "app",
+            672,
+            444
+          ],
+          [
+            "app",
+            171,
+            673
+          ],
+          [
+            "app",
+            627,
+            227
+          ],
+          [
+            "app",
+            675,
+            212
+          ],
+          [
+            "app",
+            676,
+            126
+          ],
+          [
+            "app",
+            339,
+            677
+          ],
+          [
+            "app",
+            678,
+            345
+          ],
+          [
+            "app",
+            232,
+            679
+          ],
+          [
+            "app",
+            341,
+            409
+          ],
+          [
+            "app",
+            343,
+            409
+          ],
+          [
+            "app",
+            681,
+            682
+          ],
+          [
+            "app",
+            659,
+            683
+          ],
+          [
+            "app",
+            367,
+            684
+          ],
+          [
+            "app",
+            468,
+            611
+          ],
+          [
+            "app",
+            685,
+            686
+          ],
+          [
+            "app",
+            367,
+            687
+          ],
+          [
+            "app",
+            688,
+            653
+          ],
+          [
+            "app",
+            322,
+            689
+          ],
+          [
+            "app",
+            482,
+            611
+          ],
+          [
+            "app",
+            367,
+            691
+          ],
+          [
+            "app",
+            692,
+            671
+          ],
+          [
+            "app",
+            690,
+            693
+          ],
+          [
+            "app",
+            443,
+            694
+          ],
+          [
+            "app",
+            680,
+            695
+          ],
+          [
+            "app",
+            171,
+            696
+          ],
+          [
+            "app",
+            243,
+            679
+          ],
+          [
+            "app",
+            367,
+            656
+          ],
+          [
+            "app",
+            699,
+            686
+          ],
+          [
+            "app",
+            141,
+            700
+          ],
+          [
+            "app",
+            701,
+            164
+          ],
+          [
+            "app",
+            367,
+            702
+          ],
+          [
+            "nat",
+            "10"
+          ],
+          [
+            "app",
+            341,
+            704
+          ],
+          [
+            "app",
+            343,
+            704
+          ],
+          [
+            "app",
+            705,
+            706
+          ],
+          [
+            "app",
+            659,
+            707
+          ],
+          [
+            "app",
+            703,
+            708
+          ],
+          [
+            "app",
+            322,
+            709
+          ],
+          [
+            "app",
+            692,
+            444
+          ],
+          [
+            "app",
+            710,
+            711
+          ],
+          [
+            "app",
+            443,
+            712
+          ],
+          [
+            "app",
+            698,
+            713
+          ],
+          [
+            "app",
+            171,
+            714
+          ],
+          [
+            "app",
+            243,
+            677
+          ],
+          [
+            "app",
+            260,
+            212
+          ],
+          [
+            "app",
+            367,
+            717
+          ],
+          [
+            "app",
+            718,
+            503
+          ],
+          [
+            "app",
+            716,
+            719
+          ],
+          [
+            "app",
+            715,
+            720
+          ],
+          [
+            "app",
+            697,
+            721
+          ],
+          [
+            "app",
+            674,
+            722
+          ],
+          [
+            "app",
+            664,
+            723
+          ],
+          [
+            "app",
+            638,
+            724
+          ],
+          [
+            "app",
+            619,
+            725
+          ],
+          [
+            "forall",
+            "a._@._internal._hyg.0",
+            "Lean.BinderInfo.default",
+            577,
+            726
+          ],
+          [
+            "forall",
+            "sigma",
+            "Lean.BinderInfo.default",
+            2,
+            727
+          ],
+          [
+            "forall",
+            "gamma",
+            "Lean.BinderInfo.default",
+            2,
+            728
+          ],
+          [
+            "forall",
+            "a._@._internal._hyg.0",
+            "Lean.BinderInfo.default",
+            575,
+            729
+          ],
+          [
+            "forall",
+            "a._@._internal._hyg.0",
+            "Lean.BinderInfo.default",
+            572,
+            730
+          ],
+          [
+            "forall",
+            "d",
+            "Lean.BinderInfo.default",
+            2,
+            731
+          ],
+          [
+            "let",
+            "NZ",
+            498,
+            566,
+            732,
+            true
+          ],
+          [
+            "let",
+            "Jz",
+            500,
+            547,
+            733,
+            true
+          ],
+          [
+            "let",
+            "J",
+            500,
+            542,
+            734,
+            true
+          ],
+          [
+            "let",
+            "F",
+            500,
+            531,
+            735,
+            true
+          ],
+          [
+            "let",
+            "ell",
+            166,
+            497,
+            736,
+            true
+          ],
+          [
+            "let",
+            "CJz",
+            2,
+            487,
+            737,
+            true
+          ],
+          [
+            "let",
+            "Lg",
+            2,
+            458,
+            738,
+            true
+          ],
+          [
+            "forall",
+            "a._@._internal._hyg.0",
+            "Lean.BinderInfo.default",
+            440,
+            739
+          ],
+          [
+            "forall",
+            "C1",
+            "Lean.BinderInfo.default",
+            2,
+            740
+          ],
+          [
+            "forall",
+            "C0",
+            "Lean.BinderInfo.default",
+            2,
+            741
+          ],
+          [
+            "forall",
+            "chi",
+            "Lean.BinderInfo.default",
+            166,
+            742
+          ],
+          [
+            "let",
+            "C",
+            166,
+            436,
+            743,
+            true
+          ],
+          [
+            "let",
+            "H",
+            166,
+            408,
+            744,
+            true
+          ],
+          [
+            "let",
+            "I0",
+            2,
+            392,
+            745,
+            true
+          ],
+          [
+            "let",
+            "B",
+            166,
+            387,
+            746,
+            true
+          ],
+          [
+            "let",
+            "A",
+            166,
+            381,
+            747,
+            true
+          ],
+          [
+            "let",
+            "gg",
+            311,
+            377,
+            748,
+            true
+          ],
+          [
+            "let",
+            "ff",
+            311,
+            354,
+            749,
+            true
+          ],
+          [
+            "let",
+            "Hyp",
+            170,
+            309,
+            750,
+            true
+          ],
+          [
+            "let",
+            "b",
+            2,
+            165,
+            751,
+            true
+          ],
+          [
+            "let",
+            "a",
+            2,
+            159,
+            752,
+            true
+          ],
+          [
+            "let",
+            "n2",
+            59,
+            129,
+            753,
+            true
+          ],
+          [
+            "let",
+            "mu",
+            50,
+            57,
+            754,
+            true
+          ],
+          [
+            "let",
+            "radial",
+            5,
+            40,
+            755,
+            true
+          ]
+        ],
+        "owned_definitions": [
+          {
+            "name": "BRKWorkspace.target",
+            "value_root": 756
+          },
+          {
+            "name": "M2Targets.goal0",
+            "value_root": 0
+          }
+        ],
+        "root": 0,
+        "status": "goal-kernel-checked"
+      },
+      "attempt_id": "attempt_16a4bfe761e14d359ef9d425e89353a1",
+      "consumer_binding_status": "not-established",
+      "context_cache_reused": false,
+      "cumulative_limits_enforced": false,
+      "debt_settlement": false,
+      "diagnostics": [],
+      "diagnostics_authority": "compiler stdout is untrusted diagnostic text; process exit/kernel inspection determine status",
+      "execution_mode": "continuous-research",
+      "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+      "gateway_policy": "m5-linux-container-frozen-workspace-v1",
+      "generated_source_sha256": "8a59ad23db07ded073f0bfddeae696ff7bc01fae19284e48abc1e00e446461fb",
+      "goal_module_sanitized": true,
+      "goal_sanitization_basis": "kernel reconstruction from bounded pure expression JSON; untrusted module parsing occurs only in extractor",
+      "is_mathematical_counterexample": false,
+      "isolation": "fresh Linux container per stage; readonly SDK and frozen imports; network disabled; cgroup memory/CPU and seccomp single-process restrictions; trusted wait4 measurements",
+      "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "mathematical_certificate": false,
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "measured_completed_stage_user_cpu_seconds": 31.757759,
+      "measured_user_cpu_seconds": 31.757759,
+      "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+      "model_tokens": null,
+      "package_binding": {
+        "mode": "prepare",
+        "revision_hash": null,
+        "target_digest": "473eb09c81b115c88b3dd9da7746216d2cd7ef2d7c34f1a7b1c570e3621d69f6",
+        "underlying_package": null,
+        "workspace_id": "ws_c51f5eb6225c412cbce1c00f5f9982a4"
+      },
+      "parent_cpu_seconds": null,
+      "policy": "m5-workspace-prepare",
+      "prepared_context": {
+        "directory": "/local/brk/data/artifacts/attempt_16a4bfe761e14d359ef9d425e89353a1/frozen",
+        "files": {
+          "FrozenBase.lean": "e9a7502ced3cc83653fd19d2ee902e07c988f043182ca9787fce96af079fda98",
+          "FrozenBase.olean": "f0e02321ddfc2b0460383186dca93765ab52b27a9d54e751f01efffa887aa59c",
+          "Statements.lean": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b",
+          "Statements.olean": "4a878947ba5667e486884d027fad68810fe3d93cdd1ba3f1f6c9d06d1c828180"
+        }
+      },
+      "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e",
+      "stages": [
+        {
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "run": {
+            "child_attestation": {
+              "CapEff": "0000000000000000",
+              "Gid": "11134\t11134\t11134\t11134",
+              "NSpid": "7",
+              "NoNewPrivs": "1",
+              "Seccomp": "2",
+              "Uid": "55164\t55164\t55164\t55164"
+            },
+            "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+            "container_security": {
+              "child_capabilities": "none",
+              "cpus": 2,
+              "memory_mb": 8192,
+              "network": "none",
+              "no_new_privileges": true,
+              "pids_including_threads": 128,
+              "rootfs_readonly": true,
+              "untrusted_processes": 1
+            },
+            "cpu_limit_basis": "process total CPU (user plus kernel)",
+            "exit_code": 0,
+            "isolated_stage": "frozen-base-build",
+            "isolation": "linux-docker-seccomp-v1",
+            "kernel_cpu_seconds": 1.6859069999999998,
+            "measurement_complete": true,
+            "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+            "peak_memory_bytes": 3831812096,
+            "resource_limited": false,
+            "timed_out": false,
+            "user_cpu_seconds": 4.805886,
+            "wall_seconds": 6.473229214025196,
+            "watchdog_violation": null
+          },
+          "stage": "frozen-base-build"
+        },
+        {
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "run": {
+            "child_attestation": {
+              "CapEff": "0000000000000000",
+              "Gid": "11134\t11134\t11134\t11134",
+              "NSpid": "7",
+              "NoNewPrivs": "1",
+              "Seccomp": "2",
+              "Uid": "55164\t55164\t55164\t55164"
+            },
+            "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+            "container_security": {
+              "child_capabilities": "none",
+              "cpus": 2,
+              "memory_mb": 8192,
+              "network": "none",
+              "no_new_privileges": true,
+              "pids_including_threads": 128,
+              "rootfs_readonly": true,
+              "untrusted_processes": 1
+            },
+            "cpu_limit_basis": "process total CPU (user plus kernel)",
+            "exit_code": 0,
+            "isolated_stage": "goal-data-extract-untrusted",
+            "isolation": "linux-docker-seccomp-v1",
+            "kernel_cpu_seconds": 0.792592,
+            "measurement_complete": true,
+            "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+            "peak_memory_bytes": 1690583040,
+            "resource_limited": false,
+            "timed_out": false,
+            "user_cpu_seconds": 3.5941520000000002,
+            "wall_seconds": 3.565991507959552,
+            "watchdog_violation": null
+          },
+          "stage": "goal-data-extract-untrusted"
+        },
+        {
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "run": {
+            "child_attestation": {
+              "CapEff": "0000000000000000",
+              "Gid": "11134\t11134\t11134\t11134",
+              "NSpid": "7",
+              "NoNewPrivs": "1",
+              "Seccomp": "2",
+              "Uid": "55164\t55164\t55164\t55164"
+            },
+            "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+            "container_security": {
+              "child_capabilities": "none",
+              "cpus": 2,
+              "memory_mb": 8192,
+              "network": "none",
+              "no_new_privileges": true,
+              "pids_including_threads": 128,
+              "rootfs_readonly": true,
+              "untrusted_processes": 1
+            },
+            "cpu_limit_basis": "process total CPU (user plus kernel)",
+            "exit_code": 0,
+            "isolated_stage": "kernel-goal-data-check",
+            "isolation": "linux-docker-seccomp-v1",
+            "kernel_cpu_seconds": 4.829107,
+            "measurement_complete": true,
+            "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+            "peak_memory_bytes": 5791678464,
+            "resource_limited": false,
+            "timed_out": false,
+            "user_cpu_seconds": 10.527875,
+            "wall_seconds": 14.45517850597389,
+            "watchdog_violation": null
+          },
+          "stage": "kernel-goal-data-check"
+        },
+        {
+          "log_sha256": "c9ed26b0a4327d94df6399fa275faa9837c630d43f9626d4a0320724d5b3918f",
+          "run": {
+            "child_attestation": {
+              "CapEff": "0000000000000000",
+              "Gid": "11134\t11134\t11134\t11134",
+              "NSpid": "7",
+              "NoNewPrivs": "1",
+              "Seccomp": "2",
+              "Uid": "55164\t55164\t55164\t55164"
+            },
+            "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+            "container_security": {
+              "child_capabilities": "none",
+              "cpus": 2,
+              "memory_mb": 8192,
+              "network": "none",
+              "no_new_privileges": true,
+              "pids_including_threads": 128,
+              "rootfs_readonly": true,
+              "untrusted_processes": 1
+            },
+            "cpu_limit_basis": "process total CPU (user plus kernel)",
+            "exit_code": 0,
+            "isolated_stage": "frozen-base-check",
+            "isolation": "linux-docker-seccomp-v1",
+            "kernel_cpu_seconds": 3.909323,
+            "measurement_complete": true,
+            "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+            "peak_memory_bytes": 3386195968,
+            "resource_limited": false,
+            "timed_out": false,
+            "user_cpu_seconds": 2.074274,
+            "wall_seconds": 6.017870281008072,
+            "watchdog_violation": null
+          },
+          "stage": "frozen-base-check"
+        },
+        {
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "run": {
+            "child_attestation": {
+              "CapEff": "0000000000000000",
+              "Gid": "11134\t11134\t11134\t11134",
+              "NSpid": "7",
+              "NoNewPrivs": "1",
+              "Seccomp": "2",
+              "Uid": "55164\t55164\t55164\t55164"
+            },
+            "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+            "container_security": {
+              "child_capabilities": "none",
+              "cpus": 2,
+              "memory_mb": 8192,
+              "network": "none",
+              "no_new_privileges": true,
+              "pids_including_threads": 128,
+              "rootfs_readonly": true,
+              "untrusted_processes": 1
+            },
+            "cpu_limit_basis": "process total CPU (user plus kernel)",
+            "exit_code": 0,
+            "isolated_stage": "frozen-statements-build",
+            "isolation": "linux-docker-seccomp-v1",
+            "kernel_cpu_seconds": 1.624422,
+            "measurement_complete": true,
+            "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+            "peak_memory_bytes": 3808550912,
+            "resource_limited": false,
+            "timed_out": false,
+            "user_cpu_seconds": 2.847234,
+            "wall_seconds": 4.476245213998482,
+            "watchdog_violation": null
+          },
+          "stage": "frozen-statements-build"
+        },
+        {
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "run": {
+            "child_attestation": {
+              "CapEff": "0000000000000000",
+              "Gid": "11134\t11134\t11134\t11134",
+              "NSpid": "7",
+              "NoNewPrivs": "1",
+              "Seccomp": "2",
+              "Uid": "55164\t55164\t55164\t55164"
+            },
+            "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+            "container_security": {
+              "child_capabilities": "none",
+              "cpus": 2,
+              "memory_mb": 8192,
+              "network": "none",
+              "no_new_privileges": true,
+              "pids_including_threads": 128,
+              "rootfs_readonly": true,
+              "untrusted_processes": 1
+            },
+            "cpu_limit_basis": "process total CPU (user plus kernel)",
+            "exit_code": 0,
+            "isolated_stage": "independent-goal-inspect",
+            "isolation": "linux-docker-seccomp-v1",
+            "kernel_cpu_seconds": 4.365634,
+            "measurement_complete": true,
+            "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+            "peak_memory_bytes": 5759557632,
+            "resource_limited": false,
+            "timed_out": false,
+            "user_cpu_seconds": 7.908338,
+            "wall_seconds": 12.103895094012842,
+            "watchdog_violation": null
+          },
+          "stage": "independent-goal-inspect"
+        }
+      ],
+      "verification_wall_seconds": 63.35477564501343,
+      "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+    },
+    "binding": {
+      "budget_version": "analytic-budget-binding-not-established",
+      "context_version": "intuition-dev-01",
+      "package_binding": {
+        "mode": "prepare",
+        "revision_hash": null,
+        "target_digest": "473eb09c81b115c88b3dd9da7746216d2cd7ef2d7c34f1a7b1c570e3621d69f6",
+        "underlying_package": null,
+        "workspace_id": "ws_c51f5eb6225c412cbce1c00f5f9982a4"
+      },
+      "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+    },
+    "debt_settlement": false,
+    "validity": {
+      "proof_record": "not-accepted",
+      "policy_recognition": "same-policy",
+      "package_and_target_current": true,
+      "context_current": true,
+      "evidence_integrity": false,
+      "consumer_binding": "not-established"
+    },
+    "verification_backend": "m5-linux"
+  },
+  "preparation_attempts": [
+    {
+      "id": "attempt_16a4bfe761e14d359ef9d425e89353a1",
+      "ordinal": 1,
+      "state": "goal-prepared",
+      "started": 1796395093.862859,
+      "lease_until": 1796395176.6722968,
+      "ended": 1796395157.3544397,
+      "reserved_wall": 240,
+      "reserved_cpu": 180,
+      "charged_wall": 63.51091034599813,
+      "charged_cpu": 31.757759,
+      "measurement_complete": 1,
+      "result_summary": {
+        "acceptance_committed": false,
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e"
+      },
+      "stages": [
+        {
+          "sequence": 1,
+          "name": "frozen-base-build",
+          "state": "finished",
+          "started": 1796395093.960602,
+          "record": {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "frozen-base-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 1.6859069999999998,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3831812096,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 4.805886,
+              "wall_seconds": 6.473229214025196,
+              "watchdog_violation": null
+            },
+            "stage": "frozen-base-build"
+          }
+        },
+        {
+          "sequence": 2,
+          "name": "goal-data-extract-untrusted",
+          "state": "finished",
+          "started": 1796395103.0543895,
+          "record": {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "goal-data-extract-untrusted",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 0.792592,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 1690583040,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 3.5941520000000002,
+              "wall_seconds": 3.565991507959552,
+              "watchdog_violation": null
+            },
+            "stage": "goal-data-extract-untrusted"
+          }
+        },
+        {
+          "sequence": 3,
+          "name": "kernel-goal-data-check",
+          "state": "finished",
+          "started": 1796395109.486772,
+          "record": {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "kernel-goal-data-check",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.829107,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 5791678464,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 10.527875,
+              "wall_seconds": 14.45517850597389,
+              "watchdog_violation": null
+            },
+            "stage": "kernel-goal-data-check"
+          }
+        },
+        {
+          "sequence": 4,
+          "name": "frozen-base-check",
+          "state": "finished",
+          "started": 1796395126.5541575,
+          "record": {
+            "log_sha256": "c9ed26b0a4327d94df6399fa275faa9837c630d43f9626d4a0320724d5b3918f",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "frozen-base-check",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 3.909323,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3386195968,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.074274,
+              "wall_seconds": 6.017870281008072,
+              "watchdog_violation": null
+            },
+            "stage": "frozen-base-check"
+          }
+        },
+        {
+          "sequence": 5,
+          "name": "frozen-statements-build",
+          "state": "finished",
+          "started": 1796395135.2312217,
+          "record": {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "frozen-statements-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 1.624422,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3808550912,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.847234,
+              "wall_seconds": 4.476245213998482,
+              "watchdog_violation": null
+            },
+            "stage": "frozen-statements-build"
+          }
+        },
+        {
+          "sequence": 6,
+          "name": "independent-goal-inspect",
+          "state": "finished",
+          "started": 1796395142.5001562,
+          "record": {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "independent-goal-inspect",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.365634,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 5759557632,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 7.908338,
+              "wall_seconds": 12.103895094012842,
+              "watchdog_violation": null
+            },
+            "stage": "independent-goal-inspect"
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_00d7d912baf42725ce0a42ae4163bf34",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "goal-data-extract-untrusted.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_135d601070ecba910f491584eff5222c",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "frozen-statements-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_18b4d45c1c6b334341bd0db2dc0158f2",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "independent-goal-inspect.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_1af27eefeaf01232362373a1e379bcb8",
+          "size_bytes": 18318,
+          "sha256": "c0bf679f0a8d46848e10c2ecb653f99fed0e1b5344cd71cea2004b191a9ae1db",
+          "chunk_bytes": 65536,
+          "label": "verified-goal.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_1d965968fa1e18faad25e97057a036a8",
+          "size_bytes": 45392,
+          "sha256": "f0e02321ddfc2b0460383186dca93765ab52b27a9d54e751f01efffa887aa59c",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_2094d7ad8701501cf8e184adff8e3abf",
+          "size_bytes": 24414,
+          "sha256": "e5db78963ac167598060f012beeac0349463f658bc08ae74b966d1ba99c58706",
+          "chunk_bytes": 65536,
+          "label": "kernel-goal.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 45,
+          "sha256": "8a59ad23db07ded073f0bfddeae696ff7bc01fae19284e48abc1e00e446461fb",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_355f1bc9bb8ea2e2fe474093d89a3152",
+          "size_bytes": 18306,
+          "sha256": "edadd6e43a3b345801a69b988cebce18d4414ca053caad6a584f90ec04e6ed63",
+          "chunk_bytes": 65536,
+          "label": "inspected-goal.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_46dbba62fd6eb526d78d7a6d1866091a",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "frozen-base-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_4a2c2110ddc5c2da94f831f0dab23cd4",
+          "size_bytes": 29694,
+          "sha256": "354f0e4b081adb855d6371b530de6bb5616e5ac2463f210057f36357a246b391",
+          "chunk_bytes": 65536,
+          "label": "verification-result.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_6db54da2074c340d71cba98cc913426a",
+          "size_bytes": 118,
+          "sha256": "b7b029f3ad7e906b75129f61b589c2f53207843af3af225d4608e3997b02f77c",
+          "chunk_bytes": 65536,
+          "label": "kernel-goal-request.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_6eec6b14bff421cf03231f4dae7db72a",
+          "size_bytes": 142,
+          "sha256": "557155355cb306e298e4bfeef59365f7a755f5d7e6a814499efac05b8bec0842",
+          "chunk_bytes": 65536,
+          "label": "extract-goal-request.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_78e369f2dec738a598fd1d251d24ecd8",
+          "size_bytes": 8402,
+          "sha256": "65f35175de22420e3a8ad92575bf0f10efb53702a28d857d376080a08b6d9dd5",
+          "chunk_bytes": 65536,
+          "label": "progress.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_8118f53638d03cb926522e1185ba99e1",
+          "size_bytes": 49536,
+          "sha256": "41250de64ee41a9dd1493c274bd60a0a3786942a855e3a566ddaa399959ef107",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_821d2e148a90fc024358d77fbae87acf",
+          "size_bytes": 5212,
+          "sha256": "e9a7502ced3cc83653fd19d2ee902e07c988f043182ca9787fce96af079fda98",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 5212,
+          "sha256": "e9a7502ced3cc83653fd19d2ee902e07c988f043182ca9787fce96af079fda98",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_a3434f9ff79bddb547fc3c5d3e4420fc",
+          "size_bytes": 16238,
+          "sha256": "e99b824066c092151f859f27bfcbae0699fbe463fb5ea71ed8061e3d0f4d4281",
+          "chunk_bytes": 65536,
+          "label": "extract-goal.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_a4bde701bf05df1d5b05976ec2cddbd9",
+          "size_bytes": 3168,
+          "sha256": "4a878947ba5667e486884d027fad68810fe3d93cdd1ba3f1f6c9d06d1c828180",
+          "chunk_bytes": 65536,
+          "label": "Statements.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_a62867ef3f927273832d7766b3051830",
+          "size_bytes": 6958,
+          "sha256": "0db9e0cc1b391f5d936dccbdf18b18c831a0be6a79d547e9b5bcc6146bbb8552",
+          "chunk_bytes": 65536,
+          "label": "inspect-goal.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_b0fe4e3829842d1f27fa923a8c8d6bb8",
+          "size_bytes": 443,
+          "sha256": "114291c128f82d9ec0da5b9ae8aece488feecdaaa4f719975f38c0054debe04a",
+          "chunk_bytes": 65536,
+          "label": "complete.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_c306188861134481f7e96d2e7cf959eb",
+          "size_bytes": 45392,
+          "sha256": "f0e02321ddfc2b0460383186dca93765ab52b27a9d54e751f01efffa887aa59c",
+          "chunk_bytes": 65536,
+          "label": "verified-goal.json.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_dc41105ec38d6066fab20b78894a088a",
+          "size_bytes": 19370,
+          "sha256": "fca96d9a2c3aee6f498b7e52a0cbd25924ea42cc9709384df7fb85a4a0992e6d",
+          "chunk_bytes": 65536,
+          "label": "raw-goal-data.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_df9551fd455034c1deb59d62c2db6752",
+          "size_bytes": 28910,
+          "sha256": "b9b1a17170f626131d6ad4510a9f9b07729cdb1054dc544562856131ea83094c",
+          "chunk_bytes": 65536,
+          "label": "receipt.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_e54f8517bd160057aa9549403e4c64b0",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "kernel-goal-data-check.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_e65cacc07aa5048676a8a8445d438355",
+          "size_bytes": 247,
+          "sha256": "179987fb7db56288047494190cc15440490004d42620e3dd5242e18a5a9e2be7",
+          "chunk_bytes": 65536,
+          "label": "inspect-request.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_e878c78be5cc0d749d389849e3b17df7",
+          "size_bytes": 21,
+          "sha256": "c9ed26b0a4327d94df6399fa275faa9837c630d43f9626d4a0320724d5b3918f",
+          "chunk_bytes": 65536,
+          "label": "frozen-base-check.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_fe9505fc95016257fb54cb61b316cf10",
+          "size_bytes": 70,
+          "sha256": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b",
+          "chunk_bytes": 65536,
+          "label": "Statements.lean",
+          "encoding": "base64"
+        }
+      ]
+    }
+  ],
+  "unknown_cpu_attempts": [
+    "attempt_2dd6dd6c2bfc46f9bac8e4965922c23d"
+  ],
+  "measured_completed_stage_user_cpu_seconds": 124.624869,
+  "measured_total_user_cpu_seconds": null,
+  "charged_user_cpu_seconds": 304.624869,
+  "model_tokens": null,
+  "parent_cpu_seconds": null,
+  "new_preparations": 1,
+  "limits_unchanged": true,
+  "host_lean_execution": false,
+  "note": "One interrupted Explore lacked trusted metrics; measured total is unknown and its full 180-second reservation was charged. Actual failed/interrupted source and logs retained. No efficiency or preregistered prediction claim."
+}
