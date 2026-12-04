@@ -1,0 +1,379 @@
+{
+  "joint_source": "PR228@65f66825de8559dedb3fc4bba1abb73b061521fc",
+  "quota_source": "PR224@3819ed7d13eef81b41d958d2c1d57d9a23bca345",
+  "price_per_review": 100000,
+  "signed_covariance_checks": {
+    "adjacent_X_correlation_abs_upper": "113/100000",
+    "lag_two_X_correlation_lower": "161/500",
+    "adjacent_Z_sign_covariance_lower": "0.4225",
+    "lifted_adjacent_Z_correlation_lower": "211/500"
+  },
+  "free_initial": [
+    460000,
+    460500,
+    461000,
+    461500,
+    462000,
+    462500,
+    463000,
+    463500,
+    464000,
+    464500,
+    465000,
+    465500,
+    466000,
+    466500,
+    467000,
+    467500,
+    468000,
+    468500,
+    469000,
+    469500,
+    470000
+  ],
+  "free_suffix_levels": [
+    452500,
+    455000,
+    457500,
+    460000,
+    462500,
+    465000,
+    467500,
+    470000
+  ],
+  "fixed_initial": [
+    472000,
+    480000,
+    488000,
+    496000,
+    504000,
+    512000
+  ],
+  "fixed_fresh_offsets": [
+    -12500,
+    -10000,
+    -7500,
+    -5000,
+    -2500,
+    0,
+    2500,
+    5000,
+    7500
+  ],
+  "fixed_flexible_suffix_levels": [
+    462500,
+    465000,
+    467500,
+    470000,
+    472500,
+    475000,
+    477500,
+    480000,
+    482500,
+    485000,
+    487500,
+    490000
+  ],
+  "small_search_checks": 243,
+  "scenarios": [
+    {
+      "minimum_far_windows": 16,
+      "rows_in_grid": 54,
+      "rows_searched": 46,
+      "previous_preparation_cap": 781000,
+      "previous_write_cap": 35609500,
+      "previous_power_reproduced_lower": "0.953723490379554",
+      "write_cap_decrease": 238500,
+      "nominal_joint_pass_lower": "0.951019475362112",
+      "nominal_short_pass_lower": "0.991755166906315",
+      "nominal_extension_given_short_pass_lower": "0.958925657356266",
+      "solution": {
+        "initial_baths": 488000,
+        "initial_baths_used_in_short_test": 488000,
+        "post_short_new_baths_cap": 287500,
+        "total_bath_preparation_cap": 775500,
+        "short_count_thresholds": [
+          261919,
+          242401
+        ],
+        "groups": [
+          {
+            "first_write": 17,
+            "last_write": 41,
+            "old_quota_per_window": 187500,
+            "terminal_baths": 475000,
+            "count_thresholds": [
+              254952,
+              235955
+            ]
+          },
+          {
+            "first_write": 42,
+            "last_write": 48,
+            "old_quota_per_window": 180000,
+            "terminal_baths": 467500,
+            "count_thresholds": [
+              250933,
+              232235
+            ]
+          },
+          {
+            "first_write": 49,
+            "last_write": 64,
+            "old_quota_per_window": 152500,
+            "terminal_baths": 440000,
+            "count_thresholds": [
+              236196,
+              218598
+            ]
+          }
+        ],
+        "max_total_writes": 35371000
+      },
+      "resources": {
+        "planned_reviews": [
+          340000,
+          375000,
+          400000,
+          425000,
+          445000,
+          465000,
+          480000,
+          488000,
+          653000,
+          688000,
+          703000,
+          713000,
+          723000,
+          733000,
+          743000,
+          753000,
+          763000,
+          773000,
+          775500
+        ],
+        "expected_writes_upper": "29696472.632336431797000",
+        "expected_reviews_upper": "8.923971164307505",
+        "priced_expectation_upper": "30588869.748767182297000"
+      },
+      "pr224_conditional_reference": "0.958067360315082"
+    },
+    {
+      "minimum_far_windows": 1,
+      "rows_in_grid": 54,
+      "rows_searched": 54,
+      "previous_preparation_cap": 663500,
+      "previous_write_cap": 34137000,
+      "previous_power_reproduced_lower": "0.953716936528898",
+      "write_cap_decrease": 243500,
+      "nominal_joint_pass_lower": "0.951012541785567",
+      "nominal_short_pass_lower": "0.991755166906315",
+      "nominal_extension_given_short_pass_lower": "0.958918666138296",
+      "solution": {
+        "initial_baths": 488000,
+        "initial_baths_used_in_short_test": 488000,
+        "post_short_new_baths_cap": 170000,
+        "total_bath_preparation_cap": 658000,
+        "short_count_thresholds": [
+          261919,
+          242401
+        ],
+        "groups": [
+          {
+            "first_write": 17,
+            "last_write": 24,
+            "old_quota_per_window": 312500,
+            "terminal_baths": 482500,
+            "count_thresholds": [
+              258971,
+              239674
+            ]
+          },
+          {
+            "first_write": 25,
+            "last_write": 63,
+            "old_quota_per_window": 305000,
+            "terminal_baths": 475000,
+            "count_thresholds": [
+              254952,
+              235955
+            ]
+          },
+          {
+            "first_write": 64,
+            "last_write": 64,
+            "old_quota_per_window": 152500,
+            "terminal_baths": 322500,
+            "count_thresholds": [
+              173219,
+              160321
+            ]
+          }
+        ],
+        "max_total_writes": 33893500
+      },
+      "resources": {
+        "planned_reviews": [
+          340000,
+          375000,
+          400000,
+          425000,
+          445000,
+          465000,
+          480000,
+          488000,
+          563000,
+          583000,
+          593000,
+          603000,
+          613000,
+          623000,
+          633000,
+          643000,
+          648000,
+          655500,
+          658000
+        ],
+        "expected_writes_upper": "28388667.493331713547000",
+        "expected_reviews_upper": "8.161244408512086",
+        "priced_expectation_upper": "29204791.934182922147000"
+      },
+      "pr224_conditional_reference": "0.958069002677641"
+    },
+    {
+      "minimum_far_windows": 0,
+      "rows_in_grid": 21,
+      "rows_searched": 21,
+      "previous_preparation_cap": 470000,
+      "previous_write_cap": 30472500,
+      "previous_power_reproduced_lower": "0.953602113938005",
+      "write_cap_decrease": 180000,
+      "nominal_joint_pass_lower": "0.951033351075797",
+      "nominal_short_pass_lower": "0.987542317212542",
+      "nominal_extension_given_short_pass_lower": "0.963030479301589",
+      "solution": {
+        "initial_baths": 467500,
+        "initial_baths_used_in_short_test": 467500,
+        "post_short_new_baths_cap": 0,
+        "total_bath_preparation_cap": 467500,
+        "short_count_thresholds": [
+          250933,
+          232235
+        ],
+        "groups": [
+          {
+            "first_write": 17,
+            "last_write": 51,
+            "old_quota_per_window": 467500,
+            "terminal_baths": 467500,
+            "count_thresholds": [
+              250933,
+              232235
+            ]
+          },
+          {
+            "first_write": 52,
+            "last_write": 52,
+            "old_quota_per_window": 462500,
+            "terminal_baths": 462500,
+            "count_thresholds": [
+              248254,
+              229756
+            ]
+          },
+          {
+            "first_write": 53,
+            "last_write": 64,
+            "old_quota_per_window": 460000,
+            "terminal_baths": 460000,
+            "count_thresholds": [
+              246914,
+              228516
+            ]
+          }
+        ],
+        "max_total_writes": 30292500
+      },
+      "resources": {
+        "planned_reviews": [
+          335000,
+          370000,
+          390000,
+          405000,
+          415000,
+          425000,
+          435000,
+          445000,
+          455000,
+          467500
+        ],
+        "expected_writes_upper": "26061813.191306005847500",
+        "expected_reviews_upper": "6.060131092480850",
+        "priced_expectation_upper": "26667826.300554090847500"
+      },
+      "pr224_conditional_reference": "0.963077717639945",
+      "conditional_preserving_alternative": {
+        "minimum_far_windows": 0,
+        "rows_in_grid": 21,
+        "rows_searched": 21,
+        "previous_preparation_cap": 470000,
+        "previous_write_cap": 30472500,
+        "previous_power_reproduced_lower": "0.953602113938005",
+        "write_cap_decrease": 175000,
+        "nominal_joint_pass_lower": "0.951113519603157",
+        "nominal_short_pass_lower": "0.987542317212542",
+        "nominal_extension_given_short_pass_lower": "0.963111659141645",
+        "solution": {
+          "initial_baths": 467500,
+          "initial_baths_used_in_short_test": 467500,
+          "post_short_new_baths_cap": 0,
+          "total_bath_preparation_cap": 467500,
+          "short_count_thresholds": [
+            250933,
+            232235
+          ],
+          "groups": [
+            {
+              "first_write": 17,
+              "last_write": 52,
+              "old_quota_per_window": 467500,
+              "terminal_baths": 467500,
+              "count_thresholds": [
+                250933,
+                232235
+              ]
+            },
+            {
+              "first_write": 53,
+              "last_write": 64,
+              "old_quota_per_window": 460000,
+              "terminal_baths": 460000,
+              "count_thresholds": [
+                246914,
+                228516
+              ]
+            }
+          ],
+          "max_total_writes": 30297500
+        },
+        "resources": {
+          "planned_reviews": [
+            335000,
+            370000,
+            390000,
+            405000,
+            415000,
+            425000,
+            435000,
+            445000,
+            455000,
+            467500
+          ],
+          "expected_writes_upper": "26063647.128762028762500",
+          "expected_reviews_upper": "6.062158163846643",
+          "priced_expectation_upper": "26669862.945146693062500"
+        }
+      }
+    }
+  ]
+}
