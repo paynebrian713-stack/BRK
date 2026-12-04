@@ -1,0 +1,13 @@
+/local/brk/data/artifacts/attempt_5f47567aa4344418b1818a1a8ae4327b/Candidate.lean:89:2: error: OD_COARSE_COMPLETE
+KB :
+  let q := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  let S := fun s z => Real.exp (s ^ 2 - z ^ 2) * (2 * s * Real.cos (2 * s * z) - 2 * z * Real.sin (2 * s * z));
+  let Z := fun s z => Real.exp (s ^ 2 - z ^ 2) * (-2 * z * Real.cos (2 * s * z) - 2 * s * Real.sin (2 * s * z));
+  let X := fun s z =>
+    Real.exp (s ^ 2 - z ^ 2) * (-8 * s * z * Real.cos (2 * s * z) + (4 * z ^ 2 - 4 * s ^ 2 - 2) * Real.sin (2 * s * z));
+  ∀ (s z : ℝ),
+    |s| ≤ 2 →
+      |q s z| ≤ 32 * (1 + z ^ 2) * Real.exp (4 - z ^ 2) ∧
+        |S s z| ≤ 32 * (1 + z ^ 2) * Real.exp (4 - z ^ 2) ∧
+          |Z s z| ≤ 32 * (1 + z ^ 2) * Real.exp (4 - z ^ 2) ∧ |X s z| ≤ 32 * (1 + z ^ 2) * Real.exp (4 - z ^ 2)
+⊢ target

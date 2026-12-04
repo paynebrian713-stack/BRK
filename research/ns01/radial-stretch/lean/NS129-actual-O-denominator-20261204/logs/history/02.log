@@ -1,0 +1,272 @@
+/local/brk/data/artifacts/attempt_7e8e805cb1cf4f028cc907b640acaa85/Candidate.lean:572:14: error: unexpected token '|*'; expected '|' or '|ₘ'
+/local/brk/data/artifacts/attempt_7e8e805cb1cf4f028cc907b640acaa85/Candidate.lean:74:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_7e8e805cb1cf4f028cc907b640acaa85/Candidate.lean:85:42: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.eq_of_ae_eq`
+/local/brk/data/artifacts/attempt_7e8e805cb1cf4f028cc907b640acaa85/Candidate.lean:88:12: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.eqOn_open_of_ae_eq`
+/local/brk/data/artifacts/attempt_7e8e805cb1cf4f028cc907b640acaa85/Candidate.lean:108:8: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [← hz]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/local/brk/data/artifacts/attempt_7e8e805cb1cf4f028cc907b640acaa85/Candidate.lean:170:14: warning: `ext` did not consume the patterns `t`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/local/brk/data/artifacts/attempt_7e8e805cb1cf4f028cc907b640acaa85/Candidate.lean:172:12: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/local/brk/data/artifacts/attempt_7e8e805cb1cf4f028cc907b640acaa85/Candidate.lean:172:44: warning: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_7e8e805cb1cf4f028cc907b640acaa85/Candidate.lean:452:8: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [F] at frneg
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/local/brk/data/artifacts/attempt_7e8e805cb1cf4f028cc907b640acaa85/Candidate.lean:456:8: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [F, d3] at frneg
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/local/brk/data/artifacts/attempt_7e8e805cb1cf4f028cc907b640acaa85/Candidate.lean:557:6: error: Type mismatch: After simplification, term
+  avgCont q (fun θ => Real.sin θ ^ 2)
+    (ContDiff.of_le smoothQ
+      (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat (WithTop ℕ∞) Nat.cast_zero)
+        (Mathlib.Meta.NormNum.isNat_ofNat (WithTop ℕ∞) Nat.cast_one) (Eq.refl true)))
+    (ContDiff.of_le smoothW0
+      (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat (WithTop ℕ∞) Nat.cast_zero)
+        (Mathlib.Meta.NormNum.isNat_ofNat (WithTop ℕ∞) Nat.cast_one) (Eq.refl true)))
+ has type
+  @Continuous (ℝ × ℝ) ℝ instTopologicalSpaceProd PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun p =>
+    2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (p.1 * Real.cos θ) p.2
+but is expected to have type
+  @Continuous (ℝ × ℝ) ℝ instTopologicalSpaceProd PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (Function.uncurry fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z)
+/local/brk/data/artifacts/attempt_7e8e805cb1cf4f028cc907b640acaa85/Candidate.lean:560:6: error: Type mismatch: After simplification, term
+  avgCont S (fun θ => Real.sin θ ^ 2 * Real.cos θ)
+    (ContDiff.of_le smoothS
+      (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat (WithTop ℕ∞) Nat.cast_zero)
+        (Mathlib.Meta.NormNum.isNat_ofNat (WithTop ℕ∞) Nat.cast_one) (Eq.refl true)))
+    (ContDiff.of_le smoothW1
+      (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat (WithTop ℕ∞) Nat.cast_zero)
+        (Mathlib.Meta.NormNum.isNat_ofNat (WithTop ℕ∞) Nat.cast_one) (Eq.refl true)))
+ has type
+  @Continuous (ℝ × ℝ) ℝ instTopologicalSpaceProd PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun p =>
+    2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ * S (p.1 * Real.cos θ) p.2
+but is expected to have type
+  @Continuous (ℝ × ℝ) ℝ instTopologicalSpaceProd PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (Function.uncurry fun r z =>
+      2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ * S (r * Real.cos θ) z)
+/local/brk/data/artifacts/attempt_7e8e805cb1cf4f028cc907b640acaa85/Candidate.lean:563:6: error: Type mismatch: After simplification, term
+  avgCont Z (fun θ => Real.sin θ ^ 2)
+    (ContDiff.of_le smoothZ
+      (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat (WithTop ℕ∞) Nat.cast_zero)
+        (Mathlib.Meta.NormNum.isNat_ofNat (WithTop ℕ∞) Nat.cast_one) (Eq.refl true)))
+    (ContDiff.of_le smoothW0
+      (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat (WithTop ℕ∞) Nat.cast_zero)
+        (Mathlib.Meta.NormNum.isNat_ofNat (WithTop ℕ∞) Nat.cast_one) (Eq.refl true)))
+ has type
+  @Continuous (ℝ × ℝ) ℝ instTopologicalSpaceProd PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun p =>
+    2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Z (p.1 * Real.cos θ) p.2
+but is expected to have type
+  @Continuous (ℝ × ℝ) ℝ instTopologicalSpaceProd PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (Function.uncurry fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Z (r * Real.cos θ) z)
+/local/brk/data/artifacts/attempt_7e8e805cb1cf4f028cc907b640acaa85/Candidate.lean:567:6: error: Type mismatch: After simplification, term
+  avgCont X (fun θ => Real.sin θ ^ 2 * Real.cos θ) sX
+    (ContDiff.of_le smoothW1
+      (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat (WithTop ℕ∞) Nat.cast_zero)
+        (Mathlib.Meta.NormNum.isNat_ofNat (WithTop ℕ∞) Nat.cast_one) (Eq.refl true)))
+ has type
+  @Continuous (ℝ × ℝ) ℝ instTopologicalSpaceProd PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun p =>
+    2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ * X (p.1 * Real.cos θ) p.2
+but is expected to have type
+  @Continuous (ℝ × ℝ) ℝ instTopologicalSpaceProd PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (Function.uncurry fun r z =>
+      2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ * X (r * Real.cos θ) z)
+/local/brk/data/artifacts/attempt_7e8e805cb1cf4f028cc907b640acaa85/Candidate.lean:569:72: error: unsolved goals
+case calc.step
+GI :
+  ∀ (b : ℝ), 0 < b → ∀ (n : ℕ), MeasureTheory.Integrable (fun z => z ^ n * Real.exp (-b * z ^ 2)) MeasureTheory.volume
+PG : ∀ (b : ℝ), 0 < b → ∀ (n : ℕ), MeasureTheory.MemLp (fun z => z ^ n * Real.exp (-b * z ^ 2)) 2 MeasureTheory.volume
+CM :
+  let radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  ∀ (p : ℝ → ℝ), Continuous p → ∀ (B : ℝ), (∀ (r : ℝ), B ≤ r → p r = 0) → MeasureTheory.MemLp p 2 radial
+RG :
+  let radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  MeasureTheory.MemLp (fun r => Real.exp (-r ^ 2)) 2 radial
+PL :
+  ∀ (ν κ : MeasureTheory.Measure ℝ) [MeasureTheory.SigmaFinite ν] [MeasureTheory.SigmaFinite κ] (p q : ℝ → ℝ),
+    MeasureTheory.MemLp p 2 ν → MeasureTheory.MemLp q 2 κ → MeasureTheory.MemLp (fun x => p x.1 * q x.2) 2 (ν.prod κ)
+WZERO :
+  let radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  ∀ (G : ℝ → ℝ → ℝ),
+    (∀ (z : ℝ), ContinuousOn (fun r => G r z) (Set.Ioi 0)) →
+      (∀ (r : ℝ), 0 < r → Continuous (G r)) →
+        (fun x => G x.1 x.2) =ᵐ[radial.prod MeasureTheory.volume] 0 → ∀ (r : ℝ), 0 < r → ∀ (z : ℝ), G r z = 0
+NZ :
+  ∀ (μ : MeasureTheory.Measure (ℝ × ℝ)) (f : ℝ × ℝ → ℝ),
+    MeasureTheory.MemLp f 2 μ → ¬f =ᵐ[μ] 0 → 0 < (MeasureTheory.eLpNorm f 2 μ).toReal
+CONST : ∀ (f : ℝ → ℝ), (∀ (z : ℝ), HasDerivAt f 0 z) → ∀ (z : ℝ), f z = f 0
+N : WithTop ℕ∞ := ↑⊤
+q : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z
+L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ :=
+  fun f r z => iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z
+qreal : ∀ (s z : ℝ), q s z = Real.exp (s ^ 2 - z ^ 2) * Real.cos (2 * s * z)
+mass2 : 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ ^ 2 = 1 / 4
+S : ℝ → ℝ → ℝ := fun s z => Real.exp (s ^ 2 - z ^ 2) * (2 * s * Real.cos (2 * s * z) - 2 * z * Real.sin (2 * s * z))
+T : ℝ → ℝ → ℝ :=
+  fun s z =>
+    Real.exp (s ^ 2 - z ^ 2) * ((2 + 4 * s ^ 2 - 4 * z ^ 2) * Real.cos (2 * s * z) - 8 * s * z * Real.sin (2 * s * z))
+de : ∀ (s z : ℝ), HasDerivAt (fun t => Real.exp (t ^ 2 - z ^ 2)) (2 * s * Real.exp (s ^ 2 - z ^ 2)) s
+ha : ∀ (s z : ℝ), HasDerivAt (fun t => 2 * t * z) (2 * z) s
+dc : ∀ (s z : ℝ), HasDerivAt (fun t => Real.cos (2 * t * z)) (-Real.sin (2 * s * z) * (2 * z)) s
+ds : ∀ (s z : ℝ), HasDerivAt (fun t => Real.sin (2 * t * z)) (Real.cos (2 * s * z) * (2 * z)) s
+dq : ∀ (s z : ℝ), HasDerivAt (fun t => q t z) (S s z) s
+dS : ∀ (s z : ℝ), HasDerivAt (fun t => S t z) (T s z) s
+under :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (x θ : ℝ), HasDerivAt (fun t => f t θ) (g x θ) x) →
+        ∀ (x : ℝ), HasDerivAt (fun t => ∫ (θ : ℝ) in 0..Real.pi, f t θ) (∫ (θ : ℝ) in 0..Real.pi, g x θ) x
+hm : ∀ (r c : ℝ), HasDerivAt (fun t => t * c) c r
+sQ : ContDiff ℝ 1 fun p => Real.exp (p.1 ^ 2 - p.2 ^ 2) * Real.cos (2 * p.1 * p.2)
+sS :
+  ContDiff ℝ 1 fun p =>
+    Real.exp (p.1 ^ 2 - p.2 ^ 2) * (2 * p.1 * Real.cos (2 * p.1 * p.2) - 2 * p.2 * Real.sin (2 * p.1 * p.2))
+sZ :
+  ContDiff ℝ 1 fun p =>
+    Real.exp (p.1 ^ 2 - p.2 ^ 2) * (-2 * p.2 * Real.cos (2 * p.1 * p.2) - 2 * p.1 * Real.sin (2 * p.1 * p.2))
+angleR : ∀ (z : ℝ), ContDiff ℝ 1 fun p => (p.1 * Real.cos p.2, z)
+angleZ : ∀ (r : ℝ), ContDiff ℝ 1 fun p => (r * Real.cos p.2, p.1)
+radialCalc :
+  ∀ (f g : ℝ → ℝ → ℝ) (w : ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      ContDiff ℝ 1 w →
+        (∀ (s z : ℝ), HasDerivAt (fun t => f t z) (g s z) s) →
+          ∀ (r z : ℝ),
+            HasDerivAt (fun t => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, w θ * f (t * Real.cos θ) z)
+              (2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, w θ * Real.cos θ * g (r * Real.cos θ) z) r
+axialCalc :
+  ∀ (f g : ℝ → ℝ → ℝ) (w : ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      ContDiff ℝ 1 w →
+        (∀ (s z : ℝ), HasDerivAt (f s) (g s z) z) →
+          ∀ (r z : ℝ),
+            HasDerivAt (fun t => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, w θ * f (r * Real.cos θ) t)
+              (2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, w θ * g (r * Real.cos θ) z) z
+smoothQ : ContDiff ℝ 1 (Function.uncurry q)
+smoothS : ContDiff ℝ 1 (Function.uncurry S)
+smoothW0 : ContDiff ℝ 1 fun θ => Real.sin θ ^ 2
+smoothW1 : ContDiff ℝ 1 fun θ => Real.sin θ ^ 2 * Real.cos θ
+I : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ * S (r * Real.cos θ) z
+dy : ∀ (r z : ℝ), HasDerivAt (fun t => Y t z) (I r z) r
+yr : ∀ (z : ℝ), (deriv fun t => Y t z) = fun r => I r z
+dI :
+  ∀ (r z : ℝ),
+    HasDerivAt (fun t => I t z)
+      (2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ ^ 2 * T (r * Real.cos θ) z) r
+Z : ℝ → ℝ → ℝ := fun s z => Real.exp (s ^ 2 - z ^ 2) * (-2 * z * Real.cos (2 * s * z) - 2 * s * Real.sin (2 * s * z))
+smoothZ : ContDiff ℝ 1 (Function.uncurry Z)
+dez : ∀ (s z : ℝ), HasDerivAt (fun t => Real.exp (s ^ 2 - t ^ 2)) (-2 * z * Real.exp (s ^ 2 - z ^ 2)) z
+haz : ∀ (s z : ℝ), HasDerivAt (fun t => 2 * s * t) (2 * s) z
+dcz : ∀ (s z : ℝ), HasDerivAt (fun t => Real.cos (2 * s * t)) (-Real.sin (2 * s * z) * (2 * s)) z
+dsz : ∀ (s z : ℝ), HasDerivAt (fun t => Real.sin (2 * s * t)) (Real.cos (2 * s * z) * (2 * s)) z
+dqz : ∀ (s z : ℝ), HasDerivAt (q s) (Z s z) z
+dZ : ∀ (s z : ℝ), HasDerivAt (Z s) (-T s z) z
+J : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Z (r * Real.cos θ) z
+R2 : ℝ → ℝ → ℝ :=
+  fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ ^ 2 * T (r * Real.cos θ) z
+Z2 : ℝ → ℝ → ℝ := fun r z => -(2 / Real.pi) * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * T (r * Real.cos θ) z
+dzY : ∀ (r z : ℝ), HasDerivAt (Y r) (J r z) z
+yz : ∀ (r : ℝ), deriv (Y r) = J r
+dJ : ∀ (r z : ℝ), HasDerivAt (J r) (Z2 r z) z
+yrr : ∀ (r z : ℝ), iteratedDeriv 2 (fun t => Y t z) r = R2 r z
+yzz : ∀ (r z : ℝ), iteratedDeriv 2 (Y r) z = Z2 r z
+cS : ∀ (r z : ℝ), Continuous fun θ => S (r * Real.cos θ) z
+cT : ∀ (r z : ℝ), Continuous fun θ => T (r * Real.cos θ) z
+angularCalc :
+  ∀ (f g : ℝ → ℝ),
+    (∀ (s : ℝ), HasDerivAt f (g s) s) →
+      Continuous f →
+        Continuous g →
+          ∀ (r : ℝ),
+            r * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 4 * g (r * Real.cos θ) =
+              3 * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ * f (r * Real.cos θ)
+angular :
+  ∀ (r z : ℝ),
+    r * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 4 * T (r * Real.cos θ) z =
+      3 * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ * S (r * Real.cos θ) z
+harmonic : ∀ (r z : ℝ), 0 < r → L5 Y r z = 0
+lower : ∀ (r : ℝ), 0 ≤ r → r / 2 ≤ deriv (fun t => Y t 0) r
+doubleProduct :
+  ∀ (f g h : ℝ → ℝ),
+    (∀ (t : ℝ), HasDerivAt f (g t) t) →
+      (∀ (t : ℝ), HasDerivAt g (h t) t) →
+        ∀ (ρ : ℝ → ℝ),
+          ContDiff ℝ 2 ρ →
+            ∀ (r : ℝ),
+              iteratedDeriv 2 (fun t => ρ t * f t) r = deriv (deriv ρ) r * f r + 2 * deriv ρ r * g r + ρ r * h r
+product :
+  ∀ (ρ : ℝ → ℝ),
+    ContDiff ℝ 2 ρ →
+      ∀ (r z : ℝ),
+        0 < r →
+          L5 (fun t w => ρ t * Y t w) r z =
+            (deriv (deriv ρ) r + 3 / r * deriv ρ r) * Y r z + 2 * deriv ρ r * deriv (fun t => Y t z) r
+critical :
+  ∀ (ρ : ℝ → ℝ),
+    ContDiff ℝ 2 ρ →
+      ρ 0 = 1 →
+        (∀ (r : ℝ), 2 ≤ r → ρ r = 0) → ∃ r, 0 < r ∧ r < 3 ∧ deriv ρ r < 0 ∧ r * deriv (deriv ρ) r + 3 * deriv ρ r = 0
+point :
+  ∀ (ρ : ℝ → ℝ),
+    ContDiff ℝ N ρ →
+      Function.Even ρ →
+        (∀ (r : ℝ), |r| ≤ 1 → ρ r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → ρ r = 0) →
+            let y := fun r z => ρ r * Y r z;
+            let Ω := fun r z => -L5 y r z;
+            ∃ r,
+              1 ≤ r ∧
+                r ≤ 2 ∧
+                  deriv ρ r < 0 ∧
+                    r * deriv (deriv ρ) r + 3 * deriv ρ r = 0 ∧
+                      Ω r 0 = -2 * deriv ρ r * deriv (fun t => Y t 0) r ∧ -r * deriv ρ r ≤ Ω r 0 ∧ 0 < Ω r 0
+X : ℝ → ℝ → ℝ :=
+  fun s z =>
+    Real.exp (s ^ 2 - z ^ 2) * (-8 * s * z * Real.cos (2 * s * z) + (4 * z ^ 2 - 4 * s ^ 2 - 2) * Real.sin (2 * s * z))
+dSz : ∀ (s z : ℝ), HasDerivAt (S s) (X s z) z
+K : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ * X (r * Real.cos θ) z
+dIz : ∀ (r z : ℝ), HasDerivAt (I r) (K r z) z
+avgCont :
+  ∀ (f : ℝ → ℝ → ℝ) (w : ℝ → ℝ),
+    ContDiff ℝ 0 (Function.uncurry f) →
+      ContDiff ℝ 0 w → Continuous fun p => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, w θ * f (p.1 * Real.cos θ) p.2
+cY : Continuous (Function.uncurry Y)
+cI : Continuous (Function.uncurry I)
+cJ : Continuous (Function.uncurry J)
+sX : ContDiff ℝ 0 (Function.uncurry X)
+cK : Continuous (Function.uncurry K)
+a b t : ℝ
+⊢ |a| ≤ |a| + |b|
