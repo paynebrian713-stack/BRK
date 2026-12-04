@@ -1,0 +1,15 @@
+let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)
+let qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re
+let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi,(Real.sin θ)^2*qker (r*Real.cos θ) z)
+change ∀ rho : ℝ → ℝ, _
+let F0 : ℂ → ℂ := fun w => Complex.exp (w^2)
+let F1 : ℂ → ℂ := fun w => 2*w*F0 w
+let F2 : ℂ → ℂ := fun w => (2+4*w^2)*F0 w
+let F3 : ℂ → ℂ := fun w => (12*w+8*w^3)*F0 w
+have df0 (w : ℂ) : HasDerivAt F0 (F1 w) w := by
+ convert ((hasDerivAt_id w).pow 2).cexp using 1 <;> dsimp [F0,F1] <;> ring
+have df1 (w : ℂ) : HasDerivAt F1 (F2 w) w := by
+ convert ((hasDerivAt_id w).const_mul 2).mul (df0 w) using 1 <;> dsimp [F0,F1,F2] <;> ring
+have df2 (w : ℂ) : HasDerivAt F2 (F3 w) w := by
+ convert ((((hasDerivAt_id w).pow 2).const_mul 4).const_add 2).mul (df0 w) using 1 <;> dsimp [F0,F1,F2,F3] <;> ring
+fail "WE_DIAGNOSTIC_BEFORE_SMOOTH_NOT_CERTIFICATE"

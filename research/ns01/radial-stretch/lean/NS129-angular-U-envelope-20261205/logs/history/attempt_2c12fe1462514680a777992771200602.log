@@ -1,0 +1,72 @@
+/local/brk/data/artifacts/attempt_2c12fe1462514680a777992771200602/Candidate.lean:47:9: warning: `ext` did not consume the patterns `t`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/local/brk/data/artifacts/attempt_2c12fe1462514680a777992771200602/Candidate.lean:48:52: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/local/brk/data/artifacts/attempt_2c12fe1462514680a777992771200602/Candidate.lean:48:83: warning: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+/local/brk/data/artifacts/attempt_2c12fe1462514680a777992771200602/Candidate.lean:53:2: error: WE_DIAGNOSTIC_AFTER_UNDER_NOT_CERTIFICATE
+N : WithTop ℕ∞ := ↑⊤
+qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (r * Real.cos θ) z
+F0 : ℂ → ℂ := fun w => Complex.exp (w ^ 2)
+F1 : ℂ → ℂ := fun w => 2 * w * F0 w
+F2 : ℂ → ℂ := fun w => (2 + 4 * w ^ 2) * F0 w
+F3 : ℂ → ℂ := fun w => (12 * w + 8 * w ^ 3) * F0 w
+df0 : ∀ (w : ℂ), HasDerivAt F0 (F1 w) w
+df1 : ∀ (w : ℂ), HasDerivAt F1 (F2 w) w
+df2 : ∀ (w : ℂ), HasDerivAt F2 (F3 w) w
+sm0 : ContDiff ℝ 1 F0
+sm1 : ContDiff ℝ 1 F1
+sm2 : ContDiff ℝ 1 F2
+K : (ℂ → ℂ) → ℂ → ℝ → ℝ → ℝ := fun f c s z => (c * f (↑s + ↑z * Complex.I)).re
+ks :
+  ∀ (f g : ℂ → ℂ),
+    (∀ (w : ℂ), HasDerivAt f (g w) w) → ∀ (c : ℂ) (s z : ℝ), HasDerivAt (fun t => K f c t z) (K g c s z) s
+kz :
+  ∀ (f g : ℂ → ℂ),
+    (∀ (w : ℂ), HasDerivAt f (g w) w) → ∀ (c : ℂ) (s z : ℝ), HasDerivAt (fun t => K f c s t) (K g (c * Complex.I) s z) z
+smoothK : ∀ (f : ℂ → ℂ), ContDiff ℝ 1 f → ∀ (c : ℂ), ContDiff ℝ 1 (Function.uncurry (K f c))
+under :
+  ∀ (f g : ℝ → ℝ → ℝ),
+    ContDiff ℝ 1 (Function.uncurry f) →
+      (∀ (x θ : ℝ), HasDerivAt (fun t => f t θ) (g x θ) x) →
+        ∀ (x : ℝ), HasDerivAt (fun t => ∫ (θ : ℝ) in 0..Real.pi, f t θ) (∫ (θ : ℝ) in 0..Real.pi, g x θ) x
+avg : (ℂ → ℂ) → ℂ → ℕ → ℝ → ℝ → ℝ :=
+  fun f c n r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * Real.cos θ ^ n * K f c (r * Real.cos θ) z
+⊢ ∀ (rho : ℝ → ℝ),
+    ContDiff ℝ (↑⊤) rho →
+      Function.Even rho →
+        (∀ (r : ℝ), |r| ≤ 1 → rho r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → rho r = 0) →
+            have y := fun r z =>
+              rho r *
+                (fun r z =>
+                    2 / Real.pi *
+                      ∫ (θ : ℝ) in 0..Real.pi,
+                        Real.sin θ ^ 2 * (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                  r z;
+            have U := fun r z => -deriv (y r) z;
+            have p := fun r z => deriv (fun s => U s z) r;
+            have q := fun r z => deriv (U r) z;
+            have pr := fun r z => deriv (fun s => p s z) r;
+            have pz := fun r z => deriv (p r) z;
+            have qr := fun r z => deriv (fun s => q s z) r;
+            have qz := fun r z => deriv (q r) z;
+            ∃ C,
+              1 ≤ C ∧
+                have W := fun z => 2048 * C * Real.exp 4 * (1 + z ^ 2) ^ 3 * Real.exp (-z ^ 2);
+                (∀ (z : ℝ), 0 ≤ W z) ∧
+                  MeasureTheory.MemLp W 2 MeasureTheory.volume ∧
+                    ∀ r ∈ Set.Icc 0 2,
+                      ∀ (z : ℝ),
+                        |p r z| ≤ W z ∧
+                          |q r z| ≤ W z ∧ |pr r z| ≤ W z ∧ |pz r z| ≤ W z ∧ |qr r z| ≤ W z ∧ |qz r z| ≤ W z

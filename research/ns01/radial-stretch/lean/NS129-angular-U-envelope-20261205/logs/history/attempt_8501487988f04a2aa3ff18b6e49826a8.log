@@ -1,0 +1,45 @@
+/local/brk/data/artifacts/attempt_8501487988f04a2aa3ff18b6e49826a8/Candidate.lean:62:6: error: `dsimp` made no progress
+/local/brk/data/artifacts/attempt_8501487988f04a2aa3ff18b6e49826a8/Candidate.lean:67:6: error: `dsimp` made no progress
+/local/brk/data/artifacts/attempt_8501487988f04a2aa3ff18b6e49826a8/Candidate.lean:70:6: error: `dsimp` made no progress
+/local/brk/data/artifacts/attempt_8501487988f04a2aa3ff18b6e49826a8/Candidate.lean:73:2: error: WE_DIAGNOSTIC_EARLY_KERNEL_NOT_CERTIFICATE
+N : WithTop ℕ∞ := ↑⊤
+qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * qker (r * Real.cos θ) z
+F0 : ℂ → ℂ := fun w => Complex.exp (w ^ 2)
+F1 : ℂ → ℂ := fun w => 2 * w * F0 w
+F2 : ℂ → ℂ := fun w => (2 + 4 * w ^ 2) * F0 w
+F3 : ℂ → ℂ := fun w => (12 * w + 8 * w ^ 3) * F0 w
+kernel :
+  ∀ (s z : ℝ),
+    |s| ≤ 2 →
+      ‖F1 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2) ∧
+        ‖F2 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2) ∧
+          ‖F3 (↑s + ↑z * Complex.I)‖ ≤ 256 * (1 + z ^ 2) ^ 3 * Real.exp (4 - z ^ 2)
+⊢ ∀ (rho : ℝ → ℝ),
+    ContDiff ℝ (↑⊤) rho →
+      Function.Even rho →
+        (∀ (r : ℝ), |r| ≤ 1 → rho r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → rho r = 0) →
+            have y := fun r z =>
+              rho r *
+                (fun r z =>
+                    2 / Real.pi *
+                      ∫ (θ : ℝ) in 0..Real.pi,
+                        Real.sin θ ^ 2 * (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                  r z;
+            have U := fun r z => -deriv (y r) z;
+            have p := fun r z => deriv (fun s => U s z) r;
+            have q := fun r z => deriv (U r) z;
+            have pr := fun r z => deriv (fun s => p s z) r;
+            have pz := fun r z => deriv (p r) z;
+            have qr := fun r z => deriv (fun s => q s z) r;
+            have qz := fun r z => deriv (q r) z;
+            ∃ C,
+              1 ≤ C ∧
+                have W := fun z => 2048 * C * Real.exp 4 * (1 + z ^ 2) ^ 3 * Real.exp (-z ^ 2);
+                (∀ (z : ℝ), 0 ≤ W z) ∧
+                  MeasureTheory.MemLp W 2 MeasureTheory.volume ∧
+                    ∀ r ∈ Set.Icc 0 2,
+                      ∀ (z : ℝ),
+                        |p r z| ≤ W z ∧
+                          |q r z| ≤ W z ∧ |pr r z| ≤ W z ∧ |pz r z| ≤ W z ∧ |qr r z| ≤ W z ∧ |qz r z| ≤ W z

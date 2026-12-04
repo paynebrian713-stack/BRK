@@ -1,0 +1,79 @@
+let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)
+let qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re
+let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi,(Real.sin θ)^2*qker (r*Real.cos θ) z)
+change ∀ rho : ℝ → ℝ, _
+let F0 : ℂ → ℂ := fun w => Complex.exp (w^2)
+let F1 : ℂ → ℂ := fun w => 2*w*F0 w
+let F2 : ℂ → ℂ := fun w => (2+4*w^2)*F0 w
+let F3 : ℂ → ℂ := fun w => (12*w+8*w^3)*F0 w
+have df0 (w : ℂ) : HasDerivAt F0 (F1 w) w := by
+ convert ((hasDerivAt_id w).pow 2).cexp using 1 <;> (try (apply funext; intro t)) <;> dsimp [F0,F1] <;> ring
+have df1 (w : ℂ) : HasDerivAt F1 (F2 w) w := by
+ convert ((hasDerivAt_id w).const_mul 2).mul (df0 w) using 1 <;> (try (apply funext; intro t)) <;> dsimp [F0,F1,F2] <;> ring
+have df2 (w : ℂ) : HasDerivAt F2 (F3 w) w := by
+ convert ((((hasDerivAt_id w).pow 2).const_mul 4).const_add 2).mul (df0 w) using 1 <;> (try (apply funext; intro t)) <;> dsimp [F0,F1,F2,F3] <;> ring
+have sm0 : ContDiff ℝ 1 F0 := ContDiff.cexp (ContDiff.pow contDiff_id 2)
+have sm1 : ContDiff ℝ 1 F1 := ContDiff.mul (ContDiff.mul contDiff_const contDiff_id) sm0
+have sm2 : ContDiff ℝ 1 F2 := ContDiff.mul (ContDiff.add contDiff_const (ContDiff.mul contDiff_const (ContDiff.pow contDiff_id 2))) sm0
+let K : (ℂ → ℂ) → ℂ → ℝ → ℝ → ℝ := fun f c s z => (c*f ((s:ℂ)+(z:ℂ)*Complex.I)).re
+have ks (f g : ℂ → ℂ) (hd : ∀ w : ℂ, HasDerivAt f (g w) w) (c : ℂ) (s z : ℝ) :
+ HasDerivAt (fun t : ℝ => K f c t z) (K g c s z) s := by
+ have hh := ((hd ((s:ℂ)+(z:ℂ)*Complex.I)).comp (s:ℂ)
+   ((hasDerivAt_id (s:ℂ)).add_const ((z:ℂ)*Complex.I))).const_mul c
+ simpa only [K,mul_one] using! hh.real_of_complex
+have kz (f g : ℂ → ℂ) (hd : ∀ w : ℂ, HasDerivAt f (g w) w) (c : ℂ) (s z : ℝ) :
+ HasDerivAt (fun t : ℝ => K f c s t) (K g (c*Complex.I) s z) z := by
+ have ht : HasDerivAt (fun t : ℂ => (s:ℂ)+t*Complex.I) Complex.I (z:ℂ) := by
+  simpa only [one_mul] using ((hasDerivAt_id (z:ℂ)).mul_const Complex.I).const_add (s:ℂ)
+ have hh := (((hd ((s:ℂ)+(z:ℂ)*Complex.I)).comp (z:ℂ) ht).const_mul c).real_of_complex
+ convert hh using 1 <;> dsimp [K] <;> congr 1 <;> ring
+have smoothK (f : ℂ → ℂ) (hf : ContDiff ℝ 1 f) (c : ℂ) :
+ ContDiff ℝ 1 (Function.uncurry (K f c)) := by
+ have hi : ContDiff ℝ 1 (fun x : ℝ×ℝ => (x.1:ℂ)+(x.2:ℂ)*Complex.I) :=
+  ContDiff.add (Complex.ofRealCLM.contDiff.comp contDiff_fst)
+   (ContDiff.mul (Complex.ofRealCLM.contDiff.comp contDiff_snd) contDiff_const)
+ exact Complex.reCLM.contDiff.comp (ContDiff.mul contDiff_const (hf.comp hi))
+have under (f g : ℝ → ℝ → ℝ) (hf : ContDiff ℝ 1 (Function.uncurry f))
+ (hfg : ∀ x θ : ℝ, HasDerivAt (fun t => f t θ) (g x θ) x) (x : ℝ) :
+ HasDerivAt (fun t => ∫ θ in (0:ℝ)..Real.pi, f t θ) (∫ θ in (0:ℝ)..Real.pi, g x θ) x := by
+ as_aux_lemma =>
+  have hd := intervalIntegral.hasFDerivAt_integral_of_contDiffOn
+   (μ:=MeasureTheory.volume) (f:=f) (u:=Set.univ) (a:=0) (b:=Real.pi) (x₀:=x) Filter.univ_mem hf.contDiffOn
+  have he : (fun θ => fderiv ℝ (fun t => f t θ) x)=fun θ => g x θ • (1:ℝ →L[ℝ] ℝ) := by
+   funext θ
+   ext t
+   simp only [fderiv_eq_deriv_mul,(hfg x θ).deriv,ContinuousLinearMap.smul_apply,ContinuousLinearMap.one_apply,smul_eq_mul]
+  rw [he,intervalIntegral.integral_smul_const] at hd
+  simpa using! hd.hasDerivAt
+let avg : (ℂ → ℂ) → ℂ → ℕ → ℝ → ℝ → ℝ := fun f c n r z =>
+ (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi,(Real.sin θ)^2*(Real.cos θ)^n*K f c (r*Real.cos θ) z)
+have ar (f g : ℂ → ℂ) (hf : ContDiff ℝ 1 f) (hd : ∀ w : ℂ, HasDerivAt f (g w) w)
+ (c : ℂ) (n : ℕ) (r z : ℝ) : HasDerivAt (fun t : ℝ => avg f c n t z) (avg g c (n+1) r z) r := by
+ as_aux_lemma =>
+  have h1 : ContDiff ℝ 1 (fun x : ℝ×ℝ => x.1) := contDiff_fst
+  have h2 : ContDiff ℝ 1 (fun x : ℝ×ℝ => x.2) := contDiff_snd
+  have ca : ContDiff ℝ 1 (fun x : ℝ×ℝ => (x.1*Real.cos x.2,z)) := (h1.mul h2.cos).prodMk contDiff_const
+  have cw : ContDiff ℝ 1 (fun x : ℝ×ℝ => (Real.sin x.2)^2*(Real.cos x.2)^n) := (h2.sin.pow 2).mul (h2.cos.pow n)
+  have ci : ContDiff ℝ 1 (Function.uncurry (fun t θ : ℝ => (Real.sin θ)^2*(Real.cos θ)^n*K f c (t*Real.cos θ) z)) :=
+   cw.mul ((smoothK f hf c).comp ca)
+  have di (x θ : ℝ) : HasDerivAt (fun t : ℝ => (Real.sin θ)^2*(Real.cos θ)^n*K f c (t*Real.cos θ) z)
+   ((Real.sin θ)^2*(Real.cos θ)^(n+1)*K g c (x*Real.cos θ) z) x := by
+   have hm : HasDerivAt (fun t : ℝ => t*Real.cos θ) (Real.cos θ) x := by
+    simpa only [one_mul] using (hasDerivAt_id x).mul_const (Real.cos θ)
+   convert ((ks f g hd c (x*Real.cos θ) z).comp x hm).const_mul ((Real.sin θ)^2*(Real.cos θ)^n) using 1 <;> (try (apply funext; intro t)) <;>
+    dsimp only [Function.comp_def] <;> simp only [pow_succ] <;> ring
+  exact (under _ _ ci di r).const_mul (2/Real.pi)
+have az (f g : ℂ → ℂ) (hf : ContDiff ℝ 1 f) (hd : ∀ w : ℂ, HasDerivAt f (g w) w)
+ (c : ℂ) (n : ℕ) (r z : ℝ) : HasDerivAt (avg f c n r) (avg g (c*Complex.I) n r z) z := by
+ as_aux_lemma =>
+  have h1 : ContDiff ℝ 1 (fun x : ℝ×ℝ => x.1) := contDiff_fst
+  have h2 : ContDiff ℝ 1 (fun x : ℝ×ℝ => x.2) := contDiff_snd
+  have ca : ContDiff ℝ 1 (fun x : ℝ×ℝ => (r*Real.cos x.2,x.1)) := (ContDiff.mul contDiff_const h2.cos).prodMk h1
+  have cw : ContDiff ℝ 1 (fun x : ℝ×ℝ => (Real.sin x.2)^2*(Real.cos x.2)^n) := (h2.sin.pow 2).mul (h2.cos.pow n)
+  have ci : ContDiff ℝ 1 (Function.uncurry (fun t θ : ℝ => (Real.sin θ)^2*(Real.cos θ)^n*K f c (r*Real.cos θ) t)) :=
+   cw.mul ((smoothK f hf c).comp ca)
+  have di (x θ : ℝ) : HasDerivAt (fun t : ℝ => (Real.sin θ)^2*(Real.cos θ)^n*K f c (r*Real.cos θ) t)
+   ((Real.sin θ)^2*(Real.cos θ)^n*K g (c*Complex.I) (r*Real.cos θ) x) x :=
+   (kz f g hd c (r*Real.cos θ) x).const_mul _
+  exact (under _ _ ci di z).const_mul (2/Real.pi)
+fail "WE_DIAGNOSTIC_DIRECT_BEFORE_KERNEL_NOT_CERTIFICATE"
