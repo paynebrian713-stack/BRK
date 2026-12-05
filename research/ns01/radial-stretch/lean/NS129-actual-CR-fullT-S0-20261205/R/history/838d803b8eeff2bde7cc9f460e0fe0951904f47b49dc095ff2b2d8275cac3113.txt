@@ -1,0 +1,121 @@
+intro RA RB RC RD1 RD2
+have MOM : (let A : ℝ → ℝ := fun z => Real.exp (-(z^2))
+let B : ℝ → ℝ := fun z => -2*z*Real.exp (-(z^2))
+let H : ℝ → ℝ := fun z => (2-4*z^2)*Real.exp (-(z^2))
+let Vs : ℝ → ℝ := fun z => Real.exp (1/4-z^2)*(2+4*(1/4+z^2))
+let Ds : ℝ → ℝ := fun z => (1/2:ℝ)*Real.exp (1/4-z^2)*(12+48*(1/4+z^2)+16*(1/4+z^2)^2)
+let I0 : ℝ := Real.sqrt (Real.pi/2)
+(∫ z : ℝ,(deriv A z)^2)=I0 ∧ (∫ z : ℝ,(H z)^2)=3*I0 ∧
+(∫ z : ℝ,(Ds z)^2)=647*Real.exp (1/2)*I0 ∧
+(∫ z : ℝ,(z^2*H z)^2)=(57/16:ℝ)*I0 ∧
+(∫ z : ℝ,(B z*Vs z)^2)=(87/8:ℝ)*Real.exp (1/2)*Real.sqrt (Real.pi/4)
+) := by
+ as_aux_lemma =>
+  have G:(∀ b:ℝ,0<b → ∀ n:ℕ,
+    MeasureTheory.Integrable (fun z:ℝ=>z^n*Real.exp (-b*z^2)) ∧
+    2*b*(∫ z:ℝ,z^(n+2) * Real.exp (-b*z^2)) =
+    ((n+1:ℕ):ℝ) * (∫ z:ℝ,z^n*Real.exp (-b*z^2))):=by
+   have hi (b:ℝ) (hb:0<b) (n:ℕ) :
+     MeasureTheory.Integrable (fun z:ℝ=>z^n*Real.exp (-b*z^2)):=by
+    simpa only [Real.rpow_natCast] using
+     (integrable_rpow_mul_exp_neg_mul_sq (b:=b) hb
+      (s:=(n:ℝ)) (lt_of_lt_of_le (by norm_num:(-1:ℝ) < 0) (Nat.cast_nonneg n)))
+   let I (b:ℝ) (n:ℕ):ℝ:=∫ z:ℝ,z^n*Real.exp (-b*z^2)
+   have hr (b:ℝ) (hb:0<b) (n:ℕ) :
+     2*b*I b (n+2) = ((n+1:ℕ):ℝ) * I b n:=by
+    let f:ℝ → ℝ:=fun z=>z^(n+1) * Real.exp (-b*z^2)
+    let g:ℝ → ℝ:=fun z=>((n+1:ℕ):ℝ) * (z^n*Real.exp (-b*z^2)) - 2*b*(z^(n+2) * Real.exp (-b*z^2))
+    have hd (x:ℝ):HasDerivAt f (g x) x:=by
+     have hp:=(hasDerivAt_id x).pow (n+1)
+     have hq:HasDerivAt (fun z:ℝ=>-b*z^2) (-2*b*x) x:=by
+      convert ((hasDerivAt_id x).pow 2).const_mul (-b) using 1 <;> (try ext z) <;> simp only [Pi.pow_apply,id_eq] <;> ring
+     convert hp.mul hq.exp using 1 <;> (try ext z) <;> simp only [f,g,Nat.add_sub_cancel,pow_succ,Pi.mul_apply,Pi.pow_apply,id_eq] <;> ring
+    have hg:MeasureTheory.Integrable g:=((hi b hb n).const_mul ((n+1:ℕ):ℝ)).sub ((hi b hb (n+2)).const_mul (2*b))
+    have hz:=MeasureTheory.integral_eq_zero_of_hasDerivAt_of_integrable hd hg (hi b hb (n+1))
+    have he:(∫ z:ℝ,g z) = ((n+1:ℕ):ℝ) * I b n - 2*b*I b (n+2):=by
+     dsimp [g,I]
+     rw [MeasureTheory.integral_sub ((hi b hb n).const_mul _) ((hi b hb (n+2)).const_mul _)]
+     rw [MeasureTheory.integral_const_mul,MeasureTheory.integral_const_mul]
+    linarith
+   exact fun b hb n=>⟨hi b hb n,hr b hb n⟩
+  let A : ℝ → ℝ := fun z => Real.exp (-(z^2))
+  let B : ℝ → ℝ := fun z => -2*z*Real.exp (-(z^2))
+  let H : ℝ → ℝ := fun z => (2-4*z^2)*Real.exp (-(z^2))
+  let Vs : ℝ → ℝ := fun z => Real.exp (1/4-z^2)*(2+4*(1/4+z^2))
+  let Ds : ℝ → ℝ := fun z => (1/2:ℝ)*Real.exp (1/4-z^2)*(12+48*(1/4+z^2)+16*(1/4+z^2)^2)
+  let I0 : ℝ := Real.sqrt (Real.pi/2)
+  let I (b : ℝ) (n : ℕ) : ℝ := ∫ z : ℝ,z^n*Real.exp (-b*z^2)
+  let P (b a c d e k z : ℝ) : ℝ := a*(z^0*Real.exp (-b*z^2))+c*(z^2*Real.exp (-b*z^2))+d*(z^4*Real.exp (-b*z^2))+e*(z^6*Real.exp (-b*z^2))+k*(z^8*Real.exp (-b*z^2))
+  have hi (b : ℝ) (hb : 0<b) (n : ℕ) : MeasureTheory.Integrable (fun z : ℝ => z^n*Real.exp (-b*z^2)) := (G b hb n).1
+  have POLY (b : ℝ) (hb : 0<b) (a c d e k : ℝ) :
+   MeasureTheory.Integrable (P b a c d e k) ∧
+   (∫ z : ℝ,P b a c d e k z)=a*I b 0+c*I b 2+d*I b 4+e*I b 6+k*I b 8 := by
+   have h02 := ((hi b hb 0).const_mul a).add ((hi b hb 2).const_mul c)
+   have h04 := h02.add ((hi b hb 4).const_mul d)
+   have h06 := h04.add ((hi b hb 6).const_mul e)
+   refine ⟨h06.add ((hi b hb 8).const_mul k),?_⟩
+   dsimp only [P,I]
+   rw [MeasureTheory.integral_add h06 ((hi b hb 8).const_mul k),MeasureTheory.integral_add h04 ((hi b hb 6).const_mul e),MeasureTheory.integral_add h02 ((hi b hb 4).const_mul d),MeasureTheory.integral_add ((hi b hb 0).const_mul a) ((hi b hb 2).const_mul c)]
+   simp only [MeasureTheory.integral_const_mul]
+  have h20 : I 2 0=I0 := by dsimp only [I,I0];simpa only [pow_zero,one_mul] using integral_gaussian (2:ℝ)
+  have h40 : I 4 0=Real.sqrt (Real.pi/4) := by dsimp only [I];simpa only [pow_zero,one_mul] using integral_gaussian (4:ℝ)
+  have r2 := (G 2 (by norm_num) 0).2
+  have r4 := (G 2 (by norm_num) 2).2
+  have r6 := (G 2 (by norm_num) 4).2
+  have r8 := (G 2 (by norm_num) 6).2
+  have s2 := (G 4 (by norm_num) 0).2
+  have s4 := (G 4 (by norm_num) 2).2
+  have s6 := (G 4 (by norm_num) 4).2
+  norm_num at r2 r4 r6 r8 s2 s4 s6
+  simp only [← neg_mul] at r2 r4 r6 r8 s2 s4 s6
+  rw [show (fun z : ℝ => Real.exp (-2*z^2))=(fun z => z^0*Real.exp (-2*z^2)) by funext z;simp] at r2
+  rw [show (fun z : ℝ => Real.exp (-4*z^2))=(fun z => z^0*Real.exp (-4*z^2)) by funext z;simp] at s2
+  change 4*I 2 2=I 2 0 at r2
+  change 4*I 2 4=3*I 2 2 at r4
+  change 4*I 2 6=5*I 2 4 at r6
+  change 4*I 2 8=7*I 2 6 at r8
+  change 8*I 4 2=I 4 0 at s2
+  change 8*I 4 4=3*I 4 2 at s4
+  change 8*I 4 6=5*I 4 4 at s6
+  have i22 : I 2 2=I0/4 := by linarith only [r2,h20]
+  have i24 : I 2 4=3*I0/16 := by linarith only [r4,i22]
+  have i26 : I 2 6=15*I0/64 := by linarith only [r6,i24]
+  have i28 : I 2 8=105*I0/256 := by linarith only [r8,i26]
+  have i42 : I 4 2=Real.sqrt (Real.pi/4)/8 := by linarith only [s2,h40]
+  have i44 : I 4 4=3*Real.sqrt (Real.pi/4)/64 := by linarith only [s4,i42]
+  have i46 : I 4 6=15*Real.sqrt (Real.pi/4)/512 := by linarith only [s6,i44]
+  have p2 (a c d e k : ℝ) : (∫ z : ℝ,P 2 a c d e k z)=(a+c/4+3*d/16+15*e/64+105*k/256)*I0 := by
+   rw [(POLY 2 (by norm_num) a c d e k).2,h20,i22,i24,i26,i28]
+   ring
+  have p4 (a c d e : ℝ) : (∫ z : ℝ,P 4 a c d e 0 z)=(a+c/8+3*d/64+15*e/512)*Real.sqrt (Real.pi/4) := by
+   rw [(POLY 4 (by norm_num) a c d e 0).2,h40,i42,i44,i46]
+   ring
+  have Zy (z : ℝ) : Real.exp (-(z^2))^2=Real.exp (-2*z^2) := by rw [pow_two,← Real.exp_add];congr 1 <;> ring
+  have Zx (z : ℝ) : Real.exp (1/4-z^2)^2=Real.exp (1/2)*Real.exp (-2*z^2) := by rw [pow_two,← Real.exp_add,← Real.exp_add];congr 1 <;> ring
+  have da (z : ℝ) : HasDerivAt A (B z) z := by
+   convert (((hasDerivAt_id z).pow 2).neg.exp) using 1 <;> (try (apply funext;intro t)) <;> dsimp [A,B] <;> ring
+  have eB (z : ℝ) : (B z)^2=P 2 0 4 0 0 0 z := by
+   dsimp only [B,P];rw [mul_pow,mul_pow,Zy];simp only [zero_mul,zero_add,add_zero];ring
+  have eH (z : ℝ) : (H z)^2=P 2 4 (-16) 16 0 0 z := by
+   dsimp only [H,P];rw [mul_pow,Zy];simp only [pow_zero,one_mul,zero_mul,add_zero];ring
+  have eD (z : ℝ) : (Ds z)^2=Real.exp (1/2)*P 2 (625/4) 700 984 448 64 z := by
+   have de : Ds z=((25/2:ℝ)+28*z^2+8*z^4)*Real.exp (1/4-z^2) := by dsimp only [Ds];ring
+   rw [de,mul_pow,Zx];dsimp only [P];simp only [pow_zero,one_mul];ring
+  have eZ (z : ℝ) : (z^2*H z)^2=P 2 0 0 4 (-16) 16 z := by
+   rw [mul_pow,eH];dsimp only [P];simp only [zero_mul,zero_add,add_zero,pow_zero,one_mul];ring
+  have eBV (z : ℝ) : (B z*Vs z)^2=Real.exp (1/2)*P 4 0 36 96 64 0 z := by
+   have he : Real.exp (-(z^2))^2*Real.exp (1/4-z^2)^2=Real.exp (1/2)*Real.exp (-4*z^2) := by
+    rw [Zy,Zx,← Real.exp_add,← Real.exp_add,← Real.exp_add];congr 1 <;> ring
+   calc
+    _ = (36*z^2+96*z^4+64*z^6)*(Real.exp (-(z^2))^2*Real.exp (1/4-z^2)^2) := by dsimp only [B,Vs];ring
+    _ = _ := by rw [he];dsimp only [P];simp only [zero_mul,zero_add,add_zero];ring
+  have bval : (∫ z : ℝ,(deriv A z)^2)=I0 := by
+   simp_rw [(da _).deriv,eB];rw [p2];ring
+  have hval : (∫ z : ℝ,(H z)^2)=3*I0 := by simp_rw [eH];rw [p2];ring
+  have dval : (∫ z : ℝ,(Ds z)^2)=647*Real.exp (1/2)*I0 := by
+   simp_rw [eD];rw [MeasureTheory.integral_const_mul,p2];ring
+  have zval : (∫ z : ℝ,(z^2*H z)^2)=(57/16:ℝ)*I0 := by simp_rw [eZ];rw [p2];ring
+  have bvval : (∫ z : ℝ,(B z*Vs z)^2)=(87/8:ℝ)*Real.exp (1/2)*Real.sqrt (Real.pi/4) := by
+   simp_rw [eBV];rw [MeasureTheory.integral_const_mul,p4];ring
+  exact ⟨bval,hval,dval,zval,bvval⟩
+done

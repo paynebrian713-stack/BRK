@@ -1,0 +1,449 @@
+{
+  "id": "lean_883acb4179514bce946fdadf1b85e24c",
+  "task_id": "lean_883acb4179514bce946fdadf1b85e24c",
+  "research": "NS_INTERACTION_DEV_V01",
+  "request": "ns129-R-formal-v8-20261205",
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "state": "verified-lemma",
+  "current": true,
+  "current_attempt": "attempt_6e69937971444efda15758324aadc96f",
+  "candidate": {
+    "kind": "workspace_revision",
+    "mode": "formal",
+    "research_id": "NS_INTERACTION_DEV_V01",
+    "revision_hash": "7a5fa7d8352c2884987e6c4675eabea02f46209b9c56fb699a0235479abf0bfd",
+    "workspace_id": "ws_a545addfbf3a4c35b614863f73e2aa71"
+  },
+  "statement": "BRKWorkspace.candidate : BRKWorkspace.target (actual goal frozen by kernel inspection)",
+  "source_preview": "import FrozenBase\nnamespace BRKWorkspace\ntheorem candidate : BRKWorkspace.target := by\n  intro RA RB RC RD1 RD2\n  have MOM : (let A : ℝ → ℝ := fun z => Real.exp (-(z^2))\n  let B : ℝ → ℝ := fun z => -2*z*Real.exp (-(z^2))\n  let H : ℝ → ℝ := fun z => (2-4*z^2)*Real.exp (-(z^2))\n  let Vs : ℝ → ℝ := fun z => Real.exp (1/4-z^2)*(2+4*(1/4+z^2))\n  let Ds : ℝ → ℝ := fun z => (1/2:ℝ)*Real.exp (1/4-z^2)*(12+48*(1/4+z^2)+16*(1/4+z^2)^2)\n  let I0 : ℝ := Real.sqrt (Real.pi/2)\n  (∫ z : ℝ,(deriv A z)^2)=I0 ∧ (∫ z : ℝ,(H z)^2)=3*I0 ∧\n  (∫ z : ℝ,(Ds z)^2)=647*Real.exp (1/2)*I0 ∧\n  (∫ z : ℝ,(z^2*H z)^2)=(57/16:ℝ)*I0 ∧\n  (∫ z : ℝ,(B z*Vs z)^2)=(87/8:ℝ)*Real.exp (1/2)*Real.sqrt (Real.pi/4)\n  ) := by\n   as_aux_lemma =>\n    have G:(∀ b:ℝ,0<b → ∀ n:ℕ,\n      MeasureTheory.Integrable (fun z:ℝ=>z^n*Real.exp (-b*z^2)) ∧\n      2*b*(∫ z:ℝ,z^(n+2) * Real.exp (-b*z^2)) =\n      ((n+1:ℕ):ℝ) * (∫ z:ℝ,z^n*Real.exp (-b*z^2))):=by\n     have hi (b:ℝ) (hb:0<b) (n:ℕ) :\n       MeasureTheory.Integrable (fun z:ℝ=>z^n*Real.exp (-b*z^2)):=by\n      simpa only [Real.rpow_natCast] using\n       (integrable_rpow_mul_exp_neg_mul_sq (b:=b) hb\n        (s:=(n:ℝ)) (lt_of_lt_of_le (by norm_num:(-1:ℝ) < 0) (Nat.cast_nonneg n)))\n     let I (b:ℝ) (n:ℕ):ℝ:=∫ z:ℝ,z^n*Real.exp (-b*z^2)\n     have hr (b:ℝ) (hb:0<b) (n:ℕ) :\n       2*b*I b (n+2) = ((n+1:ℕ):ℝ) * I b n:=by\n      let f:ℝ → ℝ:=fun z=>z^(n+1) * Real.exp (-b*z^2)\n      let g:ℝ → ℝ:=fun z=>((n+1:ℕ):ℝ) * (z^n*Real.exp (-b*z^2)) - 2*b*(z^(n+2) * Real.exp (-b*z^2))\n      have hd (x:ℝ):HasDerivAt f (g x) x:=by\n       have hp:=(hasDerivAt_id x).pow (n+1)\n       have hq:HasDerivAt (fun z:ℝ=>-b*z^2) (-2*b*x) x:=by\n        convert ((hasDerivAt_id x).pow 2).const_mul (-b) using 1 <;> (try ext z) <;> simp only [Pi.pow_apply,id_eq] <;> ring\n       convert hp.mul hq.exp using 1 <;> (try ext z) <;> simp only [f,g,Nat.add_sub_cancel,pow_succ,Pi.mul_apply,Pi.pow_apply,id_eq] <;> ring\n      have hg:MeasureTheory.Integrable g:=((hi b hb n).const_mul ((n+1:ℕ):ℝ)).sub ((hi b hb (n+2)).cons",
+  "complete_evidence": "get_lean_attempts then read_lean_artifact",
+  "result": {
+    "acceptance_committed": true,
+    "acceptance_evidence_identity": "867383ed4ba09ee5c9fda7a3ac0fd2835b30ba77c05cf71f9b1c342ac36d7c77",
+    "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+    "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+    "actual_axiom_dependencies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actual_axiom_dependencies_by_declaration": {
+      "BRKWorkspace.candidate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "attempt_id": "attempt_6e69937971444efda15758324aadc96f",
+    "audit_artifact": "audit-3579551dec1245eba1bf7fcab61961d6.json",
+    "audit_artifact_sha256": "a20eb8e89c5c126c44d8baddc78cf1adafb2961644a6acc0e3bbfccf3f388a1b",
+    "audit_response_contains_full_dependency_graph": false,
+    "checked_statement": {
+      "format": "lean-expression-dag-v1",
+      "level_params": [],
+      "nodes": {
+        "0": [
+          "const",
+          "BRKWorkspace.target",
+          []
+        ]
+      },
+      "root": 0
+    },
+    "consumer_binding_status": "not-established",
+    "context_cache_reused": true,
+    "cumulative_limits_enforced": false,
+    "debt_settlement": false,
+    "dependency_manifest_sha256": "aa016d366e89243c89fa827b782e4b9996ddd51c04a1257ecf9b1c33b1b96a8b",
+    "diagnostics": [
+      {
+        "column": 32,
+        "file": "Candidate.lean",
+        "line": 166,
+        "message": "This simp argument is unused:",
+        "severity": "warning"
+      },
+      {
+        "column": 116,
+        "file": "Candidate.lean",
+        "line": 34,
+        "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+        "severity": "warning"
+      },
+      {
+        "column": 133,
+        "file": "Candidate.lean",
+        "line": 35,
+        "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+        "severity": "warning"
+      },
+      {
+        "column": 102,
+        "file": "Candidate.lean",
+        "line": 97,
+        "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+        "severity": "warning"
+      },
+      {
+        "column": 133,
+        "file": "Candidate.lean",
+        "line": 98,
+        "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+        "severity": "warning"
+      },
+      {
+        "column": 106,
+        "file": "Candidate.lean",
+        "line": 100,
+        "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+        "severity": "warning"
+      },
+      {
+        "column": 70,
+        "file": "Candidate.lean",
+        "line": 112,
+        "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+        "severity": "warning"
+      },
+      {
+        "column": 36,
+        "file": "Candidate.lean",
+        "line": 207,
+        "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+        "severity": "warning"
+      },
+      {
+        "column": 39,
+        "file": "Candidate.lean",
+        "line": 218,
+        "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+        "severity": "warning"
+      },
+      {
+        "column": 3,
+        "file": "Candidate.lean",
+        "line": 258,
+        "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+        "severity": "warning"
+      },
+      {
+        "column": 116,
+        "file": "Candidate.lean",
+        "line": 34,
+        "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "severity": "warning"
+      },
+      {
+        "column": 133,
+        "file": "Candidate.lean",
+        "line": 35,
+        "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "severity": "warning"
+      },
+      {
+        "column": 102,
+        "file": "Candidate.lean",
+        "line": 97,
+        "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "severity": "warning"
+      },
+      {
+        "column": 133,
+        "file": "Candidate.lean",
+        "line": 98,
+        "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "severity": "warning"
+      },
+      {
+        "column": 106,
+        "file": "Candidate.lean",
+        "line": 100,
+        "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "severity": "warning"
+      },
+      {
+        "column": 70,
+        "file": "Candidate.lean",
+        "line": 112,
+        "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "severity": "warning"
+      },
+      {
+        "column": 36,
+        "file": "Candidate.lean",
+        "line": 207,
+        "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "severity": "warning"
+      },
+      {
+        "column": 39,
+        "file": "Candidate.lean",
+        "line": 218,
+        "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "severity": "warning"
+      },
+      {
+        "column": 3,
+        "file": "Candidate.lean",
+        "line": 258,
+        "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "severity": "warning"
+      }
+    ],
+    "diagnostics_authority": "compiler stdout is untrusted diagnostic text; process exit/kernel inspection determine status",
+    "execution_mode": "continuous-research",
+    "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+    "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+    "frozen_definition_identity": "679b0528d0922f07986c10aed943e3b0a7b818190f71a5e12ade50d46586a8ab",
+    "gateway_policy": "m5-linux-container-frozen-workspace-v1",
+    "generated_source_sha256": "67d4bee516b287168cb05b52d2da8d9eb17cdb9b061fcaed8eee31c8f31ece36",
+    "is_mathematical_counterexample": false,
+    "isolation": "fresh Linux container per stage; readonly SDK and frozen imports; network disabled; cgroup memory/CPU and seccomp single-process restrictions; trusted wait4 measurements",
+    "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "leanchecker_scope": "candidate and frozen-base modules replayed against trusted installed imports; not a fresh recheck of all mathlib",
+    "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "measured_completed_stage_user_cpu_seconds": 38.252307,
+    "measured_user_cpu_seconds": 38.252307,
+    "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+    "model_tokens": null,
+    "package_binding": {
+      "mode": "formal",
+      "revision_hash": "7a5fa7d8352c2884987e6c4675eabea02f46209b9c56fb699a0235479abf0bfd",
+      "target_digest": "8f502cfc2dee3950df59d5f4cd0290d45e0aad44d2b15872694e03419351a283",
+      "underlying_package": null,
+      "workspace_id": "ws_a545addfbf3a4c35b614863f73e2aa71"
+    },
+    "parent_cpu_seconds": null,
+    "policy": "m5-workspace-formal",
+    "proof_build_identity": "013a53e8a399c39cdf11ed2f4bb11239d6c22d7431dbc56465dd713deebbcb34",
+    "proof_dependency_basis": "pure JSON expressions reconstructed and kernel checked in a fixed program; extraction is untrusted; not a minimized proof DAG",
+    "proposition_identity": "3954306dfe46ff419dbfa0881c1a6f37c7686f7921cba37fd0d9115989058035",
+    "pure_proof_data_sha256": "b097abd07bc5c1fca86ccbef1afd57178f3ae5ee70364d866ae71b45cac62300",
+    "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e",
+    "stages": [
+      {
+        "log_sha256": "383338b9b01eaa9e95e9e5bc67068edeea29e7607260da497ef40448da4aa017",
+        "run": {
+          "child_attestation": {
+            "CapEff": "0000000000000000",
+            "Gid": "11134\t11134\t11134\t11134",
+            "NSpid": "7",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Uid": "55164\t55164\t55164\t55164"
+          },
+          "compiler_execution_policy": {
+            "command_option": "-DmaxHeartbeats=2000000",
+            "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+            "max_heartbeats": 2000000,
+            "os_limits_delegated_unchanged": true
+          },
+          "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+          "container_security": {
+            "child_capabilities": "none",
+            "cpus": 2,
+            "memory_mb": 8192,
+            "network": "none",
+            "no_new_privileges": true,
+            "pids_including_threads": 128,
+            "rootfs_readonly": true,
+            "untrusted_processes": 1
+          },
+          "cpu_limit_basis": "process total CPU (user plus kernel)",
+          "exit_code": 0,
+          "isolated_stage": "candidate-build",
+          "isolation": "linux-docker-seccomp-v1",
+          "kernel_cpu_seconds": 2.140293,
+          "measurement_complete": true,
+          "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+          "peak_memory_bytes": 3935326208,
+          "resource_limited": false,
+          "timed_out": false,
+          "user_cpu_seconds": 14.502215,
+          "wall_seconds": 16.172662065015174,
+          "watchdog_violation": null
+        },
+        "stage": "candidate-build"
+      },
+      {
+        "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+        "run": {
+          "child_attestation": {
+            "CapEff": "0000000000000000",
+            "Gid": "11134\t11134\t11134\t11134",
+            "NSpid": "7",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Uid": "55164\t55164\t55164\t55164"
+          },
+          "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+          "container_security": {
+            "child_capabilities": "none",
+            "cpus": 2,
+            "memory_mb": 8192,
+            "network": "none",
+            "no_new_privileges": true,
+            "pids_including_threads": 128,
+            "rootfs_readonly": true,
+            "untrusted_processes": 1
+          },
+          "cpu_limit_basis": "process total CPU (user plus kernel)",
+          "exit_code": 0,
+          "isolated_stage": "candidate-kernel-recheck",
+          "isolation": "linux-docker-seccomp-v1",
+          "kernel_cpu_seconds": 4.247228,
+          "measurement_complete": true,
+          "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+          "peak_memory_bytes": 3411787776,
+          "resource_limited": false,
+          "timed_out": false,
+          "user_cpu_seconds": 2.527399,
+          "wall_seconds": 6.800225122016855,
+          "watchdog_violation": null
+        },
+        "stage": "candidate-kernel-recheck"
+      },
+      {
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "run": {
+          "child_attestation": {
+            "CapEff": "0000000000000000",
+            "Gid": "11134\t11134\t11134\t11134",
+            "NSpid": "7",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Uid": "55164\t55164\t55164\t55164"
+          },
+          "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+          "container_security": {
+            "child_capabilities": "none",
+            "cpus": 2,
+            "memory_mb": 8192,
+            "network": "none",
+            "no_new_privileges": true,
+            "pids_including_threads": 128,
+            "rootfs_readonly": true,
+            "untrusted_processes": 1
+          },
+          "cpu_limit_basis": "process total CPU (user plus kernel)",
+          "exit_code": 0,
+          "isolated_stage": "candidate-data-extract-untrusted",
+          "isolation": "linux-docker-seccomp-v1",
+          "kernel_cpu_seconds": 0.736198,
+          "measurement_complete": true,
+          "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+          "peak_memory_bytes": 1712189440,
+          "resource_limited": false,
+          "timed_out": false,
+          "user_cpu_seconds": 3.760014,
+          "wall_seconds": 3.7068543520290405,
+          "watchdog_violation": null
+        },
+        "stage": "candidate-data-extract-untrusted"
+      },
+      {
+        "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+        "run": {
+          "child_attestation": {
+            "CapEff": "0000000000000000",
+            "Gid": "11134\t11134\t11134\t11134",
+            "NSpid": "7",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Uid": "55164\t55164\t55164\t55164"
+          },
+          "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+          "container_security": {
+            "child_capabilities": "none",
+            "cpus": 2,
+            "memory_mb": 8192,
+            "network": "none",
+            "no_new_privileges": true,
+            "pids_including_threads": 128,
+            "rootfs_readonly": true,
+            "untrusted_processes": 1
+          },
+          "cpu_limit_basis": "process total CPU (user plus kernel)",
+          "exit_code": 0,
+          "isolated_stage": "independent-environment-audit",
+          "isolation": "linux-docker-seccomp-v1",
+          "kernel_cpu_seconds": 5.020586,
+          "measurement_complete": true,
+          "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+          "peak_memory_bytes": 5874069504,
+          "resource_limited": false,
+          "timed_out": false,
+          "user_cpu_seconds": 14.928823,
+          "wall_seconds": 19.197096544026863,
+          "watchdog_violation": null
+        },
+        "stage": "independent-environment-audit"
+      },
+      {
+        "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+        "run": {
+          "child_attestation": {
+            "CapEff": "0000000000000000",
+            "Gid": "11134\t11134\t11134\t11134",
+            "NSpid": "7",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Uid": "55164\t55164\t55164\t55164"
+          },
+          "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+          "container_security": {
+            "child_capabilities": "none",
+            "cpus": 2,
+            "memory_mb": 8192,
+            "network": "none",
+            "no_new_privileges": true,
+            "pids_including_threads": 128,
+            "rootfs_readonly": true,
+            "untrusted_processes": 1
+          },
+          "cpu_limit_basis": "process total CPU (user plus kernel)",
+          "exit_code": 0,
+          "isolated_stage": "trusted-artifact-kernel-recheck",
+          "isolation": "linux-docker-seccomp-v1",
+          "kernel_cpu_seconds": 4.25632,
+          "measurement_complete": true,
+          "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+          "peak_memory_bytes": 3413159936,
+          "resource_limited": false,
+          "timed_out": false,
+          "user_cpu_seconds": 2.533856,
+          "wall_seconds": 6.820757457986474,
+          "watchdog_violation": null
+        },
+        "stage": "trusted-artifact-kernel-recheck"
+      }
+    ],
+    "statement_audit_level": "actual Lean constants and frozen definition closure, wrapper theorem checked by kernel addDeclCore",
+    "target_bundle_digest": "8f502cfc2dee3950df59d5f4cd0290d45e0aad44d2b15872694e03419351a283",
+    "verification_wall_seconds": 73.50378946500132,
+    "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+  },
+  "binding": {
+    "budget_version": "analytic-budget-binding-not-established",
+    "context_version": "intuition-dev-01",
+    "package_binding": {
+      "mode": "formal",
+      "revision_hash": "7a5fa7d8352c2884987e6c4675eabea02f46209b9c56fb699a0235479abf0bfd",
+      "target_digest": "8f502cfc2dee3950df59d5f4cd0290d45e0aad44d2b15872694e03419351a283",
+      "underlying_package": null,
+      "workspace_id": "ws_a545addfbf3a4c35b614863f73e2aa71"
+    },
+    "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+  },
+  "debt_settlement": false,
+  "validity": {
+    "proof_record": "accepted-at-recorded-policy",
+    "policy_recognition": "same-policy",
+    "package_and_target_current": true,
+    "context_current": true,
+    "evidence_integrity": true,
+    "consumer_binding": "not-established"
+  },
+  "verification_backend": "m5-linux"
+}

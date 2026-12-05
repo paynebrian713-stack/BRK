@@ -1,0 +1,27 @@
+have G:(∀ b:ℝ,0<b → ∀ n:ℕ,
+  MeasureTheory.Integrable (fun z:ℝ=>z^n*Real.exp (-b*z^2)) ∧
+  2*b*(∫ z:ℝ,z^(n+2) * Real.exp (-b*z^2)) =
+  ((n+1:ℕ):ℝ) * (∫ z:ℝ,z^n*Real.exp (-b*z^2))):=by
+ have hi (b:ℝ) (hb:0<b) (n:ℕ) :
+   MeasureTheory.Integrable (fun z:ℝ=>z^n*Real.exp (-b*z^2)):=by
+  simpa only [Real.rpow_natCast] using
+   (integrable_rpow_mul_exp_neg_mul_sq (b:=b) hb
+    (s:=(n:ℝ)) (lt_of_lt_of_le (by norm_num:(-1:ℝ) < 0) (Nat.cast_nonneg n)))
+ let I (b:ℝ) (n:ℕ):ℝ:=∫ z:ℝ,z^n*Real.exp (-b*z^2)
+ have hr (b:ℝ) (hb:0<b) (n:ℕ) :
+   2*b*I b (n+2) = ((n+1:ℕ):ℝ) * I b n:=by
+  let f:ℝ → ℝ:=fun z=>z^(n+1) * Real.exp (-b*z^2)
+  let g:ℝ → ℝ:=fun z=>((n+1:ℕ):ℝ) * (z^n*Real.exp (-b*z^2)) - 2*b*(z^(n+2) * Real.exp (-b*z^2))
+  have hd (x:ℝ):HasDerivAt f (g x) x:=by
+   have hp:=(hasDerivAt_id x).pow (n+1)
+   have hq:HasDerivAt (fun z:ℝ=>-b*z^2) (-2*b*x) x:=by
+    convert ((hasDerivAt_id x).pow 2).const_mul (-b) using 1 <;> (try ext z) <;> simp only [Pi.pow_apply,id_eq] <;> ring
+   convert hp.mul hq.exp using 1 <;> (try ext z) <;> simp only [f,g,Nat.add_sub_cancel,pow_succ,Pi.mul_apply,Pi.pow_apply,id_eq] <;> ring
+  have hg:MeasureTheory.Integrable g:=((hi b hb n).const_mul ((n+1:ℕ):ℝ)).sub ((hi b hb (n+2)).const_mul (2*b))
+  have hz:=MeasureTheory.integral_eq_zero_of_hasDerivAt_of_integrable hd hg (hi b hb (n+1))
+  have he:(∫ z:ℝ,g z) = ((n+1:ℕ):ℝ) * I b n - 2*b*I b (n+2):=by
+   dsimp [g,I]
+   rw [MeasureTheory.integral_sub ((hi b hb n).const_mul _) ((hi b hb (n+2)).const_mul _)]
+   rw [MeasureTheory.integral_const_mul,MeasureTheory.integral_const_mul]
+  linarith
+ exact fun b hb n=>⟨hi b hb n,hr b hb n⟩
