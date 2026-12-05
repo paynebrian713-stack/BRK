@@ -1,0 +1,37 @@
+let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)
+let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re
+let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ theta in (0:ℝ)..Real.pi,(Real.sin theta)^2*q (r*Real.cos theta) z)
+let R : ℝ → ℝ → ℝ := fun a b => Real.sqrt (a^2+b^2)
+let L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun v r z => iteratedDeriv 2 (fun t : ℝ => v t z) r+(3/r)*deriv (fun t : ℝ => v t z) r+iteratedDeriv 2 (v r) z
+∀ rho : ℝ → ℝ, ContDiff ℝ N rho → Function.Even rho →
+(∀ r : ℝ, |r|≤1 → rho r=1) → (∀ r : ℝ, 2≤|r| → rho r=0) →
+let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z
+let yc : (ℝ×ℝ)×ℝ → ℝ := fun x => y (R x.1.1 x.1.2) x.2
+let bc : (ℝ×ℝ)×ℝ → (ℝ×ℝ)×ℝ := fun x =>
+ ((-x.1.1*deriv (y (R x.1.1 x.1.2)) x.2,-x.1.2*deriv (y (R x.1.1 x.1.2)) x.2),
+  2*y (R x.1.1 x.1.2) x.2+R x.1.1 x.1.2*deriv (fun r : ℝ => y r x.2) (R x.1.1 x.1.2))
+let Omega : ℝ → ℝ → ℝ := fun r z => if r=0 then 0 else -L5 y r z
+let Oc : (ℝ×ℝ)×ℝ → ℝ := fun x => Omega (R x.1.1 x.1.2) x.2
+∀ chi : ℝ → ℝ, ContDiff ℝ N chi → Function.Even chi →
+(∀ r : ℝ, |r|≤(1/4:ℝ) → chi r=1) → (∀ r : ℝ, (1/2:ℝ)≤|r| → chi r=0) →
+∀ d : ℝ, 0<d → d≤(1/4:ℝ) → ∀ gamma sigma : ℝ,
+let ell : ℝ := (d^4)⁻¹
+let A : ℝ → ℝ := fun z => Real.exp (-(z^2))
+let B : ℝ → ℝ := fun z => -2*z*Real.exp (-(z^2))
+let f : ℝ → ℝ := fun r => chi r/(r^2+d^2)
+let g : ℝ → ℝ := fun r => -(chi r*Real.log (r^2+d^2))/2
+let F : ℝ → ℝ → ℝ := fun r z => gamma*(f r*A (z/ell)+sigma*g r*B z)
+let Fc : (ℝ×ℝ)×ℝ → ℝ := fun x => F (R x.1.1 x.1.2) x.2
+let wc : (ℝ×ℝ)×ℝ → (ℝ×ℝ)×ℝ := fun x => ((-x.1.2*Fc x,x.1.1*Fc x),0)
+let uc : (ℝ×ℝ)×ℝ → (ℝ×ℝ)×ℝ := fun x => bc x+wc x
+∃ sf : SchwartzMap ((ℝ×ℝ)×ℝ) ℝ,
+∃ sw su : SchwartzMap ((ℝ×ℝ)×ℝ) ((ℝ×ℝ)×ℝ),
+∃ so : SchwartzMap ((ℝ×ℝ)×ℝ) ℝ,
+(∀ x : (ℝ×ℝ)×ℝ, sf x=Fc x) ∧
+(∀ x : (ℝ×ℝ)×ℝ, sw x=wc x) ∧
+(∀ x : (ℝ×ℝ)×ℝ, su x=uc x) ∧
+(∀ x : (ℝ×ℝ)×ℝ, so x=Oc x) ∧
+ContDiff ℝ N Fc ∧ ContDiff ℝ N wc ∧ ContDiff ℝ N uc ∧
+(∀ x : (ℝ×ℝ)×ℝ, (1/2:ℝ)≤R x.1.1 x.1.2 → Fc x=0 ∧ wc x=0) ∧
+(∀ n : ℕ, ∀ x : (ℝ×ℝ)×ℝ, (1/2:ℝ)<R x.1.1 x.1.2 → iteratedFDeriv ℝ n Fc x=0) ∧
+(∀ z : ℝ, wc ((0,0),z)=0 ∧ uc ((0,0),z)=((0,0),2*Real.exp (-(z^2))))
