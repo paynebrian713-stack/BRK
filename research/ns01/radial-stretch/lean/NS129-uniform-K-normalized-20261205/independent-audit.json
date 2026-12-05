@@ -1,0 +1,116 @@
+{
+  "passed": true,
+  "exact_identity_count": 18,
+  "identities": [
+    "gamma/epsilon calibration",
+    "actual denominator epsilon scaling",
+    "squared j upper bound slack",
+    "absorbing Jz into sqrt S slack",
+    "common actual denominator cap",
+    "calibrated normalized lower bound",
+    "cross-multiplied normalization",
+    "exact original coefficient",
+    "root conversion at L=3S",
+    "root conversion squared slack",
+    "S definition first threshold slack",
+    "S definition second threshold slack",
+    "uniform K selection Lambda exponent",
+    "delta cubic scale",
+    "signed full T normalization 1",
+    "absolute full T normalization 1",
+    "signed full T normalization -1",
+    "absolute full T normalization -1"
+  ],
+  "negative_controls": {
+    "reversing denominator comparison can invalidate lower bound": true,
+    "dropping epsilon in D loses epsilon-uniformity": true,
+    "gamma zero gives zero denominator": true,
+    "O zero gives zero denominator": true,
+    "S below one invalidates absorbing Jz": true,
+    "dropping Cj underestimates j at S=1": true,
+    "dropping Jz underestimates actual D": true,
+    "missing sqrt3 overstates conversion at L=3S": true,
+    "norm is not squared norm": true,
+    "omitting sigma fails negative branch": true
+  },
+  "diagnostic_corner_cases": 512,
+  "negative_control_cases": {
+    "denominator direction": {
+      "T": "1/2",
+      "D": "2",
+      "comparison_D": "1",
+      "actual_ratio": "1/4",
+      "incorrect_claim": "1/2"
+    },
+    "missing epsilon": {
+      "eps": "1/10",
+      "gamma": "1/10",
+      "T": "1/200",
+      "wrong_D_without_eps": "1/10",
+      "actual_wrong_ratio": "1/20",
+      "uniform_claim": "1/2"
+    },
+    "gamma zero": {
+      "gamma": "0",
+      "D": "0",
+      "issue": "positive denominator is lost"
+    },
+    "O zero": {
+      "O": "0",
+      "D": "0",
+      "issue": "positive denominator is lost"
+    },
+    "S below one": {
+      "S": "1/4",
+      "m": "1",
+      "gamma": "1",
+      "j": "1/2",
+      "Jz": "1",
+      "D": "3/2",
+      "claimed_cap": "1"
+    },
+    "missing Cj": {
+      "S": "1",
+      "m": "1",
+      "Cj": "3",
+      "j": "2",
+      "Jz": "0",
+      "D": "2",
+      "claimed_cap": "1"
+    },
+    "missing Jz": {
+      "S": "1",
+      "j": "1",
+      "Jz": "4",
+      "D": "5",
+      "claimed_cap": "1"
+    },
+    "missing sqrt3": {
+      "S": "1",
+      "logK": "3",
+      "T": "1/2",
+      "D": "1",
+      "actual_ratio": "1/2",
+      "wrong_claim": "sqrt(3)/2"
+    },
+    "norm versus squared norm": {
+      "squared_norm": "4",
+      "norm": "2",
+      "incorrect_norm_lower_bound": "4"
+    },
+    "missing sigma": {
+      "sigma": "-1",
+      "T": "-1/2",
+      "D": "1",
+      "actual_unsigned_ratio": "-1/2",
+      "signed_lower_bound": "1/2"
+    }
+  },
+  "epsilon_values": [
+    "1",
+    "2^-40"
+  ],
+  "diagnostic_scope": "Finite scalar corners saturating the j/Jz and T budgets, both sigma branches, S=1 or 9 and logK=S or 3S. Does not assert these scalars arise from a common physical witness and does not prove the universal theorem.",
+  "sympy_version": "1.14.0",
+  "scope": "Original coefficient, epsilon cancellation, denominator comparison direction, root conversion and uniform thresholds. No external peer review, originality or NS claim."
+}

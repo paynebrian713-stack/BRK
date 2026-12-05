@@ -1,0 +1,7 @@
+let CF : ℝ := Real.sqrt (C0^2*I0/2+I0*Lg)
+let CJ : ℝ := Real.sqrt (C0^2*I0/2+3*I0*Lg)
+let CL : ℝ := Real.sqrt (CF*CJ)
+let c0 : ℝ := (2*C0)⁻¹
+let Cs : ℝ := max 0 ((2/3)*Real.log (c0*CL))
+let K0 : ℝ := Real.exp (max ((3/2)*(S0+Cs)) (3*Cs))
+let csharp : ℝ := c0*m/(2*Real.sqrt 3*O*(Real.sqrt (m+Cj)+CJz))
