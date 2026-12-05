@@ -1,0 +1,281 @@
+/local/brk/data/artifacts/attempt_f3b5b90ae48d4d68a03d2ee7a311a424/Candidate.lean:155:108: error: Application type mismatch: The argument
+  op
+has type
+  IsCauSeq abs mo
+but is expected to have type
+  0 < O
+in the application
+  mul_pos (mul_pos ?m.3338 (Real.sqrt_pos.mpr ?m.3342)) op
+/local/brk/data/artifacts/attempt_f3b5b90ae48d4d68a03d2ee7a311a424/Candidate.lean:157:2: error: 'change' tactic failed, pattern
+  0 < O ∧ 0 < csharp ∧ 1 < K0 ∧ ?m.3383
+is not definitionally equal to target
+  have KB := 87 / 8 * Real.exp (1 / 2) * √(Real.pi / 4);
+  have CR :=
+    5 *
+      (HJ * { cauchy := Quot.mk ⇑CauSeq.equiv ⟨kp, selectK⟩ } +
+              3 / 8 * C1 ^ 2 * { cauchy := Quot.mk ⇑CauSeq.equiv ⟨mo, op⟩ } +
+            C0 ^ 2 / 64 * HZ +
+          C0 ^ 2 / 64 * HT +
+        C0 ^ 2 / 8 * KB);
+  have E2 := Real.log 4 + 3 / 2 + 3 / 32 * (C1 * Real.log 4 + 4 * C0) ^ 2;
+  have Cj := HJ * { cauchy := Quot.mk ⇑CauSeq.equiv ⟨kp, selectK⟩ } + { cauchy := Quot.mk ⇑CauSeq.equiv ⟨mo, op⟩ } * E2;
+  have E3 := Real.log 4 + 3 / 2 + C0 ^ 2 * Real.log 2;
+  have Z := 7 / 4 * { cauchy := Quot.mk ⇑CauSeq.equiv ⟨kp, selectK⟩ };
+  have KDV := (104 * Real.exp (1 / 2) + 83 * Real.exp (1 / 4)) * { cauchy := Quot.mk ⇑CauSeq.equiv ⟨kp, selectK⟩ };
+  have Ch := { cauchy := Quot.mk ⇑CauSeq.equiv ⟨mo, op⟩ } * E3 + C0 ^ 2 / 8 * KDV + C0 ^ 2 / 32 * Z + C0 ^ 2 / 8 * KB;
+  have Lg := C0 ^ 2 * (1 / 2) ^ 2 / 2 * (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2);
+  have CJz :=
+    √(C0 ^ 2 * { cauchy := Quot.mk ⇑CauSeq.equiv ⟨mo, op⟩ } / 2 +
+        15 * { cauchy := Quot.mk ⇑CauSeq.equiv ⟨kp, selectK⟩ } * Lg);
+  have CT :=
+    (2 * C0 * CJz *
+        (fun v =>
+            (MeasureTheory.eLpNorm v 2
+                (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                  MeasureTheory.volume)).toReal)
+          fun x =>
+          deriv
+            ((fun r z =>
+                if r = 0 then 0
+                else
+                  -(fun v r z =>
+                        iteratedDeriv 2 (fun t => v t z) r + 3 / r * deriv (fun t => v t z) r + iteratedDeriv 2 (v r) z)
+                      (fun r z =>
+                        rho r *
+                          (fun r z =>
+                              2 / Real.pi *
+                                ∫ (θ : ℝ) in 0..Real.pi,
+                                  Real.sin θ ^ 2 *
+                                    (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                            r z)
+                      r z)
+              x.1)
+            x.2) /
+      √8;
+  have S0 :=
+    max (max 1 (Real.log 4))
+      (max (2 * max Cj Ch / { cauchy := Quot.mk ⇑CauSeq.equiv ⟨mo, op⟩ })
+        ((Cj + Ch + CR + 2 * CT) / { cauchy := Quot.mk ⇑CauSeq.equiv ⟨mo, op⟩ }));
+  have CF :=
+    √(C0 ^ 2 * { cauchy := Quot.mk ⇑CauSeq.equiv ⟨kp, selectK⟩ } / 2 +
+        { cauchy := Quot.mk ⇑CauSeq.equiv ⟨kp, selectK⟩ } * Lg);
+  have CJ :=
+    √(C0 ^ 2 * { cauchy := Quot.mk ⇑CauSeq.equiv ⟨kp, selectK⟩ } / 2 +
+        3 * { cauchy := Quot.mk ⇑CauSeq.equiv ⟨kp, selectK⟩ } * Lg);
+  have CL := √(CF * CJ);
+  have c0 := (2 * C0)⁻¹;
+  have Cs := max 0 (2 / 3 * Real.log (c0 * CL));
+  have K0 := Real.exp (max (3 / 2 * (S0 + Cs)) (3 * Cs));
+  have csharp :=
+    c0 * { cauchy := Quot.mk ⇑CauSeq.equiv ⟨mo, op⟩ } /
+      ((2 * √3 *
+          (fun v =>
+              (MeasureTheory.eLpNorm v 2
+                  (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                    MeasureTheory.volume)).toReal)
+            fun x =>
+            deriv
+              ((fun r z =>
+                  if r = 0 then 0
+                  else
+                    -(fun v r z =>
+                          iteratedDeriv 2 (fun t => v t z) r + 3 / r * deriv (fun t => v t z) r +
+                            iteratedDeriv 2 (v r) z)
+                        (fun r z =>
+                          rho r *
+                            (fun r z =>
+                                2 / Real.pi *
+                                  ∫ (θ : ℝ) in 0..Real.pi,
+                                    Real.sin θ ^ 2 *
+                                      (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                              r z)
+                        r z)
+                x.1)
+              x.2) *
+        (√({ cauchy := Quot.mk ⇑CauSeq.equiv ⟨mo, op⟩ } + Cj) + CJz));
+  have ell := fun d => (d ^ 4)⁻¹;
+  have ff := fun d r => chi r / (r ^ 2 + d ^ 2);
+  have gg := fun d r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2;
+  have FF := fun d gamma sigma r z =>
+    gamma *
+      (ff d r * (fun z => Real.exp (-z ^ 2)) (z / ell d) + sigma * gg d r * (fun z => -2 * z * Real.exp (-z ^ 2)) z);
+  have JJ := fun d gamma sigma r z => -deriv (FF d gamma sigma r) z;
+  have JR := fun d gamma sigma x => deriv (fun r => JJ d gamma sigma r x.2) x.1;
+  have JZ := fun d gamma sigma x => deriv (JJ d gamma sigma x.1) x.2;
+  have GGam := fun d gamma sigma x => x.1 ^ 2 * FF d gamma sigma x.1 x.2;
+  have MM := fun d gamma sigma =>
+    (MeasureTheory.eLpNorm (GGam d gamma sigma) ⊤
+        (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+          MeasureTheory.volume)).toReal;
+  have LL := fun d gamma sigma =>
+    √(((fun v =>
+            (MeasureTheory.eLpNorm v 2
+                (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                  MeasureTheory.volume)).toReal)
+          fun x => FF d gamma sigma x.1 x.2) *
+        (fun v =>
+            (MeasureTheory.eLpNorm v 2
+                (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                  MeasureTheory.volume)).toReal)
+          fun x => JJ d gamma sigma x.1 x.2);
+  have TF := fun d gamma sigma x =>
+    x.1 * FF d gamma sigma x.1 x.2 *
+      (JZ d gamma sigma x *
+          deriv
+            (fun r =>
+              (fun r z =>
+                  -deriv
+                      ((fun r z =>
+                          rho r *
+                            (fun r z =>
+                                2 / Real.pi *
+                                  ∫ (θ : ℝ) in 0..Real.pi,
+                                    Real.sin θ ^ 2 *
+                                      (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                              r z)
+                        r)
+                      z)
+                r x.2)
+            x.1 -
+        JR d gamma sigma x *
+          (fun r z =>
+              deriv
+                ((fun r z =>
+                    -deriv
+                        ((fun r z =>
+                            rho r *
+                              (fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * ⋯ (r * Real.cos θ) z)
+                                r z)
+                          r)
+                        z)
+                  r)
+                z)
+            x.1 x.2);
+  have TT := fun d gamma sigma =>
+    ∫ (x : ℝ × ℝ),
+      TF d gamma sigma
+        x ∂((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+        MeasureTheory.volume;
+  (1 < K0 ∧
+      ∀ (eps : ℝ),
+        0 < eps →
+          eps ≤ 1 →
+            ∀ (K : ℝ),
+              K0 ≤ K →
+                ∀ (sigma : ℝ),
+                  sigma ^ 2 = 1 →
+                    have S := 2 / 3 * Real.log K - Cs;
+                    have d := Real.exp (-S);
+                    have gamma := c0 * eps;
+                    0 < d ∧
+                      d ≤ 1 / 4 ∧ S0 ≤ S ∧ Real.log K / 3 ≤ S ∧ MM d gamma sigma ≤ eps ∧ LL d gamma sigma ≤ eps * K) →
+    (MeasureTheory.MemLp
+          (fun x =>
+            deriv
+              ((fun r z =>
+                  if r = 0 then 0
+                  else
+                    -(fun v r z =>
+                          iteratedDeriv 2 (fun t => v t z) r + 3 / r * deriv (fun t => v t z) r +
+                            iteratedDeriv 2 (v r) z)
+                        (fun r z =>
+                          rho r *
+                            (fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * ⋯ (r * Real.cos θ) z) r
+                              z)
+                        r z)
+                x.1)
+              x.2)
+          2
+          (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+            MeasureTheory.volume) ∧
+        0 <
+          (fun v =>
+              (MeasureTheory.eLpNorm v 2
+                  (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                    MeasureTheory.volume)).toReal)
+            fun x =>
+            deriv
+              ((fun r z =>
+                  if r = 0 then 0
+                  else
+                    -(fun v r z =>
+                          iteratedDeriv 2 (fun t => v t z) r + 3 / r * deriv (fun t => v t z) r +
+                            iteratedDeriv 2 (v r) z)
+                        (fun r z => rho r * (fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * ⋯) r z)
+                        r z)
+                x.1)
+              x.2) →
+      (∀ (d : ℝ),
+          0 < d →
+            d ≤ 1 / 4 →
+              ∀ (gamma sigma : ℝ),
+                sigma ^ 2 = 1 →
+                  MeasureTheory.MemLp (JR d gamma sigma) 2
+                      (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                        MeasureTheory.volume) ∧
+                    |(fun v =>
+                                (MeasureTheory.eLpNorm v 2
+                                    (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r =>
+                                          ENNReal.ofReal r).prod
+                                      MeasureTheory.volume)).toReal)
+                              (JR d gamma sigma) ^
+                            2 -
+                          gamma ^ 2 * { cauchy := Quot.mk ⇑CauSeq.equiv ⟨mo, op⟩ } * -Real.log d| ≤
+                      gamma ^ 2 * Cj) →
+        (∀ (d : ℝ),
+            0 < d →
+              d ≤ 1 / 4 →
+                ∀ (gamma sigma : ℝ),
+                  sigma ^ 2 = 1 →
+                    MeasureTheory.MemLp (JZ d gamma sigma) 2
+                        (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                          MeasureTheory.volume) ∧
+                      (fun v =>
+                            (MeasureTheory.eLpNorm v 2
+                                (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r =>
+                                      ENNReal.ofReal r).prod
+                                  MeasureTheory.volume)).toReal)
+                          (JZ d gamma sigma) ≤
+                        |gamma| * CJz) →
+          (∀ (d : ℝ),
+              0 < d →
+                d ≤ 1 / 4 →
+                  ∀ (gamma : ℝ),
+                    0 < gamma →
+                      ∀ (sigma : ℝ),
+                        sigma = 1 ∨ sigma = -1 →
+                          S0 ≤ -Real.log d →
+                            MeasureTheory.Integrable (TF d gamma sigma)
+                                (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r =>
+                                      ENNReal.ofReal r).prod
+                                  MeasureTheory.volume) ∧
+                              0 < (fun v => ⋯.toReal) (JR d gamma sigma) ∧
+                                gamma ^ 2 * ⋯ * -Real.log d / 2 ≤ sigma * TT d gamma sigma) →
+            (0 <
+                (fun v =>
+                    (MeasureTheory.eLpNorm v 2
+                        (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                          MeasureTheory.volume)).toReal)
+                  fun x =>
+                  deriv
+                    ((fun r z =>
+                        if r = 0 then 0
+                        else
+                          -(fun v r z => iteratedDeriv 2 (fun t => v t z) r + 3 / r * ⋯ + iteratedDeriv 2 (v r) z)
+                              (fun r z => rho r * (fun r z => ⋯) r z) r z)
+                      x.1)
+                    x.2) ∧
+              0 < csharp ∧
+                1 < K0 ∧
+                  ∀ (eps : ℝ),
+                    0 < eps →
+                      eps ≤ 1 →
+                        ∀ (K : ℝ),
+                          K0 ≤ K →
+                            ∀ (sigma : ℝ),
+                              sigma = 1 ∨ sigma = -1 →
+                                have S := 2 / 3 * Real.log K - Cs;
+                                have d := Real.exp (-S);
+                                have gamma := c0 * eps;
+                                have D := ⋯;
+                                ⋯

@@ -1,0 +1,7 @@
+{
+  "K": "1<K0 ∧ ∀ eps : ℝ, 0<eps → eps≤1 → ∀ K : ℝ, K0≤K → ∀ sigma : ℝ, sigma^2=1 →\n let S : ℝ := (2/3)*Real.log K-Cs\n let d : ℝ := Real.exp (-S)\n let gamma : ℝ := c0*eps\n 0<d ∧ d≤(1/4:ℝ) ∧ S0≤S ∧ (Real.log K)/3≤S ∧ MM d gamma sigma≤eps ∧ LL d gamma sigma≤eps*K\n",
+  "O": "MeasureTheory.MemLp Oz 2 mu ∧ 0<O\n",
+  "j": "∀ d : ℝ, 0<d → d≤(1/4:ℝ) → ∀ gamma sigma : ℝ, sigma^2=1 →\n MeasureTheory.MemLp (JR d gamma sigma) 2 mu ∧\n |n2 (JR d gamma sigma)^2-gamma^2*m*(-Real.log d)|≤gamma^2*Cj\n",
+  "Jz": "∀ d : ℝ, 0<d → d≤(1/4:ℝ) → ∀ gamma sigma : ℝ, sigma^2=1 →\n MeasureTheory.MemLp (JZ d gamma sigma) 2 mu ∧ n2 (JZ d gamma sigma)≤|gamma| *CJz\n",
+  "T": "∀ d : ℝ, 0<d → d≤(1/4:ℝ) → ∀ gamma : ℝ, 0<gamma → ∀ sigma : ℝ, (sigma=1 ∨ sigma=-1) → S0≤ -Real.log d →\n MeasureTheory.Integrable (TF d gamma sigma) mu ∧ 0<n2 (JR d gamma sigma) ∧ gamma^2*m*(-Real.log d)/2≤sigma*TT d gamma sigma\n"
+}
