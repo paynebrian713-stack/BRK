@@ -1,0 +1,2213 @@
+[
+  {
+    "key": "N",
+    "path": "research/ns01/radial-stretch/lean/NS129-uniform-K-normalized-20261205/N",
+    "task": {
+      "id": "lean_036ce5d61c564390ae5d872962cc5ef3",
+      "task_id": "lean_036ce5d61c564390ae5d872962cc5ef3",
+      "research": "NS_INTERACTION_DEV_V01",
+      "request": "NS129-normalized-shared-20261205-v2-formal",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+      "state": "verified-lemma",
+      "current": true,
+      "current_attempt": "attempt_3fa11136b5fe449280d61c9238eadcb5",
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "formal",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "0e08352d274224c492293f7b3470d57d6be9189348e8df2d77c1466cb2a3ae12",
+        "workspace_id": "ws_e57789597c174b688cd60b60bfa440df"
+      },
+      "statement": "BRKWorkspace.candidate : BRKWorkspace.target (actual goal frozen by kernel inspection)",
+      "source_preview": "import FrozenBase\nnamespace BRKWorkspace\ntheorem candidate : BRKWorkspace.target := by\n  have NORMAL (m Cj Z c0 eps O S L nj nz T sigma : ℝ)\n   (hm : 0<m) (hcj : 0≤Cj) (hz : 0≤Z) (hc0 : 0<c0) (he : 0<eps) (ho : 0<O)\n   (hs : 1≤S) (hl : 0≤L) (hsl : L/3≤S) (hnj : 0≤nj) (hnz : 0≤nz)\n   (hj : nj^2≤(c0*eps)^2*(m*S+Cj)) (hzbound : nz≤(c0*eps)*Z)\n   (ht : (c0*eps)^2*m*S/2≤sigma*T) (hd : 0<eps*(nj+nz)*O) :\n   let W : ℝ := Real.sqrt (m+Cj)+Z\n   let D : ℝ := eps*(nj+nz)*O\n   D≤eps*(c0*eps)*O*W*Real.sqrt S ∧\n   (c0*m/(2*O*W))*Real.sqrt S≤sigma*(T/D) ∧\n   (c0*m/(2*Real.sqrt 3*O*W))*Real.sqrt L≤sigma*(T/D) := by\n   as_aux_lemma =>\n   let W : ℝ := Real.sqrt (m+Cj)+Z\n   let D : ℝ := eps*(nj+nz)*O\n   let a : ℝ := c0*m/(2*O*W)\n   change D≤eps*(c0*eps)*O*W*Real.sqrt S ∧ a*Real.sqrt S≤sigma*(T/D) ∧ _\n   have sp : 0<S := lt_of_lt_of_le (by norm_num : (0:ℝ)<1) hs\n   have mp : 0<m+Cj := add_pos_of_pos_of_nonneg hm hcj\n   have wp : 0<W := add_pos_of_pos_of_nonneg (Real.sqrt_pos.2 mp) hz\n   have gp : 0<c0*eps := mul_pos hc0 he\n   have ap : 0<a := div_pos (mul_pos hc0 hm) (by positivity)\n   have ss : (Real.sqrt S)^2=S := Real.sq_sqrt sp.le\n   have mm : (Real.sqrt (m+Cj))^2=m+Cj := Real.sq_sqrt mp.le\n   have sr : 1≤Real.sqrt S := by\n    have h := Real.sqrt_le_sqrt hs\n    simpa only [Real.sqrt_one] using h\n   have jb : nj≤(c0*eps)*Real.sqrt (m+Cj)*Real.sqrt S := by\n    have q : ((c0*eps)*Real.sqrt (m+Cj)*Real.sqrt S)^2=(c0*eps)^2*(m+Cj)*S := by\n     rw [mul_pow,mul_pow,mm,ss]\n    have bb : nj^2≤((c0*eps)*Real.sqrt (m+Cj)*Real.sqrt S)^2 := by\n     rw [q]\n     have h := mul_le_mul_of_nonneg_left (mul_nonneg hcj (sub_nonneg.mpr hs)) (sq_nonneg (c0*eps))\n     nlinarith only [hj,h]\n    exact (sq_le_sq₀ hnj (by positivity)).mp bb\n   have zb : nz≤(c0*eps)*Z*Real.sqrt S :=\n    hzbound.trans (by nlinarith only [mul_nonneg (mul_nonneg gp.le hz) (sub_nonneg.mpr sr)])\n   have sum : nj+nz≤(c0*eps)*W*Real.sqrt S := by\n    dsimp only [W]\n    nlinarith only [jb,zb]\n   have db : D≤eps*(c0*eps)*O*W*Real.sqrt S",
+      "complete_evidence": "get_lean_attempts then read_lean_artifact",
+      "result": {
+        "acceptance_committed": true,
+        "acceptance_evidence_identity": "1c4facc5d4356d84f4a6daaccea25af7cbf3f5af818d72c7f373e185e9b93696",
+        "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+        "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+        "actual_axiom_dependencies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "actual_axiom_dependencies_by_declaration": {
+          "BRKWorkspace.candidate": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "attempt_id": "attempt_3fa11136b5fe449280d61c9238eadcb5",
+        "audit_artifact": "audit-62da6cce93b4488f9e80cc2ff4b72806.json",
+        "audit_artifact_sha256": "0288e151eeaf00828aa70f2f48388c8466622ed524bd6ac39c5edb8b7b401f24",
+        "audit_response_contains_full_dependency_graph": false,
+        "checked_statement": {
+          "format": "lean-expression-dag-v1",
+          "level_params": [],
+          "nodes": {
+            "0": [
+              "const",
+              "BRKWorkspace.target",
+              []
+            ]
+          },
+          "root": 0
+        },
+        "consumer_binding_status": "not-established",
+        "context_cache_reused": true,
+        "cumulative_limits_enforced": false,
+        "debt_settlement": false,
+        "dependency_manifest_sha256": "aa016d366e89243c89fa827b782e4b9996ddd51c04a1257ecf9b1c33b1b96a8b",
+        "diagnostics": [
+          {
+            "column": 6,
+            "file": "Candidate.lean",
+            "line": 51,
+            "message": "Unused tactic linter: `<;>` can be removed.",
+            "severity": "warning"
+          },
+          {
+            "column": 10,
+            "file": "Candidate.lean",
+            "line": 51,
+            "message": "Unused tactic linter: `ring` is never executed.",
+            "severity": "warning"
+          },
+          {
+            "column": 4,
+            "file": "Candidate.lean",
+            "line": 71,
+            "message": "Unused tactic linter: `<;>` can be removed.",
+            "severity": "warning"
+          },
+          {
+            "column": 8,
+            "file": "Candidate.lean",
+            "line": 71,
+            "message": "Unused tactic linter: `ring` is never executed.",
+            "severity": "warning"
+          },
+          {
+            "column": 69,
+            "file": "Candidate.lean",
+            "line": 188,
+            "message": "Unused tactic linter: `<;>` can be removed.",
+            "severity": "warning"
+          },
+          {
+            "column": 73,
+            "file": "Candidate.lean",
+            "line": 188,
+            "message": "Unused tactic linter: `ring` is never executed.",
+            "severity": "warning"
+          },
+          {
+            "column": 10,
+            "file": "Candidate.lean",
+            "line": 51,
+            "message": "this tactic is never executed",
+            "severity": "warning"
+          },
+          {
+            "column": 8,
+            "file": "Candidate.lean",
+            "line": 71,
+            "message": "this tactic is never executed",
+            "severity": "warning"
+          },
+          {
+            "column": 73,
+            "file": "Candidate.lean",
+            "line": 188,
+            "message": "this tactic is never executed",
+            "severity": "warning"
+          }
+        ],
+        "diagnostics_authority": "compiler stdout is untrusted diagnostic text; process exit/kernel inspection determine status",
+        "execution_mode": "continuous-research",
+        "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+        "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+        "frozen_definition_identity": "9e0935eaefd7abf654ebb784bba8a6118a77f68e2999c7cc5b6b2c835c15ad29",
+        "gateway_policy": "m5-linux-container-frozen-workspace-v1",
+        "generated_source_sha256": "6b9de00f84ff4c356b618950e8200deb8a9becad63dadb923cc6018f9154890b",
+        "is_mathematical_counterexample": false,
+        "isolation": "fresh Linux container per stage; readonly SDK and frozen imports; network disabled; cgroup memory/CPU and seccomp single-process restrictions; trusted wait4 measurements",
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "leanchecker_scope": "candidate and frozen-base modules replayed against trusted installed imports; not a fresh recheck of all mathlib",
+        "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "measured_completed_stage_user_cpu_seconds": 28.713189,
+        "measured_user_cpu_seconds": 28.713189,
+        "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+        "model_tokens": null,
+        "package_binding": {
+          "mode": "formal",
+          "revision_hash": "0e08352d274224c492293f7b3470d57d6be9189348e8df2d77c1466cb2a3ae12",
+          "target_digest": "451c6bdb9fa2e15129e61bb957833a5893f6dd4086d8caae5826dc7a81dcfefa",
+          "underlying_package": null,
+          "workspace_id": "ws_e57789597c174b688cd60b60bfa440df"
+        },
+        "parent_cpu_seconds": null,
+        "policy": "m5-workspace-formal",
+        "proof_build_identity": "aaae46b1bb0d0a68713dd461b40801ef5bae4143075a27c205d5171c5aa949cb",
+        "proof_dependency_basis": "pure JSON expressions reconstructed and kernel checked in a fixed program; extraction is untrusted; not a minimized proof DAG",
+        "proposition_identity": "f5f6e6cb8b3a8d1934dab800dcb84ed0ebb54d3f823fb637dc5e0376298668ff",
+        "pure_proof_data_sha256": "384c640681b8e99dc7c959b88e4870356b2ece2d292dde0917f590d6605199de",
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e",
+        "stages": [
+          {
+            "log_sha256": "0400c45b9765a8e8ce0f84f1237e66ad17f75a9bd590c5013f2faa1c7a22f33a",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 1.83425,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3877085184,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 8.089286,
+              "wall_seconds": 9.816534149053041,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          },
+          {
+            "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-kernel-recheck",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.252131,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3403993088,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.433634,
+              "wall_seconds": 6.720311245007906,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-kernel-recheck"
+          },
+          {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-data-extract-untrusted",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 0.810429,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 1708277760,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 3.62392,
+              "wall_seconds": 3.6901942710392177,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-data-extract-untrusted"
+          },
+          {
+            "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "independent-environment-audit",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.791936,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 5859180544,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 12.114783,
+              "wall_seconds": 16.063410773989744,
+              "watchdog_violation": null
+            },
+            "stage": "independent-environment-audit"
+          },
+          {
+            "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "trusted-artifact-kernel-recheck",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.623865,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3403677696,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.451566,
+              "wall_seconds": 7.107769151974935,
+              "watchdog_violation": null
+            },
+            "stage": "trusted-artifact-kernel-recheck"
+          }
+        ],
+        "statement_audit_level": "actual Lean constants and frozen definition closure, wrapper theorem checked by kernel addDeclCore",
+        "target_bundle_digest": "451c6bdb9fa2e15129e61bb957833a5893f6dd4086d8caae5826dc7a81dcfefa",
+        "verification_wall_seconds": 63.54662326799007,
+        "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+      },
+      "binding": {
+        "budget_version": "analytic-budget-binding-not-established",
+        "context_version": "intuition-dev-01",
+        "package_binding": {
+          "mode": "formal",
+          "revision_hash": "0e08352d274224c492293f7b3470d57d6be9189348e8df2d77c1466cb2a3ae12",
+          "target_digest": "451c6bdb9fa2e15129e61bb957833a5893f6dd4086d8caae5826dc7a81dcfefa",
+          "underlying_package": null,
+          "workspace_id": "ws_e57789597c174b688cd60b60bfa440df"
+        },
+        "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+      },
+      "debt_settlement": false,
+      "validity": {
+        "proof_record": "accepted-at-recorded-policy",
+        "policy_recognition": "same-policy",
+        "package_and_target_current": true,
+        "context_current": true,
+        "evidence_integrity": true,
+        "consumer_binding": "not-established"
+      },
+      "verification_backend": "m5-linux"
+    },
+    "workspace": {
+      "workspace_id": "ws_e57789597c174b688cd60b60bfa440df",
+      "research_id": "NS_INTERACTION_DEV_V01",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "context_current": true,
+      "target": {
+        "imports": [
+          "Mathlib.Analysis.Complex.Trigonometric",
+          "Mathlib.Analysis.Complex.RealDeriv",
+          "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+          "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+          "Mathlib.MeasureTheory.Function.L2Space",
+          "Mathlib.MeasureTheory.Integral.Prod",
+          "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+          "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+        ],
+        "kind": "lean_goal",
+        "term": "let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)\nlet q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet A : ℝ → ℝ := fun z => Real.exp (-(z^2))\nlet B : ℝ → ℝ := fun z => -2*z*Real.exp (-(z^2))\nlet H : ℝ → ℝ := fun z => (2-4*z^2)*Real.exp (-(z^2))\nlet Vs : ℝ → ℝ := fun z => Real.exp (1/4-z^2)*(2+4*(1/4+z^2))\nlet Ds : ℝ → ℝ := fun z => (1/2:ℝ)*Real.exp (1/4-z^2)*(12+48*(1/4+z^2)+16*(1/4+z^2)^2)\nlet radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\nlet mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\nlet L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun v r z =>\n iteratedDeriv 2 (fun t : ℝ => v t z) r+(3/r)*deriv (fun t : ℝ => v t z) r+iteratedDeriv 2 (v r) z\n∀ rho : ℝ → ℝ, ContDiff ℝ N rho → Function.Even rho →\n(∀ r : ℝ, |r|≤1 → rho r=1) → (∀ r : ℝ, 2≤|r| → rho r=0) →\nlet y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\nlet U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\nlet V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\nlet Omega : ℝ → ℝ → ℝ := fun r z => if r=0 then 0 else -L5 y r z\nlet Oz : (ℝ×ℝ) → ℝ := fun x => deriv (Omega x.1) x.2\nlet n2 : ((ℝ×ℝ) → ℝ) → ℝ := fun v => (MeasureTheory.eLpNorm v 2 mu).toReal\nlet O : ℝ := n2 Oz\n∀ chi : ℝ → ℝ, ContDiff ℝ N chi → Function.Even chi →\n(∀ r : ℝ, |r|≤(1/4:ℝ) → chi r=1) → (∀ r : ℝ, (1/2:ℝ)≤|r| → chi r=0) →\n∀ C0 C1 : ℝ, 0≤C0 → 0≤C1 →\n(∀ r : ℝ, 0≤r → |chi r|≤C0) → (∀ r : ℝ, 0≤r → |deriv chi r|≤C1) →\nlet I0 : ℝ := Real.sqrt (Real.pi/2)\nlet m : ℝ := 3*I0\nlet Bf : ℝ := 2*C0^2+(3/16:ℝ)*C1^2\nlet KD : ℝ := 647*Real.exp (1/2)*I0\nlet KZ : ℝ := (57/16:ℝ)*I0\nlet KB : ℝ := (87/8:ℝ)*Real.exp (1/2)*Real.sqrt (Real.pi/4)\nlet CR : ℝ := 5*(Bf*I0+(3/8:ℝ)*C1^2*m+(C0^2/64)*KD+(C0^2/64)*KZ+(C0^2/8)*KB)\nlet E2 : ℝ := Real.log 4+3/2+(3/32:ℝ)*(C1*Real.log 4+4*C0)^2\nlet Cj : ℝ := Bf*I0+m*E2\nlet E3 : ℝ := Real.log 4+3/2+C0^2*Real.log 2\nlet Z : ℝ := (7/4:ℝ)*I0\nlet KDV : ℝ := (104*Real.exp (1/2)+83*Real.exp (1/4))*I0\nlet Ch : ℝ := m*E3+(C0^2/8)*KDV+(C0^2/32)*Z+(C0^2/8)*KB\nlet Lg : ℝ := (C0^2*(1/2:ℝ)^2/2)*((Real.log (1/2:ℝ))^2-Real.log (1/2:ℝ)+1/2)\nlet CJz : ℝ := Real.sqrt (C0^2*m/2+15*I0*Lg)\nlet CT : ℝ := 2*C0*CJz*O/Real.sqrt 8\nlet S0 : ℝ := max (max 1 (Real.log 4)) (max (2*max Cj Ch/m) ((Cj+Ch+CR+2*CT)/m))\nlet CF : ℝ := Real.sqrt (C0^2*I0/2+I0*Lg)\nlet CJ : ℝ := Real.sqrt (C0^2*I0/2+3*I0*Lg)\nlet CL : ℝ := Real.sqrt (CF*CJ)\nlet c0 : ℝ := (2*C0)⁻¹\nlet Cs : ℝ := max 0 ((2/3)*Real.log (c0*CL))\nlet K0 : ℝ := Real.exp (max ((3/2)*(S0+Cs)) (3*Cs))\nlet csharp : ℝ := c0*m/(2*Real.sqrt 3*O*(Real.sqrt (m+Cj)+CJz))\nlet ell : ℝ → ℝ := fun d => (d^4)⁻¹\nlet ff : ℝ → ℝ → ℝ := fun d r => chi r/(r^2+d^2)\nlet gg : ℝ → ℝ → ℝ := fun d r => -(chi r*Real.log (r^2+d^2))/2\nlet FF : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ := fun d gamma sigma r z => gamma*(ff d r*A (z/ell d)+sigma*gg d r*B z)\nlet JJ : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ := fun d gamma sigma r z => -deriv (FF d gamma sigma r) z\nlet JR : ℝ → ℝ → ℝ → (ℝ×ℝ) → ℝ := fun d gamma sigma (x : ℝ×ℝ) => deriv (fun r : ℝ => JJ d gamma sigma r x.2) x.1\nlet JZ : ℝ → ℝ → ℝ → (ℝ×ℝ) → ℝ := fun d gamma sigma (x : ℝ×ℝ) => deriv (JJ d gamma sigma x.1) x.2\nlet GGam : ℝ → ℝ → ℝ → (ℝ×ℝ) → ℝ := fun d gamma sigma (x : ℝ×ℝ) => (x.1 : ℝ)^(2:ℕ)*FF d gamma sigma x.1 x.2\nlet MM : ℝ → ℝ → ℝ → ℝ := fun d gamma sigma => (MeasureTheory.eLpNorm (GGam d gamma sigma) ⊤ mu).toReal\nlet LL : ℝ → ℝ → ℝ → ℝ := fun d gamma sigma => Real.sqrt (n2 (fun x : ℝ×ℝ => FF d gamma sigma x.1 x.2)*n2 (fun x : ℝ×ℝ => JJ d gamma sigma x.1 x.2))\nlet TF : ℝ → ℝ → ℝ → (ℝ×ℝ) → ℝ := fun d gamma sigma (x : ℝ×ℝ) =>\n (x.1*FF d gamma sigma x.1 x.2)*(JZ d gamma sigma x*deriv (fun r : ℝ => U r x.2) x.1-JR d gamma sigma x*V x.1 x.2)\nlet TT : ℝ → ℝ → ℝ → ℝ := fun d gamma sigma => ∫ x : ℝ×ℝ,TF d gamma sigma x ∂mu\n(1<K0 ∧ ∀ eps : ℝ, 0<eps → eps≤1 → ∀ K : ℝ, K0≤K → ∀ sigma : ℝ, sigma^2=1 →\n let S : ℝ := (2/3)*Real.log K-Cs\n let d : ℝ := Real.exp (-S)\n let gamma : ℝ := c0*eps\n 0<d ∧ d≤(1/4:ℝ) ∧ S0≤S ∧ (Real.log K)/3≤S ∧ MM d gamma sigma≤eps ∧ LL d gamma sigma≤eps*K\n) →\n(MeasureTheory.MemLp Oz 2 mu ∧ 0<O\n) →\n(∀ d : ℝ, 0<d → d≤(1/4:ℝ) → ∀ gamma sigma : ℝ, sigma^2=1 →\n MeasureTheory.MemLp (JR d gamma sigma) 2 mu ∧\n |n2 (JR d gamma sigma)^2-gamma^2*m*(-Real.log d)|≤gamma^2*Cj\n) →\n(∀ d : ℝ, 0<d → d≤(1/4:ℝ) → ∀ gamma sigma : ℝ, sigma^2=1 →\n MeasureTheory.MemLp (JZ d gamma sigma) 2 mu ∧ n2 (JZ d gamma sigma)≤|gamma| *CJz\n) →\n(∀ d : ℝ, 0<d → d≤(1/4:ℝ) → ∀ gamma : ℝ, 0<gamma → ∀ sigma : ℝ, (sigma=1 ∨ sigma=-1) → S0≤ -Real.log d →\n MeasureTheory.Integrable (TF d gamma sigma) mu ∧ 0<n2 (JR d gamma sigma) ∧ gamma^2*m*(-Real.log d)/2≤sigma*TT d gamma sigma\n) →\n(0<O ∧ 0<csharp ∧ 1<K0 ∧\n∀ eps : ℝ, 0<eps → eps≤1 → ∀ K : ℝ, K0≤K → ∀ sigma : ℝ, (sigma=1 ∨ sigma=-1) →\nlet S : ℝ := (2/3)*Real.log K-Cs\nlet d : ℝ := Real.exp (-S)\nlet gamma : ℝ := c0*eps\nlet D : ℝ := eps*(n2 (JR d gamma sigma)+n2 (JZ d gamma sigma))*O\nlet Ceps : ℝ := TT d gamma sigma/D\nMeasureTheory.MemLp Oz 2 mu ∧ MeasureTheory.MemLp (JR d gamma sigma) 2 mu ∧ MeasureTheory.MemLp (JZ d gamma sigma) 2 mu ∧\nMeasureTheory.Integrable (TF d gamma sigma) mu ∧\n0<gamma ∧ gamma=eps/(2*C0) ∧ 0<d ∧ d≤(1/4:ℝ) ∧ S0≤S ∧ (Real.log K)/3≤S ∧\nMM d gamma sigma≤eps ∧ LL d gamma sigma≤eps*K ∧ 0<D ∧\nD≤eps*gamma*O*(Real.sqrt (m+Cj)+CJz)*Real.sqrt S ∧\n(c0*m/(2*O*(Real.sqrt (m+Cj)+CJz)))*Real.sqrt S≤sigma*Ceps ∧\ncsharp*Real.sqrt (Real.log K)≤sigma*Ceps ∧ csharp*Real.sqrt (Real.log K)≤|Ceps|\n)"
+      },
+      "preparation": {
+        "task_id": "lean_4eb0fd91b9534ab696dc059968d1773b",
+        "state": "goal-prepared",
+        "actual_goal": "full checked graph available through preparation artifacts"
+      },
+      "latest_revision": "0e08352d274224c492293f7b3470d57d6be9189348e8df2d77c1466cb2a3ae12",
+      "recent_revisions": [
+        {
+          "hash": "0e08352d274224c492293f7b3470d57d6be9189348e8df2d77c1466cb2a3ae12",
+          "parent": "723a7c912f85567c362925730b6d1a396ec8fcc9b068ee78d1ed911d72fad796",
+          "format": "proof_body",
+          "created": 1796464864.387543
+        },
+        {
+          "hash": "723a7c912f85567c362925730b6d1a396ec8fcc9b068ee78d1ed911d72fad796",
+          "parent": null,
+          "format": "proof_body",
+          "created": 1796464745.6041248
+        }
+      ],
+      "target_authority": "sanitized kernel-checked declarations, not candidate text/stdout",
+      "consumer_binding": "not-established",
+      "debt_settlement": false
+    }
+  },
+  {
+    "key": "S",
+    "path": "research/ns01/radial-stretch/lean/NS129-cartesian-witness-20261205/S",
+    "task": {
+      "id": "lean_8ae7a3024e3d4db8bdd364a5b5abddc5",
+      "task_id": "lean_8ae7a3024e3d4db8bdd364a5b5abddc5",
+      "research": "NS_INTERACTION_DEV_V01",
+      "request": "NS129-Cartesian-S-20261205-v16-formal",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+      "state": "verified-lemma",
+      "current": true,
+      "current_attempt": "attempt_4cbe6a45911d4698b2683b8dc401324c",
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "formal",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "3a2d5e11cd204dbb7ab6aa586de4ccdb8f7e37da52f44cd9ae161641d4a1d0fd",
+        "workspace_id": "ws_8cca9065b27e44bfbd876c5dbfe0a3b2"
+      },
+      "statement": "BRKWorkspace.candidate : BRKWorkspace.target (actual goal frozen by kernel inspection)",
+      "source_preview": "import FrozenBase\nnamespace BRKWorkspace\ntheorem candidate : BRKWorkspace.target := by\n  intro BG AX\n  let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)\n  let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\n  let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ theta in (0:ℝ)..Real.pi,(Real.sin theta)^2*q (r*Real.cos theta) z)\n  let R : ℝ → ℝ → ℝ := fun a b => Real.sqrt (a^2+b^2)\n  let L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun v r z => iteratedDeriv 2 (fun t : ℝ => v t z) r+(3/r)*deriv (fun t : ℝ => v t z) r+iteratedDeriv 2 (v r) z\n  have Hp0 (h:ℝ×ℝ→ℝ) (ch:ContDiff ℝ N h) (n:ℕ) (x:(ℝ×ℝ)×ℝ):\n    ‖iteratedFDeriv ℝ n (fun x:(ℝ×ℝ)×ℝ=> h x.1) x‖≤‖iteratedFDeriv ℝ n h x.1‖:=by\n   as_aux_lemma=> \n    let T:((ℝ×ℝ)×ℝ)→L[ℝ] (ℝ×ℝ):=ContinuousLinearMap.fst ℝ (ℝ×ℝ) ℝ\n    have nt:‖T‖≤1:=by\n     apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one\n     intro x\n     change ‖x.1‖≤1*‖x‖\n     simpa only[one_mul] using norm_fst_le x\n    change ‖iteratedFDeriv ℝ n (h ∘ T) x‖≤_\n    rw[T.iteratedFDeriv_comp_right ch x (by simp[N])]\n    apply (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _).trans\n    apply mul_le_of_le_one_right (norm_nonneg _)\n    exact Finset.prod_le_one₀ (fun _ _=> norm_nonneg _) (fun _ _=> nt)\n  have Cp0 (χ:ℝ×ℝ→ℝ) (cχ:ContDiff ℝ N χ)\n    (L:ℝ) (hL:0≤L) (hzero:∀ a:ℝ×ℝ,L < ‖a‖→χ a=0)\n    (f:(ℝ×ℝ)×ℝ→ℝ) (cf:ContDiff ℝ N f)\n    (hf:∀ n k:ℕ,∃ C:ℝ,0 < C∧∀ x:(ℝ×ℝ)×ℝ,‖x.1‖≤L→\n     (1+|x.2|)^k*‖iteratedFDeriv ℝ n f x‖≤C):\n    ∃ g:SchwartzMap ((ℝ×ℝ)×ℝ) ℝ,∀ x:(ℝ×ℝ)×ℝ,g x=χ x.1*f x:=by\n   as_aux_lemma=> \n    let H:(ℝ×ℝ)×ℝ→ℝ:=fun x=> χ x.1*f x\n    have cχp:ContDiff ℝ N (fun x:(ℝ×ℝ)×ℝ=> χ x.1):=cχ.comp contDiff_fst\n    have cH:ContDiff ℝ N H:=cχp.mul cf\n    have hc:HasCompactSupport χ:=HasCompactSupport.intro (isCompact_closedBall (0:ℝ×ℝ) L)\n     (fun a ha=> hzero a (by simpa only[Metric.mem_closedBall,dist_zero_right,not_le] using ha))\n    have supp:tsupport H ⊆{x:(ℝ×ℝ)×ℝ | ‖x.1‖≤L}:=by\n     apply closure_minimal _ (isClosed_le continuous_fst.norm continuous_const)\n     ",
+      "complete_evidence": "get_lean_attempts then read_lean_artifact",
+      "result": {
+        "acceptance_committed": true,
+        "acceptance_evidence_identity": "c9de4544ab0b4365087e7725221f290c0fa839260644b7e4b20edd05ee0368e9",
+        "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+        "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+        "actual_axiom_dependencies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "actual_axiom_dependencies_by_declaration": {
+          "BRKWorkspace.candidate": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "attempt_id": "attempt_4cbe6a45911d4698b2683b8dc401324c",
+        "audit_artifact": "audit-24ff524c083944fe9882a6a6ff593866.json",
+        "audit_artifact_sha256": "2a4a1c02a9af2bf792782728e6225f59ce4615df2dcf3bab4636ac09b8b92776",
+        "audit_response_contains_full_dependency_graph": false,
+        "checked_statement": {
+          "format": "lean-expression-dag-v1",
+          "level_params": [],
+          "nodes": {
+            "0": [
+              "const",
+              "BRKWorkspace.target",
+              []
+            ]
+          },
+          "root": 0
+        },
+        "consumer_binding_status": "not-established",
+        "context_cache_reused": true,
+        "cumulative_limits_enforced": false,
+        "debt_settlement": false,
+        "dependency_manifest_sha256": "aa016d366e89243c89fa827b782e4b9996ddd51c04a1257ecf9b1c33b1b96a8b",
+        "diagnostics": [
+          {
+            "column": 44,
+            "file": "Candidate.lean",
+            "line": 113,
+            "message": "`simp` already closes the goal",
+            "severity": "warning"
+          },
+          {
+            "column": 14,
+            "file": "Candidate.lean",
+            "line": 154,
+            "message": "`SchwartzMap.add_apply` has been deprecated: Use `add_apply` instead",
+            "severity": "warning"
+          },
+          {
+            "column": 20,
+            "file": "Candidate.lean",
+            "line": 258,
+            "message": "`SchwartzMap.neg_apply` has been deprecated: Use `neg_apply` instead",
+            "severity": "warning"
+          },
+          {
+            "column": 54,
+            "file": "Candidate.lean",
+            "line": 258,
+            "message": "`SchwartzMap.zero_apply` has been deprecated: Use `zero_apply` instead",
+            "severity": "warning"
+          },
+          {
+            "column": 61,
+            "file": "Candidate.lean",
+            "line": 126,
+            "message": "This simp argument is unused:",
+            "severity": "warning"
+          }
+        ],
+        "diagnostics_authority": "compiler stdout is untrusted diagnostic text; process exit/kernel inspection determine status",
+        "execution_mode": "continuous-research",
+        "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+        "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+        "frozen_definition_identity": "e7173cb838d7b4d0394a1afb042668831c2253fabea545e36a2fecd85bc6a63e",
+        "gateway_policy": "m5-linux-container-frozen-workspace-v1",
+        "generated_source_sha256": "55e5287a2056e4599e7676ec5276cd46cf0911f5107af09f800debf3ad15cdff",
+        "is_mathematical_counterexample": false,
+        "isolation": "fresh Linux container per stage; readonly SDK and frozen imports; network disabled; cgroup memory/CPU and seccomp single-process restrictions; trusted wait4 measurements",
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "leanchecker_scope": "candidate and frozen-base modules replayed against trusted installed imports; not a fresh recheck of all mathlib",
+        "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "measured_completed_stage_user_cpu_seconds": 34.452115,
+        "measured_user_cpu_seconds": 34.452115,
+        "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+        "model_tokens": null,
+        "package_binding": {
+          "mode": "formal",
+          "revision_hash": "3a2d5e11cd204dbb7ab6aa586de4ccdb8f7e37da52f44cd9ae161641d4a1d0fd",
+          "target_digest": "7ba7e4e0edf7c77ae3fb9cded1878ba90657563205782b350a7252360c4a0919",
+          "underlying_package": null,
+          "workspace_id": "ws_8cca9065b27e44bfbd876c5dbfe0a3b2"
+        },
+        "parent_cpu_seconds": null,
+        "policy": "m5-workspace-formal",
+        "proof_build_identity": "00346ee166496456f592e045077b6b9a95b1e989ce869105e7cd05a7defbd289",
+        "proof_dependency_basis": "pure JSON expressions reconstructed and kernel checked in a fixed program; extraction is untrusted; not a minimized proof DAG",
+        "proposition_identity": "4f0a3541bd8aaec914cd67ed1744b61d523c71fc7bbee5ccc4013cacdd3633ed",
+        "pure_proof_data_sha256": "a5606b6f872f0315ddc6dca3f5835b0f8fe8b614f6f7839476d6a36be6f13232",
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e",
+        "stages": [
+          {
+            "log_sha256": "e44cda427f5f009dca1336cb1ff1d3d400d72b0271d692aad1a2e02e06a7e728",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 1.734464,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3967569920,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 11.782359,
+              "wall_seconds": 13.174509299977217,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          },
+          {
+            "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "8",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-kernel-recheck",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.440049,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3470553088,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.649272,
+              "wall_seconds": 7.123065197025426,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-kernel-recheck"
+          },
+          {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-data-extract-untrusted",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 0.621478,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 1703280640,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 3.705776,
+              "wall_seconds": 3.5694403660017997,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-data-extract-untrusted"
+          },
+          {
+            "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "independent-environment-audit",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.9471419999999995,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 5931683840,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 13.564905,
+              "wall_seconds": 17.75547342200298,
+              "watchdog_violation": null
+            },
+            "stage": "independent-environment-audit"
+          },
+          {
+            "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "trusted-artifact-kernel-recheck",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.351031,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3470413824,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.749803,
+              "wall_seconds": 7.129332886019256,
+              "watchdog_violation": null
+            },
+            "stage": "trusted-artifact-kernel-recheck"
+          }
+        ],
+        "statement_audit_level": "actual Lean constants and frozen definition closure, wrapper theorem checked by kernel addDeclCore",
+        "target_bundle_digest": "7ba7e4e0edf7c77ae3fb9cded1878ba90657563205782b350a7252360c4a0919",
+        "verification_wall_seconds": 69.47402142098872,
+        "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+      },
+      "binding": {
+        "budget_version": "analytic-budget-binding-not-established",
+        "context_version": "intuition-dev-01",
+        "package_binding": {
+          "mode": "formal",
+          "revision_hash": "3a2d5e11cd204dbb7ab6aa586de4ccdb8f7e37da52f44cd9ae161641d4a1d0fd",
+          "target_digest": "7ba7e4e0edf7c77ae3fb9cded1878ba90657563205782b350a7252360c4a0919",
+          "underlying_package": null,
+          "workspace_id": "ws_8cca9065b27e44bfbd876c5dbfe0a3b2"
+        },
+        "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+      },
+      "debt_settlement": false,
+      "validity": {
+        "proof_record": "accepted-at-recorded-policy",
+        "policy_recognition": "same-policy",
+        "package_and_target_current": true,
+        "context_current": true,
+        "evidence_integrity": true,
+        "consumer_binding": "not-established"
+      },
+      "verification_backend": "m5-linux"
+    },
+    "workspace": {
+      "workspace_id": "ws_8cca9065b27e44bfbd876c5dbfe0a3b2",
+      "research_id": "NS_INTERACTION_DEV_V01",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "context_current": true,
+      "target": {
+        "imports": [
+          "Mathlib.Analysis.Complex.Trigonometric",
+          "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+          "Mathlib.Analysis.Calculus.ContDiff.Polynomial",
+          "Mathlib.Analysis.Distribution.SchwartzSpace.Deriv",
+          "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic",
+          "Mathlib.Analysis.SpecialFunctions.Sqrt",
+          "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+          "Mathlib.Analysis.Calculus.FDeriv.Symmetric"
+        ],
+        "kind": "lean_goal",
+        "term": "(let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)\nlet q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s : ℂ)+(z : ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet P : ℕ → Polynomial ℂ := Nat.rec 1 (fun _ A => A.derivative+Polynomial.C 2*Polynomial.X*A)\nlet D : ℕ → ℕ → ℝ → ℝ → ℝ := fun i j s z => iteratedDeriv i (fun t : ℝ => iteratedDeriv j (q t) z) s\nlet R : ℝ → ℝ → ℝ := fun a b => Real.sqrt (a^2+b^2)\nlet YC : ℝ → ℝ → ℝ → ℝ := fun a b z => Y (R a b) z\nlet G : ℕ → ℕ → ℕ → ℝ → ℝ → ℝ → ℝ := fun p v j a b z =>\n (2/Real.pi)*(∫ t in (0:ℝ)..1, t^(p+v+1)*(∫ θ in (0:ℝ)..Real.pi,\n  (Real.cos θ)^p*(Real.sin θ)^v*D (p+v) j (t*(a*Real.cos θ+b*Real.sin θ)) z))\nlet L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun f r z =>\n iteratedDeriv 2 (fun t : ℝ => f t z) r +\n (3/r)*deriv (fun t : ℝ => f t z) r + iteratedDeriv 2 (f r) z\n∀ ρ : ℝ → ℝ, ContDiff ℝ N ρ → Function.Even ρ →\n(∀ r : ℝ, |r| ≤ 1 → ρ r = 1) →\n(∀ r : ℝ, 2 ≤ |r| → ρ r = 0) →\nlet y : ℝ → ℝ → ℝ := fun r z => ρ r*Y r z\nlet yc : (ℝ×ℝ)×ℝ → ℝ := fun p => y (R p.1.1 p.1.2) p.2\nlet Ω : ℝ → ℝ → ℝ := fun r z => -L5 y r z\nlet Ωc : (ℝ×ℝ)×ℝ → ℝ := fun p =>\n if 0 < R p.1.1 p.1.2 then Ω (R p.1.1 p.1.2) p.2 else 0\nlet b1 : ℝ → ℝ → ℝ → ℝ := fun a b z => -a*deriv (y (R a b)) z\nlet b2 : ℝ → ℝ → ℝ → ℝ := fun a b z => -b*deriv (y (R a b)) z\nlet b3 : ℝ → ℝ → ℝ → ℝ := fun a b z =>\n 2*y (R a b) z+(R a b)*deriv (fun t : ℝ => y t z) (R a b)\n∃ f : SchwartzMap ((ℝ×ℝ)×ℝ) ℝ,\n∃ B : SchwartzMap ((ℝ×ℝ)×ℝ) ((ℝ×ℝ)×ℝ),\n∃ W : SchwartzMap ((ℝ×ℝ)×ℝ) ℝ,\n (∀ p : (ℝ×ℝ)×ℝ, f p = yc p) ∧\n (∀ p : (ℝ×ℝ)×ℝ,\n   B p = ((b1 p.1.1 p.1.2 p.2,b2 p.1.1 p.1.2 p.2),b3 p.1.1 p.1.2 p.2)) ∧\n (∀ p : (ℝ×ℝ)×ℝ, W p = Ωc p)\n) →\n(let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)\nlet q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s : ℂ)+(z : ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet R : ℝ → ℝ → ℝ := fun a b => Real.sqrt (a^2+b^2)\nlet Yc : (ℝ × ℝ) × ℝ → ℝ := fun p => Y (R p.1.1 p.1.2) p.2\n(∀ a b z : ℝ, Y (R a b) z =\n (2/Real.pi)*(∫ t in (0:ℝ)..1, t*(∫ θ in (0:ℝ)..Real.pi,\n q (t*(a*Real.cos θ+b*Real.sin θ)) z))) ∧\nContDiff ℝ N Yc ∧\n(∀ ρ : ℝ → ℝ, ContDiff ℝ N ρ → Function.Even ρ →\n (∀ r : ℝ, |r| ≤ 1 → ρ r = 1) →\n (∀ r : ℝ, 2 ≤ |r| → ρ r = 0) →\n let y : ℝ → ℝ → ℝ := fun r z => ρ r*Y r z\n let yc : (ℝ × ℝ) × ℝ → ℝ := fun p => y (R p.1.1 p.1.2) p.2\n let b1 : (ℝ × ℝ) × ℝ → ℝ := fun p =>\n  -p.1.1*deriv (fun z : ℝ => yc (p.1,z)) p.2\n let b2 : (ℝ × ℝ) × ℝ → ℝ := fun p =>\n  -p.1.2*deriv (fun z : ℝ => yc (p.1,z)) p.2\n let b3 : (ℝ × ℝ) × ℝ → ℝ := fun p =>\n  2*yc p+p.1.1*deriv (fun a : ℝ => yc ((a,p.1.2),p.2)) p.1.1+\n  p.1.2*deriv (fun b : ℝ => yc ((p.1.1,b),p.2)) p.1.2\n ContDiff ℝ N yc ∧\n ContDiff ℝ N (fun p => ((b1 p,b2 p),b3 p)) ∧\n (∀ a b z : ℝ, 0 < R a b →\n  b1 ((a,b),z) = -a*deriv (y (R a b)) z ∧\n  b2 ((a,b),z) = -b*deriv (y (R a b)) z ∧\n  b3 ((a,b),z) = 2*y (R a b) z+\n   (R a b)*deriv (fun r : ℝ => y r z) (R a b)) ∧\n (∀ z : ℝ, yc ((0,0),z) = Real.exp (-(z^2)) ∧\n  b1 ((0,0),z) = 0 ∧ b2 ((0,0),z) = 0 ∧\n  b3 ((0,0),z) = 2*Real.exp (-(z^2))))) →\n(let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)\nlet q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ theta in (0:ℝ)..Real.pi,(Real.sin theta)^2*q (r*Real.cos theta) z)\nlet R : ℝ → ℝ → ℝ := fun a b => Real.sqrt (a^2+b^2)\nlet L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun v r z => iteratedDeriv 2 (fun t : ℝ => v t z) r+(3/r)*deriv (fun t : ℝ => v t z) r+iteratedDeriv 2 (v r) z\n∀ rho : ℝ → ℝ, ContDiff ℝ N rho → Function.Even rho →\n(∀ r : ℝ, |r|≤1 → rho r=1) → (∀ r : ℝ, 2≤|r| → rho r=0) →\nlet y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\nlet yc : (ℝ×ℝ)×ℝ → ℝ := fun x => y (R x.1.1 x.1.2) x.2\nlet bc : (ℝ×ℝ)×ℝ → (ℝ×ℝ)×ℝ := fun x =>\n ((-x.1.1*deriv (y (R x.1.1 x.1.2)) x.2,-x.1.2*deriv (y (R x.1.1 x.1.2)) x.2),\n  2*y (R x.1.1 x.1.2) x.2+R x.1.1 x.1.2*deriv (fun r : ℝ => y r x.2) (R x.1.1 x.1.2))\nlet Omega : ℝ → ℝ → ℝ := fun r z => if r=0 then 0 else -L5 y r z\nlet Oc : (ℝ×ℝ)×ℝ → ℝ := fun x => Omega (R x.1.1 x.1.2) x.2\n∀ chi : ℝ → ℝ, ContDiff ℝ N chi → Function.Even chi →\n(∀ r : ℝ, |r|≤(1/4:ℝ) → chi r=1) → (∀ r : ℝ, (1/2:ℝ)≤|r| → chi r=0) →\n∀ d : ℝ, 0<d → d≤(1/4:ℝ) → ∀ gamma sigma : ℝ,\nlet ell : ℝ := (d^4)⁻¹\nlet A : ℝ → ℝ := fun z => Real.exp (-(z^2))\nlet B : ℝ → ℝ := fun z => -2*z*Real.exp (-(z^2))\nlet f : ℝ → ℝ := fun r => chi r/(r^2+d^2)\nlet g : ℝ → ℝ := fun r => -(chi r*Real.log (r^2+d^2))/2\nlet F : ℝ → ℝ → ℝ := fun r z => gamma*(f r*A (z/ell)+sigma*g r*B z)\nlet Fc : (ℝ×ℝ)×ℝ → ℝ := fun x => F (R x.1.1 x.1.2) x.2\nlet wc : (ℝ×ℝ)×ℝ → (ℝ×ℝ)×ℝ := fun x => ((-x.1.2*Fc x,x.1.1*Fc x),0)\nlet uc : (ℝ×ℝ)×ℝ → (ℝ×ℝ)×ℝ := fun x => bc x+wc x\n∃ sf : SchwartzMap ((ℝ×ℝ)×ℝ) ℝ,\n∃ sw su : SchwartzMap ((ℝ×ℝ)×ℝ) ((ℝ×ℝ)×ℝ),\n∃ so : SchwartzMap ((ℝ×ℝ)×ℝ) ℝ,\n(∀ x : (ℝ×ℝ)×ℝ, sf x=Fc x) ∧\n(∀ x : (ℝ×ℝ)×ℝ, sw x=wc x) ∧\n(∀ x : (ℝ×ℝ)×ℝ, su x=uc x) ∧\n(∀ x : (ℝ×ℝ)×ℝ, so x=Oc x) ∧\nContDiff ℝ N Fc ∧ ContDiff ℝ N wc ∧ ContDiff ℝ N uc ∧\n(∀ x : (ℝ×ℝ)×ℝ, (1/2:ℝ)≤R x.1.1 x.1.2 → Fc x=0 ∧ wc x=0) ∧\n(∀ n : ℕ, ∀ x : (ℝ×ℝ)×ℝ, (1/2:ℝ)<R x.1.1 x.1.2 → iteratedFDeriv ℝ n Fc x=0) ∧\n(∀ z : ℝ, wc ((0,0),z)=0 ∧ uc ((0,0),z)=((0,0),2*Real.exp (-(z^2))))\n)"
+      },
+      "preparation": {
+        "task_id": "lean_545d2addb2a442ddb02b6400213167c0",
+        "state": "goal-prepared",
+        "actual_goal": "full checked graph available through preparation artifacts"
+      },
+      "latest_revision": "3a2d5e11cd204dbb7ab6aa586de4ccdb8f7e37da52f44cd9ae161641d4a1d0fd",
+      "recent_revisions": [
+        {
+          "hash": "3a2d5e11cd204dbb7ab6aa586de4ccdb8f7e37da52f44cd9ae161641d4a1d0fd",
+          "parent": "d3b2be3a0a9d4fd9a85e8fd6d28ef7a8a0dded0f84ec969b9c8c4ce16afafe53",
+          "format": "proof_body",
+          "created": 1796481533.5113652
+        },
+        {
+          "hash": "d3b2be3a0a9d4fd9a85e8fd6d28ef7a8a0dded0f84ec969b9c8c4ce16afafe53",
+          "parent": "5bb9136341186c9a3ce7faf4e0701cff7c47534376328886d70cfd8d67d89ad7",
+          "format": "proof_body",
+          "created": 1796481411.879747
+        },
+        {
+          "hash": "5bb9136341186c9a3ce7faf4e0701cff7c47534376328886d70cfd8d67d89ad7",
+          "parent": "81ebdc3ec8b61a3fb638b57120e49759f78bbd9326b56cee7c56238049a7731e",
+          "format": "proof_body",
+          "created": 1796481236.4206111
+        },
+        {
+          "hash": "81ebdc3ec8b61a3fb638b57120e49759f78bbd9326b56cee7c56238049a7731e",
+          "parent": "4145b5c362339a02a640d0e73bde96707364703c8868f7e9739232cfcab37c7a",
+          "format": "proof_body",
+          "created": 1796481114.1508307
+        },
+        {
+          "hash": "4145b5c362339a02a640d0e73bde96707364703c8868f7e9739232cfcab37c7a",
+          "parent": "196c21088dbdb9dcec22aaabb8410d8bfe871288595aca5ec83923ca29a7bcf0",
+          "format": "proof_body",
+          "created": 1796481005.0247006
+        },
+        {
+          "hash": "196c21088dbdb9dcec22aaabb8410d8bfe871288595aca5ec83923ca29a7bcf0",
+          "parent": "0e62929a2f9796431ca4f6a81079db192b71697fe80553896d8f10bac25c6139",
+          "format": "proof_body",
+          "created": 1796480896.8579967
+        },
+        {
+          "hash": "0e62929a2f9796431ca4f6a81079db192b71697fe80553896d8f10bac25c6139",
+          "parent": "5782e3f6404e27f239fbf78fe2464705d285af478ba586d823e1626a9bf5fbd3",
+          "format": "proof_body",
+          "created": 1796480799.611086
+        },
+        {
+          "hash": "5782e3f6404e27f239fbf78fe2464705d285af478ba586d823e1626a9bf5fbd3",
+          "parent": "daeeafabcc91f092e9aa34900bed61ba5e1119c9c62423a101abc2118b5d2ee4",
+          "format": "proof_body",
+          "created": 1796480516.4402924
+        },
+        {
+          "hash": "daeeafabcc91f092e9aa34900bed61ba5e1119c9c62423a101abc2118b5d2ee4",
+          "parent": "190187f097fab311a41bd9877097597f5aec12895acd1dc0e7abf35778c781df",
+          "format": "proof_body",
+          "created": 1796480301.327839
+        },
+        {
+          "hash": "190187f097fab311a41bd9877097597f5aec12895acd1dc0e7abf35778c781df",
+          "parent": "b8c9e191b8ce7857b82d6428f55196013db15929ad92f84e96ab2c44ca224ab2",
+          "format": "proof_body",
+          "created": 1796480179.994026
+        }
+      ],
+      "target_authority": "sanitized kernel-checked declarations, not candidate text/stdout",
+      "consumer_binding": "not-established",
+      "debt_settlement": false
+    }
+  },
+  {
+    "key": "C",
+    "path": "research/ns01/radial-stretch/lean/NS129-cartesian-witness-20261205/C",
+    "task": {
+      "id": "lean_8db9d736af72411db6212ba8a045be51",
+      "task_id": "lean_8db9d736af72411db6212ba8a045be51",
+      "research": "NS_INTERACTION_DEV_V01",
+      "request": "NS129-Cartesian-C-20261205-v5-formal",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+      "state": "verified-lemma",
+      "current": true,
+      "current_attempt": "attempt_3b685b059bc044fe95802e6ee9fa92a9",
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "formal",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "95767f21699e31453227300597bb08f2d4b9ecada4dcf6b7104b4fc2586d6187",
+        "workspace_id": "ws_daf2b73bc54140e6bcdcd413690f87e9"
+      },
+      "statement": "BRKWorkspace.candidate : BRKWorkspace.target (actual goal frozen by kernel inspection)",
+      "source_preview": "import FrozenBase\nnamespace BRKWorkspace\ntheorem candidate : BRKWorkspace.target := by\n  intro GD SW\n  let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)\n  let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\n  let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ theta in (0:ℝ)..Real.pi,(Real.sin theta)^2*q (r*Real.cos theta) z)\n  let R : ℝ → ℝ → ℝ := fun a b => Real.sqrt (a^2+b^2)\n  let L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun v r z => iteratedDeriv 2 (fun t : ℝ => v t z) r+(3/r)*deriv (fun t : ℝ => v t z) r+iteratedDeriv 2 (v r) z\n  have SA (f : (ℝ×ℝ)×ℝ → ℝ) (cf : ContDiff ℝ N f) (a b z : ℝ) :\n   HasDerivAt (fun t : ℝ => f ((t,b),z)) (deriv (fun t : ℝ => f ((t,b),z)) a) a := by\n   have cc := cf.comp (show ContDiff ℝ N (fun t : ℝ => ((t,b),z)) by fun_prop)\n   exact (cc.differentiable (by simp [N]) a).hasDerivAt\n  have SB (f : (ℝ×ℝ)×ℝ → ℝ) (cf : ContDiff ℝ N f) (a b z : ℝ) :\n   HasDerivAt (fun t : ℝ => f ((a,t),z)) (deriv (fun t : ℝ => f ((a,t),z)) b) b := by\n   have cc := cf.comp (show ContDiff ℝ N (fun t : ℝ => ((a,t),z)) by fun_prop)\n   exact (cc.differentiable (by simp [N]) b).hasDerivAt\n  have SZ (f : (ℝ×ℝ)×ℝ → ℝ) (cf : ContDiff ℝ N f) (a b z : ℝ) :\n   HasDerivAt (fun t : ℝ => f ((a,b),t)) (deriv (fun t : ℝ => f ((a,b),t)) z) z := by\n   have cc := cf.comp (show ContDiff ℝ N (fun t : ℝ => ((a,b),t)) by fun_prop)\n   exact (cc.differentiable (by simp [N]) z).hasDerivAt\n  have ADDa (f g : (ℝ×ℝ)×ℝ → ℝ) (cf : ContDiff ℝ N f) (cg : ContDiff ℝ N g) (a b z : ℝ) :\n   deriv (fun t : ℝ => f ((t,b),z)+g ((t,b),z)) a=\n   deriv (fun t : ℝ => f ((t,b),z)) a+deriv (fun t : ℝ => g ((t,b),z)) a :=\n   ((SA f cf a b z).add (SA g cg a b z)).deriv\n  have ADDb (f g : (ℝ×ℝ)×ℝ → ℝ) (cf : ContDiff ℝ N f) (cg : ContDiff ℝ N g) (a b z : ℝ) :\n   deriv (fun t : ℝ => f ((a,t),z)+g ((a,t),z)) b=\n   deriv (fun t : ℝ => f ((a,t),z)) b+deriv (fun t : ℝ => g ((a,t),z)) b :=\n   ((SB f cf a b z).add (SB g cg a b z)).deriv\n  have ADDz (f g : (ℝ×ℝ)×ℝ → ℝ) (cf : ContDiff ℝ N f) (cg : ContDiff ℝ N g) (a b z :",
+      "complete_evidence": "get_lean_attempts then read_lean_artifact",
+      "result": {
+        "acceptance_committed": true,
+        "acceptance_evidence_identity": "0a95a67874e5f1fbd1b25bff37e74008e66519430aee7139d476b22579919f1e",
+        "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+        "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+        "actual_axiom_dependencies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "actual_axiom_dependencies_by_declaration": {
+          "BRKWorkspace.candidate": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "attempt_id": "attempt_3b685b059bc044fe95802e6ee9fa92a9",
+        "audit_artifact": "audit-f1a29939f6e04480897ec8a91a738f2a.json",
+        "audit_artifact_sha256": "86d655660361567f9b1e906f84313af4e19f907b91ff51a1a9a7b2eb8529d55a",
+        "audit_response_contains_full_dependency_graph": false,
+        "checked_statement": {
+          "format": "lean-expression-dag-v1",
+          "level_params": [],
+          "nodes": {
+            "0": [
+              "const",
+              "BRKWorkspace.target",
+              []
+            ]
+          },
+          "root": 0
+        },
+        "consumer_binding_status": "not-established",
+        "context_cache_reused": true,
+        "cumulative_limits_enforced": false,
+        "debt_settlement": false,
+        "dependency_manifest_sha256": "aa016d366e89243c89fa827b782e4b9996ddd51c04a1257ecf9b1c33b1b96a8b",
+        "diagnostics": [
+          {
+            "column": 28,
+            "file": "Candidate.lean",
+            "line": 233,
+            "message": "This simp argument is unused:",
+            "severity": "warning"
+          },
+          {
+            "column": 41,
+            "file": "Candidate.lean",
+            "line": 233,
+            "message": "This simp argument is unused:",
+            "severity": "warning"
+          },
+          {
+            "column": 54,
+            "file": "Candidate.lean",
+            "line": 233,
+            "message": "This simp argument is unused:",
+            "severity": "warning"
+          },
+          {
+            "column": 23,
+            "file": "Candidate.lean",
+            "line": 235,
+            "message": "This simp argument is unused:",
+            "severity": "warning"
+          },
+          {
+            "column": 32,
+            "file": "Candidate.lean",
+            "line": 235,
+            "message": "This simp argument is unused:",
+            "severity": "warning"
+          },
+          {
+            "column": 83,
+            "file": "Candidate.lean",
+            "line": 44,
+            "message": "Unused tactic linter: `try` can be removed.",
+            "severity": "warning"
+          },
+          {
+            "column": 119,
+            "file": "Candidate.lean",
+            "line": 44,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 30,
+            "file": "Candidate.lean",
+            "line": 45,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 49,
+            "file": "Candidate.lean",
+            "line": 45,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 64,
+            "file": "Candidate.lean",
+            "line": 45,
+            "message": "Unused tactic linter: `<;>` can be removed.",
+            "severity": "warning"
+          },
+          {
+            "column": 68,
+            "file": "Candidate.lean",
+            "line": 45,
+            "message": "Unused tactic linter: `ring` is never executed.",
+            "severity": "warning"
+          },
+          {
+            "column": 98,
+            "file": "Candidate.lean",
+            "line": 49,
+            "message": "Unused tactic linter: `try` can be removed.",
+            "severity": "warning"
+          },
+          {
+            "column": 147,
+            "file": "Candidate.lean",
+            "line": 49,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 30,
+            "file": "Candidate.lean",
+            "line": 50,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 49,
+            "file": "Candidate.lean",
+            "line": 50,
+            "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+            "severity": "warning"
+          },
+          {
+            "column": 64,
+            "file": "Candidate.lean",
+            "line": 50,
+            "message": "Unused tactic linter: `<;>` can be removed.",
+            "severity": "warning"
+          },
+          {
+            "column": 68,
+            "file": "Candidate.lean",
+            "line": 50,
+            "message": "Unused tactic linter: `ring` is never executed.",
+            "severity": "warning"
+          },
+          {
+            "column": 34,
+            "file": "Candidate.lean",
+            "line": 148,
+            "message": "Unused tactic linter: `<;>` can be removed.",
+            "severity": "warning"
+          },
+          {
+            "column": 38,
+            "file": "Candidate.lean",
+            "line": 148,
+            "message": "Unused tactic linter: `ring` is never executed.",
+            "severity": "warning"
+          },
+          {
+            "column": 68,
+            "file": "Candidate.lean",
+            "line": 45,
+            "message": "this tactic is never executed",
+            "severity": "warning"
+          },
+          {
+            "column": 68,
+            "file": "Candidate.lean",
+            "line": 50,
+            "message": "this tactic is never executed",
+            "severity": "warning"
+          },
+          {
+            "column": 38,
+            "file": "Candidate.lean",
+            "line": 148,
+            "message": "this tactic is never executed",
+            "severity": "warning"
+          },
+          {
+            "column": 119,
+            "file": "Candidate.lean",
+            "line": 44,
+            "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+            "severity": "warning"
+          },
+          {
+            "column": 30,
+            "file": "Candidate.lean",
+            "line": 45,
+            "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+            "severity": "warning"
+          },
+          {
+            "column": 49,
+            "file": "Candidate.lean",
+            "line": 45,
+            "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+            "severity": "warning"
+          },
+          {
+            "column": 147,
+            "file": "Candidate.lean",
+            "line": 49,
+            "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+            "severity": "warning"
+          },
+          {
+            "column": 30,
+            "file": "Candidate.lean",
+            "line": 50,
+            "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+            "severity": "warning"
+          },
+          {
+            "column": 49,
+            "file": "Candidate.lean",
+            "line": 50,
+            "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+            "severity": "warning"
+          }
+        ],
+        "diagnostics_authority": "compiler stdout is untrusted diagnostic text; process exit/kernel inspection determine status",
+        "execution_mode": "continuous-research",
+        "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+        "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+        "frozen_definition_identity": "0693d0806e296ad3f8afe311b1e62a2c612011a3a9b478f699719bc93ed1bbe3",
+        "gateway_policy": "m5-linux-container-frozen-workspace-v1",
+        "generated_source_sha256": "4359a7a054a2e6bdd91be1b8a6dd698ce56f8146e4caafeb690eb2fcbc3c1853",
+        "is_mathematical_counterexample": false,
+        "isolation": "fresh Linux container per stage; readonly SDK and frozen imports; network disabled; cgroup memory/CPU and seccomp single-process restrictions; trusted wait4 measurements",
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "leanchecker_scope": "candidate and frozen-base modules replayed against trusted installed imports; not a fresh recheck of all mathlib",
+        "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "measured_completed_stage_user_cpu_seconds": 36.282313,
+        "measured_user_cpu_seconds": 36.282313,
+        "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+        "model_tokens": null,
+        "package_binding": {
+          "mode": "formal",
+          "revision_hash": "95767f21699e31453227300597bb08f2d4b9ecada4dcf6b7104b4fc2586d6187",
+          "target_digest": "f5079ea5ce11f9ad9c70da254404b64700fada9bf152cd7759ae890bf7aeeea2",
+          "underlying_package": null,
+          "workspace_id": "ws_daf2b73bc54140e6bcdcd413690f87e9"
+        },
+        "parent_cpu_seconds": null,
+        "policy": "m5-workspace-formal",
+        "proof_build_identity": "87497104f4e003ee8af7928b5e0cbb541fd3bda663807bdeef0b8360520cf35d",
+        "proof_dependency_basis": "pure JSON expressions reconstructed and kernel checked in a fixed program; extraction is untrusted; not a minimized proof DAG",
+        "proposition_identity": "5b9326e3673f58d4d1166614c3f22b5390504deffc4fd519a0b2c39e21e218eb",
+        "pure_proof_data_sha256": "fffca3486134345fa17781947ac3b090032600b6fbc7609a29d6f0859267da19",
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e",
+        "stages": [
+          {
+            "log_sha256": "6615a518e676a70338288848036ede2bd81d06010b38e9f0f319c0f16ead2986",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 1.801577,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3986305024,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 13.768774,
+              "wall_seconds": 15.524269183981232,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          },
+          {
+            "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-kernel-recheck",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.547486,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3481038848,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.636744,
+              "wall_seconds": 7.2088116820086725,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-kernel-recheck"
+          },
+          {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-data-extract-untrusted",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 0.912418,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 1711104000,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 3.880528,
+              "wall_seconds": 4.035533850023057,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-data-extract-untrusted"
+          },
+          {
+            "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "independent-environment-audit",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.352189,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 5926420480,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 13.355581,
+              "wall_seconds": 16.950276390998624,
+              "watchdog_violation": null
+            },
+            "stage": "independent-environment-audit"
+          },
+          {
+            "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "trusted-artifact-kernel-recheck",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.370241,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3477471232,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.640686,
+              "wall_seconds": 7.0469998480402865,
+              "watchdog_violation": null
+            },
+            "stage": "trusted-artifact-kernel-recheck"
+          }
+        ],
+        "statement_audit_level": "actual Lean constants and frozen definition closure, wrapper theorem checked by kernel addDeclCore",
+        "target_bundle_digest": "f5079ea5ce11f9ad9c70da254404b64700fada9bf152cd7759ae890bf7aeeea2",
+        "verification_wall_seconds": 71.63058408600045,
+        "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+      },
+      "binding": {
+        "budget_version": "analytic-budget-binding-not-established",
+        "context_version": "intuition-dev-01",
+        "package_binding": {
+          "mode": "formal",
+          "revision_hash": "95767f21699e31453227300597bb08f2d4b9ecada4dcf6b7104b4fc2586d6187",
+          "target_digest": "f5079ea5ce11f9ad9c70da254404b64700fada9bf152cd7759ae890bf7aeeea2",
+          "underlying_package": null,
+          "workspace_id": "ws_daf2b73bc54140e6bcdcd413690f87e9"
+        },
+        "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+      },
+      "debt_settlement": false,
+      "validity": {
+        "proof_record": "accepted-at-recorded-policy",
+        "policy_recognition": "same-policy",
+        "package_and_target_current": true,
+        "context_current": true,
+        "evidence_integrity": true,
+        "consumer_binding": "not-established"
+      },
+      "verification_backend": "m5-linux"
+    },
+    "workspace": {
+      "workspace_id": "ws_daf2b73bc54140e6bcdcd413690f87e9",
+      "research_id": "NS_INTERACTION_DEV_V01",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "context_current": true,
+      "target": {
+        "imports": [
+          "Mathlib.Analysis.Complex.Trigonometric",
+          "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+          "Mathlib.Analysis.Calculus.ContDiff.Polynomial",
+          "Mathlib.Analysis.Distribution.SchwartzSpace.Deriv",
+          "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic",
+          "Mathlib.Analysis.SpecialFunctions.Sqrt",
+          "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+          "Mathlib.Analysis.Calculus.FDeriv.Symmetric"
+        ],
+        "kind": "lean_goal",
+        "term": "(let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)\nlet q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s : ℂ)+(z : ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun f r z =>\n iteratedDeriv 2 (fun t : ℝ => f t z) r +\n (3/r)*deriv (fun t : ℝ => f t z) r + iteratedDeriv 2 (f r) z\nlet R : ℝ → ℝ → ℝ := fun a b => Real.sqrt (a^2+b^2)\n∀ ρ : ℝ → ℝ, ContDiff ℝ N ρ → Function.Even ρ →\n(∀ r : ℝ, |r| ≤ 1 → ρ r = 1) →\n(∀ r : ℝ, 2 ≤ |r| → ρ r = 0) →\nlet y : ℝ → ℝ → ℝ := fun r z => ρ r*Y r z\nlet Ω : ℝ → ℝ → ℝ := fun r z => -L5 y r z\nlet Ωc : (ℝ × ℝ) × ℝ → ℝ := fun p =>\n if 0 < R p.1.1 p.1.2 then Ω (R p.1.1 p.1.2) p.2 else 0\nlet b1 : ℝ → ℝ → ℝ → ℝ := fun a b z => -a*deriv (y (R a b)) z\nlet b2 : ℝ → ℝ → ℝ → ℝ := fun a b z => -b*deriv (y (R a b)) z\nlet b3 : ℝ → ℝ → ℝ → ℝ := fun a b z =>\n 2*y (R a b) z+(R a b)*deriv (fun t : ℝ => y t z) (R a b)\nContDiff ℝ N (fun p : (ℝ × ℝ) × ℝ =>\n ((b1 p.1.1 p.1.2 p.2,b2 p.1.1 p.1.2 p.2),b3 p.1.1 p.1.2 p.2)) ∧\nContDiff ℝ N Ωc ∧\n(∀ a b z : ℝ,\n deriv (fun t : ℝ => b1 t b z) a+deriv (fun t : ℝ => b2 a t z) b+deriv (b3 a b) z = 0 ∧\n deriv (fun t : ℝ => b3 a t z) b-deriv (b2 a b) z = -b*Ωc ((a,b),z) ∧\n deriv (b1 a b) z-deriv (fun t : ℝ => b3 t b z) a = a*Ωc ((a,b),z) ∧\n deriv (fun t : ℝ => b2 t b z) a-deriv (fun t : ℝ => b1 a t z) b = 0) ∧\n(∀ p : (ℝ × ℝ) × ℝ, R p.1.1 p.1.2 < 1 ∨ 2 < R p.1.1 p.1.2 → Ωc p = 0) ∧\n(∀ a b z : ℝ, 0 < R a b → Ωc ((a,b),z) = Ω (R a b) z) ∧\n(∀ z : ℝ, Ωc ((0,0),z) = 0)\n) →\n(let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)\nlet q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ theta in (0:ℝ)..Real.pi,(Real.sin theta)^2*q (r*Real.cos theta) z)\nlet R : ℝ → ℝ → ℝ := fun a b => Real.sqrt (a^2+b^2)\nlet L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun v r z => iteratedDeriv 2 (fun t : ℝ => v t z) r+(3/r)*deriv (fun t : ℝ => v t z) r+iteratedDeriv 2 (v r) z\n∀ rho : ℝ → ℝ, ContDiff ℝ N rho → Function.Even rho →\n(∀ r : ℝ, |r|≤1 → rho r=1) → (∀ r : ℝ, 2≤|r| → rho r=0) →\nlet y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\nlet yc : (ℝ×ℝ)×ℝ → ℝ := fun x => y (R x.1.1 x.1.2) x.2\nlet bc : (ℝ×ℝ)×ℝ → (ℝ×ℝ)×ℝ := fun x =>\n ((-x.1.1*deriv (y (R x.1.1 x.1.2)) x.2,-x.1.2*deriv (y (R x.1.1 x.1.2)) x.2),\n  2*y (R x.1.1 x.1.2) x.2+R x.1.1 x.1.2*deriv (fun r : ℝ => y r x.2) (R x.1.1 x.1.2))\nlet Omega : ℝ → ℝ → ℝ := fun r z => if r=0 then 0 else -L5 y r z\nlet Oc : (ℝ×ℝ)×ℝ → ℝ := fun x => Omega (R x.1.1 x.1.2) x.2\n∀ chi : ℝ → ℝ, ContDiff ℝ N chi → Function.Even chi →\n(∀ r : ℝ, |r|≤(1/4:ℝ) → chi r=1) → (∀ r : ℝ, (1/2:ℝ)≤|r| → chi r=0) →\n∀ d : ℝ, 0<d → d≤(1/4:ℝ) → ∀ gamma sigma : ℝ,\nlet ell : ℝ := (d^4)⁻¹\nlet A : ℝ → ℝ := fun z => Real.exp (-(z^2))\nlet B : ℝ → ℝ := fun z => -2*z*Real.exp (-(z^2))\nlet f : ℝ → ℝ := fun r => chi r/(r^2+d^2)\nlet g : ℝ → ℝ := fun r => -(chi r*Real.log (r^2+d^2))/2\nlet F : ℝ → ℝ → ℝ := fun r z => gamma*(f r*A (z/ell)+sigma*g r*B z)\nlet Fc : (ℝ×ℝ)×ℝ → ℝ := fun x => F (R x.1.1 x.1.2) x.2\nlet wc : (ℝ×ℝ)×ℝ → (ℝ×ℝ)×ℝ := fun x => ((-x.1.2*Fc x,x.1.1*Fc x),0)\nlet uc : (ℝ×ℝ)×ℝ → (ℝ×ℝ)×ℝ := fun x => bc x+wc x\n∃ sf : SchwartzMap ((ℝ×ℝ)×ℝ) ℝ,\n∃ sw su : SchwartzMap ((ℝ×ℝ)×ℝ) ((ℝ×ℝ)×ℝ),\n∃ so : SchwartzMap ((ℝ×ℝ)×ℝ) ℝ,\n(∀ x : (ℝ×ℝ)×ℝ, sf x=Fc x) ∧\n(∀ x : (ℝ×ℝ)×ℝ, sw x=wc x) ∧\n(∀ x : (ℝ×ℝ)×ℝ, su x=uc x) ∧\n(∀ x : (ℝ×ℝ)×ℝ, so x=Oc x) ∧\nContDiff ℝ N Fc ∧ ContDiff ℝ N wc ∧ ContDiff ℝ N uc ∧\n(∀ x : (ℝ×ℝ)×ℝ, (1/2:ℝ)≤R x.1.1 x.1.2 → Fc x=0 ∧ wc x=0) ∧\n(∀ n : ℕ, ∀ x : (ℝ×ℝ)×ℝ, (1/2:ℝ)<R x.1.1 x.1.2 → iteratedFDeriv ℝ n Fc x=0) ∧\n(∀ z : ℝ, wc ((0,0),z)=0 ∧ uc ((0,0),z)=((0,0),2*Real.exp (-(z^2))))\n) →\n(let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)\nlet q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ theta in (0:ℝ)..Real.pi,(Real.sin theta)^2*q (r*Real.cos theta) z)\nlet R : ℝ → ℝ → ℝ := fun a b => Real.sqrt (a^2+b^2)\nlet L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun v r z => iteratedDeriv 2 (fun t : ℝ => v t z) r+(3/r)*deriv (fun t : ℝ => v t z) r+iteratedDeriv 2 (v r) z\n∀ rho : ℝ → ℝ, ContDiff ℝ N rho → Function.Even rho →\n(∀ r : ℝ, |r|≤1 → rho r=1) → (∀ r : ℝ, 2≤|r| → rho r=0) →\nlet y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\nlet yc : (ℝ×ℝ)×ℝ → ℝ := fun x => y (R x.1.1 x.1.2) x.2\nlet bc : (ℝ×ℝ)×ℝ → (ℝ×ℝ)×ℝ := fun x =>\n ((-x.1.1*deriv (y (R x.1.1 x.1.2)) x.2,-x.1.2*deriv (y (R x.1.1 x.1.2)) x.2),\n  2*y (R x.1.1 x.1.2) x.2+R x.1.1 x.1.2*deriv (fun r : ℝ => y r x.2) (R x.1.1 x.1.2))\nlet Omega : ℝ → ℝ → ℝ := fun r z => if r=0 then 0 else -L5 y r z\nlet Oc : (ℝ×ℝ)×ℝ → ℝ := fun x => Omega (R x.1.1 x.1.2) x.2\n∀ chi : ℝ → ℝ, ContDiff ℝ N chi → Function.Even chi →\n(∀ r : ℝ, |r|≤(1/4:ℝ) → chi r=1) → (∀ r : ℝ, (1/2:ℝ)≤|r| → chi r=0) →\n∀ d : ℝ, 0<d → d≤(1/4:ℝ) → ∀ gamma sigma : ℝ,\nlet ell : ℝ := (d^4)⁻¹\nlet A : ℝ → ℝ := fun z => Real.exp (-(z^2))\nlet B : ℝ → ℝ := fun z => -2*z*Real.exp (-(z^2))\nlet f : ℝ → ℝ := fun r => chi r/(r^2+d^2)\nlet g : ℝ → ℝ := fun r => -(chi r*Real.log (r^2+d^2))/2\nlet F : ℝ → ℝ → ℝ := fun r z => gamma*(f r*A (z/ell)+sigma*g r*B z)\nlet Fc : (ℝ×ℝ)×ℝ → ℝ := fun x => F (R x.1.1 x.1.2) x.2\nlet wc : (ℝ×ℝ)×ℝ → (ℝ×ℝ)×ℝ := fun x => ((-x.1.2*Fc x,x.1.1*Fc x),0)\nlet uc : (ℝ×ℝ)×ℝ → (ℝ×ℝ)×ℝ := fun x => bc x+wc x\nlet J : ℝ → ℝ → ℝ := fun r z => -deriv (F r) z\nlet u1 : ℝ → ℝ → ℝ → ℝ := fun a b z => (uc ((a,b),z)).1.1\nlet u2 : ℝ → ℝ → ℝ → ℝ := fun a b z => (uc ((a,b),z)).1.2\nlet u3 : ℝ → ℝ → ℝ → ℝ := fun a b z => (uc ((a,b),z)).2\nlet curl1 : ℝ → ℝ → ℝ → ℝ := fun a b z => deriv (fun t : ℝ => u3 a t z) b-deriv (u2 a b) z\nlet curl2 : ℝ → ℝ → ℝ → ℝ := fun a b z => deriv (u1 a b) z-deriv (fun t : ℝ => u3 t b z) a\nlet curl3 : ℝ → ℝ → ℝ → ℝ := fun a b z => deriv (fun t : ℝ => u2 t b z) a-deriv (fun t : ℝ => u1 a t z) b\nContDiff ℝ N uc ∧\n(∀ a b z : ℝ,\n deriv (fun t : ℝ => u1 t b z) a+deriv (fun t : ℝ => u2 a t z) b+deriv (u3 a b) z=0 ∧\n curl1 a b z= -b*Oc ((a,b),z)+a*J (R a b) z ∧\n curl2 a b z= a*Oc ((a,b),z)+b*J (R a b) z ∧\n curl3 a b z=2*F (R a b) z+R a b*deriv (fun r : ℝ => F r z) (R a b)) ∧\n(∀ a b z : ℝ, 0<R a b → (a*curl2 a b z-b*curl1 a b z)/(R a b)^2=Oc ((a,b),z)) ∧\n(tsupport Fc ⊆ {x : (ℝ×ℝ)×ℝ | R x.1.1 x.1.2≤(1/2:ℝ)}) ∧\n(tsupport Oc ⊆ {x : (ℝ×ℝ)×ℝ | 1≤R x.1.1 x.1.2 ∧ R x.1.1 x.1.2≤2}) ∧\n(∀ z : ℝ, Oc ((0,0),z)=0 ∧ curl1 0 0 z=0 ∧ curl2 0 0 z=0 ∧ curl3 0 0 z=2*F 0 z) ∧\n(∀ a b z theta : ℝ,\n uc ((a*Real.cos theta-b*Real.sin theta,a*Real.sin theta+b*Real.cos theta),z)=\n (((uc ((a,b),z)).1.1*Real.cos theta-(uc ((a,b),z)).1.2*Real.sin theta,\n   (uc ((a,b),z)).1.1*Real.sin theta+(uc ((a,b),z)).1.2*Real.cos theta),(uc ((a,b),z)).2))\n)"
+      },
+      "preparation": {
+        "task_id": "lean_d7f2c58bac4a4b2e806c71cafebb8a43",
+        "state": "goal-prepared",
+        "actual_goal": "full checked graph available through preparation artifacts"
+      },
+      "latest_revision": "95767f21699e31453227300597bb08f2d4b9ecada4dcf6b7104b4fc2586d6187",
+      "recent_revisions": [
+        {
+          "hash": "95767f21699e31453227300597bb08f2d4b9ecada4dcf6b7104b4fc2586d6187",
+          "parent": "77e3a3efd5aa2182d261c7cf7e1c0749fa317ed3de85c1ad089d80a70dacd79c",
+          "format": "proof_body",
+          "created": 1796480736.3685813
+        },
+        {
+          "hash": "77e3a3efd5aa2182d261c7cf7e1c0749fa317ed3de85c1ad089d80a70dacd79c",
+          "parent": "005b1dff9e506f5baec3951de8f13b526ff5930bf933db67709197e687f65cde",
+          "format": "proof_body",
+          "created": 1796480306.4454935
+        },
+        {
+          "hash": "005b1dff9e506f5baec3951de8f13b526ff5930bf933db67709197e687f65cde",
+          "parent": "800a50313b74b7608aba726fbd38a0d61122be92c97853493d96af5f0d6dc253",
+          "format": "proof_body",
+          "created": 1796480130.2041414
+        },
+        {
+          "hash": "800a50313b74b7608aba726fbd38a0d61122be92c97853493d96af5f0d6dc253",
+          "parent": "a2e76fe5ebb883a8a94a6e32d2f25403565f5e75748d2a5f53f55c1e2bb99624",
+          "format": "proof_body",
+          "created": 1796479856.946279
+        },
+        {
+          "hash": "a2e76fe5ebb883a8a94a6e32d2f25403565f5e75748d2a5f53f55c1e2bb99624",
+          "parent": null,
+          "format": "proof_body",
+          "created": 1796479613.1655695
+        }
+      ],
+      "target_authority": "sanitized kernel-checked declarations, not candidate text/stdout",
+      "consumer_binding": "not-established",
+      "debt_settlement": false
+    }
+  },
+  {
+    "key": "R",
+    "path": "research/ns01/radial-stretch/lean/NS129-record-reflection-translation-20261205/A",
+    "task": {
+      "id": "lean_fa77523eacdc4b01af8140d4ff4282a5",
+      "task_id": "lean_fa77523eacdc4b01af8140d4ff4282a5",
+      "research": "NS_INTERACTION_DEV_V01",
+      "request": "NS129-record-A-20261205-v5-formal",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+      "state": "verified-lemma",
+      "current": true,
+      "current_attempt": "attempt_5ce90676db9b45468e50777b229c98c3",
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "formal",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "bccbfa0cd8d67106b3016d21c1864aaea8f86031ace275aa1f1a3233904b80dd",
+        "workspace_id": "ws_16f4a48649514698beb02bd97223ceef"
+      },
+      "statement": "BRKWorkspace.candidate : BRKWorkspace.target (actual goal frozen by kernel inspection)",
+      "source_preview": "import FrozenBase\nnamespace BRKWorkspace\ntheorem candidate : BRKWorkspace.target := by\n  intro HB HS HR HI HL\n  let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\n  let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\n  let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\n  let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\n  let J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\n  let jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\n  let jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\n  let R : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => F r (-z)\n  let Tau : ℝ → (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun L F r z => F r (z-L)\n  let n2 : (ℝ → ℝ → ℝ) → ℝ := fun G => (MeasureTheory.eLpNorm (fun x : ℝ×ℝ => G x.1 x.2) 2 mu).toReal\n  let FT : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℂ := fun F r k =>\n   (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)*(F r z:ℂ))\n  let W : (ℝ → ℝ → ℝ) → ℝ → ℝ := fun F r => sSup (Set.range (fun z : ℝ => |r^2*F r z|))\n  let M : (ℝ → ℝ → ℝ) → ℝ := fun F => (MeasureTheory.eLpNorm (fun x : ℝ×ℝ => x.1^2*F x.1 x.2) ⊤ mu).toReal\n  let lam : (ℝ → ℝ → ℝ) → ℝ := fun F => Real.sqrt (n2 F*n2 (J F))\n  let Valid : (ℝ → ℝ → ℝ) → Prop := fun F =>\n   MeasureTheory.MemLp (fun x : ℝ×ℝ => F x.1 x.2) 2 mu ∧\n   MeasureTheory.MemLp (fun x : ℝ×ℝ => J F x.1 x.2) 2 mu ∧\n   MeasureTheory.MemLp (fun x : ℝ×ℝ => jr F x.1 x.2) 2 mu ∧\n   MeasureTheory.MemLp (fun x : ℝ×ℝ => jz F x.1 x.2) 2 mu ∧\n   MeasureTheory.MemLp (fun x : ℝ×ℝ => x.1*F x.1 x.2) 2 mu ∧\n   MeasureTheory.MemLp (fun x : ℝ×ℝ => x.1^2*F x.1 x.2) ⊤ mu ∧\n   (∀ r : ℝ, MeasureTheory.Integrable (F r) MeasureTheory.volume)\n  change ∀ rho : ℝ → ℝ, _\n  intro rho hrho rhoEven rhoInner rhoOuter\n  let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\n  let U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\n  let V : ℝ → ℝ ",
+      "complete_evidence": "get_lean_attempts then read_lean_artifact",
+      "result": {
+        "acceptance_committed": true,
+        "acceptance_evidence_identity": "ce45f541216c256feb47921bae929324eba330684042916a10b6940ac5e179ec",
+        "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+        "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+        "actual_axiom_dependencies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "actual_axiom_dependencies_by_declaration": {
+          "BRKWorkspace.candidate": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "attempt_id": "attempt_5ce90676db9b45468e50777b229c98c3",
+        "audit_artifact": "audit-74d4ca8d7cc348e88000455a61f52d96.json",
+        "audit_artifact_sha256": "d2380654e145a7eaca5ea56c1d93cfb3c8076ca9ea875e293e5015ea2d929ca4",
+        "audit_response_contains_full_dependency_graph": false,
+        "checked_statement": {
+          "format": "lean-expression-dag-v1",
+          "level_params": [],
+          "nodes": {
+            "0": [
+              "const",
+              "BRKWorkspace.target",
+              []
+            ]
+          },
+          "root": 0
+        },
+        "consumer_binding_status": "not-established",
+        "context_cache_reused": true,
+        "cumulative_limits_enforced": false,
+        "debt_settlement": false,
+        "dependency_manifest_sha256": "aa016d366e89243c89fa827b782e4b9996ddd51c04a1257ecf9b1c33b1b96a8b",
+        "diagnostics": [],
+        "diagnostics_authority": "compiler stdout is untrusted diagnostic text; process exit/kernel inspection determine status",
+        "execution_mode": "continuous-research",
+        "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+        "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+        "frozen_definition_identity": "ca6da3984fd2bf494d53b5d5fb1b514d5d7bf61d1ac0bf9b50a137077c984301",
+        "gateway_policy": "m5-linux-container-frozen-workspace-v1",
+        "generated_source_sha256": "449f7acc1db82c5f140550d1a8200b13ad703fa0c1f3c33e2ff188af634146b0",
+        "is_mathematical_counterexample": false,
+        "isolation": "fresh Linux container per stage; readonly SDK and frozen imports; network disabled; cgroup memory/CPU and seccomp single-process restrictions; trusted wait4 measurements",
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "leanchecker_scope": "candidate and frozen-base modules replayed against trusted installed imports; not a fresh recheck of all mathlib",
+        "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "measured_completed_stage_user_cpu_seconds": 28.893849,
+        "measured_user_cpu_seconds": 28.893849,
+        "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+        "model_tokens": null,
+        "package_binding": {
+          "mode": "formal",
+          "revision_hash": "bccbfa0cd8d67106b3016d21c1864aaea8f86031ace275aa1f1a3233904b80dd",
+          "target_digest": "c70202934190f2141714182cf014827143792f51f58d968e0eac4691d883619d",
+          "underlying_package": null,
+          "workspace_id": "ws_16f4a48649514698beb02bd97223ceef"
+        },
+        "parent_cpu_seconds": null,
+        "policy": "m5-workspace-formal",
+        "proof_build_identity": "d0b5d8e49c0df53ef00b60626af919bd9bde45a7cba0e3214e0a9df587152864",
+        "proof_dependency_basis": "pure JSON expressions reconstructed and kernel checked in a fixed program; extraction is untrusted; not a minimized proof DAG",
+        "proposition_identity": "76c9354bdfac91b7b5f436d784dd383a54aaadfa45f4a04cf4f91c8726f34f9e",
+        "pure_proof_data_sha256": "ee0672968ba60902d32ee6701daba8dbf200f3b1f3461338bda7498d3c37e969",
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e",
+        "stages": [
+          {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 1.946718,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3810238464,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 7.099326,
+              "wall_seconds": 9.014878834947012,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          },
+          {
+            "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-kernel-recheck",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.434603,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3346280448,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.49079,
+              "wall_seconds": 6.965762826963328,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-kernel-recheck"
+          },
+          {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-data-extract-untrusted",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 0.853536,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 1704894464,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 3.621517,
+              "wall_seconds": 3.715456841979176,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-data-extract-untrusted"
+          },
+          {
+            "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "independent-environment-audit",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.523607,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 5805948928,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 13.368885,
+              "wall_seconds": 16.89479415398091,
+              "watchdog_violation": null
+            },
+            "stage": "independent-environment-audit"
+          },
+          {
+            "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "trusted-artifact-kernel-recheck",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.303594,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3357663232,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.313331,
+              "wall_seconds": 6.639945485978387,
+              "watchdog_violation": null
+            },
+            "stage": "trusted-artifact-kernel-recheck"
+          }
+        ],
+        "statement_audit_level": "actual Lean constants and frozen definition closure, wrapper theorem checked by kernel addDeclCore",
+        "target_bundle_digest": "c70202934190f2141714182cf014827143792f51f58d968e0eac4691d883619d",
+        "verification_wall_seconds": 63.5004462270299,
+        "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+      },
+      "binding": {
+        "budget_version": "analytic-budget-binding-not-established",
+        "context_version": "intuition-dev-01",
+        "package_binding": {
+          "mode": "formal",
+          "revision_hash": "bccbfa0cd8d67106b3016d21c1864aaea8f86031ace275aa1f1a3233904b80dd",
+          "target_digest": "c70202934190f2141714182cf014827143792f51f58d968e0eac4691d883619d",
+          "underlying_package": null,
+          "workspace_id": "ws_16f4a48649514698beb02bd97223ceef"
+        },
+        "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+      },
+      "debt_settlement": false,
+      "validity": {
+        "proof_record": "accepted-at-recorded-policy",
+        "policy_recognition": "same-policy",
+        "package_and_target_current": true,
+        "context_current": true,
+        "evidence_integrity": true,
+        "consumer_binding": "not-established"
+      },
+      "verification_backend": "m5-linux"
+    },
+    "workspace": {
+      "workspace_id": "ws_16f4a48649514698beb02bd97223ceef",
+      "research_id": "NS_INTERACTION_DEV_V01",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "context_current": true,
+      "target": {
+        "imports": [
+          "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+          "Mathlib.Analysis.Complex.Trigonometric",
+          "Mathlib.Analysis.Calculus.Deriv.Shift",
+          "Mathlib.MeasureTheory.Function.L2Space",
+          "Mathlib.MeasureTheory.Measure.Prod",
+          "Mathlib.MeasureTheory.Group.Integral",
+          "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+          "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas"
+        ],
+        "kind": "lean_goal",
+        "term": "(let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)\nlet q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s : ℂ)+(z : ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun f r z =>\n iteratedDeriv 2 (fun t : ℝ => f t z) r +\n (3/r)*deriv (fun t : ℝ => f t z) r + iteratedDeriv 2 (f r) z\nlet radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\nlet mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\n∀ rho : ℝ → ℝ, ContDiff ℝ N rho → Function.Even rho →\n(∀ r : ℝ, |r| ≤ 1 → rho r=1) → (∀ r : ℝ, 2 ≤ |r| → rho r=0) →\nlet y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\nlet U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\nlet br : ℝ → ℝ → ℝ := fun r z => r*U r z\nlet bz : ℝ → ℝ → ℝ := fun r z => 2*y r z+r*deriv (fun t : ℝ => y t z) r\nMeasureTheory.MemLp (fun x : ℝ×ℝ => br x.1 x.2) 2 mu ∧\nMeasureTheory.MemLp (fun x : ℝ×ℝ => bz x.1 x.2) 2 mu ∧\nMeasureTheory.Integrable (fun x : ℝ×ℝ => (br x.1 x.2)^2+(bz x.1 x.2)^2) mu\n) →\n(let a : ℝ := 1/4\nlet b : ℝ := 1/2\nlet Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop := fun chi C0 C1 =>\n ContDiff ℝ 1 chi ∧ (∀ r ∈ Set.Icc 0 a, chi r=1) ∧ (∀ r, b ≤ r → chi r=0) ∧\n 0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ r, 0 ≤ r → |chi r| ≤ C0) ∧ (∀ r, 0 ≤ r → |deriv chi r| ≤ C1)\nlet radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\nlet mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\nlet A : ℝ → ℝ := fun z => Real.exp (-(z^2))\nlet B : ℝ → ℝ := fun z => -2*z*Real.exp (-(z^2))\n∀ chi : ℝ → ℝ, ∀ C0 C1 : ℝ, Hyp chi C0 C1 →\n∀ d : ℝ, 0 < d → d ≤ a → ∀ gamma sigma : ℝ,\nlet ell : ℝ := (d^4)⁻¹\nlet Al : ℝ → ℝ := fun z => A (z/ell)\nlet f : ℝ → ℝ := fun r => chi r/(r^2+d^2)\nlet g : ℝ → ℝ := fun r => -(chi r*Real.log (r^2+d^2))/2\nlet F : ℝ → ℝ → ℝ := fun r z => gamma*(f r*Al z+sigma*g r*B z)\nlet J : ℝ → ℝ → ℝ := fun r z => -deriv (F r) z\nlet jr : ℝ → ℝ → ℝ := fun r z => deriv (fun t : ℝ => J t z) r\nlet jz : ℝ → ℝ → ℝ := fun r z => deriv (J r) z\nMeasureTheory.MemLp (fun x : ℝ×ℝ => F x.1 x.2) 2 mu ∧\nMeasureTheory.MemLp (fun x : ℝ×ℝ => J x.1 x.2) 2 mu ∧\nMeasureTheory.MemLp (fun x : ℝ×ℝ => jr x.1 x.2) 2 mu ∧\nMeasureTheory.MemLp (fun x : ℝ×ℝ => jz x.1 x.2) 2 mu ∧\nMeasureTheory.MemLp (fun x : ℝ×ℝ => x.1*F x.1 x.2) 2 mu ∧\nMeasureTheory.MemLp (fun x : ℝ×ℝ => x.1^2*F x.1 x.2) ⊤ mu ∧\n(∀ r : ℝ, MeasureTheory.Integrable (F r) MeasureTheory.volume) ∧\n(∀ r z : ℝ, 0 ≤ r → |r^2*F r z| ≤ (abs gamma)*C0*(1+(abs sigma)))\n) →\n(let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\nlet mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\nlet q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\nlet R : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => F r (-z)\nlet n2 : (ℝ → ℝ → ℝ) → ℝ := fun G => (MeasureTheory.eLpNorm (fun x : ℝ×ℝ => G x.1 x.2) 2 mu).toReal\nlet FT : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℂ := fun F r k =>\n (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)*(F r z:ℂ))\nlet W : (ℝ → ℝ → ℝ) → ℝ → ℝ := fun F r => sSup (Set.range (fun z : ℝ => |r^2*F r z|))\nlet M : (ℝ → ℝ → ℝ) → ℝ := fun F => (MeasureTheory.eLpNorm (fun x : ℝ×ℝ => x.1^2*F x.1 x.2) ⊤ mu).toReal\nlet lam : (ℝ → ℝ → ℝ) → ℝ := fun F => Real.sqrt (n2 F*n2 (J F))\nlet Valid : (ℝ → ℝ → ℝ) → Prop := fun F =>\n MeasureTheory.MemLp (fun x : ℝ×ℝ => F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => J F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => jr F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => jz F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => x.1*F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => x.1^2*F x.1 x.2) ⊤ mu ∧\n (∀ r : ℝ, MeasureTheory.Integrable (F r) MeasureTheory.volume)\n∀ rho : ℝ → ℝ,\nlet y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\nlet U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\nlet V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\nlet P : ℝ → ℝ → ℝ := fun r z => deriv (fun t : ℝ => U t z) r\nlet br : ℝ → ℝ → ℝ := fun r z => r*U r z\nlet bz : ℝ → ℝ → ℝ := fun r z => 2*y r z+r*deriv (fun t : ℝ => y t z) r\nlet Omega : ℝ → ℝ → ℝ := fun r z => if r=0 then 0 else\n -(deriv (fun t : ℝ => deriv (fun s : ℝ => y s z) t) r+\n   (3/r)*deriv (fun t : ℝ => y t z) r+deriv (deriv (y r)) z)\nlet Oz : ℝ → ℝ → ℝ := fun r z => deriv (Omega r) z\nlet velocity : (ℝ → ℝ → ℝ) → ℝ → ℝ → Fin 3 → ℝ := fun F r z => ![br r z,r*F r z,bz r z]\nlet energy : (ℝ → ℝ → ℝ) → ℝ := fun F => ∫ x : ℝ×ℝ, ∑ i : Fin 3, (velocity F x.1 x.2 i)^2 ∂mu\nlet M1 : (ℝ → ℝ → ℝ) → ℝ := fun F => (1+M F)*Real.sqrt (energy F)\nlet M0 : (ℝ → ℝ → ℝ) → ℝ := fun F => (n2 (J F)+n2 Omega)*(M1 F)^3\nlet N : (ℝ → ℝ → ℝ) → Fin 8 → ℝ := fun F =>\n ![energy F,M F,M0 F,M1 F,lam F,n2 (jr F),n2 (jz F),n2 Oz]\nlet Rec : Type := ({r : ℝ // 0 ≤ r} → ℝ) ×\n ({r : ℝ // 0 ≤ r} → ℝ → ℝ) × ({r : ℝ // 0 ≤ r} → ℝ → ℝ) × (Fin 8 → ℝ)\nlet Pi : (ℝ → ℝ → ℝ) → Rec := fun F =>\n (fun r => W F r.val, fun r z => Omega r.val z, fun r k => ‖FT F r.val k‖, N F)\nlet T : (ℝ → ℝ → ℝ) → ℝ := fun F =>\n ∫ x : ℝ×ℝ, (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2) ∂mu\nlet Q : ℝ → (ℝ → ℝ → ℝ) → ℝ := fun radius F =>\n ∫ x : ℝ×ℝ, (if x.1<radius then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0) ∂mu\nlet RecQ : Type := Rec × ({radius : ℝ // 0 < radius} → ℝ)\nlet PiQ : (ℝ → ℝ → ℝ) → RecQ := fun F => (Pi F,fun radius => Q radius.val F)\nlet D : ℝ → (ℝ → ℝ → ℝ) → ℝ := fun eps F => eps*(n2 (jr F)+n2 (jz F))*n2 Oz\nlet C : ℝ → (ℝ → ℝ → ℝ) → ℝ := fun eps F => T F/D eps F\nlet Budget : ℝ → ℝ → (ℝ → ℝ → ℝ) → Prop := fun eps K F =>\n (∀ r z : ℝ, (1/2:ℝ)<r → F r z=0) ∧\n (∀ r z : ℝ, 0 ≤ r → (r<1 ∨ 2<r) → Omega r z=0) ∧\n M F ≤ eps ∧ lam F ≤ eps*K ∧ 0 < D eps F\nMeasureTheory.MemLp (fun x : ℝ×ℝ => br x.1 x.2) 2 mu →\nMeasureTheory.MemLp (fun x : ℝ×ℝ => bz x.1 x.2) 2 mu →\n∀ F : ℝ → ℝ → ℝ, Valid F →\nValid (R F) ∧ energy (R F)=energy F ∧ N (R F)=N F ∧\nPi (R F)=Pi F ∧ PiQ (R F)=PiQ F ∧ T (R F)= -T F ∧\n(∀ eps K : ℝ, D eps (R F)=D eps F ∧ C eps (R F)= -C eps F ∧\n (Budget eps K (R F) ↔ Budget eps K F)) ∧\n(∀ eps : ℝ, ∀ G : Rec → ℝ,\n |C eps F| ≤ max (|C eps F-G (Pi F)|) (|C eps (R F)-G (Pi (R F))|)) ∧\n(∀ eps : ℝ, ∀ G : RecQ → ℝ,\n |C eps F| ≤ max (|C eps F-G (PiQ F)|) (|C eps (R F)-G (PiQ (R F))|))\n) →\n(let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\nlet mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\nlet q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi,(Real.sin θ)^2*q (r*Real.cos θ) z)\n∀ rho : ℝ → ℝ,\nContDiff ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞) rho → Function.Even rho →\n(∀ r : ℝ, |r| ≤ 1 → rho r=1) → (∀ r : ℝ, 2 ≤ |r| → rho r=0) →\nlet y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\nlet U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\nlet V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\nlet P : ℝ → ℝ → ℝ := fun r z => deriv (fun t : ℝ => U t z) r\nlet a : ℝ := 1/4\nlet b : ℝ := 1/2\nlet Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop := fun chi C0 C1 =>\n ContDiff ℝ 1 chi ∧ (∀ r ∈ Set.Icc 0 a, chi r=1) ∧ (∀ r, b ≤ r → chi r=0) ∧\n 0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ r, 0 ≤ r → |chi r| ≤ C0) ∧ (∀ r, 0 ≤ r → |deriv chi r| ≤ C1)\nlet A : ℝ → ℝ := fun z => Real.exp (-(z^2))\nlet B : ℝ → ℝ := fun z => -2*z*Real.exp (-(z^2))\n∀ chi : ℝ → ℝ, ∀ C0 C1 : ℝ, Hyp chi C0 C1 →\n∀ d : ℝ, 0 < d → d ≤ a → ∀ gamma sigma : ℝ,\nlet ell : ℝ := (d^4)⁻¹\nlet Al : ℝ → ℝ := fun z => A (z/ell)\nlet f : ℝ → ℝ := fun r => chi r/(r^2+d^2)\nlet g : ℝ → ℝ := fun r => -(chi r*Real.log (r^2+d^2))/2\nlet F : ℝ → ℝ → ℝ := fun r z => gamma*(f r*Al z+sigma*g r*B z)\nlet J : ℝ → ℝ → ℝ := fun r z => -deriv (F r) z\nlet jr : ℝ → ℝ → ℝ := fun r z => deriv (fun t : ℝ => J t z) r\nlet jz : ℝ → ℝ → ℝ := fun r z => deriv (J r) z\nlet ut : (ℝ×ℝ) → ℝ := fun x => x.1*F x.1 x.2\nlet t1 : (ℝ×ℝ) → ℝ := fun x => ut x*jz x.1 x.2*P x.1 x.2\nlet t2 : (ℝ×ℝ) → ℝ := fun x => ut x*jr x.1 x.2*V x.1 x.2\nlet core : (ℝ×ℝ) → ℝ := fun x => ut x*(jz x.1 x.2*P x.1 x.2-jr x.1 x.2*V x.1 x.2)\nlet hfun : (ℝ×ℝ) → ℝ := fun x => ut x*V x.1 x.2\nlet QR : ℝ → (ℝ×ℝ) → ℝ := fun R x => if x.1<R then (hfun x)^2 else 0\nMeasureTheory.MemLp ut 2 mu ∧ MeasureTheory.Integrable t1 mu ∧\nMeasureTheory.Integrable t2 mu ∧ MeasureTheory.Integrable core mu ∧\nMeasureTheory.MemLp hfun 2 mu ∧ MeasureTheory.Integrable (fun x => (hfun x)^2) mu ∧\n(∫ x, core x ∂mu)=(∫ x, t1 x ∂mu)-(∫ x, t2 x ∂mu) ∧\n(∀ R : ℝ, 0<R → MeasureTheory.Integrable (QR R) mu ∧ 0 ≤ (∫ x, QR R x ∂mu) ∧\n (∫ x, QR R x ∂mu) ≤ (∫ x, (hfun x)^2 ∂mu))\n) →\n(let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\nlet mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\nlet q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\nlet R : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => F r (-z)\nlet Tau : ℝ → (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun L F r z => F r (z-L)\nlet n2 : (ℝ → ℝ → ℝ) → ℝ := fun G => (MeasureTheory.eLpNorm (fun x : ℝ×ℝ => G x.1 x.2) 2 mu).toReal\nlet FT : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℂ := fun F r k =>\n (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)*(F r z:ℂ))\nlet W : (ℝ → ℝ → ℝ) → ℝ → ℝ := fun F r => sSup (Set.range (fun z : ℝ => |r^2*F r z|))\nlet M : (ℝ → ℝ → ℝ) → ℝ := fun F => (MeasureTheory.eLpNorm (fun x : ℝ×ℝ => x.1^2*F x.1 x.2) ⊤ mu).toReal\nlet lam : (ℝ → ℝ → ℝ) → ℝ := fun F => Real.sqrt (n2 F*n2 (J F))\nlet Valid : (ℝ → ℝ → ℝ) → Prop := fun F =>\n MeasureTheory.MemLp (fun x : ℝ×ℝ => F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => J F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => jr F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => jz F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => x.1*F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => x.1^2*F x.1 x.2) ⊤ mu ∧\n (∀ r : ℝ, MeasureTheory.Integrable (F r) MeasureTheory.volume)\n∀ rho : ℝ → ℝ,\nlet y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\nlet U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\nlet V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\nlet P : ℝ → ℝ → ℝ := fun r z => deriv (fun t : ℝ => U t z) r\nlet br : ℝ → ℝ → ℝ := fun r z => r*U r z\nlet bz : ℝ → ℝ → ℝ := fun r z => 2*y r z+r*deriv (fun t : ℝ => y t z) r\nlet Omega : ℝ → ℝ → ℝ := fun r z => if r=0 then 0 else\n -(deriv (fun t : ℝ => deriv (fun s : ℝ => y s z) t) r+\n   (3/r)*deriv (fun t : ℝ => y t z) r+deriv (deriv (y r)) z)\nlet Oz : ℝ → ℝ → ℝ := fun r z => deriv (Omega r) z\nlet velocity : (ℝ → ℝ → ℝ) → ℝ → ℝ → Fin 3 → ℝ := fun F r z => ![br r z,r*F r z,bz r z]\nlet energy : (ℝ → ℝ → ℝ) → ℝ := fun F => ∫ x : ℝ×ℝ, ∑ i : Fin 3, (velocity F x.1 x.2 i)^2 ∂mu\nlet M1 : (ℝ → ℝ → ℝ) → ℝ := fun F => (1+M F)*Real.sqrt (energy F)\nlet M0 : (ℝ → ℝ → ℝ) → ℝ := fun F => (n2 (J F)+n2 Omega)*(M1 F)^3\nlet N : (ℝ → ℝ → ℝ) → Fin 8 → ℝ := fun F =>\n ![energy F,M F,M0 F,M1 F,lam F,n2 (jr F),n2 (jz F),n2 Oz]\nlet Rec : Type := ({r : ℝ // 0 ≤ r} → ℝ) ×\n ({r : ℝ // 0 ≤ r} → ℝ → ℝ) × ({r : ℝ // 0 ≤ r} → ℝ → ℝ) × (Fin 8 → ℝ)\nlet Pi : (ℝ → ℝ → ℝ) → Rec := fun F =>\n (fun r => W F r.val, fun r z => Omega r.val z, fun r k => ‖FT F r.val k‖, N F)\nlet T : (ℝ → ℝ → ℝ) → ℝ := fun F =>\n ∫ x : ℝ×ℝ, (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2) ∂mu\nlet Q : ℝ → (ℝ → ℝ → ℝ) → ℝ := fun radius F =>\n ∫ x : ℝ×ℝ, (if x.1<radius then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0) ∂mu\nlet RecQ : Type := Rec × ({radius : ℝ // 0 < radius} → ℝ)\nlet PiQ : (ℝ → ℝ → ℝ) → RecQ := fun F => (Pi F,fun radius => Q radius.val F)\nlet D : ℝ → (ℝ → ℝ → ℝ) → ℝ := fun eps F => eps*(n2 (jr F)+n2 (jz F))*n2 Oz\nlet C : ℝ → (ℝ → ℝ → ℝ) → ℝ := fun eps F => T F/D eps F\nlet Budget : ℝ → ℝ → (ℝ → ℝ → ℝ) → Prop := fun eps K F =>\n (∀ r z : ℝ, (1/2:ℝ)<r → F r z=0) ∧\n (∀ r z : ℝ, 0 ≤ r → (r<1 ∨ 2<r) → Omega r z=0) ∧\n M F ≤ eps ∧ lam F ≤ eps*K ∧ 0 < D eps F\nMeasureTheory.MemLp (fun x : ℝ×ℝ => br x.1 x.2) 2 mu →\nMeasureTheory.MemLp (fun x : ℝ×ℝ => bz x.1 x.2) 2 mu →\n∀ F : ℝ → ℝ → ℝ, Valid F → ∀ L : ℝ,\nValid (Tau L F) ∧\nMeasureTheory.Integrable (fun x : ℝ×ℝ => ∑ i : Fin 3, (velocity (Tau L F) x.1 x.2 i)^2) mu ∧\nenergy (Tau L F)=energy F ∧ N (Tau L F)=N F ∧ Pi (Tau L F)=Pi F ∧\n(∀ eps K : ℝ, D eps (Tau L F)=D eps F ∧ (Budget eps K (Tau L F) ↔ Budget eps K F)) ∧\nT (Tau L F)=(∫ x : ℝ×ℝ, (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 (x.2+L)-jr F x.1 x.2*V x.1 (x.2+L)) ∂mu) ∧\n(∀ radius : ℝ, Q radius (Tau L F)=(∫ x : ℝ×ℝ, if x.1<radius then ((x.1*F x.1 x.2)*V x.1 (x.2+L))^2 else 0 ∂mu))\n) →\n(let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\nlet mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\nlet q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\nlet R : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => F r (-z)\nlet Tau : ℝ → (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun L F r z => F r (z-L)\nlet n2 : (ℝ → ℝ → ℝ) → ℝ := fun G => (MeasureTheory.eLpNorm (fun x : ℝ×ℝ => G x.1 x.2) 2 mu).toReal\nlet FT : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℂ := fun F r k =>\n (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)*(F r z:ℂ))\nlet W : (ℝ → ℝ → ℝ) → ℝ → ℝ := fun F r => sSup (Set.range (fun z : ℝ => |r^2*F r z|))\nlet M : (ℝ → ℝ → ℝ) → ℝ := fun F => (MeasureTheory.eLpNorm (fun x : ℝ×ℝ => x.1^2*F x.1 x.2) ⊤ mu).toReal\nlet lam : (ℝ → ℝ → ℝ) → ℝ := fun F => Real.sqrt (n2 F*n2 (J F))\nlet Valid : (ℝ → ℝ → ℝ) → Prop := fun F =>\n MeasureTheory.MemLp (fun x : ℝ×ℝ => F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => J F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => jr F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => jz F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => x.1*F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => x.1^2*F x.1 x.2) ⊤ mu ∧\n (∀ r : ℝ, MeasureTheory.Integrable (F r) MeasureTheory.volume)\n∀ rho : ℝ → ℝ, ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞) rho → Function.Even rho →\n(∀ r : ℝ, |r|≤1 → rho r=1) → (∀ r : ℝ, 2≤|r| → rho r=0) →\nlet y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\nlet U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\nlet V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\nlet P : ℝ → ℝ → ℝ := fun r z => deriv (fun t : ℝ => U t z) r\nlet br : ℝ → ℝ → ℝ := fun r z => r*U r z\nlet bz : ℝ → ℝ → ℝ := fun r z => 2*y r z+r*deriv (fun t : ℝ => y t z) r\nlet Omega : ℝ → ℝ → ℝ := fun r z => if r=0 then 0 else\n -(deriv (fun t : ℝ => deriv (fun s : ℝ => y s z) t) r+\n   (3/r)*deriv (fun t : ℝ => y t z) r+deriv (deriv (y r)) z)\nlet Oz : ℝ → ℝ → ℝ := fun r z => deriv (Omega r) z\nlet velocity : (ℝ → ℝ → ℝ) → ℝ → ℝ → Fin 3 → ℝ := fun F r z => ![br r z,r*F r z,bz r z]\nlet energy : (ℝ → ℝ → ℝ) → ℝ := fun F => ∫ x : ℝ×ℝ, ∑ i : Fin 3, (velocity F x.1 x.2 i)^2 ∂mu\nlet M1 : (ℝ → ℝ → ℝ) → ℝ := fun F => (1+M F)*Real.sqrt (energy F)\nlet M0 : (ℝ → ℝ → ℝ) → ℝ := fun F => (n2 (J F)+n2 Omega)*(M1 F)^3\nlet N : (ℝ → ℝ → ℝ) → Fin 8 → ℝ := fun F =>\n ![energy F,M F,M0 F,M1 F,lam F,n2 (jr F),n2 (jz F),n2 Oz]\nlet Rec : Type := ({r : ℝ // 0 ≤ r} → ℝ) ×\n ({r : ℝ // 0 ≤ r} → ℝ → ℝ) × ({r : ℝ // 0 ≤ r} → ℝ → ℝ) × (Fin 8 → ℝ)\nlet Pi : (ℝ → ℝ → ℝ) → Rec := fun F =>\n (fun r => W F r.val, fun r z => Omega r.val z, fun r k => ‖FT F r.val k‖, N F)\nlet T : (ℝ → ℝ → ℝ) → ℝ := fun F =>\n ∫ x : ℝ×ℝ, (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2) ∂mu\nlet Q : ℝ → (ℝ → ℝ → ℝ) → ℝ := fun radius F =>\n ∫ x : ℝ×ℝ, (if x.1<radius then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0) ∂mu\nlet RecQ : Type := Rec × ({radius : ℝ // 0 < radius} → ℝ)\nlet PiQ : (ℝ → ℝ → ℝ) → RecQ := fun F => (Pi F,fun radius => Q radius.val F)\nlet D : ℝ → (ℝ → ℝ → ℝ) → ℝ := fun eps F => eps*(n2 (jr F)+n2 (jz F))*n2 Oz\nlet C : ℝ → (ℝ → ℝ → ℝ) → ℝ := fun eps F => T F/D eps F\nlet Budget : ℝ → ℝ → (ℝ → ℝ → ℝ) → Prop := fun eps K F =>\n (∀ r z : ℝ, (1/2:ℝ)<r → F r z=0) ∧\n (∀ r z : ℝ, 0 ≤ r → (r<1 ∨ 2<r) → Omega r z=0) ∧\n M F ≤ eps ∧ lam F ≤ eps*K ∧ 0 < D eps F\nlet a : ℝ := 1/4\nlet b : ℝ := 1/2\nlet Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop := fun chi C0 C1 =>\n ContDiff ℝ 1 chi ∧ (∀ r ∈ Set.Icc 0 a, chi r=1) ∧ (∀ r, b ≤ r → chi r=0) ∧\n 0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ r, 0 ≤ r → |chi r| ≤ C0) ∧ (∀ r, 0 ≤ r → |deriv chi r| ≤ C1)\n∀ chi : ℝ → ℝ, ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞) chi → Function.Even chi →\n(∀ r : ℝ, |r|≤a → chi r=1) → (∀ r : ℝ, b≤|r| → chi r=0) →\n∀ C0 C1 : ℝ, 0≤C0 → 0≤C1 →\n(∀ r : ℝ, 0≤r → |chi r|≤C0) → (∀ r : ℝ, 0≤r → |deriv chi r|≤C1) →\n∀ d : ℝ, 0<d → d≤a → ∀ gamma sigma : ℝ,\nlet ell : ℝ := (d^4)⁻¹\nlet A : ℝ → ℝ := fun z => Real.exp (-(z^2))\nlet B : ℝ → ℝ := fun z => -2*z*Real.exp (-(z^2))\nlet Al : ℝ → ℝ := fun z => A (z/ell)\nlet f : ℝ → ℝ := fun r => chi r/(r^2+d^2)\nlet g : ℝ → ℝ := fun r => -(chi r*Real.log (r^2+d^2))/2\nlet FS : ℝ → ℝ → ℝ → ℝ := fun s r z => gamma*(f r*Al z+s*g r*B z)\nlet Fp : ℝ → ℝ → ℝ := FS sigma\nlet Fm : ℝ → ℝ → ℝ := FS (-sigma)\nlet Legit : (ℝ → ℝ → ℝ) → Prop := fun G =>\n MeasureTheory.Integrable (fun x : ℝ×ℝ => (x.1*G x.1 x.2)*jz G x.1 x.2*P x.1 x.2) mu ∧\n MeasureTheory.Integrable (fun x : ℝ×ℝ => (x.1*G x.1 x.2)*jr G x.1 x.2*V x.1 x.2) mu ∧\n MeasureTheory.Integrable (fun x : ℝ×ℝ => (x.1*G x.1 x.2)*(jz G x.1 x.2*P x.1 x.2-jr G x.1 x.2*V x.1 x.2)) mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => (x.1*G x.1 x.2)*V x.1 x.2) 2 mu ∧\n (∀ radius : ℝ, 0<radius → MeasureTheory.Integrable (fun x : ℝ×ℝ => if x.1<radius then ((x.1*G x.1 x.2)*V x.1 x.2)^2 else 0) mu)\nR Fp=Fm ∧ Valid Fp ∧\n(∀ r : ℝ, 0≤r → BddAbove (Set.range (fun z : ℝ => |r^2*Fp r z|))) ∧\n(∀ r : ℝ, 0≤r → BddAbove (Set.range (fun z : ℝ => |r^2*Fm r z|))) ∧\nMeasureTheory.Integrable (fun x : ℝ×ℝ => ∑ i : Fin 3,(velocity Fp x.1 x.2 i)^2) mu ∧\nMeasureTheory.Integrable (fun x : ℝ×ℝ => ∑ i : Fin 3,(velocity Fm x.1 x.2 i)^2) mu ∧\nLegit Fp ∧ Legit Fm ∧\n(Valid Fm ∧ energy Fm=energy Fp ∧ N Fm=N Fp ∧\nPi Fm=Pi Fp ∧ PiQ Fm=PiQ Fp ∧ T Fm= -T Fp ∧\n(∀ eps K : ℝ, D eps Fm=D eps Fp ∧ C eps Fm= -C eps Fp ∧\n (Budget eps K Fm ↔ Budget eps K Fp)) ∧\n(∀ eps : ℝ, ∀ G : Rec → ℝ,\n |C eps Fp| ≤ max (|C eps Fp-G (Pi Fp)|) (|C eps Fm-G (Pi Fm)|)) ∧\n(∀ eps : ℝ, ∀ G : RecQ → ℝ,\n |C eps Fp| ≤ max (|C eps Fp-G (PiQ Fp)|) (|C eps Fm-G (PiQ Fm)|))) ∧\n(∀ L : ℝ, Valid (Tau L Fp) ∧\nMeasureTheory.Integrable (fun x : ℝ×ℝ => ∑ i : Fin 3, (velocity (Tau L Fp) x.1 x.2 i)^2) mu ∧\nenergy (Tau L Fp)=energy Fp ∧ N (Tau L Fp)=N Fp ∧ Pi (Tau L Fp)=Pi Fp ∧\n(∀ eps K : ℝ, D eps (Tau L Fp)=D eps Fp ∧ (Budget eps K (Tau L Fp) ↔ Budget eps K Fp)) ∧\nT (Tau L Fp)=(∫ x : ℝ×ℝ, (x.1*Fp x.1 x.2)*(jz Fp x.1 x.2*P x.1 (x.2+L)-jr Fp x.1 x.2*V x.1 (x.2+L)) ∂mu) ∧\n(∀ radius : ℝ, Q radius (Tau L Fp)=(∫ x : ℝ×ℝ, if x.1<radius then ((x.1*Fp x.1 x.2)*V x.1 (x.2+L))^2 else 0 ∂mu)))\n)"
+      },
+      "preparation": {
+        "task_id": "lean_3a242da902474605a4a92f4cfcb910e4",
+        "state": "goal-prepared",
+        "actual_goal": "full checked graph available through preparation artifacts"
+      },
+      "latest_revision": "bccbfa0cd8d67106b3016d21c1864aaea8f86031ace275aa1f1a3233904b80dd",
+      "recent_revisions": [
+        {
+          "hash": "bccbfa0cd8d67106b3016d21c1864aaea8f86031ace275aa1f1a3233904b80dd",
+          "parent": "5f8012620f438793b5d422aad592c54408908efb84e780e4a584fcd33f79f592",
+          "format": "proof_body",
+          "created": 1796485462.1201663
+        },
+        {
+          "hash": "5f8012620f438793b5d422aad592c54408908efb84e780e4a584fcd33f79f592",
+          "parent": "e377abb82c416d1c41344cf11c92b59e75db83d0062fb57f3b03276d15009a45",
+          "format": "proof_body",
+          "created": 1796485393.9828005
+        },
+        {
+          "hash": "e377abb82c416d1c41344cf11c92b59e75db83d0062fb57f3b03276d15009a45",
+          "parent": "b1fccd66d62921c3c9adc5f641a5aa41e610d0f8a16b95b07856ab99c3551752",
+          "format": "proof_body",
+          "created": 1796485311.8542848
+        },
+        {
+          "hash": "b1fccd66d62921c3c9adc5f641a5aa41e610d0f8a16b95b07856ab99c3551752",
+          "parent": "13a86163c2235117cd2193e6e012aa6de137a4ccbaa53179d672a73cdb9a4388",
+          "format": "proof_body",
+          "created": 1796485159.3455393
+        },
+        {
+          "hash": "13a86163c2235117cd2193e6e012aa6de137a4ccbaa53179d672a73cdb9a4388",
+          "parent": null,
+          "format": "proof_body",
+          "created": 1796485017.8484063
+        }
+      ],
+      "target_authority": "sanitized kernel-checked declarations, not candidate text/stdout",
+      "consumer_binding": "not-established",
+      "debt_settlement": false
+    }
+  },
+  {
+    "key": "D",
+    "path": "research/ns01/radial-stretch/lean/NS129-translation-decay-20261206/A",
+    "task": {
+      "id": "lean_1e1016e07cca48deb1a4dce82dd83b7e",
+      "task_id": "lean_1e1016e07cca48deb1a4dce82dd83b7e",
+      "research": "NS_INTERACTION_DEV_V01",
+      "request": "NS129-translation-decay-A-20261206-v4-formal",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+      "state": "verified-lemma",
+      "current": true,
+      "current_attempt": "attempt_fc27996aa25a4e1badec58b08b4df70d",
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "formal",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "9f9898b961359ab53f33b56405d00b3916e491cc49551d84126fa5c7ce9c31c7",
+        "workspace_id": "ws_d8cdc89f9705485598317b8786f9ab39"
+      },
+      "statement": "BRKWorkspace.candidate : BRKWorkspace.target (actual goal frozen by kernel inspection)",
+      "source_preview": "import FrozenBase\nnamespace BRKWorkspace\ntheorem candidate : BRKWorkspace.target := by\n  intro HJ HE HA HG\n  have GAUSS (c : ℝ) (hc : 1≤c) :\n   let W : ℝ → ℝ := fun z => 2048*c*Real.exp 4*(1+z^2)^3*Real.exp (-(z^2))\n   ∃ M : ℝ,0<M ∧ (∀ z : ℝ,W z≤M) ∧\n   (∀ z : ℝ,Filter.Tendsto (fun L : ℝ => W (z+L)) Filter.atTop (nhds 0)) := by\n   as_aux_lemma =>\n    let W : ℝ → ℝ := fun z => 2048*c*Real.exp 4*(1+z^2)^3*Real.exp (-(z^2))\n    let H : ℝ → ℝ := fun t => (1+t)^3*Real.exp (-t)\n    let coef : ℝ := 2048*c*Real.exp 4\n    have hc0 : 0<c := lt_of_lt_of_le zero_lt_one hc\n    have hp : 0<coef := by dsimp only [coef];positivity\n    have he : H=(fun t : ℝ => t^0*Real.exp (-t)+3*(t^1*Real.exp (-t))+3*(t^2*Real.exp (-t))+t^3*Real.exp (-t)) := by\n     funext t\n     dsimp only [H]\n     ring\n    have ht : Filter.Tendsto H Filter.atTop (nhds (0:ℝ)) := by\n     rw [he]\n     simpa only [mul_zero,add_zero] using\n      (((Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 0).add\n       ((Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 1).const_mul 3)).add\n       ((Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 2).const_mul 3)).add\n       (Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 3)\n    have hcont : Continuous H := by dsimp only [H];fun_prop\n    obtain ⟨T,hT⟩ := Filter.eventually_atTop.1 (ht.eventually (Iio_mem_nhds (by norm_num : (0:ℝ)<1)))\n    have bdd : BddAbove (H '' Set.Icc (0:ℝ) (max 0 T)) := isCompact_Icc.bddAbove_image hcont.continuousOn\n    obtain ⟨B,hB⟩ := bdd\n    have bound (t : ℝ) (ht0 : 0≤t) : H t≤max 1 B := by\n     by_cases hh : t≤max 0 T\n     · exact (hB (Set.mem_image_of_mem H ⟨ht0,hh⟩)).trans (le_max_right 1 B)\n     · exact (hT t (le_trans (le_max_right 0 T) (le_of_not_ge hh))).le.trans (le_max_left 1 B)\n    refine ⟨coef*max 1 B,mul_pos hp (lt_of_lt_of_le zero_lt_one (le_max_left 1 B)),?_,?_⟩\n    · intro z\n      calc\n       _ = coef*H (z^2) := by dsimp only [W,H,coef];ring\n       _ ≤ coef*max 1 B := mul_le_mul_of_nonneg_left (bound (z^2) (sq_nonneg z)) hp.le\n    · intro z\n      hav",
+      "complete_evidence": "get_lean_attempts then read_lean_artifact",
+      "result": {
+        "acceptance_committed": true,
+        "acceptance_evidence_identity": "7aca97f765bc4ae4f0b3443a8d27636988457b20936bb751cdac7d434751b3f3",
+        "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+        "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+        "actual_axiom_dependencies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "actual_axiom_dependencies_by_declaration": {
+          "BRKWorkspace.candidate": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "attempt_id": "attempt_fc27996aa25a4e1badec58b08b4df70d",
+        "audit_artifact": "audit-6360fb5753744878a03814c5b5cfe8e1.json",
+        "audit_artifact_sha256": "51e46f045db34cfd78296ceac8faf81764cdd50fd23b4c1121767b2754952b62",
+        "audit_response_contains_full_dependency_graph": false,
+        "checked_statement": {
+          "format": "lean-expression-dag-v1",
+          "level_params": [],
+          "nodes": {
+            "0": [
+              "const",
+              "BRKWorkspace.target",
+              []
+            ]
+          },
+          "root": 0
+        },
+        "consumer_binding_status": "not-established",
+        "context_cache_reused": true,
+        "cumulative_limits_enforced": false,
+        "debt_settlement": false,
+        "dependency_manifest_sha256": "aa016d366e89243c89fa827b782e4b9996ddd51c04a1257ecf9b1c33b1b96a8b",
+        "diagnostics": [
+          {
+            "column": 2,
+            "file": "Candidate.lean",
+            "line": 175,
+            "message": "Try this: ",
+            "severity": "warning"
+          }
+        ],
+        "diagnostics_authority": "compiler stdout is untrusted diagnostic text; process exit/kernel inspection determine status",
+        "execution_mode": "continuous-research",
+        "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+        "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+        "frozen_definition_identity": "1b63763daebb30ada759223444b35c2630e05c6529c7bf80e7409a4e26fe00cb",
+        "gateway_policy": "m5-linux-container-frozen-workspace-v1",
+        "generated_source_sha256": "5034f8551d0438aac23cea2c05f517da8b638793ac6a7811a5ccf9c1f4fd70e2",
+        "is_mathematical_counterexample": false,
+        "isolation": "fresh Linux container per stage; readonly SDK and frozen imports; network disabled; cgroup memory/CPU and seccomp single-process restrictions; trusted wait4 measurements",
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "leanchecker_scope": "candidate and frozen-base modules replayed against trusted installed imports; not a fresh recheck of all mathlib",
+        "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "measured_completed_stage_user_cpu_seconds": 29.725151,
+        "measured_user_cpu_seconds": 29.725151,
+        "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+        "model_tokens": null,
+        "package_binding": {
+          "mode": "formal",
+          "revision_hash": "9f9898b961359ab53f33b56405d00b3916e491cc49551d84126fa5c7ce9c31c7",
+          "target_digest": "1582a2a9f0261cc95c6ccce9374dca87df6fdb6d611696ee50b203e49e93b93a",
+          "underlying_package": null,
+          "workspace_id": "ws_d8cdc89f9705485598317b8786f9ab39"
+        },
+        "parent_cpu_seconds": null,
+        "policy": "m5-workspace-formal",
+        "proof_build_identity": "188868b19defbb1cbb5fbdca5591118d47d92de43ae2df4c13cee54587d28e99",
+        "proof_dependency_basis": "pure JSON expressions reconstructed and kernel checked in a fixed program; extraction is untrusted; not a minimized proof DAG",
+        "proposition_identity": "c845d6ac60517bbeffbde7fbd60d6678410f7591ce7a95df06b3aa8a3b2cd052",
+        "pure_proof_data_sha256": "c6fa86b2838920caa4d4b4217124f555f515e7bcbdf7c38ad4c918069fae7c61",
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e",
+        "stages": [
+          {
+            "log_sha256": "64cfd2478c232e007bb8177ec3700550914450be63751ece3399893fea91618c",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 1.538323,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3841212416,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 7.782638,
+              "wall_seconds": 9.161832974059507,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          },
+          {
+            "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-kernel-recheck",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.390092,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3361865728,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.5505,
+              "wall_seconds": 6.965574202011339,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-kernel-recheck"
+          },
+          {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "candidate-data-extract-untrusted",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 0.749446,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 1710301184,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 3.771276,
+              "wall_seconds": 3.748959927004762,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-data-extract-untrusted"
+          },
+          {
+            "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "independent-environment-audit",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.592858,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 5812469760,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 13.264368,
+              "wall_seconds": 17.027214945992455,
+              "watchdog_violation": null
+            },
+            "stage": "independent-environment-audit"
+          },
+          {
+            "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "trusted-artifact-kernel-recheck",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.522355,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3359793152,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.356369,
+              "wall_seconds": 6.903005001018755,
+              "watchdog_violation": null
+            },
+            "stage": "trusted-artifact-kernel-recheck"
+          }
+        ],
+        "statement_audit_level": "actual Lean constants and frozen definition closure, wrapper theorem checked by kernel addDeclCore",
+        "target_bundle_digest": "1582a2a9f0261cc95c6ccce9374dca87df6fdb6d611696ee50b203e49e93b93a",
+        "verification_wall_seconds": 64.14330421795603,
+        "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+      },
+      "binding": {
+        "budget_version": "analytic-budget-binding-not-established",
+        "context_version": "intuition-dev-01",
+        "package_binding": {
+          "mode": "formal",
+          "revision_hash": "9f9898b961359ab53f33b56405d00b3916e491cc49551d84126fa5c7ce9c31c7",
+          "target_digest": "1582a2a9f0261cc95c6ccce9374dca87df6fdb6d611696ee50b203e49e93b93a",
+          "underlying_package": null,
+          "workspace_id": "ws_d8cdc89f9705485598317b8786f9ab39"
+        },
+        "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+      },
+      "debt_settlement": false,
+      "validity": {
+        "proof_record": "accepted-at-recorded-policy",
+        "policy_recognition": "same-policy",
+        "package_and_target_current": true,
+        "context_current": true,
+        "evidence_integrity": true,
+        "consumer_binding": "not-established"
+      },
+      "verification_backend": "m5-linux"
+    },
+    "workspace": {
+      "workspace_id": "ws_d8cdc89f9705485598317b8786f9ab39",
+      "research_id": "NS_INTERACTION_DEV_V01",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "context_current": true,
+      "target": {
+        "imports": [
+          "Mathlib.Analysis.Complex.Trigonometric",
+          "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+          "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+          "Mathlib.Analysis.SpecialFunctions.Exp",
+          "Mathlib.MeasureTheory.Function.L2Space",
+          "Mathlib.MeasureTheory.Group.Integral",
+          "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+          "Mathlib.MeasureTheory.Measure.Prod"
+        ],
+        "kind": "lean_goal",
+        "term": "(let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)\nlet qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi,(Real.sin θ)^2*qker (r*Real.cos θ) z)\nlet L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun f r z =>\n iteratedDeriv 2 (fun t : ℝ => f t z) r+(3/r)*deriv (fun t : ℝ => f t z) r+iteratedDeriv 2 (f r) z\n∀ rho : ℝ → ℝ, ContDiff ℝ N rho → Function.Even rho →\n(∀ r : ℝ, |r|≤1 → rho r=1) → (∀ r : ℝ, 2≤|r| → rho r=0) →\nlet y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\nlet U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\nlet p : ℝ → ℝ → ℝ := fun r z => deriv (fun s : ℝ => U s z) r\nlet q : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\nlet pr : ℝ → ℝ → ℝ := fun r z => deriv (fun s : ℝ => p s z) r\nlet pz : ℝ → ℝ → ℝ := fun r z => deriv (p r) z\nlet qr : ℝ → ℝ → ℝ := fun r z => deriv (fun s : ℝ => q s z) r\nlet qz : ℝ → ℝ → ℝ := fun r z => deriv (q r) z\nlet Omega : ℝ → ℝ → ℝ := fun r z => if r=0 then 0 else -L5 y r z\nContDiff ℝ N (Function.uncurry U) ∧\nContDiff ℝ N (Function.uncurry p) ∧ ContDiff ℝ N (Function.uncurry q) ∧\nContDiff ℝ N (Function.uncurry pr) ∧ ContDiff ℝ N (Function.uncurry pz) ∧\nContDiff ℝ N (Function.uncurry qr) ∧ ContDiff ℝ N (Function.uncurry qz) ∧\n(∀ r z : ℝ, DifferentiableAt ℝ (fun s : ℝ => p s z) r) ∧\n(∀ r z : ℝ, DifferentiableAt ℝ (p r) z) ∧\n(∀ r z : ℝ, DifferentiableAt ℝ (fun s : ℝ => q s z) r) ∧\n(∀ r z : ℝ, DifferentiableAt ℝ (q r) z) ∧\n(∀ r z : ℝ, pz r z=qr r z) ∧ (∀ z : ℝ, p 0 z=0) ∧\n(∀ r z : ℝ, 2≤r → p r z=0 ∧ q r z=0 ∧ pr r z=0 ∧ pz r z=0 ∧ qr r z=0 ∧ qz r z=0) ∧\n(∀ r z : ℝ, 0<r → L5 U r z=deriv (Omega r) z)\n) →\n(let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)\nlet qker : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi,(Real.sin θ)^2*qker (r*Real.cos θ) z)\n∀ rho : ℝ → ℝ, ContDiff ℝ N rho → Function.Even rho →\n(∀ r : ℝ, |r|≤1 → rho r=1) → (∀ r : ℝ, 2≤|r| → rho r=0) →\nlet y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\nlet U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\nlet p : ℝ → ℝ → ℝ := fun r z => deriv (fun s : ℝ => U s z) r\nlet q : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\nlet pr : ℝ → ℝ → ℝ := fun r z => deriv (fun s : ℝ => p s z) r\nlet pz : ℝ → ℝ → ℝ := fun r z => deriv (p r) z\nlet qr : ℝ → ℝ → ℝ := fun r z => deriv (fun s : ℝ => q s z) r\nlet qz : ℝ → ℝ → ℝ := fun r z => deriv (q r) z\n∃ C : ℝ, 1≤C ∧\nlet W : ℝ → ℝ := fun z => 2048*C*Real.exp 4*(1+z^2)^3*Real.exp (-(z^2))\n(∀ z : ℝ, 0≤W z) ∧ MeasureTheory.MemLp W 2 MeasureTheory.volume ∧\n(∀ r ∈ Set.Icc (0:ℝ) 2, ∀ z : ℝ,\n |p r z|≤W z ∧ |q r z|≤W z ∧ |pr r z|≤W z ∧\n |pz r z|≤W z ∧ |qr r z|≤W z ∧ |qz r z|≤W z)\n) →\n(let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\nlet mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\nlet q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\nlet R : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => F r (-z)\nlet Tau : ℝ → (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun L F r z => F r (z-L)\nlet n2 : (ℝ → ℝ → ℝ) → ℝ := fun G => (MeasureTheory.eLpNorm (fun x : ℝ×ℝ => G x.1 x.2) 2 mu).toReal\nlet FT : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℂ := fun F r k =>\n (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)*(F r z:ℂ))\nlet W : (ℝ → ℝ → ℝ) → ℝ → ℝ := fun F r => sSup (Set.range (fun z : ℝ => |r^2*F r z|))\nlet M : (ℝ → ℝ → ℝ) → ℝ := fun F => (MeasureTheory.eLpNorm (fun x : ℝ×ℝ => x.1^2*F x.1 x.2) ⊤ mu).toReal\nlet lam : (ℝ → ℝ → ℝ) → ℝ := fun F => Real.sqrt (n2 F*n2 (J F))\nlet Valid : (ℝ → ℝ → ℝ) → Prop := fun F =>\n MeasureTheory.MemLp (fun x : ℝ×ℝ => F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => J F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => jr F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => jz F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => x.1*F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => x.1^2*F x.1 x.2) ⊤ mu ∧\n (∀ r : ℝ, MeasureTheory.Integrable (F r) MeasureTheory.volume)\n∀ rho : ℝ → ℝ, ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞) rho → Function.Even rho →\n(∀ r : ℝ, |r|≤1 → rho r=1) → (∀ r : ℝ, 2≤|r| → rho r=0) →\nlet y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\nlet U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\nlet V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\nlet P : ℝ → ℝ → ℝ := fun r z => deriv (fun t : ℝ => U t z) r\nlet br : ℝ → ℝ → ℝ := fun r z => r*U r z\nlet bz : ℝ → ℝ → ℝ := fun r z => 2*y r z+r*deriv (fun t : ℝ => y t z) r\nlet Omega : ℝ → ℝ → ℝ := fun r z => if r=0 then 0 else\n -(deriv (fun t : ℝ => deriv (fun s : ℝ => y s z) t) r+\n   (3/r)*deriv (fun t : ℝ => y t z) r+deriv (deriv (y r)) z)\nlet Oz : ℝ → ℝ → ℝ := fun r z => deriv (Omega r) z\nlet velocity : (ℝ → ℝ → ℝ) → ℝ → ℝ → Fin 3 → ℝ := fun F r z => ![br r z,r*F r z,bz r z]\nlet energy : (ℝ → ℝ → ℝ) → ℝ := fun F => ∫ x : ℝ×ℝ, ∑ i : Fin 3, (velocity F x.1 x.2 i)^2 ∂mu\nlet M1 : (ℝ → ℝ → ℝ) → ℝ := fun F => (1+M F)*Real.sqrt (energy F)\nlet M0 : (ℝ → ℝ → ℝ) → ℝ := fun F => (n2 (J F)+n2 Omega)*(M1 F)^3\nlet N : (ℝ → ℝ → ℝ) → Fin 8 → ℝ := fun F =>\n ![energy F,M F,M0 F,M1 F,lam F,n2 (jr F),n2 (jz F),n2 Oz]\nlet Rec : Type := ({r : ℝ // 0 ≤ r} → ℝ) ×\n ({r : ℝ // 0 ≤ r} → ℝ → ℝ) × ({r : ℝ // 0 ≤ r} → ℝ → ℝ) × (Fin 8 → ℝ)\nlet Pi : (ℝ → ℝ → ℝ) → Rec := fun F =>\n (fun r => W F r.val, fun r z => Omega r.val z, fun r k => ‖FT F r.val k‖, N F)\nlet T : (ℝ → ℝ → ℝ) → ℝ := fun F =>\n ∫ x : ℝ×ℝ, (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2) ∂mu\nlet Q : ℝ → (ℝ → ℝ → ℝ) → ℝ := fun radius F =>\n ∫ x : ℝ×ℝ, (if x.1<radius then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0) ∂mu\nlet RecQ : Type := Rec × ({radius : ℝ // 0 < radius} → ℝ)\nlet PiQ : (ℝ → ℝ → ℝ) → RecQ := fun F => (Pi F,fun radius => Q radius.val F)\nlet D : ℝ → (ℝ → ℝ → ℝ) → ℝ := fun eps F => eps*(n2 (jr F)+n2 (jz F))*n2 Oz\nlet C : ℝ → (ℝ → ℝ → ℝ) → ℝ := fun eps F => T F/D eps F\nlet Budget : ℝ → ℝ → (ℝ → ℝ → ℝ) → Prop := fun eps K F =>\n (∀ r z : ℝ, (1/2:ℝ)<r → F r z=0) ∧\n (∀ r z : ℝ, 0 ≤ r → (r<1 ∨ 2<r) → Omega r z=0) ∧\n M F ≤ eps ∧ lam F ≤ eps*K ∧ 0 < D eps F\nlet a : ℝ := 1/4\nlet b : ℝ := 1/2\nlet Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop := fun chi C0 C1 =>\n ContDiff ℝ 1 chi ∧ (∀ r ∈ Set.Icc 0 a, chi r=1) ∧ (∀ r, b ≤ r → chi r=0) ∧\n 0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ r, 0 ≤ r → |chi r| ≤ C0) ∧ (∀ r, 0 ≤ r → |deriv chi r| ≤ C1)\n∀ chi : ℝ → ℝ, ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞) chi → Function.Even chi →\n(∀ r : ℝ, |r|≤a → chi r=1) → (∀ r : ℝ, b≤|r| → chi r=0) →\n∀ C0 C1 : ℝ, 0≤C0 → 0≤C1 →\n(∀ r : ℝ, 0≤r → |chi r|≤C0) → (∀ r : ℝ, 0≤r → |deriv chi r|≤C1) →\n∀ d : ℝ, 0<d → d≤a → ∀ gamma sigma : ℝ,\nlet ell : ℝ := (d^4)⁻¹\nlet A : ℝ → ℝ := fun z => Real.exp (-(z^2))\nlet B : ℝ → ℝ := fun z => -2*z*Real.exp (-(z^2))\nlet Al : ℝ → ℝ := fun z => A (z/ell)\nlet f : ℝ → ℝ := fun r => chi r/(r^2+d^2)\nlet g : ℝ → ℝ := fun r => -(chi r*Real.log (r^2+d^2))/2\nlet FS : ℝ → ℝ → ℝ → ℝ := fun s r z => gamma*(f r*Al z+s*g r*B z)\nlet Fp : ℝ → ℝ → ℝ := FS sigma\nlet Fm : ℝ → ℝ → ℝ := FS (-sigma)\nlet Legit : (ℝ → ℝ → ℝ) → Prop := fun G =>\n MeasureTheory.Integrable (fun x : ℝ×ℝ => (x.1*G x.1 x.2)*jz G x.1 x.2*P x.1 x.2) mu ∧\n MeasureTheory.Integrable (fun x : ℝ×ℝ => (x.1*G x.1 x.2)*jr G x.1 x.2*V x.1 x.2) mu ∧\n MeasureTheory.Integrable (fun x : ℝ×ℝ => (x.1*G x.1 x.2)*(jz G x.1 x.2*P x.1 x.2-jr G x.1 x.2*V x.1 x.2)) mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => (x.1*G x.1 x.2)*V x.1 x.2) 2 mu ∧\n (∀ radius : ℝ, 0<radius → MeasureTheory.Integrable (fun x : ℝ×ℝ => if x.1<radius then ((x.1*G x.1 x.2)*V x.1 x.2)^2 else 0) mu)\nR Fp=Fm ∧ Valid Fp ∧\n(∀ r : ℝ, 0≤r → BddAbove (Set.range (fun z : ℝ => |r^2*Fp r z|))) ∧\n(∀ r : ℝ, 0≤r → BddAbove (Set.range (fun z : ℝ => |r^2*Fm r z|))) ∧\nMeasureTheory.Integrable (fun x : ℝ×ℝ => ∑ i : Fin 3,(velocity Fp x.1 x.2 i)^2) mu ∧\nMeasureTheory.Integrable (fun x : ℝ×ℝ => ∑ i : Fin 3,(velocity Fm x.1 x.2 i)^2) mu ∧\nLegit Fp ∧ Legit Fm ∧\n(Valid Fm ∧ energy Fm=energy Fp ∧ N Fm=N Fp ∧\nPi Fm=Pi Fp ∧ PiQ Fm=PiQ Fp ∧ T Fm= -T Fp ∧\n(∀ eps K : ℝ, D eps Fm=D eps Fp ∧ C eps Fm= -C eps Fp ∧\n (Budget eps K Fm ↔ Budget eps K Fp)) ∧\n(∀ eps : ℝ, ∀ G : Rec → ℝ,\n |C eps Fp| ≤ max (|C eps Fp-G (Pi Fp)|) (|C eps Fm-G (Pi Fm)|)) ∧\n(∀ eps : ℝ, ∀ G : RecQ → ℝ,\n |C eps Fp| ≤ max (|C eps Fp-G (PiQ Fp)|) (|C eps Fm-G (PiQ Fm)|))) ∧\n(∀ L : ℝ, Valid (Tau L Fp) ∧\nMeasureTheory.Integrable (fun x : ℝ×ℝ => ∑ i : Fin 3, (velocity (Tau L Fp) x.1 x.2 i)^2) mu ∧\nenergy (Tau L Fp)=energy Fp ∧ N (Tau L Fp)=N Fp ∧ Pi (Tau L Fp)=Pi Fp ∧\n(∀ eps K : ℝ, D eps (Tau L Fp)=D eps Fp ∧ (Budget eps K (Tau L Fp) ↔ Budget eps K Fp)) ∧\nT (Tau L Fp)=(∫ x : ℝ×ℝ, (x.1*Fp x.1 x.2)*(jz Fp x.1 x.2*P x.1 (x.2+L)-jr Fp x.1 x.2*V x.1 (x.2+L)) ∂mu) ∧\n(∀ radius : ℝ, Q radius (Tau L Fp)=(∫ x : ℝ×ℝ, if x.1<radius then ((x.1*Fp x.1 x.2)*V x.1 (x.2+L))^2 else 0 ∂mu)))\n) →\n(∀ mu : MeasureTheory.Measure (ℝ×ℝ), ∀ a b c : (ℝ×ℝ) → ℝ,\nMeasureTheory.MemLp a 2 mu → MeasureTheory.MemLp b 2 mu → MeasureTheory.MemLp c 2 mu →\n∀ P V : ℝ → (ℝ×ℝ) → ℝ,\n(∀ L : ℝ, MeasureTheory.AEStronglyMeasurable (P L) mu) →\n(∀ L : ℝ, MeasureTheory.AEStronglyMeasurable (V L) mu) →\n∀ M : ℝ, 0≤M →\n(∀ L : ℝ, ∀ᵐ x ∂mu, |P L x|≤M ∧ |V L x|≤M) →\n(∀ᵐ x ∂mu, Filter.Tendsto (fun L : ℝ => P L x) Filter.atTop (nhds 0) ∧\n Filter.Tendsto (fun L : ℝ => V L x) Filter.atTop (nhds 0)) →\nlet t1 : ℝ → (ℝ×ℝ) → ℝ := fun L x => a x*b x*P L x\nlet t2 : ℝ → (ℝ×ℝ) → ℝ := fun L x => a x*c x*V L x\nlet tt : ℝ → (ℝ×ℝ) → ℝ := fun L x => a x*(b x*P L x-c x*V L x)\nlet qi : ℝ → (ℝ×ℝ) → ℝ := fun L x => (a x*V L x)^2\nlet qr : ℝ → ℝ → (ℝ×ℝ) → ℝ := fun R L x => if x.1<R then qi L x else 0\nlet DT : (ℝ×ℝ) → ℝ := fun x => M*(|a x*b x| + |a x*c x|)\nlet DQ : (ℝ×ℝ) → ℝ := fun x => M^2*(a x)^2\nMeasureTheory.Integrable DT mu ∧ MeasureTheory.Integrable DQ mu ∧\n(∀ L : ℝ, MeasureTheory.Integrable (t1 L) mu ∧ MeasureTheory.Integrable (t2 L) mu ∧\n MeasureTheory.Integrable (tt L) mu ∧ MeasureTheory.Integrable (qi L) mu ∧\n (∀ᵐ x ∂mu, |t1 L x| + |t2 L x|≤DT x ∧ |tt L x|≤DT x ∧ |qi L x|≤DQ x)) ∧\nFilter.Tendsto (fun L : ℝ => ∫ x,tt L x ∂mu) Filter.atTop (nhds 0) ∧\nFilter.Tendsto (fun L : ℝ => ∫ x,qi L x ∂mu) Filter.atTop (nhds 0) ∧\n(∀ L R : ℝ, MeasureTheory.Integrable (qr R L) mu ∧\n 0≤(∫ x,qr R L x ∂mu) ∧ (∫ x,qr R L x ∂mu)≤(∫ x,qi L x ∂mu)) ∧\n(∀ eta : ℝ, 0<eta → ∃ L0 : ℝ, ∀ L : ℝ, L0≤L →\n |∫ x,tt L x ∂mu| <eta ∧ ∀ R : ℝ,(∫ x,qr R L x ∂mu)<eta)\n) →\n(let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\nlet mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\nlet q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re\nlet Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ θ in (0:ℝ)..Real.pi, (Real.sin θ)^2*q (r*Real.cos θ) z)\nlet J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z\nlet jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t : ℝ => J F t z) r\nlet jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z\nlet R : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => F r (-z)\nlet Tau : ℝ → (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun L F r z => F r (z-L)\nlet n2 : (ℝ → ℝ → ℝ) → ℝ := fun G => (MeasureTheory.eLpNorm (fun x : ℝ×ℝ => G x.1 x.2) 2 mu).toReal\nlet FT : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℂ := fun F r k =>\n (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)*(F r z:ℂ))\nlet W : (ℝ → ℝ → ℝ) → ℝ → ℝ := fun F r => sSup (Set.range (fun z : ℝ => |r^2*F r z|))\nlet M : (ℝ → ℝ → ℝ) → ℝ := fun F => (MeasureTheory.eLpNorm (fun x : ℝ×ℝ => x.1^2*F x.1 x.2) ⊤ mu).toReal\nlet lam : (ℝ → ℝ → ℝ) → ℝ := fun F => Real.sqrt (n2 F*n2 (J F))\nlet Valid : (ℝ → ℝ → ℝ) → Prop := fun F =>\n MeasureTheory.MemLp (fun x : ℝ×ℝ => F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => J F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => jr F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => jz F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => x.1*F x.1 x.2) 2 mu ∧\n MeasureTheory.MemLp (fun x : ℝ×ℝ => x.1^2*F x.1 x.2) ⊤ mu ∧\n (∀ r : ℝ, MeasureTheory.Integrable (F r) MeasureTheory.volume)\n∀ rho : ℝ → ℝ, ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞) rho → Function.Even rho →\n(∀ r : ℝ, |r|≤1 → rho r=1) → (∀ r : ℝ, 2≤|r| → rho r=0) →\nlet y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z\nlet U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z\nlet V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z\nlet P : ℝ → ℝ → ℝ := fun r z => deriv (fun t : ℝ => U t z) r\nlet br : ℝ → ℝ → ℝ := fun r z => r*U r z\nlet bz : ℝ → ℝ → ℝ := fun r z => 2*y r z+r*deriv (fun t : ℝ => y t z) r\nlet Omega : ℝ → ℝ → ℝ := fun r z => if r=0 then 0 else\n -(deriv (fun t : ℝ => deriv (fun s : ℝ => y s z) t) r+\n   (3/r)*deriv (fun t : ℝ => y t z) r+deriv (deriv (y r)) z)\nlet Oz : ℝ → ℝ → ℝ := fun r z => deriv (Omega r) z\nlet velocity : (ℝ → ℝ → ℝ) → ℝ → ℝ → Fin 3 → ℝ := fun F r z => ![br r z,r*F r z,bz r z]\nlet energy : (ℝ → ℝ → ℝ) → ℝ := fun F => ∫ x : ℝ×ℝ, ∑ i : Fin 3, (velocity F x.1 x.2 i)^2 ∂mu\nlet M1 : (ℝ → ℝ → ℝ) → ℝ := fun F => (1+M F)*Real.sqrt (energy F)\nlet M0 : (ℝ → ℝ → ℝ) → ℝ := fun F => (n2 (J F)+n2 Omega)*(M1 F)^3\nlet N : (ℝ → ℝ → ℝ) → Fin 8 → ℝ := fun F =>\n ![energy F,M F,M0 F,M1 F,lam F,n2 (jr F),n2 (jz F),n2 Oz]\nlet Rec : Type := ({r : ℝ // 0 ≤ r} → ℝ) ×\n ({r : ℝ // 0 ≤ r} → ℝ → ℝ) × ({r : ℝ // 0 ≤ r} → ℝ → ℝ) × (Fin 8 → ℝ)\nlet Pi : (ℝ → ℝ → ℝ) → Rec := fun F =>\n (fun r => W F r.val, fun r z => Omega r.val z, fun r k => ‖FT F r.val k‖, N F)\nlet T : (ℝ → ℝ → ℝ) → ℝ := fun F =>\n ∫ x : ℝ×ℝ, (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 x.2-jr F x.1 x.2*V x.1 x.2) ∂mu\nlet Q : ℝ → (ℝ → ℝ → ℝ) → ℝ := fun radius F =>\n ∫ x : ℝ×ℝ, (if x.1<radius then ((x.1*F x.1 x.2)*V x.1 x.2)^2 else 0) ∂mu\nlet RecQ : Type := Rec × ({radius : ℝ // 0 < radius} → ℝ)\nlet PiQ : (ℝ → ℝ → ℝ) → RecQ := fun F => (Pi F,fun radius => Q radius.val F)\nlet D : ℝ → (ℝ → ℝ → ℝ) → ℝ := fun eps F => eps*(n2 (jr F)+n2 (jz F))*n2 Oz\nlet C : ℝ → (ℝ → ℝ → ℝ) → ℝ := fun eps F => T F/D eps F\nlet Budget : ℝ → ℝ → (ℝ → ℝ → ℝ) → Prop := fun eps K F =>\n (∀ r z : ℝ, (1/2:ℝ)<r → F r z=0) ∧\n (∀ r z : ℝ, 0 ≤ r → (r<1 ∨ 2<r) → Omega r z=0) ∧\n M F ≤ eps ∧ lam F ≤ eps*K ∧ 0 < D eps F\nlet a : ℝ := 1/4\nlet b : ℝ := 1/2\nlet Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop := fun chi C0 C1 =>\n ContDiff ℝ 1 chi ∧ (∀ r ∈ Set.Icc 0 a, chi r=1) ∧ (∀ r, b ≤ r → chi r=0) ∧\n 0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ r, 0 ≤ r → |chi r| ≤ C0) ∧ (∀ r, 0 ≤ r → |deriv chi r| ≤ C1)\n∀ chi : ℝ → ℝ, ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞) chi → Function.Even chi →\n(∀ r : ℝ, |r|≤a → chi r=1) → (∀ r : ℝ, b≤|r| → chi r=0) →\n∀ C0 C1 : ℝ, 0≤C0 → 0≤C1 →\n(∀ r : ℝ, 0≤r → |chi r|≤C0) → (∀ r : ℝ, 0≤r → |deriv chi r|≤C1) →\n∀ d : ℝ, 0<d → d≤a → ∀ gamma sigma : ℝ,\nlet ell : ℝ := (d^4)⁻¹\nlet A : ℝ → ℝ := fun z => Real.exp (-(z^2))\nlet B : ℝ → ℝ := fun z => -2*z*Real.exp (-(z^2))\nlet Al : ℝ → ℝ := fun z => A (z/ell)\nlet f : ℝ → ℝ := fun r => chi r/(r^2+d^2)\nlet g : ℝ → ℝ := fun r => -(chi r*Real.log (r^2+d^2))/2\nlet FS : ℝ → ℝ → ℝ → ℝ := fun s r z => gamma*(f r*Al z+s*g r*B z)\nlet Fp : ℝ → ℝ → ℝ := FS sigma\nlet Fm : ℝ → ℝ → ℝ := FS (-sigma)\nlet TF : ℝ → (ℝ×ℝ) → ℝ := fun L x => (x.1*Tau L Fp x.1 x.2)*(jz (Tau L Fp) x.1 x.2*P x.1 x.2-jr (Tau L Fp) x.1 x.2*V x.1 x.2)\nlet QF : ℝ → ℝ → (ℝ×ℝ) → ℝ := fun R L x => if x.1<R then ((x.1*Tau L Fp x.1 x.2)*V x.1 x.2)^2 else 0\nlet Qinf : ℝ → ℝ := fun L => ∫ x : ℝ×ℝ,((x.1*Tau L Fp x.1 x.2)*V x.1 x.2)^2 ∂mu\n(∀ L : ℝ, MeasureTheory.Integrable (TF L) mu ∧\n MeasureTheory.Integrable (fun x : ℝ×ℝ => ((x.1*Tau L Fp x.1 x.2)*V x.1 x.2)^2) mu ∧\n (∀ R : ℝ, MeasureTheory.Integrable (QF R L) mu ∧ 0≤Q R (Tau L Fp) ∧ Q R (Tau L Fp)≤Qinf L)) ∧\nFilter.Tendsto (fun L : ℝ => T (Tau L Fp)) Filter.atTop (nhds 0) ∧\nFilter.Tendsto Qinf Filter.atTop (nhds 0) ∧\n(∀ R : ℝ, Filter.Tendsto (fun L : ℝ => Q R (Tau L Fp)) Filter.atTop (nhds 0)) ∧\n(∀ eta : ℝ, 0<eta → ∃ L0 : ℝ, ∀ L : ℝ, L0≤L →\n |T (Tau L Fp)| <eta ∧ ∀ R : ℝ,Q R (Tau L Fp)<eta) ∧\n(∀ eps : ℝ, 0<D eps Fp →\n Filter.Tendsto (fun L : ℝ => C eps (Tau L Fp)) Filter.atTop (nhds 0) ∧\n (∀ eta : ℝ, 0<eta → ∃ L0 : ℝ, ∀ L : ℝ, L0≤L →\n |C eps (Tau L Fp)| <eta ∧ ∀ R : ℝ,Q R (Tau L Fp)<eta)) ∧\n(∀ eps : ℝ, 0<D eps Fp → C eps Fp≠0 → 0<Q 1 Fp →\n ∃ L0 : ℝ, ∀ L : ℝ, L0≤L → Pi (Tau L Fp)=Pi Fp ∧\n |C eps (Tau L Fp)| < |C eps Fp| /2 ∧ Q 1 (Tau L Fp)<Q 1 Fp/2 ∧ PiQ (Tau L Fp)≠PiQ Fp)\n)"
+      },
+      "preparation": {
+        "task_id": "lean_8149af8bd3c14cf88dbcf98158736374",
+        "state": "goal-prepared",
+        "actual_goal": "full checked graph available through preparation artifacts"
+      },
+      "latest_revision": "9f9898b961359ab53f33b56405d00b3916e491cc49551d84126fa5c7ce9c31c7",
+      "recent_revisions": [
+        {
+          "hash": "9f9898b961359ab53f33b56405d00b3916e491cc49551d84126fa5c7ce9c31c7",
+          "parent": "c39a906c4f56f733b3ca4e52836905eba6b396d91908e1549d16cee9eac34685",
+          "format": "proof_body",
+          "created": 1796488242.5667732
+        },
+        {
+          "hash": "c39a906c4f56f733b3ca4e52836905eba6b396d91908e1549d16cee9eac34685",
+          "parent": "eb4371b924f0a04881a2de689984f818be67d11b3370a4f10cbffcbd4789488b",
+          "format": "proof_body",
+          "created": 1796488026.3091853
+        },
+        {
+          "hash": "eb4371b924f0a04881a2de689984f818be67d11b3370a4f10cbffcbd4789488b",
+          "parent": "a4749c8aaf8edeca152b7375b9a220fb396898468b2ad3934b5a448d95d46463",
+          "format": "proof_body",
+          "created": 1796487826.8091767
+        },
+        {
+          "hash": "a4749c8aaf8edeca152b7375b9a220fb396898468b2ad3934b5a448d95d46463",
+          "parent": null,
+          "format": "proof_body",
+          "created": 1796487424.442109
+        }
+      ],
+      "target_authority": "sanitized kernel-checked declarations, not candidate text/stdout",
+      "consumer_binding": "not-established",
+      "debt_settlement": false
+    }
+  }
+]

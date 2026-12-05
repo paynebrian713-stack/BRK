@@ -1,0 +1,122 @@
+{
+  "task_id": "lean_4beda1c0cdaf4d05b837f625cb88d4db",
+  "attempts": [
+    {
+      "id": "attempt_2062503388ea43e2972dff09f7157ac9",
+      "ordinal": 1,
+      "state": "unverified",
+      "started": 1796495825.5113332,
+      "lease_until": 1796495890.9057028,
+      "ended": 1796495872.2852511,
+      "reserved_wall": 240,
+      "reserved_cpu": 180,
+      "charged_wall": 46.90264456695877,
+      "charged_cpu": 41.558982,
+      "measurement_complete": 1,
+      "result_summary": {
+        "reason": "stage failed: frozen-base-build",
+        "acceptance_committed": false,
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e"
+      },
+      "stages": [
+        {
+          "sequence": 1,
+          "name": "frozen-base-build",
+          "state": "finished",
+          "started": 1796495825.6131165,
+          "record": {
+            "log_sha256": "da3e8d8807937af0004f91f46c3d5109b37e053ef90570f4f3f59f38c224075a",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 1,
+              "isolated_stage": "frozen-base-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 2.507912,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4026359808,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 41.558982,
+              "wall_seconds": 44.02146406797692,
+              "watchdog_violation": null
+            },
+            "stage": "frozen-base-build"
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 45,
+          "sha256": "8a59ad23db07ded073f0bfddeae696ff7bc01fae19284e48abc1e00e446461fb",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_46dbba62fd6eb526d78d7a6d1866091a",
+          "size_bytes": 389,
+          "sha256": "da3e8d8807937af0004f91f46c3d5109b37e053ef90570f4f3f59f38c224075a",
+          "chunk_bytes": 65536,
+          "label": "frozen-base-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_4a2c2110ddc5c2da94f831f0dab23cd4",
+          "size_bytes": 3160,
+          "sha256": "cc161ed4a3498869c1de4f5f604cc5c3cd57eb752c330b9ae4d0ba5689ac2f04",
+          "chunk_bytes": 65536,
+          "label": "verification-result.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_78e369f2dec738a598fd1d251d24ecd8",
+          "size_bytes": 1390,
+          "sha256": "629e0f9185e98eb65840e88451d1d8bccaea9f91fa4b1cfdb99451b2c014b03f",
+          "chunk_bytes": 65536,
+          "label": "progress.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_821d2e148a90fc024358d77fbae87acf",
+          "size_bytes": 59329,
+          "sha256": "9843f3a92d61517b7c3f59adae4a5df56b18a3f2afbc8d798e9385b9f7922bda",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_df9551fd455034c1deb59d62c2db6752",
+          "size_bytes": 2376,
+          "sha256": "3d8f4e80a952fa11ab5a598a5b6c5f5eb4e516694509b605403a96a5c5925322",
+          "chunk_bytes": 65536,
+          "label": "receipt.json",
+          "encoding": "base64"
+        }
+      ]
+    }
+  ],
+  "next_cursor": null,
+  "unknown_cost_rule": "incomplete measurement is charged at full reservation",
+  "debt_settlement": false
+}

@@ -1,0 +1,47 @@
+let N : WithTop ℕ∞ := ↑(⊤ : ℕ∞)
+let q : ℝ → ℝ → ℝ := fun s z => (Complex.exp (((s:ℂ)+(z:ℂ)*Complex.I)^2)).re
+let Y : ℝ → ℝ → ℝ := fun r z => (2/Real.pi)*(∫ theta in (0:ℝ)..Real.pi,(Real.sin theta)^2*q (r*Real.cos theta) z)
+let R : ℝ → ℝ → ℝ := fun a b => Real.sqrt (a^2+b^2)
+let L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun v r z => iteratedDeriv 2 (fun t : ℝ => v t z) r+(3/r)*deriv (fun t : ℝ => v t z) r+iteratedDeriv 2 (v r) z
+∀ rho : ℝ → ℝ, ContDiff ℝ N rho → Function.Even rho →
+(∀ r : ℝ, |r|≤1 → rho r=1) → (∀ r : ℝ, 2≤|r| → rho r=0) →
+let y : ℝ → ℝ → ℝ := fun r z => rho r*Y r z
+let yc : (ℝ×ℝ)×ℝ → ℝ := fun x => y (R x.1.1 x.1.2) x.2
+let bc : (ℝ×ℝ)×ℝ → (ℝ×ℝ)×ℝ := fun x =>
+ ((-x.1.1*deriv (y (R x.1.1 x.1.2)) x.2,-x.1.2*deriv (y (R x.1.1 x.1.2)) x.2),
+  2*y (R x.1.1 x.1.2) x.2+R x.1.1 x.1.2*deriv (fun r : ℝ => y r x.2) (R x.1.1 x.1.2))
+let Omega : ℝ → ℝ → ℝ := fun r z => if r=0 then 0 else -L5 y r z
+let Oc : (ℝ×ℝ)×ℝ → ℝ := fun x => Omega (R x.1.1 x.1.2) x.2
+∀ chi : ℝ → ℝ, ContDiff ℝ N chi → Function.Even chi →
+(∀ r : ℝ, |r|≤(1/4:ℝ) → chi r=1) → (∀ r : ℝ, (1/2:ℝ)≤|r| → chi r=0) →
+∀ d : ℝ, 0<d → d≤(1/4:ℝ) → ∀ gamma sigma : ℝ,
+let ell : ℝ := (d^4)⁻¹
+let A : ℝ → ℝ := fun z => Real.exp (-(z^2))
+let B : ℝ → ℝ := fun z => -2*z*Real.exp (-(z^2))
+let f : ℝ → ℝ := fun r => chi r/(r^2+d^2)
+let g : ℝ → ℝ := fun r => -(chi r*Real.log (r^2+d^2))/2
+let F : ℝ → ℝ → ℝ := fun r z => gamma*(f r*A (z/ell)+sigma*g r*B z)
+let Fc : (ℝ×ℝ)×ℝ → ℝ := fun x => F (R x.1.1 x.1.2) x.2
+let wc : (ℝ×ℝ)×ℝ → (ℝ×ℝ)×ℝ := fun x => ((-x.1.2*Fc x,x.1.1*Fc x),0)
+let uc : (ℝ×ℝ)×ℝ → (ℝ×ℝ)×ℝ := fun x => bc x+wc x
+let J : ℝ → ℝ → ℝ := fun r z => -deriv (F r) z
+let u1 : ℝ → ℝ → ℝ → ℝ := fun a b z => (uc ((a,b),z)).1.1
+let u2 : ℝ → ℝ → ℝ → ℝ := fun a b z => (uc ((a,b),z)).1.2
+let u3 : ℝ → ℝ → ℝ → ℝ := fun a b z => (uc ((a,b),z)).2
+let curl1 : ℝ → ℝ → ℝ → ℝ := fun a b z => deriv (fun t : ℝ => u3 a t z) b-deriv (u2 a b) z
+let curl2 : ℝ → ℝ → ℝ → ℝ := fun a b z => deriv (u1 a b) z-deriv (fun t : ℝ => u3 t b z) a
+let curl3 : ℝ → ℝ → ℝ → ℝ := fun a b z => deriv (fun t : ℝ => u2 t b z) a-deriv (fun t : ℝ => u1 a t z) b
+ContDiff ℝ N uc ∧
+(∀ a b z : ℝ,
+ deriv (fun t : ℝ => u1 t b z) a+deriv (fun t : ℝ => u2 a t z) b+deriv (u3 a b) z=0 ∧
+ curl1 a b z= -b*Oc ((a,b),z)+a*J (R a b) z ∧
+ curl2 a b z= a*Oc ((a,b),z)+b*J (R a b) z ∧
+ curl3 a b z=2*F (R a b) z+R a b*deriv (fun r : ℝ => F r z) (R a b)) ∧
+(∀ a b z : ℝ, 0<R a b → (a*curl2 a b z-b*curl1 a b z)/(R a b)^2=Oc ((a,b),z)) ∧
+(tsupport Fc ⊆ {x : (ℝ×ℝ)×ℝ | R x.1.1 x.1.2≤(1/2:ℝ)}) ∧
+(tsupport Oc ⊆ {x : (ℝ×ℝ)×ℝ | 1≤R x.1.1 x.1.2 ∧ R x.1.1 x.1.2≤2}) ∧
+(∀ z : ℝ, Oc ((0,0),z)=0 ∧ curl1 0 0 z=0 ∧ curl2 0 0 z=0 ∧ curl3 0 0 z=2*F 0 z) ∧
+(∀ a b z theta : ℝ,
+ uc ((a*Real.cos theta-b*Real.sin theta,a*Real.sin theta+b*Real.cos theta),z)=
+ (((uc ((a,b),z)).1.1*Real.cos theta-(uc ((a,b),z)).1.2*Real.sin theta,
+   (uc ((a,b),z)).1.1*Real.sin theta+(uc ((a,b),z)).1.2*Real.cos theta),(uc ((a,b),z)).2))

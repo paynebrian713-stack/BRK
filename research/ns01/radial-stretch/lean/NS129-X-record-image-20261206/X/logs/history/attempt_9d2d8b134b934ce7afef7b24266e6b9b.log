@@ -1,0 +1,1362 @@
+X-scope-and-normalization-ready
+/local/brk/data/artifacts/attempt_9d2d8b134b934ce7afef7b24266e6b9b/Candidate.lean:157:2: error: unsolved goals
+HN :
+  have N := ↑⊤;
+  have q := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  have Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z;
+  have A := fun z => Real.exp (-z ^ 2);
+  have B := fun z => -2 * z * Real.exp (-z ^ 2);
+  have H := fun z => (2 - 4 * z ^ 2) * Real.exp (-z ^ 2);
+  have Vs := fun z => Real.exp (1 / 4 - z ^ 2) * (2 + 4 * (1 / 4 + z ^ 2));
+  have Ds := fun z => 1 / 2 * Real.exp (1 / 4 - z ^ 2) * (12 + 48 * (1 / 4 + z ^ 2) + 16 * (1 / 4 + z ^ 2) ^ 2);
+  have radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  have mu := radial.prod MeasureTheory.volume;
+  have L5 := fun v r z =>
+    iteratedDeriv 2 (fun t => v t z) r + 3 / r * deriv (fun t => v t z) r + iteratedDeriv 2 (v r) z;
+  ∀ (rho : ℝ → ℝ),
+    ContDiff ℝ N rho →
+      Function.Even rho →
+        (∀ (r : ℝ), |r| ≤ 1 → rho r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → rho r = 0) →
+            have y := fun r z => rho r * Y r z;
+            have U := fun r z => -deriv (y r) z;
+            have V := fun r z => deriv (U r) z;
+            have Omega := fun r z => if r = 0 then 0 else -L5 y r z;
+            have Oz := fun x => deriv (Omega x.1) x.2;
+            have n2 := fun v => (MeasureTheory.eLpNorm v 2 mu).toReal;
+            have O := n2 Oz;
+            ∀ (chi : ℝ → ℝ),
+              ContDiff ℝ N chi →
+                Function.Even chi →
+                  (∀ (r : ℝ), |r| ≤ 1 / 4 → chi r = 1) →
+                    (∀ (r : ℝ), 1 / 2 ≤ |r| → chi r = 0) →
+                      ∀ (C0 C1 : ℝ),
+                        0 ≤ C0 →
+                          0 ≤ C1 →
+                            (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) →
+                              (∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1) →
+                                have I0 := √(Real.pi / 2);
+                                have m := 3 * I0;
+                                have Bf := 2 * C0 ^ 2 + 3 / 16 * C1 ^ 2;
+                                have KD := 647 * Real.exp (1 / 2) * I0;
+                                have KZ := 57 / 16 * I0;
+                                have KB := 87 / 8 * Real.exp (1 / 2) * √(Real.pi / 4);
+                                have CR :=
+                                  5 *
+                                    (Bf * I0 + 3 / 8 * C1 ^ 2 * m + C0 ^ 2 / 64 * KD + C0 ^ 2 / 64 * KZ +
+                                      C0 ^ 2 / 8 * KB);
+                                have E2 := Real.log 4 + 3 / 2 + 3 / 32 * (C1 * Real.log 4 + 4 * C0) ^ 2;
+                                have Cj := Bf * I0 + m * E2;
+                                have E3 := Real.log 4 + 3 / 2 + C0 ^ 2 * Real.log 2;
+                                have Z := 7 / 4 * I0;
+                                have KDV := (104 * Real.exp (1 / 2) + 83 * Real.exp (1 / 4)) * I0;
+                                have Ch := m * E3 + C0 ^ 2 / 8 * KDV + C0 ^ 2 / 32 * Z + C0 ^ 2 / 8 * KB;
+                                have Lg := C0 ^ 2 * (1 / 2) ^ 2 / 2 * (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2);
+                                have CJz := √(C0 ^ 2 * m / 2 + 15 * I0 * Lg);
+                                have CT := 2 * C0 * CJz * O / √8;
+                                have S0 := max (max 1 (Real.log 4)) ⋯;
+                                have CF := ⋯;
+                                ⋯
+HR :
+  have radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+  have mu := radial.prod MeasureTheory.volume;
+  have q := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  have Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z;
+  have J := fun F r z => -deriv (F r) z;
+  have jr := fun F r z => deriv (fun t => J F t z) r;
+  have jz := fun F r z => deriv (J F r) z;
+  have R := fun F r z => F r (-z);
+  have Tau := fun L F r z => F r (z - L);
+  have n2 := fun G => (MeasureTheory.eLpNorm (fun x => G x.1 x.2) 2 mu).toReal;
+  have FT := fun F r k => ↑(√(2 * Real.pi))⁻¹ * ∫ (z : ℝ), Complex.exp (↑(-k * z) * Complex.I) * ↑(F r z);
+  have W := fun F r => sSup (Set.range fun z => |r ^ 2 * F r z|);
+  have M := fun F => (MeasureTheory.eLpNorm (fun x => x.1 ^ 2 * F x.1 x.2) ⊤ mu).toReal;
+  have lam := fun F => √(n2 F * n2 (J F));
+  have Valid := fun F =>
+    MeasureTheory.MemLp (fun x => F x.1 x.2) 2 mu ∧
+      MeasureTheory.MemLp (fun x => J F x.1 x.2) 2 mu ∧
+        MeasureTheory.MemLp (fun x => jr F x.1 x.2) 2 mu ∧
+          MeasureTheory.MemLp (fun x => jz F x.1 x.2) 2 mu ∧
+            MeasureTheory.MemLp (fun x => x.1 * F x.1 x.2) 2 mu ∧
+              MeasureTheory.MemLp (fun x => x.1 ^ 2 * F x.1 x.2) ⊤ mu ∧
+                ∀ (r : ℝ), MeasureTheory.Integrable (F r) MeasureTheory.volume;
+  ∀ (rho : ℝ → ℝ),
+    ContDiff ℝ (↑⊤) rho →
+      Function.Even rho →
+        (∀ (r : ℝ), |r| ≤ 1 → rho r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → rho r = 0) →
+            have y := fun r z => rho r * Y r z;
+            have U := fun r z => -deriv (y r) z;
+            have V := fun r z => deriv (U r) z;
+            have P := fun r z => deriv (fun t => U t z) r;
+            have br := fun r z => r * U r z;
+            have bz := fun r z => 2 * y r z + r * deriv (fun t => y t z) r;
+            have Omega := fun r z =>
+              if r = 0 then 0
+              else
+                -(deriv (fun t => deriv (fun s => y s z) t) r + 3 / r * deriv (fun t => y t z) r +
+                    deriv (deriv (y r)) z);
+            have Oz := fun r z => deriv (Omega r) z;
+            have velocity := fun F r z => ![br r z, r * F r z, bz r z];
+            have energy := fun F => ∫ (x : ℝ × ℝ), ∑ i, velocity F x.1 x.2 i ^ 2 ∂mu;
+            have M1 := fun F => (1 + M F) * √(energy F);
+            have M0 := fun F => (n2 (J F) + n2 Omega) * M1 F ^ 3;
+            have N := fun F => ![energy F, M F, M0 F, M1 F, lam F, n2 (jr F), n2 (jz F), n2 Oz];
+            let Rec := ({ r // 0 ≤ r } → ℝ) × ({ r // 0 ≤ r } → ℝ → ℝ) × ({ r // 0 ≤ r } → ℝ → ℝ) × (Fin 8 → ℝ);
+            have Pi := fun F => (fun r => W F ↑r, fun r z => Omega (↑r) z, fun r k => ‖FT F (↑r) k‖, N F);
+            have T := fun F =>
+              ∫ (x : ℝ × ℝ), x.1 * F x.1 x.2 * (jz F x.1 x.2 * P x.1 x.2 - jr F x.1 x.2 * V x.1 x.2) ∂mu;
+            have Q := fun radius F => ∫ (x : ℝ × ℝ), if x.1 < radius then (x.1 * F x.1 x.2 * V x.1 x.2) ^ 2 else 0 ∂mu;
+            let RecQ := Rec × ({ radius // 0 < radius } → ℝ);
+            have PiQ := fun F => (Pi F, fun radius => Q (↑radius) F);
+            have D := fun eps F => eps * (n2 (jr F) + n2 (jz F)) * n2 Oz;
+            have C := fun eps F => T F / D eps F;
+            have Budget := fun eps K F =>
+              (∀ (r z : ℝ), 1 / 2 < r → F r z = 0) ∧
+                (∀ (r z : ℝ), 0 ≤ r → r < 1 ∨ 2 < r → Omega r z = 0) ∧ M F ≤ eps ∧ lam F ≤ eps * K ∧ 0 < D eps F;
+            have a := 1 / 4;
+            have b := 1 / 2;
+            have Hyp := fun chi C0 C1 =>
+              ContDiff ℝ 1 chi ∧ (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧ (∀ (r : ℝ), b ≤ r → chi r = 0) ∧ 0 ≤ C0 ∧ 0 ≤ C1 ∧ ⋯;
+            ∀ (chi : ℝ → ℝ),
+              ContDiff ℝ (↑⊤) chi →
+                Function.Even chi →
+                  (∀ (r : ℝ), |r| ≤ a → chi r = 1) → (∀ (r : ℝ), b ≤ |r| → chi r = 0) → ∀ (C0 C1 : ℝ), ⋯
+radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+q : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z
+J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z
+jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t => J F t z) r
+jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z
+R : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => F r (-z)
+Tau : ℝ → (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun L F r z => F r (z - L)
+n2 : (ℝ → ℝ → ℝ) → ℝ := fun G => (MeasureTheory.eLpNorm (fun x => G x.1 x.2) 2 mu).toReal
+FT : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℂ :=
+  fun F r k => ↑(√(2 * Real.pi))⁻¹ * ∫ (z : ℝ), Complex.exp (↑(-k * z) * Complex.I) * ↑(F r z)
+W : (ℝ → ℝ → ℝ) → ℝ → ℝ := fun F r => sSup (Set.range fun z => |r ^ 2 * F r z|)
+M : (ℝ → ℝ → ℝ) → ℝ := fun F => (MeasureTheory.eLpNorm (fun x => x.1 ^ 2 * F x.1 x.2) ⊤ mu).toReal
+lam : (ℝ → ℝ → ℝ) → ℝ := fun F => √(n2 F * n2 (J F))
+Valid : (ℝ → ℝ → ℝ) → Prop :=
+  fun F =>
+    MeasureTheory.MemLp (fun x => F x.1 x.2) 2 mu ∧
+      MeasureTheory.MemLp (fun x => J F x.1 x.2) 2 mu ∧
+        MeasureTheory.MemLp (fun x => jr F x.1 x.2) 2 mu ∧
+          MeasureTheory.MemLp (fun x => jz F x.1 x.2) 2 mu ∧
+            MeasureTheory.MemLp (fun x => x.1 * F x.1 x.2) 2 mu ∧
+              MeasureTheory.MemLp (fun x => x.1 ^ 2 * F x.1 x.2) ⊤ mu ∧
+                ∀ (r : ℝ), MeasureTheory.Integrable (F r) MeasureTheory.volume
+rho : ℝ → ℝ
+hrho : ContDiff ℝ (↑⊤) rho
+rhoEven : Function.Even rho
+rhoInner : ∀ (r : ℝ), |r| ≤ 1 → rho r = 1
+rhoOuter : ∀ (r : ℝ), 2 ≤ |r| → rho r = 0
+y : ℝ → ℝ → ℝ := fun r z => rho r * Y r z
+U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z
+V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z
+P : ℝ → ℝ → ℝ := fun r z => deriv (fun t => U t z) r
+br : ℝ → ℝ → ℝ := fun r z => r * U r z
+bz : ℝ → ℝ → ℝ := fun r z => 2 * y r z + r * deriv (fun t => y t z) r
+Omega : ℝ → ℝ → ℝ :=
+  fun r z =>
+    if r = 0 then 0
+    else -(deriv (fun t => deriv (fun s => y s z) t) r + 3 / r * deriv (fun t => y t z) r + deriv (deriv (y r)) z)
+Oz : ℝ → ℝ → ℝ := fun r z => deriv (Omega r) z
+velocity : (ℝ → ℝ → ℝ) → ℝ → ℝ → Fin 3 → ℝ := fun F r z => ![br r z, r * F r z, bz r z]
+energy : (ℝ → ℝ → ℝ) → ℝ := fun F => ∫ (x : ℝ × ℝ), ∑ i, velocity F x.1 x.2 i ^ 2 ∂mu
+M1 : (ℝ → ℝ → ℝ) → ℝ := fun F => (1 + M F) * √(energy F)
+M0 : (ℝ → ℝ → ℝ) → ℝ := fun F => (n2 (J F) + n2 Omega) * M1 F ^ 3
+N : (ℝ → ℝ → ℝ) → Fin 8 → ℝ := fun F => ![energy F, M F, M0 F, M1 F, lam F, n2 (jr F), n2 (jz F), n2 Oz]
+Rec : Type := ({ r // 0 ≤ r } → ℝ) × ({ r // 0 ≤ r } → ℝ → ℝ) × ({ r // 0 ≤ r } → ℝ → ℝ) × (Fin 8 → ℝ)
+Pi : (ℝ → ℝ → ℝ) → Rec := fun F => (fun r => W F ↑r, fun r z => Omega (↑r) z, fun r k => ‖FT F (↑r) k‖, N F)
+T : (ℝ → ℝ → ℝ) → ℝ :=
+  fun F => ∫ (x : ℝ × ℝ), x.1 * F x.1 x.2 * (jz F x.1 x.2 * P x.1 x.2 - jr F x.1 x.2 * V x.1 x.2) ∂mu
+Q : ℝ → (ℝ → ℝ → ℝ) → ℝ :=
+  fun radius F => ∫ (x : ℝ × ℝ), if x.1 < radius then (x.1 * F x.1 x.2 * V x.1 x.2) ^ 2 else 0 ∂mu
+RecQ : Type := Rec × ({ radius // 0 < radius } → ℝ)
+PiQ : (ℝ → ℝ → ℝ) → RecQ := fun F => (Pi F, fun radius => Q (↑radius) F)
+D : ℝ → (ℝ → ℝ → ℝ) → ℝ := fun eps F => eps * (n2 (jr F) + n2 (jz F)) * n2 Oz
+C : ℝ → (ℝ → ℝ → ℝ) → ℝ := fun eps F => T F / D eps F
+Budget : ℝ → ℝ → (ℝ → ℝ → ℝ) → Prop :=
+  fun eps K F =>
+    (∀ (r z : ℝ), 1 / 2 < r → F r z = 0) ∧
+      (∀ (r z : ℝ), 0 ≤ r → r < 1 ∨ 2 < r → Omega r z = 0) ∧ M F ≤ eps ∧ lam F ≤ eps * K ∧ 0 < D eps F
+a : ℝ := 1 / 4
+b : ℝ := 1 / 2
+Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+  fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+chi : ℝ → ℝ
+hchi : ContDiff ℝ (↑⊤) chi
+chiEven : Function.Even chi
+chiInner : ∀ (r : ℝ), |r| ≤ 1 / 4 → chi r = 1
+chiOuter : ∀ (r : ℝ), 1 / 2 ≤ |r| → chi r = 0
+C0 C1 : ℝ
+hC0 : 0 ≤ C0
+hC1 : 0 ≤ C1
+bC0 : ∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0
+bC1 : ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+O : ℝ := n2 Oz
+I0 : ℝ := √(Real.pi / 2)
+m : ℝ := 3 * I0
+Bf : ℝ := 2 * C0 ^ 2 + 3 / 16 * C1 ^ 2
+KD : ℝ := 647 * Real.exp (1 / 2) * I0
+KZ : ℝ := 57 / 16 * I0
+KB : ℝ := 87 / 8 * Real.exp (1 / 2) * √(Real.pi / 4)
+CR : ℝ := 5 * (Bf * I0 + 3 / 8 * C1 ^ 2 * m + C0 ^ 2 / 64 * KD + C0 ^ 2 / 64 * KZ + C0 ^ 2 / 8 * KB)
+E2 : ℝ := Real.log 4 + 3 / 2 + 3 / 32 * (C1 * Real.log 4 + 4 * C0) ^ 2
+Cj : ℝ := Bf * I0 + m * E2
+E3 : ℝ := Real.log 4 + 3 / 2 + C0 ^ 2 * Real.log 2
+Z : ℝ := 7 / 4 * I0
+KDV : ℝ := (104 * Real.exp (1 / 2) + 83 * Real.exp (1 / 4)) * I0
+Ch : ℝ := m * E3 + C0 ^ 2 / 8 * KDV + C0 ^ 2 / 32 * Z + C0 ^ 2 / 8 * KB
+Lg : ℝ := C0 ^ 2 * (1 / 2) ^ 2 / 2 * (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2)
+CJz : ℝ := √(C0 ^ 2 * m / 2 + 15 * I0 * Lg)
+CT : ℝ := 2 * C0 * CJz * O / √8
+S0 : ℝ := max (max 1 (Real.log 4)) (max (2 * max Cj Ch / m) ((Cj + Ch + CR + 2 * CT) / m))
+CF : ℝ := √(C0 ^ 2 * I0 / 2 + I0 * Lg)
+CJ : ℝ := √(C0 ^ 2 * I0 / 2 + 3 * I0 * Lg)
+CL : ℝ := √(CF * CJ)
+c0 : ℝ := (2 * C0)⁻¹
+Cs : ℝ := max 0 (2 / 3 * Real.log (c0 * CL))
+K0 : ℝ := Real.exp (max (3 / 2 * (S0 + Cs)) (3 * Cs))
+csharp : ℝ := c0 * m / (2 * √3 * O * (√(m + Cj) + CJz))
+Rad : ℝ → ℝ → ℝ := fun x y => √(x ^ 2 + y ^ 2)
+Fc : (ℝ → ℝ → ℝ) → (ℝ × ℝ) × ℝ → ℝ := fun F x => F (Rad x.1.1 x.1.2) x.2
+Oc : (ℝ × ℝ) × ℝ → ℝ := fun x => Omega (Rad x.1.1 x.1.2) x.2
+Cart : (ℝ → ℝ → ℝ) → (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ :=
+  fun F x =>
+    ((-x.1.1 * deriv (y (Rad x.1.1 x.1.2)) x.2 - x.1.2 * Fc F x,
+        -x.1.2 * deriv (y (Rad x.1.1 x.1.2)) x.2 + x.1.1 * Fc F x),
+      2 * y (Rad x.1.1 x.1.2) x.2 + Rad x.1.1 x.1.2 * deriv (fun r => y r x.2) (Rad x.1.1 x.1.2))
+u1 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => (Cart F ((a, b), z)).1.1
+u2 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => (Cart F ((a, b), z)).1.2
+u3 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => (Cart F ((a, b), z)).2
+curl1 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => deriv (fun t => u3 F a t z) b - deriv (u2 F a b) z
+curl2 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => deriv (u1 F a b) z - deriv (fun t => u3 F t b z) a
+curl3 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => deriv (fun t => u2 F t b z) a - deriv (fun t => u1 F a t z) b
+Geo : (ℝ → ℝ → ℝ) → Prop :=
+  fun F =>
+    (∃ su, ∀ (x : (ℝ × ℝ) × ℝ), su x = Cart F x) ∧
+      (∃ so, ∀ (x : (ℝ × ℝ) × ℝ), so x = Oc x) ∧
+        (∀ (a b z : ℝ), deriv (fun t => u1 F t b z) a + deriv (fun t => u2 F a t z) b + deriv (u3 F a b) z = 0) ∧
+          (∀ (a b z : ℝ), 0 < Rad a b → (a * curl2 F a b z - b * curl1 F a b z) / Rad a b ^ 2 = Oc ((a, b), z)) ∧
+            tsupport (Fc F) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2} ∧
+              tsupport Oc ⊆ {x | 1 ≤ Rad x.1.1 x.1.2 ∧ Rad x.1.1 x.1.2 ≤ 2} ∧
+                (∀ (z : ℝ), Oc ((0, 0), z) = 0 ∧ curl1 F 0 0 z = 0 ∧ curl2 F 0 0 z = 0 ∧ curl3 F 0 0 z = 2 * F 0 z) ∧
+                  (∀ (a b z theta : ℝ),
+                      Cart F ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+                        (((Cart F ((a, b), z)).1.1 * Real.cos theta - (Cart F ((a, b), z)).1.2 * Real.sin theta,
+                            (Cart F ((a, b), z)).1.1 * Real.sin theta + (Cart F ((a, b), z)).1.2 * Real.cos theta),
+                          (Cart F ((a, b), z)).2)) ∧
+                    ∀ (r z : ℝ), 0 ≤ r → Cart F ((r, 0), z) = ((br r z, r * F r z), bz r z)
+XC : ℝ → ℝ → Type := fun eps K => { F // Valid F ∧ Geo F ∧ Budget eps K F }
+PX : (eps K : ℝ) → XC eps K → Rec := fun eps K u => Pi ↑u
+PQX : (eps K : ℝ) → XC eps K → RecQ := fun eps K u => PiQ ↑u
+IX : ℝ → ℝ → Type := fun eps K => { rec // rec ∈ Set.range (PX eps K) }
+IQX : ℝ → ℝ → Type := fun eps K => { rec // rec ∈ Set.range (PQX eps K) }
+ReadX : (eps K : ℝ) → XC eps K → IX eps K := fun eps K u => ⟨PX eps K u, ⋯⟩
+ReadQX : (eps K : ℝ) → XC eps K → IQX eps K := fun eps K u => ⟨PQX eps K u, ⋯⟩
+FS : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+  fun d gamma s r z =>
+    gamma *
+      (chi r / (r ^ 2 + d ^ 2) * Real.exp (-(z / (d ^ 4)⁻¹) ^ 2) +
+        s * (-(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) * (-2 * z * Real.exp (-z ^ 2)))
+HG :
+  ∀ (d : ℝ),
+    0 < d → d ≤ 1 / 4 → ∀ (gamma s : ℝ), Geo (FS d gamma s) ∧ ∀ (r z : ℝ), 0 ≤ r → r < 1 ∨ 2 < r → Omega r z = 0
+id2 : ∀ (f : ℝ → ℝ), iteratedDeriv 2 f = deriv (deriv f)
+hnorms :
+  0 <
+      (MeasureTheory.eLpNorm
+          (fun x =>
+            deriv
+              (fun z =>
+                if x.1 = 0 then 0
+                else
+                  -(deriv
+                          (deriv fun t =>
+                            rho t *
+                              (2 / Real.pi *
+                                ∫ (θ : ℝ) in 0..Real.pi,
+                                  Real.sin θ ^ 2 * (Complex.exp ((↑(t * Real.cos θ) + ↑z * Complex.I) ^ 2)).re))
+                          x.1 +
+                        3 / x.1 *
+                          deriv
+                            (fun t =>
+                              rho t *
+                                (2 / Real.pi *
+                                  ∫ (θ : ℝ) in 0..Real.pi,
+                                    Real.sin θ ^ 2 * (Complex.exp ((↑(t * Real.cos θ) + ↑z * Complex.I) ^ 2)).re))
+                            x.1 +
+                      deriv
+                        (deriv fun z =>
+                          rho x.1 *
+                            (2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 * (Complex.exp ((↑(x.1 * Real.cos θ) + ↑z * Complex.I) ^ 2)).re))
+                        z))
+              x.2)
+          2
+          (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+            MeasureTheory.volume)).toReal ∧
+    0 <
+        (2 * C0)⁻¹ * (3 * √(Real.pi / 2)) /
+          (2 * √3 *
+              (MeasureTheory.eLpNorm
+                  (fun x =>
+                    deriv
+                      (fun z =>
+                        if x.1 = 0 then 0
+                        else
+                          -(deriv
+                                  (deriv fun t =>
+                                    rho t *
+                                      (2 / Real.pi *
+                                        ∫ (θ : ℝ) in 0..Real.pi,
+                                          Real.sin θ ^ 2 * (Complex.exp ((↑(t * Real.cos θ) + ↑z * Complex.I) ^ 2)).re))
+                                  x.1 +
+                                3 / x.1 *
+                                  deriv
+                                    (fun t =>
+                                      rho t *
+                                        (2 / Real.pi *
+                                          ∫ (θ : ℝ) in 0..Real.pi,
+                                            Real.sin θ ^ 2 *
+                                              (Complex.exp ((↑(t * Real.cos θ) + ↑z * Complex.I) ^ 2)).re))
+                                    x.1 +
+                              deriv
+                                (deriv fun z =>
+                                  rho x.1 *
+                                    (2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 * (Complex.exp ((↑(x.1 * Real.cos θ) + ↑z * Complex.I) ^ 2)).re))
+                                z))
+                      x.2)
+                  2
+                  (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                    MeasureTheory.volume)).toReal *
+            (√(3 * √(Real.pi / 2) +
+                  ((2 * C0 ^ 2 + 3 / 16 * C1 ^ 2) * √(Real.pi / 2) +
+                    3 * √(Real.pi / 2) * (Real.log 4 + 3 / 2 + 3 / 32 * (C1 * Real.log 4 + 4 * C0) ^ 2))) +
+              √(C0 ^ 2 * (3 * √(Real.pi / 2)) / 2 +
+                  15 * √(Real.pi / 2) *
+                    (C0 ^ 2 * (1 / 2) ^ 2 / 2 * (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2))))) ∧
+      1 <
+          Real.exp
+            (max
+              (3 / 2 *
+                (max (max 1 (Real.log 4))
+                    (max
+                      (2 *
+                          max
+                            ((2 * C0 ^ 2 + 3 / 16 * C1 ^ 2) * √(Real.pi / 2) +
+                              3 * √(Real.pi / 2) * (Real.log 4 + 3 / 2 + 3 / 32 * (C1 * Real.log 4 + 4 * C0) ^ 2))
+                            (3 * √(Real.pi / 2) * (Real.log 4 + 3 / 2 + C0 ^ 2 * Real.log 2) +
+                                  C0 ^ 2 / 8 * ((104 * Real.exp (1 / 2) + 83 * Real.exp (1 / 4)) * √(Real.pi / 2)) +
+                                C0 ^ 2 / 32 * (7 / 4 * √(Real.pi / 2)) +
+                              C0 ^ 2 / 8 * (87 / 8 * Real.exp (1 / 2) * √(Real.pi / 4))) /
+                        (3 * √(Real.pi / 2)))
+                      (((2 * C0 ^ 2 + 3 / 16 * C1 ^ 2) * √(Real.pi / 2) +
+                                3 * √(Real.pi / 2) * (Real.log 4 + 3 / 2 + 3 / 32 * (C1 * Real.log 4 + 4 * C0) ^ 2) +
+                              (3 * √(Real.pi / 2) * (Real.log 4 + 3 / 2 + C0 ^ 2 * Real.log 2) +
+                                    C0 ^ 2 / 8 * ((104 * Real.exp (1 / 2) + 83 * Real.exp (1 / 4)) * √(Real.pi / 2)) +
+                                  C0 ^ 2 / 32 * (7 / 4 * √(Real.pi / 2)) +
+                                C0 ^ 2 / 8 * (87 / 8 * Real.exp (1 / 2) * √(Real.pi / 4))) +
+                            5 *
+                              ((2 * C0 ^ 2 + 3 / 16 * C1 ^ 2) * √(Real.pi / 2) + 3 / 8 * C1 ^ 2 * (3 * √(Real.pi / 2)) +
+                                    C0 ^ 2 / 64 * (647 * Real.exp (1 / 2) * √(Real.pi / 2)) +
+                                  C0 ^ 2 / 64 * (57 / 16 * √(Real.pi / 2)) +
+                                C0 ^ 2 / 8 * (87 / 8 * Real.exp (1 / 2) * √(Real.pi / 4))) +
+                          2 *
+                            (2 * C0 *
+                                  √(C0 ^ 2 * (3 * √(Real.pi / 2)) / 2 +
+                                      15 * √(Real.pi / 2) *
+                                        (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                          (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2))) *
+                                (MeasureTheory.eLpNorm
+                                    (fun x =>
+                                      deriv
+                                        (fun z =>
+                                          if x.1 = 0 then 0
+                                          else
+                                            -(deriv
+                                                    (deriv fun t =>
+                                                      rho t *
+                                                        (2 / Real.pi *
+                                                          ∫ (θ : ℝ) in 0..Real.pi,
+                                                            Real.sin θ ^ 2 *
+                                                              (Complex.exp
+                                                                  ((↑(t * Real.cos θ) + ↑z * Complex.I) ^ 2)).re))
+                                                    x.1 +
+                                                  3 / x.1 *
+                                                    deriv
+                                                      (fun t =>
+                                                        rho t *
+                                                          (2 / Real.pi *
+                                                            ∫ (θ : ℝ) in 0..Real.pi,
+                                                              Real.sin θ ^ 2 *
+                                                                (Complex.exp
+                                                                    ((↑(t * Real.cos θ) + ↑z * Complex.I) ^ 2)).re))
+                                                      x.1 +
+                                                deriv
+                                                  (deriv fun z =>
+                                                    rho x.1 *
+                                                      (2 / Real.pi *
+                                                        ∫ (θ : ℝ) in 0..Real.pi,
+                                                          Real.sin θ ^ 2 *
+                                                            (Complex.exp
+                                                                ((↑(x.1 * Real.cos θ) + ↑z * Complex.I) ^ 2)).re))
+                                                  z))
+                                        x.2)
+                                    2
+                                    (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r =>
+                                          ENNReal.ofReal r).prod
+                                      MeasureTheory.volume)).toReal /
+                              √8)) /
+                        (3 * √(Real.pi / 2)))) +
+                  max 0
+                    (2 / 3 *
+                      Real.log
+                        ((2 * C0)⁻¹ *
+                          √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                  √(Real.pi / 2) *
+                                    (C0 ^ 2 * (1 / 2) ^ 2 / 2 * (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2))) *
+                              √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                  3 * √(Real.pi / 2) *
+                                    (C0 ^ 2 * (1 / 2) ^ 2 / 2 * (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2))))))))
+              (3 *
+                max 0
+                  (2 / 3 *
+                    Real.log
+                      ((2 * C0)⁻¹ *
+                        √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                √(Real.pi / 2) *
+                                  (C0 ^ 2 * (1 / 2) ^ 2 / 2 * (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2))) *
+                            √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                3 * √(Real.pi / 2) *
+                                  (C0 ^ 2 * (1 / 2) ^ 2 / 2 * (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2)))))))) ∧
+        ∀ (eps : ⋯),
+          ⋯ →
+            ⋯ →
+              ∀ (K : ⋯),
+                ⋯ →
+                  ∀ (sigma : ⋯),
+                    ⋯ →
+                      MeasureTheory.MemLp
+                          (fun x =>
+                            deriv
+                              (fun z =>
+                                if x.1 = 0 then 0
+                                else
+                                  -(deriv
+                                          (deriv fun t =>
+                                            rho t *
+                                              (2 / Real.pi *
+                                                ∫ (θ : ℝ) in 0..Real.pi,
+                                                  Real.sin θ ^ 2 *
+                                                    (Complex.exp ((↑(t * Real.cos θ) + ↑z * Complex.I) ^ 2)).re))
+                                          x.1 +
+                                        3 / x.1 *
+                                          deriv
+                                            (fun t =>
+                                              rho t *
+                                                (2 / Real.pi *
+                                                  ∫ (θ : ℝ) in 0..Real.pi,
+                                                    Real.sin θ ^ 2 *
+                                                      (Complex.exp ((↑(t * Real.cos θ) + ↑z * Complex.I) ^ 2)).re))
+                                            x.1 +
+                                      deriv
+                                        (deriv fun z =>
+                                          rho x.1 *
+                                            (2 / Real.pi *
+                                              ∫ (θ : ℝ) in 0..Real.pi,
+                                                Real.sin θ ^ 2 *
+                                                  (Complex.exp ((↑(x.1 * Real.cos θ) + ↑z * Complex.I) ^ 2)).re))
+                                        z))
+                              x.2)
+                          2
+                          (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                            MeasureTheory.volume) ∧
+                        MeasureTheory.MemLp
+                            (fun x =>
+                              deriv
+                                (fun r =>
+                                  -deriv
+                                      (fun z =>
+                                        (2 * C0)⁻¹ * eps *
+                                          (chi r /
+                                                (r ^ 2 +
+                                                  Real.exp
+                                                      (-(2 / 3 * Real.log K -
+                                                          max 0
+                                                            (2 / 3 *
+                                                              Real.log
+                                                                ((2 * C0)⁻¹ *
+                                                                  √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                          √(Real.pi / 2) *
+                                                                            (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                              (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) +
+                                                                                1 / 2))) *
+                                                                      √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                          3 * √(Real.pi / 2) *
+                                                                            (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                              (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) +
+                                                                                1 / 2)))))))) ^
+                                                    2) *
+                                              Real.exp
+                                                (-(z /
+                                                      (Real.exp
+                                                            (-(2 / 3 * Real.log K -
+                                                                max 0
+                                                                  (2 / 3 *
+                                                                    Real.log
+                                                                      ((2 * C0)⁻¹ *
+                                                                        √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                √(Real.pi / 2) *
+                                                                                  (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                    (Real.log (1 / 2) ^ 2 -
+                                                                                        Real.log (1 / 2) +
+                                                                                      1 / 2))) *
+                                                                            √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                3 * √(Real.pi / 2) *
+                                                                                  (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                    (Real.log (1 / 2) ^ 2 -
+                                                                                        Real.log (1 / 2) +
+                                                                                      1 / 2)))))))) ^
+                                                          4)⁻¹) ^
+                                                    2) +
+                                            sigma *
+                                                (-(chi r *
+                                                      Real.log
+                                                        (r ^ 2 +
+                                                          Real.exp
+                                                              (-(2 / 3 * Real.log K -
+                                                                  max 0
+                                                                    (2 / 3 *
+                                                                      Real.log
+                                                                        ((2 * C0)⁻¹ *
+                                                                          √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                  √(Real.pi / 2) *
+                                                                                    (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                      (Real.log (1 / 2) ^ 2 -
+                                                                                          Real.log (1 / 2) +
+                                                                                        1 / 2))) *
+                                                                              √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                  3 * √(Real.pi / 2) *
+                                                                                    (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                      (Real.log (1 / 2) ^ 2 -
+                                                                                          Real.log (1 / 2) +
+                                                                                        1 / 2)))))))) ^
+                                                            2)) /
+                                                  2) *
+                                              (-2 * z * Real.exp (-z ^ 2))))
+                                      x.2)
+                                x.1)
+                            2
+                            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                              MeasureTheory.volume) ∧
+                          MeasureTheory.MemLp
+                              (fun x =>
+                                deriv
+                                  (fun z =>
+                                    -deriv
+                                        (fun z =>
+                                          (2 * C0)⁻¹ * eps *
+                                            (chi x.1 /
+                                                  (x.1 ^ 2 +
+                                                    Real.exp
+                                                        (-(2 / 3 * Real.log K -
+                                                            max 0
+                                                              (2 / 3 *
+                                                                Real.log
+                                                                  ((2 * C0)⁻¹ *
+                                                                    √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                            √(Real.pi / 2) *
+                                                                              (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                (Real.log (1 / 2) ^ 2 -
+                                                                                    Real.log (1 / 2) +
+                                                                                  1 / 2))) *
+                                                                        √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                            3 * √(Real.pi / 2) *
+                                                                              (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                (Real.log (1 / 2) ^ 2 -
+                                                                                    Real.log (1 / 2) +
+                                                                                  1 / 2)))))))) ^
+                                                      2) *
+                                                Real.exp
+                                                  (-(z /
+                                                        (Real.exp
+                                                              (-(2 / 3 * Real.log K -
+                                                                  max 0
+                                                                    (2 / 3 *
+                                                                      Real.log
+                                                                        ((2 * C0)⁻¹ *
+                                                                          √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                  √(Real.pi / 2) *
+                                                                                    (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                      (Real.log (1 / 2) ^ 2 -
+                                                                                          Real.log (1 / 2) +
+                                                                                        1 / 2))) *
+                                                                              √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                  3 * √(Real.pi / 2) *
+                                                                                    (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                      (Real.log (1 / 2) ^ 2 -
+                                                                                          Real.log (1 / 2) +
+                                                                                        1 / 2)))))))) ^
+                                                            4)⁻¹) ^
+                                                      2) +
+                                              sigma *
+                                                  (-(chi x.1 *
+                                                        Real.log
+                                                          (x.1 ^ 2 +
+                                                            Real.exp
+                                                                (-(2 / 3 * Real.log K -
+                                                                    max 0
+                                                                      (2 / 3 *
+                                                                        Real.log
+                                                                          ((2 * C0)⁻¹ *
+                                                                            √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                    √(Real.pi / 2) *
+                                                                                      (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                        (Real.log (1 / 2) ^ 2 -
+                                                                                            Real.log (1 / 2) +
+                                                                                          1 / 2))) *
+                                                                                √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                    3 * √(Real.pi / 2) *
+                                                                                      (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                        (Real.log (1 / 2) ^ 2 -
+                                                                                            Real.log (1 / 2) +
+                                                                                          1 / 2)))))))) ^
+                                                              2)) /
+                                                    2) *
+                                                (-2 * z * Real.exp (-z ^ 2))))
+                                        z)
+                                  x.2)
+                              2
+                              (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                                MeasureTheory.volume) ∧
+                            MeasureTheory.Integrable
+                                (fun x =>
+                                  x.1 *
+                                      ((2 * C0)⁻¹ * eps *
+                                        (chi x.1 /
+                                              (x.1 ^ 2 +
+                                                Real.exp
+                                                    (-(2 / 3 * Real.log K -
+                                                        max 0
+                                                          (2 / 3 *
+                                                            Real.log
+                                                              ((2 * C0)⁻¹ *
+                                                                √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                        √(Real.pi / 2) *
+                                                                          (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                            (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) +
+                                                                              1 / 2))) *
+                                                                    √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                        3 * √(Real.pi / 2) *
+                                                                          (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                            (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) +
+                                                                              1 / 2)))))))) ^
+                                                  2) *
+                                            Real.exp
+                                              (-(x.2 /
+                                                    (Real.exp
+                                                          (-(2 / 3 * Real.log K -
+                                                              max 0
+                                                                (2 / 3 *
+                                                                  Real.log
+                                                                    ((2 * C0)⁻¹ *
+                                                                      √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                              √(Real.pi / 2) *
+                                                                                (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                  (Real.log (1 / 2) ^ 2 -
+                                                                                      Real.log (1 / 2) +
+                                                                                    1 / 2))) *
+                                                                          √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                              3 * √(Real.pi / 2) *
+                                                                                (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                  (Real.log (1 / 2) ^ 2 -
+                                                                                      Real.log (1 / 2) +
+                                                                                    1 / 2)))))))) ^
+                                                        4)⁻¹) ^
+                                                  2) +
+                                          sigma *
+                                              (-(chi x.1 *
+                                                    Real.log
+                                                      (x.1 ^ 2 +
+                                                        Real.exp
+                                                            (-(2 / 3 * Real.log K -
+                                                                max 0
+                                                                  (2 / 3 *
+                                                                    Real.log
+                                                                      ((2 * C0)⁻¹ *
+                                                                        √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                √(Real.pi / 2) *
+                                                                                  (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                    (Real.log (1 / 2) ^ 2 -
+                                                                                        Real.log (1 / 2) +
+                                                                                      1 / 2))) *
+                                                                            √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                3 * √(Real.pi / 2) *
+                                                                                  (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                    (Real.log (1 / 2) ^ 2 -
+                                                                                        Real.log (1 / 2) +
+                                                                                      1 / 2)))))))) ^
+                                                          2)) /
+                                                2) *
+                                            (-2 * x.2 * Real.exp (-x.2 ^ 2)))) *
+                                    (deriv
+                                          (fun z =>
+                                            -deriv
+                                                (fun z =>
+                                                  (2 * C0)⁻¹ * eps *
+                                                    (chi x.1 /
+                                                          (x.1 ^ 2 +
+                                                            Real.exp
+                                                                (-(2 / 3 * Real.log K -
+                                                                    max 0
+                                                                      (2 / 3 *
+                                                                        Real.log
+                                                                          ((2 * C0)⁻¹ *
+                                                                            √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                    √(Real.pi / 2) *
+                                                                                      (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                        (Real.log (1 / 2) ^ 2 -
+                                                                                            Real.log (1 / 2) +
+                                                                                          1 / 2))) *
+                                                                                √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                    3 * √(Real.pi / 2) *
+                                                                                      (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                        (Real.log (1 / 2) ^ 2 -
+                                                                                            Real.log (1 / 2) +
+                                                                                          1 / 2)))))))) ^
+                                                              2) *
+                                                        Real.exp
+                                                          (-(z /
+                                                                (Real.exp
+                                                                      (-(2 / 3 * Real.log K -
+                                                                          max 0
+                                                                            (2 / 3 *
+                                                                              Real.log
+                                                                                ((2 * C0)⁻¹ *
+                                                                                  √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                          √(Real.pi / 2) *
+                                                                                            (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                              (Real.log (1 / 2) ^ 2 -
+                                                                                                  Real.log (1 / 2) +
+                                                                                                1 / 2))) *
+                                                                                      √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                          3 * √(Real.pi / 2) *
+                                                                                            (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                              (Real.log (1 / 2) ^ 2 -
+                                                                                                  Real.log (1 / 2) +
+                                                                                                1 / 2)))))))) ^
+                                                                    4)⁻¹) ^
+                                                              2) +
+                                                      sigma *
+                                                          (-(chi x.1 *
+                                                                Real.log
+                                                                  (x.1 ^ 2 +
+                                                                    Real.exp
+                                                                        (-(2 / 3 * Real.log K -
+                                                                            max 0
+                                                                              (2 / 3 *
+                                                                                Real.log
+                                                                                  ((2 * C0)⁻¹ *
+                                                                                    √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                            √(Real.pi / 2) *
+                                                                                              (C0 ^ 2 * (1 / 2) ^ 2 /
+                                                                                                  2 *
+                                                                                                (Real.log (1 / 2) ^ 2 -
+                                                                                                    Real.log (1 / 2) +
+                                                                                                  1 / 2))) *
+                                                                                        √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                            3 * √(Real.pi / 2) *
+                                                                                              (C0 ^ 2 * (1 / 2) ^ 2 /
+                                                                                                  2 *
+                                                                                                (Real.log (1 / 2) ^ 2 -
+                                                                                                    Real.log (1 / 2) +
+                                                                                                  1 / 2)))))))) ^
+                                                                      2)) /
+                                                            2) *
+                                                        (-2 * z * Real.exp (-z ^ 2))))
+                                                z)
+                                          x.2 *
+                                        deriv
+                                          (fun r =>
+                                            -deriv
+                                                (fun z =>
+                                                  rho r *
+                                                    (2 / Real.pi *
+                                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                                        Real.sin θ ^ 2 *
+                                                          (Complex.exp ((↑(r * Real.cos θ) + ↑z * Complex.I) ^ 2)).re))
+                                                x.2)
+                                          x.1 -
+                                      deriv
+                                          (fun r =>
+                                            -deriv
+                                                (fun z =>
+                                                  (2 * C0)⁻¹ * eps *
+                                                    (chi r /
+                                                          (r ^ 2 +
+                                                            Real.exp
+                                                                (-(2 / 3 * Real.log K -
+                                                                    max 0
+                                                                      (2 / 3 *
+                                                                        Real.log
+                                                                          ((2 * C0)⁻¹ *
+                                                                            √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                    √(Real.pi / 2) *
+                                                                                      (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                        (Real.log (1 / 2) ^ 2 -
+                                                                                            Real.log (1 / 2) +
+                                                                                          1 / 2))) *
+                                                                                √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                    3 * √(Real.pi / 2) *
+                                                                                      (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                        (Real.log (1 / 2) ^ 2 -
+                                                                                            Real.log (1 / 2) +
+                                                                                          1 / 2)))))))) ^
+                                                              2) *
+                                                        Real.exp
+                                                          (-(z /
+                                                                (Real.exp
+                                                                      (-(2 / 3 * Real.log K -
+                                                                          max 0
+                                                                            (2 / 3 *
+                                                                              Real.log
+                                                                                ((2 * C0)⁻¹ *
+                                                                                  √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                          √(Real.pi / 2) *
+                                                                                            (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                              (Real.log (1 / 2) ^ 2 -
+                                                                                                  Real.log (1 / 2) +
+                                                                                                1 / 2))) *
+                                                                                      √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                          3 * √(Real.pi / 2) *
+                                                                                            (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                              (Real.log (1 / 2) ^ 2 -
+                                                                                                  Real.log (1 / 2) +
+                                                                                                1 / 2)))))))) ^
+                                                                    4)⁻¹) ^
+                                                              2) +
+                                                      sigma *
+                                                          (-(chi r *
+                                                                Real.log
+                                                                  (r ^ 2 +
+                                                                    Real.exp
+                                                                        (-(2 / 3 * Real.log K -
+                                                                            max 0
+                                                                              (2 / 3 *
+                                                                                Real.log
+                                                                                  ((2 * C0)⁻¹ *
+                                                                                    √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                            √(Real.pi / 2) *
+                                                                                              (C0 ^ 2 * (1 / 2) ^ 2 /
+                                                                                                  2 *
+                                                                                                (Real.log (1 / 2) ^ 2 -
+                                                                                                    Real.log (1 / 2) +
+                                                                                                  1 / 2))) *
+                                                                                        √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                            3 * √(Real.pi / 2) *
+                                                                                              (C0 ^ 2 * (1 / 2) ^ 2 /
+                                                                                                  2 *
+                                                                                                (Real.log (1 / 2) ^ 2 -
+                                                                                                    Real.log (1 / 2) +
+                                                                                                  1 / 2)))))))) ^
+                                                                      2)) /
+                                                            2) *
+                                                        (-2 * z * Real.exp (-z ^ 2))))
+                                                x.2)
+                                          x.1 *
+                                        deriv
+                                          (fun z =>
+                                            -deriv
+                                                (fun z =>
+                                                  rho x.1 *
+                                                    (2 / Real.pi *
+                                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                                        Real.sin θ ^ 2 *
+                                                          (Complex.exp
+                                                              ((↑(x.1 * Real.cos θ) + ↑z * Complex.I) ^ 2)).re))
+                                                z)
+                                          x.2))
+                                (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r =>
+                                      ENNReal.ofReal r).prod
+                                  MeasureTheory.volume) ∧
+                              0 < (2 * C0)⁻¹ * eps ∧
+                                (2 * C0)⁻¹ * eps = eps / (2 * C0) ∧
+                                  0 <
+                                      Real.exp
+                                        (-(2 / 3 * Real.log K -
+                                            max 0
+                                              (2 / 3 *
+                                                Real.log
+                                                  ((2 * C0)⁻¹ *
+                                                    √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                            √(Real.pi / 2) *
+                                                              (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2))) *
+                                                        √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                            3 * √(Real.pi / 2) *
+                                                              (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) +
+                                                                  1 / 2)))))))) ∧
+                                    Real.exp
+                                          (-(2 / 3 * Real.log K -
+                                              max 0
+                                                (2 / 3 *
+                                                  Real.log
+                                                    ((2 * C0)⁻¹ *
+                                                      √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                              √(Real.pi / 2) *
+                                                                (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                  (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2))) *
+                                                          √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                              3 * √(Real.pi / 2) *
+                                                                (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                  (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) +
+                                                                    1 / 2)))))))) ≤
+                                        1 / 4 ∧
+                                      max (max 1 (Real.log 4))
+                                            (max
+                                              (2 *
+                                                  max
+                                                    ((2 * C0 ^ 2 + 3 / 16 * C1 ^ 2) * √(Real.pi / 2) +
+                                                      3 * √(Real.pi / 2) *
+                                                        (Real.log 4 + 3 / 2 + 3 / 32 * (C1 * Real.log 4 + 4 * C0) ^ 2))
+                                                    (3 * √(Real.pi / 2) * (Real.log 4 + 3 / 2 + C0 ^ 2 * Real.log 2) +
+                                                          C0 ^ 2 / 8 *
+                                                            ((104 * Real.exp (1 / 2) + 83 * Real.exp (1 / 4)) *
+                                                              √(Real.pi / 2)) +
+                                                        C0 ^ 2 / 32 * (7 / 4 * √(Real.pi / 2)) +
+                                                      C0 ^ 2 / 8 * (87 / 8 * Real.exp (1 / 2) * √(Real.pi / 4))) /
+                                                (3 * √(Real.pi / 2)))
+                                              (((2 * C0 ^ 2 + 3 / 16 * C1 ^ 2) * √(Real.pi / 2) +
+                                                        3 * √(Real.pi / 2) *
+                                                          (Real.log 4 + 3 / 2 +
+                                                            3 / 32 * (C1 * Real.log 4 + 4 * C0) ^ 2) +
+                                                      (3 * √(Real.pi / 2) * (Real.log 4 + 3 / 2 + C0 ^ 2 * Real.log 2) +
+                                                            C0 ^ 2 / 8 *
+                                                              ((104 * Real.exp (1 / 2) + 83 * Real.exp (1 / 4)) *
+                                                                √(Real.pi / 2)) +
+                                                          C0 ^ 2 / 32 * (7 / 4 * √(Real.pi / 2)) +
+                                                        C0 ^ 2 / 8 * (87 / 8 * Real.exp (1 / 2) * √(Real.pi / 4))) +
+                                                    5 *
+                                                      ((2 * C0 ^ 2 + 3 / 16 * C1 ^ 2) * √(Real.pi / 2) +
+                                                              3 / 8 * C1 ^ 2 * (3 * √(Real.pi / 2)) +
+                                                            C0 ^ 2 / 64 * (647 * Real.exp (1 / 2) * √(Real.pi / 2)) +
+                                                          C0 ^ 2 / 64 * (57 / 16 * √(Real.pi / 2)) +
+                                                        C0 ^ 2 / 8 * (87 / 8 * Real.exp (1 / 2) * √(Real.pi / 4))) +
+                                                  2 *
+                                                    (2 * C0 *
+                                                          √(C0 ^ 2 * (3 * √(Real.pi / 2)) / 2 +
+                                                              15 * √(Real.pi / 2) *
+                                                                (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                  (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2))) *
+                                                        (MeasureTheory.eLpNorm
+                                                            (fun x =>
+                                                              deriv
+                                                                (fun z =>
+                                                                  if x.1 = 0 then 0
+                                                                  else
+                                                                    -(deriv
+                                                                            (deriv fun t =>
+                                                                              rho t *
+                                                                                (2 / Real.pi *
+                                                                                  ∫ (θ : ℝ) in 0..Real.pi,
+                                                                                    Real.sin θ ^ 2 *
+                                                                                      (Complex.exp
+                                                                                          ((↑(t * Real.cos θ) +
+                                                                                              ↑z * Complex.I) ^
+                                                                                            2)).re))
+                                                                            x.1 +
+                                                                          3 / x.1 *
+                                                                            deriv
+                                                                              (fun t =>
+                                                                                rho t *
+                                                                                  (2 / Real.pi *
+                                                                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                                                                      Real.sin θ ^ 2 *
+                                                                                        (Complex.exp
+                                                                                            ((↑(t * Real.cos θ) +
+                                                                                                ↑z * Complex.I) ^
+                                                                                              2)).re))
+                                                                              x.1 +
+                                                                        deriv
+                                                                          (deriv fun z =>
+                                                                            rho x.1 *
+                                                                              (2 / Real.pi *
+                                                                                ∫ (θ : ℝ) in 0..Real.pi,
+                                                                                  Real.sin θ ^ 2 *
+                                                                                    (Complex.exp
+                                                                                        ((↑(x.1 * Real.cos θ) +
+                                                                                            ↑z * Complex.I) ^
+                                                                                          2)).re))
+                                                                          z))
+                                                                x.2)
+                                                            2
+                                                            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity
+                                                                  fun r => ENNReal.ofReal r).prod
+                                                              MeasureTheory.volume)).toReal /
+                                                      √8)) /
+                                                (3 * √(Real.pi / 2)))) ≤
+                                          2 / 3 * Real.log K -
+                                            max 0
+                                              (2 / 3 *
+                                                Real.log
+                                                  ((2 * C0)⁻¹ *
+                                                    √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                            √(Real.pi / 2) *
+                                                              (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2))) *
+                                                        √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                            3 * √(Real.pi / 2) *
+                                                              (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2)))))) ∧
+                                        Real.log K / 3 ≤
+                                            2 / 3 * Real.log K -
+                                              max 0
+                                                (2 / 3 *
+                                                  Real.log
+                                                    ((2 * C0)⁻¹ *
+                                                      √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                              √(Real.pi / 2) *
+                                                                (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                  (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2))) *
+                                                          √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                              3 * √(Real.pi / 2) *
+                                                                (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                  (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) +
+                                                                    1 / 2)))))) ∧
+                                          (MeasureTheory.eLpNorm
+                                                  (fun x =>
+                                                    x.1 ^ 2 *
+                                                      ((2 * C0)⁻¹ * eps *
+                                                        (chi x.1 /
+                                                              (x.1 ^ 2 +
+                                                                Real.exp
+                                                                    (-(2 / 3 * Real.log K -
+                                                                        max 0
+                                                                          (2 / 3 *
+                                                                            Real.log
+                                                                              ((2 * C0)⁻¹ *
+                                                                                √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                        √(Real.pi / 2) *
+                                                                                          (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                            (Real.log (1 / 2) ^ 2 -
+                                                                                                Real.log (1 / 2) +
+                                                                                              1 / 2))) *
+                                                                                    √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                        3 * √(Real.pi / 2) *
+                                                                                          (C0 ^ 2 * (1 / 2) ^ 2 / 2 *
+                                                                                            (Real.log (1 / 2) ^ 2 -
+                                                                                                Real.log (1 / 2) +
+                                                                                              1 / 2)))))))) ^
+                                                                  2) *
+                                                            Real.exp
+                                                              (-(x.2 /
+                                                                    (Real.exp
+                                                                          (-(2 / 3 * Real.log K -
+                                                                              max 0
+                                                                                (2 / 3 *
+                                                                                  Real.log
+                                                                                    ((2 * C0)⁻¹ *
+                                                                                      √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                              √(Real.pi / 2) *
+                                                                                                (C0 ^ 2 * (1 / 2) ^ 2 /
+                                                                                                    2 *
+                                                                                                  (Real.log (1 / 2) ^
+                                                                                                        2 -
+                                                                                                      Real.log (1 / 2) +
+                                                                                                    1 / 2))) *
+                                                                                          √(C0 ^ 2 * √(Real.pi / 2) /
+                                                                                                2 +
+                                                                                              3 * √(Real.pi / 2) *
+                                                                                                (C0 ^ 2 * (1 / 2) ^ 2 /
+                                                                                                    2 *
+                                                                                                  (Real.log (1 / 2) ^
+                                                                                                        2 -
+                                                                                                      Real.log (1 / 2) +
+                                                                                                    1 / 2)))))))) ^
+                                                                        4)⁻¹) ^
+                                                                  2) +
+                                                          sigma *
+                                                              (-(chi x.1 *
+                                                                    Real.log
+                                                                      (x.1 ^ 2 +
+                                                                        Real.exp
+                                                                            (-(2 / 3 * Real.log K -
+                                                                                max 0
+                                                                                  (2 / 3 *
+                                                                                    Real.log
+                                                                                      ((2 * C0)⁻¹ *
+                                                                                        √(√(C0 ^ 2 * √(Real.pi / 2) /
+                                                                                                  2 +
+                                                                                                √(Real.pi / 2) *
+                                                                                                  (C0 ^ 2 *
+                                                                                                        (1 / 2) ^ 2 /
+                                                                                                      2 *
+                                                                                                    (Real.log (1 / 2) ^
+                                                                                                          2 -
+                                                                                                        Real.log
+                                                                                                          (1 / 2) +
+                                                                                                      1 / 2))) *
+                                                                                            √(C0 ^ 2 * √(Real.pi / 2) /
+                                                                                                  2 +
+                                                                                                3 * √(Real.pi / 2) *
+                                                                                                  (C0 ^ 2 *
+                                                                                                        (1 / 2) ^ 2 /
+                                                                                                      2 *
+                                                                                                    (Real.log (1 / 2) ^
+                                                                                                          2 -
+                                                                                                        Real.log
+                                                                                                          (1 / 2) +
+                                                                                                      1 / 2)))))))) ^
+                                                                          2)) /
+                                                                2) *
+                                                            (-2 * x.2 * Real.exp (-x.2 ^ 2)))))
+                                                  ⊤
+                                                  (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r =>
+                                                        ENNReal.ofReal r).prod
+                                                    MeasureTheory.volume)).toReal ≤
+                                              eps ∧
+                                            √((MeasureTheory.eLpNorm
+                                                        (fun x =>
+                                                          (2 * C0)⁻¹ * eps *
+                                                            (chi x.1 /
+                                                                  (x.1 ^ 2 +
+                                                                    Real.exp
+                                                                        (-(2 / 3 * Real.log K -
+                                                                            max 0
+                                                                              (2 / 3 *
+                                                                                Real.log
+                                                                                  ((2 * C0)⁻¹ *
+                                                                                    √(√(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                            √(Real.pi / 2) *
+                                                                                              (C0 ^ 2 * (1 / 2) ^ 2 /
+                                                                                                  2 *
+                                                                                                (Real.log (1 / 2) ^ 2 -
+                                                                                                    Real.log (1 / 2) +
+                                                                                                  1 / 2))) *
+                                                                                        √(C0 ^ 2 * √(Real.pi / 2) / 2 +
+                                                                                            3 * √(Real.pi / 2) *
+                                                                                              (C0 ^ 2 * (1 / 2) ^ 2 /
+                                                                                                  2 *
+                                                                                                (Real.log (1 / 2) ^ 2 -
+                                                                                                    Real.log (1 / 2) +
+                                                                                                  1 / 2)))))))) ^
+                                                                      2) *
+                                                                Real.exp
+                                                                  (-(x.2 /
+                                                                        (Real.exp
+                                                                              (-(2 / 3 * Real.log K -
+                                                                                  max 0
+                                                                                    (2 / 3 *
+                                                                                      Real.log
+                                                                                        ((2 * C0)⁻¹ *
+                                                                                          √(√(C0 ^ 2 * √(Real.pi / 2) /
+                                                                                                    2 +
+                                                                                                  √(Real.pi / 2) *
+                                                                                                    (C0 ^ 2 *
+                                                                                                          (1 / 2) ^ 2 /
+                                                                                                        2 *
+                                                                                                      (Real.log
+                                                                                                              (1 / 2) ^
+                                                                                                            2 -
+                                                                                                          Real.log
+                                                                                                            (1 / 2) +
+                                                                                                        1 / 2))) *
+                                                                                              √(C0 ^ 2 *
+                                                                                                      √(Real.pi / 2) /
+                                                                                                    2 +
+                                                                                                  3 * √(Real.pi / 2) *
+                                                                                                    (C0 ^ 2 *
+                                                                                                          (1 / 2) ^ 2 /
+                                                                                                        2 *
+                                                                                                      (Real.log
+                                                                                                              (1 / 2) ^
+                                                                                                            2 -
+                                                                                                          Real.log
+                                                                                                            (1 / 2) +
+                                                                                                        1 / 2)))))))) ^
+                                                                            4)⁻¹) ^
+                                                                      2) +
+                                                              sigma *
+                                                                  (-(chi x.1 *
+                                                                        Real.log
+                                                                          (x.1 ^ 2 +
+                                                                            Real.exp
+                                                                                (-(2 / 3 * Real.log K -
+                                                                                    max 0
+                                                                                      (2 / 3 *
+                                                                                        Real.log
+                                                                                          ((2 * C0)⁻¹ *
+                                                                                            √(√(C0 ^ 2 *
+                                                                                                        √(Real.pi / 2) /
+                                                                                                      2 +
+                                                                                                    √(Real.pi / 2) *
+                                                                                                      (C0 ^ 2 *
+                                                                                                            (1 / 2) ^
+                                                                                                              2 /
+                                                                                                          2 *
+                                                                                                        ⋯)) *
+                                                                                                √(C0 ^ 2 *
+                                                                                                        √(Real.pi / 2) /
+                                                                                                      2 +
+                                                                                                    3 * √(Real.pi / 2) *
+                                                                                                      (C0 ^ 2 *
+                                                                                                            (1 / 2) ^
+                                                                                                              2 /
+                                                                                                          2 *
+                                                                                                        ⋯))))))) ^
+                                                                              2)) /
+                                                                    2) *
+                                                                (-2 * x.2 * Real.exp (-x.2 ^ 2))))
+                                                        2
+                                                        (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity
+                                                              fun r => ENNReal.ofReal r).prod
+                                                          MeasureTheory.volume)).toReal *
+                                                    (MeasureTheory.eLpNorm
+                                                        (fun x =>
+                                                          -deriv
+                                                              (fun z =>
+                                                                (2 * C0)⁻¹ * eps *
+                                                                  (chi x.1 /
+                                                                        (x.1 ^ 2 +
+                                                                          Real.exp
+                                                                              (-(2 / 3 * Real.log K -
+                                                                                  max 0
+                                                                                    (2 / 3 *
+                                                                                      Real.log
+                                                                                        ((2 * C0)⁻¹ *
+                                                                                          √(√(C0 ^ 2 * √(Real.pi / 2) /
+                                                                                                    2 +
+                                                                                                  √(Real.pi / 2) *
+                                                                                                    (C0 ^ 2 *
+                                                                                                          (1 / 2) ^ 2 /
+                                                                                                        2 *
+                                                                                                      (Real.log
+                                                                                                              (1 / 2) ^
+                                                                                                            2 -
+                                                                                                          Real.log
+                                                                                                            (1 / 2) +
+                                                                                                        1 / 2))) *
+                                                                                              √(C0 ^ 2 *
+                                                                                                      √(Real.pi / 2) /
+                                                                                                    2 +
+                                                                                                  3 * √(Real.pi / 2) *
+                                                                                                    (C0 ^ 2 *
+                                                                                                          (1 / 2) ^ 2 /
+                                                                                                        2 *
+                                                                                                      (Real.log
+                                                                                                              (1 / 2) ^
+                                                                                                            2 -
+                                                                                                          Real.log
+                                                                                                            (1 / 2) +
+                                                                                                        1 / 2)))))))) ^
+                                                                            2) *
+                                                                      Real.exp
+                                                                        (-(z /
+                                                                              (Real.exp
+                                                                                    (-(2 / 3 * Real.log K -
+                                                                                        max 0
+                                                                                          (2 / 3 *
+                                                                                            Real.log
+                                                                                              ((2 * C0)⁻¹ *
+                                                                                                √(√(C0 ^ 2 *
+                                                                                                            √(Real.pi /
+                                                                                                                2) /
+                                                                                                          2 +
+                                                                                                        ⋯) *
+                                                                                                    √(C0 ^ 2 *
+                                                                                                            √(Real.pi /
+                                                                                                                2) /
+                                                                                                          2 +
+                                                                                                        ⋯)))))) ^
+                                                                                  4)⁻¹) ^
+                                                                            2) +
+                                                                    sigma *
+                                                                        (-(chi x.1 *
+                                                                              Real.log
+                                                                                (x.1 ^ 2 +
+                                                                                  Real.exp
+                                                                                      (-(2 / 3 * Real.log K -
+                                                                                          max 0
+                                                                                            (2 / 3 *
+                                                                                              Real.log
+                                                                                                ((2 * C0)⁻¹ *
+                                                                                                  √(√⋯ * √⋯))))) ^
+                                                                                    2)) /
+                                                                          2) *
+                                                                      (-2 * z * Real.exp (-z ^ 2))))
+                                                              x.2)
+                                                        2
+                                                        (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity
+                                                              fun r => ENNReal.ofReal r).prod
+                                                          MeasureTheory.volume)).toReal) ≤
+                                                eps * K ∧
+                                              0 <
+                                                  eps *
+                                                      ((MeasureTheory.eLpNorm
+                                                            (fun x =>
+                                                              deriv
+                                                                (fun r =>
+                                                                  -deriv
+                                                                      (fun z =>
+                                                                        (2 * C0)⁻¹ * eps *
+                                                                          (chi r /
+                                                                                (r ^ 2 +
+                                                                                  Real.exp
+                                                                                      (-(2 / 3 * Real.log K -
+                                                                                          max 0
+                                                                                            (2 / 3 *
+                                                                                              Real.log
+                                                                                                ((2 * C0)⁻¹ *
+                                                                                                  √(√⋯ * √⋯))))) ^
+                                                                                    2) *
+                                                                              Real.exp (-(z / (Real.exp ⋯ ^ ⋯)⁻¹) ^ ⋯) +
+                                                                            ⋯))
+                                                                      ⋯)
+                                                                ⋯)
+                                                            ⋯ ⋯).toReal +
+                                                        ⋯) *
+                                                    ⋯ ∧
+                                                ⋯
+hsharp : 0 < csharp
+hK0 : 1 < K0
+⊢ 0 < csharp ∧
+    1 < K0 ∧
+      ∀ (eps : ℝ),
+        0 < eps →
+          eps ≤ 1 →
+            ∀ (K : ℝ),
+              K0 ≤ K →
+                let S := 2 / 3 * Real.log K - Cs;
+                let d := Real.exp (-S);
+                let gamma := c0 * eps;
+                let Fp := FS d gamma 1;
+                let Fm := FS d gamma (-1);
+                (∀ (s : ℝ),
+                    s = 1 ∨ s = -1 →
+                      Valid (FS d gamma s) ∧
+                        Geo (FS d gamma s) ∧
+                          Budget eps K (FS d gamma s) ∧ csharp * √(Real.log K) ≤ s * C eps (FS d gamma s)) ∧
+                  ∃ xp xm,
+                    ↑xp = Fp ∧
+                      ↑xm = Fm ∧
+                        ReadX eps K xp = ReadX eps K xm ∧
+                          ReadQX eps K xp = ReadQX eps K xm ∧
+                            C eps ↑xm = -C eps ↑xp ∧
+                              0 < C eps ↑xp ∧
+                                (∀ (G : IX eps K → ℝ),
+                                    csharp * √(Real.log K) ≤
+                                      max |C eps ↑xp - G (ReadX eps K xp)| |C eps ↑xm - G (ReadX eps K xm)|) ∧
+                                  ∀ (G : IQX eps K → ℝ),
+                                    csharp * √(Real.log K) ≤
+                                      max |C eps ↑xp - G (ReadQX eps K xp)| |C eps ↑xm - G (ReadQX eps K xm)|

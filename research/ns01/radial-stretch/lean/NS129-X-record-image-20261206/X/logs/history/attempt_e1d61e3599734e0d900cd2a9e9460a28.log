@@ -1,0 +1,259 @@
+/local/brk/data/artifacts/attempt_e1d61e3599734e0d900cd2a9e9460a28/Candidate.lean:129:2: error: 'change' tactic failed, pattern
+  0 < csharp ∧
+    1 < K0 ∧
+      ∀ (eps : ℝ),
+        0 < eps →
+          eps ≤ 1 →
+            ∀ (K : ℝ),
+              K0 ≤ K →
+                let S := 2 / 3 * Real.log K - Cs;
+                let d := Real.exp (-S);
+                let gamma := c0 * eps;
+                let Fp := FS d gamma 1;
+                let Fm := FS d gamma (-1);
+                (∀ (s : ℝ),
+                    s = 1 ∨ s = -1 →
+                      Valid (FS d gamma s) ∧
+                        Geo (FS d gamma s) ∧
+                          Budget eps K (FS d gamma s) ∧ csharp * √(Real.log K) ≤ s * C eps (FS d gamma s)) ∧
+                  ∃ xp xm,
+                    ↑xp = Fp ∧
+                      ↑xm = Fm ∧
+                        ReadX eps K xp = ReadX eps K xm ∧
+                          ReadQX eps K xp = ReadQX eps K xm ∧
+                            C eps ↑xm = -C eps ↑xp ∧
+                              0 < C eps ↑xp ∧
+                                (∀ (G : IX eps K → ℝ),
+                                    csharp * √(Real.log K) ≤
+                                      max |C eps ↑xp - G (ReadX eps K xp)| |C eps ↑xm - G (ReadX eps K xm)|) ∧
+                                  ∀ (G : IQX eps K → ℝ),
+                                    csharp * √(Real.log K) ≤
+                                      max |C eps ↑xp - G (ReadQX eps K xp)| |C eps ↑xm - G (ReadQX eps K xm)|
+is not definitionally equal to target
+  have I0 := √(Real.pi / 2);
+  have m := 3 * I0;
+  have Bf := 2 * C0 ^ 2 + 3 / 16 * C1 ^ 2;
+  have KD := 647 * Real.exp (1 / 2) * I0;
+  have KZ := 57 / 16 * I0;
+  have KB := 87 / 8 * Real.exp (1 / 2) * √(Real.pi / 4);
+  have CR := 5 * (Bf * I0 + 3 / 8 * C1 ^ 2 * m + C0 ^ 2 / 64 * KD + C0 ^ 2 / 64 * KZ + C0 ^ 2 / 8 * KB);
+  have E2 := Real.log 4 + 3 / 2 + 3 / 32 * (C1 * Real.log 4 + 4 * C0) ^ 2;
+  have Cj := Bf * I0 + m * E2;
+  have E3 := Real.log 4 + 3 / 2 + C0 ^ 2 * Real.log 2;
+  have Z := 7 / 4 * I0;
+  have KDV := (104 * Real.exp (1 / 2) + 83 * Real.exp (1 / 4)) * I0;
+  have Ch := m * E3 + C0 ^ 2 / 8 * KDV + C0 ^ 2 / 32 * Z + C0 ^ 2 / 8 * KB;
+  have Lg := C0 ^ 2 * (1 / 2) ^ 2 / 2 * (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2);
+  have CJz := √(C0 ^ 2 * m / 2 + 15 * I0 * Lg);
+  have CT := 2 * C0 * CJz * HG / √8;
+  have S0 := max (max 1 (Real.log 4)) (max (2 * max Cj Ch / m) ((Cj + Ch + CR + 2 * CT) / m));
+  have CF := √(C0 ^ 2 * I0 / 2 + I0 * Lg);
+  have CJ := √(C0 ^ 2 * I0 / 2 + 3 * I0 * Lg);
+  have CL := √(CF * CJ);
+  have c0 := (2 * C0)⁻¹;
+  have Cs := max 0 (2 / 3 * Real.log (c0 * CL));
+  have K0 := Real.exp (max (3 / 2 * (S0 + Cs)) (3 * Cs));
+  have csharp := c0 * m / (2 * √3 * HG * (√(m + Cj) + CJz));
+  let Rad := fun x y => √(x ^ 2 + y ^ 2);
+  let Fc := fun F x => F (Rad x.1.1 x.1.2) x.2;
+  let Oc := fun x =>
+    (fun r z =>
+        if r = 0 then 0
+        else
+          -(deriv
+                  (fun t =>
+                    deriv
+                      (fun s =>
+                        (fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          s z)
+                      t)
+                  r +
+                3 / r *
+                  deriv
+                    (fun t =>
+                      (fun r z =>
+                          rho r *
+                            (fun r z =>
+                                2 / Real.pi *
+                                  ∫ (θ : ℝ) in 0..Real.pi,
+                                    Real.sin θ ^ 2 *
+                                      (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                              r z)
+                        t z)
+                    r +
+              deriv
+                (deriv
+                  ((fun r z =>
+                      rho r *
+                        (fun r z =>
+                            2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 *
+                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                          r z)
+                    r))
+                z))
+      (Rad x.1.1 x.1.2) x.2;
+  let Cart := fun F x =>
+    ((-x.1.1 *
+            deriv
+              ((fun r z =>
+                  rho r *
+                    (fun r z =>
+                        2 / Real.pi *
+                          ∫ (θ : ℝ) in 0..Real.pi,
+                            Real.sin θ ^ 2 *
+                              (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                      r z)
+                (Rad x.1.1 x.1.2))
+              x.2 -
+          x.1.2 * Fc F x,
+        -x.1.2 *
+            deriv
+              ((fun r z =>
+                  rho r *
+                    (fun r z =>
+                        2 / Real.pi *
+                          ∫ (θ : ℝ) in 0..Real.pi,
+                            Real.sin θ ^ 2 *
+                              (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                      r z)
+                (Rad x.1.1 x.1.2))
+              x.2 +
+          x.1.1 * Fc F x),
+      2 *
+          (fun r z =>
+              rho r *
+                (fun r z =>
+                    2 / Real.pi *
+                      ∫ (θ : ℝ) in 0..Real.pi,
+                        Real.sin θ ^ 2 * (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                  r z)
+            (Rad x.1.1 x.1.2) x.2 +
+        Rad x.1.1 x.1.2 *
+          deriv
+            (fun r =>
+              (fun r z =>
+                  rho r *
+                    (fun r z =>
+                        2 / Real.pi *
+                          ∫ (θ : ℝ) in 0..Real.pi,
+                            Real.sin θ ^ 2 *
+                              (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                      r z)
+                r x.2)
+            (Rad x.1.1 x.1.2));
+  let u1 := fun F a b z => (Cart F ((a, b), z)).1.1;
+  let u2 := fun F a b z => (Cart F ((a, b), z)).1.2;
+  let u3 := fun F a b z => (Cart F ((a, b), z)).2;
+  let curl1 := fun F a b z => deriv (fun t => u3 F a t z) b - deriv (u2 F a b) z;
+  let curl2 := fun F a b z => deriv (u1 F a b) z - deriv (fun t => u3 F t b z) a;
+  let curl3 := fun F a b z => deriv (fun t => u2 F t b z) a - deriv (fun t => u1 F a t z) b;
+  let Geo := fun F =>
+    (∃ su, ∀ (x : (ℝ × ℝ) × ℝ), su x = Cart F x) ∧
+      (∃ so, ∀ (x : (ℝ × ℝ) × ℝ), so x = Oc x) ∧
+        (∀ (a b z : ℝ), deriv (fun t => u1 F t b z) a + deriv (fun t => u2 F a t z) b + deriv (u3 F a b) z = 0) ∧
+          (∀ (a b z : ℝ), 0 < Rad a b → (a * curl2 F a b z - b * curl1 F a b z) / Rad a b ^ 2 = Oc ((a, b), z)) ∧
+            tsupport (Fc F) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2} ∧
+              tsupport Oc ⊆ {x | 1 ≤ Rad x.1.1 x.1.2 ∧ Rad x.1.1 x.1.2 ≤ 2} ∧
+                (∀ (z : ℝ), Oc ((0, 0), z) = 0 ∧ curl1 F 0 0 z = 0 ∧ curl2 F 0 0 z = 0 ∧ curl3 F 0 0 z = 2 * F 0 z) ∧
+                  (∀ (a b z theta : ℝ),
+                      Cart F ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+                        (((Cart F ((a, b), z)).1.1 * Real.cos theta - (Cart F ((a, b), z)).1.2 * Real.sin theta,
+                            (Cart F ((a, b), z)).1.1 * Real.sin theta + (Cart F ((a, b), z)).1.2 * Real.cos theta),
+                          (Cart F ((a, b), z)).2)) ∧
+                    ∀ (r z : ℝ), 0 ≤ r → Cart F ((r, 0), z) = (((fun r z => ⋯) r z, r * F r z), (fun r z => ⋯ + ⋯) r z);
+  let XC := fun eps K =>
+    { F //
+      (fun F =>
+            MeasureTheory.MemLp (fun x => F x.1 x.2) 2
+                (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                  MeasureTheory.volume) ∧
+              MeasureTheory.MemLp (fun x => (fun F r z => -deriv (F r) z) F x.1 x.2) 2
+                  (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                    MeasureTheory.volume) ∧
+                MeasureTheory.MemLp (fun x => (fun F r z => deriv (fun t => ⋯) r) F x.1 x.2) 2
+                    (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                      MeasureTheory.volume) ∧
+                  MeasureTheory.MemLp (fun x => (fun F r z => deriv ⋯ z) F x.1 x.2) 2
+                      (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                        MeasureTheory.volume) ∧
+                    MeasureTheory.MemLp (fun x => x.1 * F x.1 x.2) 2
+                        (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                          MeasureTheory.volume) ∧
+                      MeasureTheory.MemLp (fun x => x.1 ^ 2 * F x.1 x.2) ⊤
+                          (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                            MeasureTheory.volume) ∧
+                        ∀ (r : ℝ), MeasureTheory.Integrable (F r) MeasureTheory.volume)
+          F ∧
+        Geo F ∧
+          (fun eps K F =>
+              (∀ (r z : ℝ), 1 / 2 < r → F r z = 0) ∧
+                (∀ (r z : ℝ), 0 ≤ r → r < 1 ∨ 2 < r → (fun r z => ⋯) r z = 0) ∧
+                  (fun F =>
+                          (MeasureTheory.eLpNorm (fun x => x.1 ^ 2 * F x.1 x.2) ⊤
+                              (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                                MeasureTheory.volume)).toReal)
+                        F ≤
+                      eps ∧
+                    (fun F => √⋯) F ≤ eps * K ∧ 0 < (fun eps F => ⋯ * ⋯) eps F)
+            eps K F };
+  let PX := fun eps K u =>
+    (fun F =>
+        (fun r => (fun F r => sSup (Set.range fun z => |r ^ 2 * F r z|)) F ↑r, fun r z =>
+          (fun r z => if r = 0 then 0 else -(deriv (fun t => ⋯) r + 3 / r * deriv ⋯ r + deriv (deriv (⋯ r)) z)) (↑r) z,
+          fun r k =>
+          ‖(fun F r k => ↑(√(2 * Real.pi))⁻¹ * ∫ (z : ℝ), Complex.exp (↑(-k * z) * Complex.I) * ↑(F r z)) F (↑r) k‖,
+          (fun F =>
+              Matrix.vecCons
+                ((fun F =>
+                    ∫ (x : ℝ × ℝ),
+                      ∑ i,
+                        ⋯ ^
+                          2 ∂((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                        MeasureTheory.volume)
+                  F)
+                (Matrix.vecCons
+                  ((fun F =>
+                      (MeasureTheory.eLpNorm (fun x => x.1 ^ 2 * F x.1 x.2) ⊤
+                          (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                            MeasureTheory.volume)).toReal)
+                    F)
+                  (Matrix.vecCons ((fun F => ⋯ * ⋯) F)
+                    (Matrix.vecCons ((fun F => ⋯) F) (Matrix.vecCons (⋯ F) (Matrix.vecCons ⋯ ⋯))))))
+            F))
+      ↑u;
+  let PQX := fun eps K u =>
+    (fun F =>
+        ((fun F =>
+              (fun r => (fun F r => sSup (Set.range fun z => |r ^ 2 * F r z|)) F ↑r, fun r z =>
+                (fun r z => if r = 0 then 0 else -⋯) (↑r) z, fun r k => ‖(fun F r k => ⋯) F (↑r) k‖,
+                (fun F => Matrix.vecCons (⋯ F) (Matrix.vecCons ⋯ ⋯)) F))
+            F,
+          fun radius =>
+          (fun radius F =>
+              ∫ (x : ℝ × ℝ),
+                if x.1 < radius then (x.1 * F x.1 x.2 * (fun r z => ⋯) x.1 x.2) ^ 2
+                else
+                  0 ∂((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                  MeasureTheory.volume)
+            (↑radius) F))
+      ↑u;
+  let IX := fun eps K => { rec // rec ∈ Set.range (PX eps K) };
+  let IQX := fun eps K => { rec // rec ∈ Set.range (PQX eps K) };
+  have ReadX := fun eps K u => ⟨PX eps K u, ⋯⟩;
+  have ReadQX := fun eps K u => ⟨PQX eps K u, ⋯⟩;
+  have FS := fun d gamma s r z =>
+    gamma *
+      (chi r / (r ^ 2 + d ^ 2) * Real.exp (-(z / (d ^ 4)⁻¹) ^ 2) +
+        s * (-(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) * (-2 * z * Real.exp (-z ^ 2)));
+  (∀ (d : ℝ), 0 < d → d ≤ 1 / 4 → ∀ (gamma s : ℝ), Geo (FS d gamma s) ∧ ∀ (r z : ℝ), 0 ≤ r → ⋯) →
+    0 < csharp ∧ 1 < K0 ∧ ∀ (eps : ℝ), 0 < eps → eps ≤ 1 → ∀ (K : ℝ), K0 ≤ K → ⋯
+/local/brk/data/artifacts/attempt_e1d61e3599734e0d900cd2a9e9460a28/Candidate.lean:208:3: error: unexpected identifier; expected command
