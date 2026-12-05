@@ -1,0 +1,18 @@
+/local/brk/data/artifacts/attempt_f7e49081dc904048beaa2768ee1e5720/Candidate.lean:61:3: error: Type mismatch: After simplification, term
+  (pointBounds L x hx.left hx.right).left
+ has type
+  @LE.le ℝ Real.instLE |t1 L x| (M * |a x * b x|)
+but is expected to have type
+  @LE.le ℝ Real.instLE |(a * b * P L) x| (M * |a x * b x|)
+/local/brk/data/artifacts/attempt_f7e49081dc904048beaa2768ee1e5720/Candidate.lean:65:3: error: Type mismatch: After simplification, term
+  (pointBounds L x hx.left hx.right).right.left
+ has type
+  @LE.le ℝ Real.instLE |t2 L x| (M * |a x * c x|)
+but is expected to have type
+  @LE.le ℝ Real.instLE |(a * c * V L) x| (M * |a x * c x|)
+/local/brk/data/artifacts/attempt_f7e49081dc904048beaa2768ee1e5720/Candidate.lean:72:3: error: Type mismatch: After simplification, term
+  hx.right.right
+ has type
+  @LE.le ℝ Real.instLE |qi L x| (DQ x)
+but is expected to have type
+  @LE.le ℝ Real.instLE |((a * V L) ^ 2) x| (DQ x)
