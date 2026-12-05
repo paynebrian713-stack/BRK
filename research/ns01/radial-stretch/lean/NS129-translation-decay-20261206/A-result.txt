@@ -1,0 +1,15 @@
+(∀ L : ℝ, MeasureTheory.Integrable (TF L) mu ∧
+ MeasureTheory.Integrable (fun x : ℝ×ℝ => ((x.1*Tau L Fp x.1 x.2)*V x.1 x.2)^2) mu ∧
+ (∀ R : ℝ, MeasureTheory.Integrable (QF R L) mu ∧ 0≤Q R (Tau L Fp) ∧ Q R (Tau L Fp)≤Qinf L)) ∧
+Filter.Tendsto (fun L : ℝ => T (Tau L Fp)) Filter.atTop (nhds 0) ∧
+Filter.Tendsto Qinf Filter.atTop (nhds 0) ∧
+(∀ R : ℝ, Filter.Tendsto (fun L : ℝ => Q R (Tau L Fp)) Filter.atTop (nhds 0)) ∧
+(∀ eta : ℝ, 0<eta → ∃ L0 : ℝ, ∀ L : ℝ, L0≤L →
+ |T (Tau L Fp)| <eta ∧ ∀ R : ℝ,Q R (Tau L Fp)<eta) ∧
+(∀ eps : ℝ, 0<D eps Fp →
+ Filter.Tendsto (fun L : ℝ => C eps (Tau L Fp)) Filter.atTop (nhds 0) ∧
+ (∀ eta : ℝ, 0<eta → ∃ L0 : ℝ, ∀ L : ℝ, L0≤L →
+ |C eps (Tau L Fp)| <eta ∧ ∀ R : ℝ,Q R (Tau L Fp)<eta)) ∧
+(∀ eps : ℝ, 0<D eps Fp → C eps Fp≠0 → 0<Q 1 Fp →
+ ∃ L0 : ℝ, ∀ L : ℝ, L0≤L → Pi (Tau L Fp)=Pi Fp ∧
+ |C eps (Tau L Fp)| < |C eps Fp| /2 ∧ Q 1 (Tau L Fp)<Q 1 Fp/2 ∧ PiQ (Tau L Fp)≠PiQ Fp)

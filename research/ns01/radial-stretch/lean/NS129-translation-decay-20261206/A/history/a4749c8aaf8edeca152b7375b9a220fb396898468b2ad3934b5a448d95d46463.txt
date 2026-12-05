@@ -1,0 +1,44 @@
+intro HJ HE HA HG
+have GAUSS (c : ℝ) (hc : 1≤c) :
+ let W : ℝ → ℝ := fun z => 2048*c*Real.exp 4*(1+z^2)^3*Real.exp (-(z^2))
+ ∃ M : ℝ,0<M ∧ (∀ z : ℝ,W z≤M) ∧
+ (∀ z : ℝ,Filter.Tendsto (fun L : ℝ => W (z+L)) Filter.atTop (nhds 0)) := by
+ as_aux_lemma =>
+  let W : ℝ → ℝ := fun z => 2048*c*Real.exp 4*(1+z^2)^3*Real.exp (-(z^2))
+  let H : ℝ → ℝ := fun t => (1+t)^3*Real.exp (-t)
+  let coef : ℝ := 2048*c*Real.exp 4
+  have hc0 : 0<c := lt_of_lt_of_le zero_lt_one hc
+  have hp : 0<coef := by dsimp only [coef];positivity
+  have he : H=(fun t : ℝ => t^0*Real.exp (-t)+3*(t^1*Real.exp (-t))+3*(t^2*Real.exp (-t))+t^3*Real.exp (-t)) := by
+   funext t
+   dsimp only [H]
+   ring
+  have ht : Filter.Tendsto H Filter.atTop (nhds (0:ℝ)) := by
+   rw [he]
+   simpa only [mul_zero,add_zero] using
+    (((Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 0).add
+     ((Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 1).const_mul 3)).add
+     ((Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 2).const_mul 3)).add
+     (Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 3)
+  have hcont : Continuous H := by dsimp only [H];fun_prop
+  obtain ⟨T,hT⟩ := Filter.eventually_atTop.1 (ht.eventually (Iio_mem_nhds (by norm_num : (0:ℝ)<1)))
+  have bdd : BddAbove (H '' Set.Icc (0:ℝ) (max 0 T)) := isCompact_Icc.bddAbove_image hcont.continuousOn
+  obtain ⟨B,hB⟩ := bdd
+  have bound (t : ℝ) (ht0 : 0≤t) : H t≤max 1 B := by
+   by_cases hh : t≤max 0 T
+   · exact (hB (Set.mem_image_of_mem H ⟨ht0,hh⟩)).trans (le_max_right 1 B)
+   · exact (hT t (le_trans (le_max_right 0 T) (le_of_not_ge hh))).le.trans (le_max_left 1 B)
+  refine ⟨coef*max 1 B,mul_pos hp (lt_of_lt_of_le zero_lt_one (le_max_left 1 B)),?_,?_⟩
+  · intro z
+    calc
+     _ = coef*H (z^2) := by dsimp only [W,H,coef];ring
+     _ ≤ coef*max 1 B := mul_le_mul_of_nonneg_left (bound (z^2) (sq_nonneg z)) hp.le
+  · intro z
+    have hz : Filter.Tendsto (fun L : ℝ => z+L) Filter.atTop Filter.atTop :=
+     (show Filter.Tendsto (fun _ : ℝ => z) Filter.atTop (nhds z) from tendsto_const_nhds).add_atTop tendsto_id
+    have hz2 : Filter.Tendsto (fun L : ℝ => (z+L)^2) Filter.atTop Filter.atTop :=
+     (tendsto_pow_atTop (by decide : (2:ℕ)≠0)).comp hz
+    have heq : (fun L : ℝ => W (z+L))=(fun L : ℝ => coef*H ((z+L)^2)) := by funext L;dsimp only [W,H,coef];ring
+    rw [heq]
+    simpa only [mul_zero] using (ht.comp hz2).const_mul coef
+done
