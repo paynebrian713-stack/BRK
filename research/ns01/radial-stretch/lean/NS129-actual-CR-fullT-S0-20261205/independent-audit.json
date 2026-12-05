@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "identity_count": 20,
+  "identities": [
+    "actual moment A prime",
+    "actual moment H square",
+    "actual moment Ds square",
+    "actual moment z2H square",
+    "actual moment BVs square",
+    "Ds square polynomial",
+    "z2H square polynomial",
+    "BVs square polynomial",
+    "radial first coefficient scale",
+    "radial fourth coefficient scale",
+    "absolute radial cube",
+    "actual complete T splitting",
+    "polarization sign 1",
+    "full T polarization 1",
+    "polarization sign -1",
+    "full T polarization -1",
+    "gamma squared norm threshold cancellation",
+    "gamma squared complete T threshold cancellation",
+    "gamma squared ratio cancellation",
+    "full T error coefficient scaling"
+  ],
+  "negative_controls": {
+    "missing five-term factor changes CR": true,
+    "old fourth radial d8 scale cannot replace d16 square": true,
+    "omitting second T direction changes full integral": true,
+    "reversing polarization flips signed full T": true,
+    "omitting twice CT from threshold can fail lower bound": true,
+    "gamma zero loses positive norm product": true,
+    "dropping norm threshold can leave zero denominator": true,
+    "adding angular 2pi changes the actual integral normalization": true
+  },
+  "finite_Hilbert_cases": 153,
+  "eta_cases": 432,
+  "threshold_branches_exercised": [
+    1,
+    2,
+    3
+  ],
+  "finite_log4_majorant": "2 >= log(4); the formal target retains exact log(4)",
+  "sympy_version": "1.14.0",
+  "scope": "Independent exact moments, physical algebra, scaled original thresholds and finite Hilbert diagnostics; no universal numerical proof, independent peer review, whole paper or NS claim."
+}
