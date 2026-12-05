@@ -1,0 +1,20 @@
+R Fp=Fm ∧ Valid Fp ∧
+(∀ r : ℝ, 0≤r → BddAbove (Set.range (fun z : ℝ => |r^2*Fp r z|))) ∧
+(∀ r : ℝ, 0≤r → BddAbove (Set.range (fun z : ℝ => |r^2*Fm r z|))) ∧
+MeasureTheory.Integrable (fun x : ℝ×ℝ => ∑ i : Fin 3,(velocity Fp x.1 x.2 i)^2) mu ∧
+MeasureTheory.Integrable (fun x : ℝ×ℝ => ∑ i : Fin 3,(velocity Fm x.1 x.2 i)^2) mu ∧
+Legit Fp ∧ Legit Fm ∧
+(Valid Fm ∧ energy Fm=energy Fp ∧ N Fm=N Fp ∧
+Pi Fm=Pi Fp ∧ PiQ Fm=PiQ Fp ∧ T Fm= -T Fp ∧
+(∀ eps K : ℝ, D eps Fm=D eps Fp ∧ C eps Fm= -C eps Fp ∧
+ (Budget eps K Fm ↔ Budget eps K Fp)) ∧
+(∀ eps : ℝ, ∀ G : Rec → ℝ,
+ |C eps Fp| ≤ max (|C eps Fp-G (Pi Fp)|) (|C eps Fm-G (Pi Fm)|)) ∧
+(∀ eps : ℝ, ∀ G : RecQ → ℝ,
+ |C eps Fp| ≤ max (|C eps Fp-G (PiQ Fp)|) (|C eps Fm-G (PiQ Fm)|))) ∧
+(∀ L : ℝ, Valid (Tau L Fp) ∧
+MeasureTheory.Integrable (fun x : ℝ×ℝ => ∑ i : Fin 3, (velocity (Tau L Fp) x.1 x.2 i)^2) mu ∧
+energy (Tau L Fp)=energy Fp ∧ N (Tau L Fp)=N Fp ∧ Pi (Tau L Fp)=Pi Fp ∧
+(∀ eps K : ℝ, D eps (Tau L Fp)=D eps Fp ∧ (Budget eps K (Tau L Fp) ↔ Budget eps K Fp)) ∧
+T (Tau L Fp)=(∫ x : ℝ×ℝ, (x.1*Fp x.1 x.2)*(jz Fp x.1 x.2*P x.1 (x.2+L)-jr Fp x.1 x.2*V x.1 (x.2+L)) ∂mu) ∧
+(∀ radius : ℝ, Q radius (Tau L Fp)=(∫ x : ℝ×ℝ, if x.1<radius then ((x.1*Fp x.1 x.2)*V x.1 (x.2+L))^2 else 0 ∂mu)))

@@ -1,0 +1,8 @@
+Valid Fm ∧ energy Fm=energy Fp ∧ N Fm=N Fp ∧
+Pi Fm=Pi Fp ∧ PiQ Fm=PiQ Fp ∧ T Fm= -T Fp ∧
+(∀ eps K : ℝ, D eps Fm=D eps Fp ∧ C eps Fm= -C eps Fp ∧
+ (Budget eps K Fm ↔ Budget eps K Fp)) ∧
+(∀ eps : ℝ, ∀ G : Rec → ℝ,
+ |C eps Fp| ≤ max (|C eps Fp-G (Pi Fp)|) (|C eps Fm-G (Pi Fm)|)) ∧
+(∀ eps : ℝ, ∀ G : RecQ → ℝ,
+ |C eps Fp| ≤ max (|C eps Fp-G (PiQ Fp)|) (|C eps Fm-G (PiQ Fm)|))

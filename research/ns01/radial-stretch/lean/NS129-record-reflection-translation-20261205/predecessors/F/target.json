@@ -1,0 +1,11 @@
+{
+  "imports": [
+    "Mathlib.Analysis.Complex.Trigonometric",
+    "Mathlib.MeasureTheory.Group.Integral",
+    "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+    "Mathlib.MeasureTheory.Measure.Haar.Unique"
+  ],
+  "kind": "lean_goal",
+  "term": "let phase : ℝ → ℝ → ℂ := fun k z => Complex.exp (((-k*z:ℝ):ℂ)*Complex.I)\nlet FT : (ℝ → ℝ) → ℝ → ℂ := fun f k =>\n (((Real.sqrt (2*Real.pi))⁻¹:ℝ):ℂ)*(∫ z : ℝ, phase k z*(f z:ℂ))\n∀ f : ℝ → ℝ, MeasureTheory.Integrable f MeasureTheory.volume →\n(∀ k : ℝ, FT (fun z => f (-z)) k=FT f (-k) ∧\n FT (fun z => f (-z)) k=(starRingEnd ℂ) (FT f k) ∧\n ‖FT (fun z => f (-z)) k‖=‖FT f k‖) ∧\n(∀ L k : ℝ, FT (fun z => f (z-L)) k=phase k L*FT f k ∧\n ‖FT (fun z => f (z-L)) k‖=‖FT f k‖)\n"
+}

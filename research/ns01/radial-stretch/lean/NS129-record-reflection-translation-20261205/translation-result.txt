@@ -1,0 +1,6 @@
+Valid (Tau L F) ∧
+MeasureTheory.Integrable (fun x : ℝ×ℝ => ∑ i : Fin 3, (velocity (Tau L F) x.1 x.2 i)^2) mu ∧
+energy (Tau L F)=energy F ∧ N (Tau L F)=N F ∧ Pi (Tau L F)=Pi F ∧
+(∀ eps K : ℝ, D eps (Tau L F)=D eps F ∧ (Budget eps K (Tau L F) ↔ Budget eps K F)) ∧
+T (Tau L F)=(∫ x : ℝ×ℝ, (x.1*F x.1 x.2)*(jz F x.1 x.2*P x.1 (x.2+L)-jr F x.1 x.2*V x.1 (x.2+L)) ∂mu) ∧
+(∀ radius : ℝ, Q radius (Tau L F)=(∫ x : ℝ×ℝ, if x.1<radius then ((x.1*F x.1 x.2)*V x.1 (x.2+L))^2 else 0 ∂mu))

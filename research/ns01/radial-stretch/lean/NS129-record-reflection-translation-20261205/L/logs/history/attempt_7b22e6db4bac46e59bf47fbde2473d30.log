@@ -1,0 +1,26 @@
+/local/brk/data/artifacts/attempt_7b22e6db4bac46e59bf47fbde2473d30/Candidate.lean:265:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_7b22e6db4bac46e59bf47fbde2473d30/Candidate.lean:400:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_7b22e6db4bac46e59bf47fbde2473d30/Candidate.lean:434:5: error: Type mismatch: After simplification, term
+  hi
+ has type
+  @MeasureTheory.Integrable ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm ℝ Real.measureSpace.toMeasurableSpace
+    (F r ∘ ⇑(MeasurableEquiv.addRight (-L))) MeasureTheory.volume
+but is expected to have type
+  @MeasureTheory.Integrable ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm ℝ Real.measureSpace.toMeasurableSpace
+    (fun z => F r (z + -L)) MeasureTheory.volume
