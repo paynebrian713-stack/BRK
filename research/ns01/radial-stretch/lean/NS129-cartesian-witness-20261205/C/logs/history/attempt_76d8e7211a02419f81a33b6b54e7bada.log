@@ -1,0 +1,41 @@
+/local/brk/data/artifacts/attempt_76d8e7211a02419f81a33b6b54e7bada/Candidate.lean:162:3: error: Type mismatch: After simplification, term
+  h
+ has type
+  deriv (fun t => -(t * Fc ((a, t), z))) b = -(1 * Fc ((a, b), z)) + -(b * deriv (fun t => Fc ((a, t), z)) b)
+but is expected to have type
+  deriv (fun t => -(t * Fc ((a, t), z))) b = -Fc ((a, b), z) + -(b * deriv (fun t => Fc ((a, t), z)) b)
+/local/brk/data/artifacts/attempt_76d8e7211a02419f81a33b6b54e7bada/Candidate.lean:233:28: warning: This simp argument is unused:
+  Prod.fst_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [uc, bc, wc, Fc, Prod.snd_add, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_76d8e7211a02419f81a33b6b54e7bada/Candidate.lean:233:41: warning: This simp argument is unused:
+  Prod.snd_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [uc, bc, wc, Fc, Prod.fst_add, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_76d8e7211a02419f81a33b6b54e7bada/Candidate.lean:233:54: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [uc, bc, wc, Fc, Prod.fst_add, Prod.snd_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_76d8e7211a02419f81a33b6b54e7bada/Candidate.lean:235:23: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [form, rt, Prod.snd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_76d8e7211a02419f81a33b6b54e7bada/Candidate.lean:235:32: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [form, rt, Prod.fst]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

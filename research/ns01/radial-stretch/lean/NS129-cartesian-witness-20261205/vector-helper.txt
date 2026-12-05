@@ -1,0 +1,10 @@
+have Sk0 (f g h:SchwartzMap ((ℝ×ℝ)×ℝ) ℝ):
+  ∃ B:SchwartzMap ((ℝ×ℝ)×ℝ) ((ℝ×ℝ)×ℝ),∀ x:(ℝ×ℝ)×ℝ,B x=((f x,g x),h x):=by
+ as_aux_lemma=> 
+  let ia:ℝ→L[ℝ] ((ℝ×ℝ)×ℝ):=(1:ℝ→L[ℝ] ℝ).smulRight ((1,0),0)
+  let ib:ℝ→L[ℝ] ((ℝ×ℝ)×ℝ):=(1:ℝ→L[ℝ] ℝ).smulRight ((0,1),0)
+  let iz:ℝ→L[ℝ] ((ℝ×ℝ)×ℝ):=(1:ℝ→L[ℝ] ℝ).smulRight ((0,0),1)
+  refine ⟨f.postcompCLM ia+g.postcompCLM ib+h.postcompCLM iz,?_⟩
+  intro x
+  simp only[SchwartzMap.add_apply,SchwartzMap.postcompCLM_apply]
+  ext <;> simp[ia,ib,iz]

@@ -1,0 +1,10 @@
+have Nh0 (x:ℝ×ℝ):‖x‖≤R x.1 x.2:=by
+ dsimp only[R]
+ rw[Prod.norm_def,Real.norm_eq_abs,Real.norm_eq_abs]
+ apply max_le
+ · apply (sq_le_sq₀ (abs_nonneg _) (Real.sqrt_nonneg _)).mp
+   rw[sq_abs,Real.sq_sqrt (by positivity)]
+   exact le_add_of_nonneg_right (sq_nonneg _)
+ · apply (sq_le_sq₀ (abs_nonneg _) (Real.sqrt_nonneg _)).mp
+   rw[sq_abs,Real.sq_sqrt (by positivity)]
+   exact le_add_of_nonneg_left (sq_nonneg _)

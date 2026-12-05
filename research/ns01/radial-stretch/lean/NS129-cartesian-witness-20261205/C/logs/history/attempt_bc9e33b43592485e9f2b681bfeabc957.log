@@ -1,0 +1,2977 @@
+/local/brk/data/artifacts/attempt_bc9e33b43592485e9f2b681bfeabc957/Candidate.lean:49:97: error: `simp` made no progress
+/local/brk/data/artifacts/attempt_bc9e33b43592485e9f2b681bfeabc957/Candidate.lean:148:34: error: No goals to be solved
+/local/brk/data/artifacts/attempt_bc9e33b43592485e9f2b681bfeabc957/Candidate.lean:155:86: error: `simp` made no progress
+/local/brk/data/artifacts/attempt_bc9e33b43592485e9f2b681bfeabc957/Candidate.lean:158:90: error: `simp` made no progress
+/local/brk/data/artifacts/attempt_bc9e33b43592485e9f2b681bfeabc957/Candidate.lean:211:4: error: ring failed, ring expressions not equal
+GD :
+  have N := ↑⊤;
+  have q := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  have Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z;
+  have L5 := fun f r z =>
+    iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z;
+  have R := fun a b => √(a ^ 2 + b ^ 2);
+  ∀ (ρ : ℝ → ℝ),
+    ContDiff ℝ N ρ →
+      Function.Even ρ →
+        (∀ (r : ℝ), |r| ≤ 1 → ρ r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → ρ r = 0) →
+            have y := fun r z => ρ r * Y r z;
+            have Ω := fun r z => -L5 y r z;
+            have Ωc := fun p => if 0 < R p.1.1 p.1.2 then Ω (R p.1.1 p.1.2) p.2 else 0;
+            have b1 := fun a b z => -a * deriv (y (R a b)) z;
+            have b2 := fun a b z => -b * deriv (y (R a b)) z;
+            have b3 := fun a b z => 2 * y (R a b) z + R a b * deriv (fun t => y t z) (R a b);
+            (ContDiff ℝ N fun p => ((b1 p.1.1 p.1.2 p.2, b2 p.1.1 p.1.2 p.2), b3 p.1.1 p.1.2 p.2)) ∧
+              ContDiff ℝ N Ωc ∧
+                (∀ (a b z : ℝ),
+                    deriv (fun t => b1 t b z) a + deriv (fun t => b2 a t z) b + deriv (b3 a b) z = 0 ∧
+                      deriv (fun t => b3 a t z) b - deriv (b2 a b) z = -b * Ωc ((a, b), z) ∧
+                        deriv (b1 a b) z - deriv (fun t => b3 t b z) a = a * Ωc ((a, b), z) ∧
+                          deriv (fun t => b2 t b z) a - deriv (fun t => b1 a t z) b = 0) ∧
+                  (∀ (p : (ℝ × ℝ) × ℝ), R p.1.1 p.1.2 < 1 ∨ 2 < R p.1.1 p.1.2 → Ωc p = 0) ∧
+                    (∀ (a b z : ℝ), 0 < R a b → Ωc ((a, b), z) = Ω (R a b) z) ∧ ∀ (z : ℝ), Ωc ((0, 0), z) = 0
+SW :
+  have N := ↑⊤;
+  have q := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  have Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z;
+  have R := fun a b => √(a ^ 2 + b ^ 2);
+  have L5 := fun f r z =>
+    iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z;
+  ∀ (rho : ℝ → ℝ),
+    ContDiff ℝ N rho →
+      Function.Even rho →
+        (∀ (r : ℝ), |r| ≤ 1 → rho r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → rho r = 0) →
+            have y := fun r z => rho r * Y r z;
+            have yc := fun x => y (R x.1.1 x.1.2) x.2;
+            have bc := fun x =>
+              ((-x.1.1 * deriv (y (R x.1.1 x.1.2)) x.2, -x.1.2 * deriv (y (R x.1.1 x.1.2)) x.2),
+                2 * y (R x.1.1 x.1.2) x.2 + R x.1.1 x.1.2 * deriv (fun r => y r x.2) (R x.1.1 x.1.2));
+            have Omega := fun r z => if r = 0 then 0 else -L5 y r z;
+            have Oc := fun x => Omega (R x.1.1 x.1.2) x.2;
+            ∀ (chi : ℝ → ℝ),
+              ContDiff ℝ N chi →
+                Function.Even chi →
+                  (∀ (r : ℝ), |r| ≤ 1 / 4 → chi r = 1) →
+                    (∀ (r : ℝ), 1 / 2 ≤ |r| → chi r = 0) →
+                      ∀ (d : ℝ),
+                        0 < d →
+                          d ≤ 1 / 4 →
+                            ∀ (gamma sigma : ℝ),
+                              have ell := (d ^ 4)⁻¹;
+                              have A := fun z => Real.exp (-z ^ 2);
+                              have B := fun z => -2 * z * Real.exp (-z ^ 2);
+                              have f := fun r => chi r / (r ^ 2 + d ^ 2);
+                              have g := fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2;
+                              have F := fun r z => gamma * (f r * A (z / ell) + sigma * g r * B z);
+                              have Fc := fun x => F (R x.1.1 x.1.2) x.2;
+                              have wc := fun x => ((-x.1.2 * Fc x, x.1.1 * Fc x), 0);
+                              have uc := fun x => bc x + wc x;
+                              ∃ sf sw su so,
+                                (∀ (x : (ℝ × ℝ) × ℝ), sf x = Fc x) ∧
+                                  (∀ (x : (ℝ × ℝ) × ℝ), sw x = wc x) ∧
+                                    (∀ (x : (ℝ × ℝ) × ℝ), su x = uc x) ∧
+                                      (∀ (x : (ℝ × ℝ) × ℝ), so x = Oc x) ∧
+                                        ContDiff ℝ N Fc ∧
+                                          ContDiff ℝ N wc ∧
+                                            ContDiff ℝ N uc ∧
+                                              (∀ (x : (ℝ × ℝ) × ℝ), 1 / 2 ≤ R x.1.1 x.1.2 → Fc x = 0 ∧ wc x = 0) ∧
+                                                (∀ (n : ℕ) (x : (ℝ × ℝ) × ℝ),
+                                                    1 / 2 < R x.1.1 x.1.2 → iteratedFDeriv ℝ n Fc x = 0) ∧
+                                                  ∀ (z : ℝ),
+                                                    wc ((0, 0), z) = 0 ∧
+                                                      uc ((0, 0), z) = ((0, 0), 2 * Real.exp (-z ^ 2))
+N : WithTop ℕ∞ := ⋯
+q : ℝ → ℝ → ℝ := ⋯
+Y : ℝ → ℝ → ℝ := ⋯
+R : ℝ → ℝ → ℝ := ⋯
+L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := ⋯
+SA :
+  ∀ (f : (ℝ × ℝ) × ℝ → ℝ),
+    ContDiff ℝ N f → ∀ (a b z : ℝ), HasDerivAt (fun t => f ((t, b), z)) (deriv (fun t => f ((t, b), z)) a) a
+SB :
+  ∀ (f : (ℝ × ℝ) × ℝ → ℝ),
+    ContDiff ℝ N f → ∀ (a b z : ℝ), HasDerivAt (fun t => f ((a, t), z)) (deriv (fun t => f ((a, t), z)) b) b
+SZ :
+  ∀ (f : (ℝ × ℝ) × ℝ → ℝ),
+    ContDiff ℝ N f → ∀ (a b z : ℝ), HasDerivAt (fun t => f ((a, b), t)) (deriv (fun t => f ((a, b), t)) z) z
+ADDa :
+  ∀ (f g : (ℝ × ℝ) × ℝ → ℝ),
+    ContDiff ℝ N f →
+      ContDiff ℝ N g →
+        ∀ (a b z : ℝ),
+          deriv (fun t => f ((t, b), z) + g ((t, b), z)) a =
+            deriv (fun t => f ((t, b), z)) a + deriv (fun t => g ((t, b), z)) a
+ADDb :
+  ∀ (f g : (ℝ × ℝ) × ℝ → ℝ),
+    ContDiff ℝ N f →
+      ContDiff ℝ N g →
+        ∀ (a b z : ℝ),
+          deriv (fun t => f ((a, t), z) + g ((a, t), z)) b =
+            deriv (fun t => f ((a, t), z)) b + deriv (fun t => g ((a, t), z)) b
+ADDz :
+  ∀ (f g : (ℝ × ℝ) × ℝ → ℝ),
+    ContDiff ℝ N f →
+      ContDiff ℝ N g →
+        ∀ (a b z : ℝ),
+          deriv (fun t => f ((a, b), t) + g ((a, b), t)) z =
+            deriv (fun t => f ((a, b), t)) z + deriv (fun t => g ((a, b), t)) z
+r2 : ∀ (a b : ℝ), R a b ^ 2 = a ^ 2 + b ^ 2
+Rzero : ∀ (a b : ℝ), R a b = 0 → a = 0 ∧ b = 0
+RA : ∀ (a b : ℝ), 0 < R a b → HasDerivAt (fun t => R t b) (a / R a b) a
+RB : ∀ (a b : ℝ), 0 < R a b → HasDerivAt (fun t => R a t) (b / R a b) b
+rho : ℝ → ℝ
+hrho : ContDiff ℝ (↑⊤) rho
+rhoEven : Function.Even rho
+rhoInner : ∀ (r : ℝ), |r| ≤ 1 → rho r = 1
+rhoOuter : ∀ (r : ℝ), 2 ≤ |r| → rho r = 0
+y : ℝ → ℝ → ℝ := ⋯
+yc : (ℝ × ℝ) × ℝ → ℝ := ⋯
+bc : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ := ⋯
+Omega : ℝ → ℝ → ℝ := ⋯
+Oc : (ℝ × ℝ) × ℝ → ℝ := ⋯
+chi : ℝ → ℝ
+hchi : ContDiff ℝ (↑⊤) chi
+chiEven : Function.Even chi
+chiInner : ∀ (r : ℝ), |r| ≤ 1 / 4 → chi r = 1
+chiOuter : ∀ (r : ℝ), 1 / 2 ≤ |r| → chi r = 0
+d : ℝ
+hd : 0 < d
+hdmax : d ≤ 1 / 4
+gamma sigma : ℝ
+ell : ℝ := ⋯
+A : ℝ → ℝ := ⋯
+B : ℝ → ℝ := ⋯
+f : ℝ → ℝ := ⋯
+g : ℝ → ℝ := ⋯
+F : ℝ → ℝ → ℝ := ⋯
+Fc : (ℝ × ℝ) × ℝ → ℝ := ⋯
+wc : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ := ⋯
+uc : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ := ⋯
+J : ℝ → ℝ → ℝ := ⋯
+u1 : ℝ → ℝ → ℝ → ℝ := ⋯
+u2 : ℝ → ℝ → ℝ → ℝ := ⋯
+u3 : ℝ → ℝ → ℝ → ℝ := ⋯
+curl1 : ℝ → ℝ → ℝ → ℝ := ⋯
+curl2 : ℝ → ℝ → ℝ → ℝ := ⋯
+curl3 : ℝ → ℝ → ℝ → ℝ := ⋯
+sf : SchwartzMap ((ℝ × ℝ) × ℝ) ℝ
+sw su : SchwartzMap ((ℝ × ℝ) × ℝ) ((ℝ × ℝ) × ℝ)
+so : SchwartzMap ((ℝ × ℝ) × ℝ) ℝ
+hsf :
+  ∀ (x : (ℝ × ℝ) × ℝ),
+    sf x =
+      (fun x =>
+          (fun r z =>
+              gamma *
+                ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                  sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                    (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+            ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+        x
+hsw :
+  ∀ (x : (ℝ × ℝ) × ℝ),
+    sw x =
+      (fun x =>
+          ((-x.1.2 *
+                (fun x =>
+                    (fun r z =>
+                        gamma *
+                          ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                            sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                              (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                      ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                  x,
+              x.1.1 *
+                (fun x =>
+                    (fun r z =>
+                        gamma *
+                          ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                            sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                              (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                      ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                  x),
+            0))
+        x
+hsu :
+  ∀ (x : (ℝ × ℝ) × ℝ),
+    su x =
+      (fun x =>
+          (fun x =>
+                ((-x.1.1 *
+                      deriv
+                        ((fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2))
+                        x.2,
+                    -x.1.2 *
+                      deriv
+                        ((fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2))
+                        x.2),
+                  2 *
+                      (fun r z =>
+                          rho r *
+                            (fun r z =>
+                                2 / Real.pi *
+                                  ∫ (θ : ℝ) in 0..Real.pi,
+                                    Real.sin θ ^ 2 *
+                                      (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                              r z)
+                        ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2 +
+                    (fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2 *
+                      deriv
+                        (fun r =>
+                          (fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            r x.2)
+                        ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2)))
+              x +
+            (fun x =>
+                ((-x.1.2 *
+                      (fun x =>
+                          (fun r z =>
+                              gamma *
+                                ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                                  sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                    (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                            ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                        x,
+                    x.1.1 *
+                      (fun x =>
+                          (fun r z =>
+                              gamma *
+                                ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                                  sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                    (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                            ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                        x),
+                  0))
+              x)
+        x
+hso :
+  ∀ (x : (ℝ × ℝ) × ℝ),
+    so x =
+      (fun x =>
+          (fun r z =>
+              if r = 0 then 0
+              else
+                -(fun f r z =>
+                      iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                    (fun r z =>
+                      rho r *
+                        (fun r z =>
+                            2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 *
+                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                          r z)
+                    r z)
+            ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+        x
+cf :
+  ContDiff ℝ ↑⊤ fun x =>
+    (fun r z =>
+        gamma *
+          ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+            sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r * (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+      ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2
+cw :
+  ContDiff ℝ ↑⊤ fun x =>
+    ((-x.1.2 *
+          (fun x =>
+              (fun r z =>
+                  gamma *
+                    ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                      sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                        (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+            x,
+        x.1.1 *
+          (fun x =>
+              (fun r z =>
+                  gamma *
+                    ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                      sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                        (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+            x),
+      0)
+cu :
+  ContDiff ℝ ↑⊤ fun x =>
+    (fun x =>
+          ((-x.1.1 *
+                deriv
+                  ((fun r z =>
+                      rho r *
+                        (fun r z =>
+                            2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 *
+                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                          r z)
+                    ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2))
+                  x.2,
+              -x.1.2 *
+                deriv
+                  ((fun r z =>
+                      rho r *
+                        (fun r z =>
+                            2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 *
+                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                          r z)
+                    ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2))
+                  x.2),
+            2 *
+                (fun r z =>
+                    rho r *
+                      (fun r z =>
+                          2 / Real.pi *
+                            ∫ (θ : ℝ) in 0..Real.pi,
+                              Real.sin θ ^ 2 *
+                                (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                        r z)
+                  ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2 +
+              (fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2 *
+                deriv
+                  (fun r =>
+                    (fun r z =>
+                        rho r *
+                          (fun r z =>
+                              2 / Real.pi *
+                                ∫ (θ : ℝ) in 0..Real.pi,
+                                  Real.sin θ ^ 2 *
+                                    (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                            r z)
+                      r x.2)
+                  ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2)))
+        x +
+      (fun x =>
+          ((-x.1.2 *
+                (fun x =>
+                    (fun r z =>
+                        gamma *
+                          ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                            sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                              (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                      ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                  x,
+              x.1.1 *
+                (fun x =>
+                    (fun r z =>
+                        gamma *
+                          ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                            sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                              (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                      ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                  x),
+            0))
+        x
+vanish :
+  ∀ (x : (ℝ × ℝ) × ℝ),
+    1 / 2 ≤ (fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2 →
+      (fun x =>
+              (fun r z =>
+                  gamma *
+                    ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                      sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                        (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+            x =
+          0 ∧
+        (fun x =>
+              ((-x.1.2 *
+                    (fun x =>
+                        (fun r z =>
+                            gamma *
+                              ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                                sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                  (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                          ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                      x,
+                  x.1.1 *
+                    (fun x =>
+                        (fun r z =>
+                            gamma *
+                              ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                                sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                  (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                          ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                      x),
+                0))
+            x =
+          0
+jets :
+  ∀ (n : ℕ) (x : (ℝ × ℝ) × ℝ),
+    1 / 2 < (fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2 →
+      iteratedFDeriv ℝ n
+          (fun x =>
+            (fun r z =>
+                gamma *
+                  ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                    sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                      (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+              ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+          x =
+        0
+axis :
+  ∀ (z : ℝ),
+    (fun x =>
+            ((-x.1.2 *
+                  (fun x =>
+                      (fun r z =>
+                          gamma *
+                            ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                              sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                        ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                    x,
+                x.1.1 *
+                  (fun x =>
+                      (fun r z =>
+                          gamma *
+                            ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                              sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                        ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                    x),
+              0))
+          ((0, 0), z) =
+        0 ∧
+      (fun x =>
+            (fun x =>
+                  ((-x.1.1 *
+                        deriv
+                          ((fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2))
+                          x.2,
+                      -x.1.2 *
+                        deriv
+                          ((fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2))
+                          x.2),
+                    2 *
+                        (fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2 +
+                      (fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2 *
+                        deriv
+                          (fun r =>
+                            (fun r z =>
+                                rho r *
+                                  (fun r z =>
+                                      2 / Real.pi *
+                                        ∫ (θ : ℝ) in 0..Real.pi,
+                                          Real.sin θ ^ 2 *
+                                            (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ)
+                                              z)
+                                    r z)
+                              r x.2)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2)))
+                x +
+              (fun x =>
+                  ((-x.1.2 *
+                        (fun x =>
+                            (fun r z =>
+                                gamma *
+                                  ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                                    sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                      (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                              ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                          x,
+                      x.1.1 *
+                        (fun x =>
+                            (fun r z =>
+                                gamma *
+                                  ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                                    sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                      (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                              ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                          x),
+                    0))
+                x)
+          ((0, 0), z) =
+        ((0, 0), 2 * Real.exp (-z ^ 2))
+cbg :
+  ContDiff ℝ ↑⊤ fun p =>
+    (((fun a b z =>
+            -a *
+              deriv
+                ((fun r z =>
+                    rho r *
+                      (fun r z =>
+                          2 / Real.pi *
+                            ∫ (θ : ℝ) in 0..Real.pi,
+                              Real.sin θ ^ 2 *
+                                (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                        r z)
+                  ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                z)
+          p.1.1 p.1.2 p.2,
+        (fun a b z =>
+            -b *
+              deriv
+                ((fun r z =>
+                    rho r *
+                      (fun r z =>
+                          2 / Real.pi *
+                            ∫ (θ : ℝ) in 0..Real.pi,
+                              Real.sin θ ^ 2 *
+                                (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                        r z)
+                  ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                z)
+          p.1.1 p.1.2 p.2),
+      (fun a b z =>
+          2 *
+              (fun r z =>
+                  rho r *
+                    (fun r z =>
+                        2 / Real.pi *
+                          ∫ (θ : ℝ) in 0..Real.pi,
+                            Real.sin θ ^ 2 *
+                              (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                      r z)
+                ((fun a b => √(a ^ 2 + b ^ 2)) a b) z +
+            (fun a b => √(a ^ 2 + b ^ 2)) a b *
+              deriv
+                (fun t =>
+                  (fun r z =>
+                      rho r *
+                        (fun r z =>
+                            2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 *
+                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                          r z)
+                    t z)
+                ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+        p.1.1 p.1.2 p.2)
+co :
+  ContDiff ℝ ↑⊤ fun p =>
+    if 0 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 then
+      (fun r z =>
+          -(fun f r z =>
+                iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+              (fun r z =>
+                rho r *
+                  (fun r z =>
+                      2 / Real.pi *
+                        ∫ (θ : ℝ) in 0..Real.pi,
+                          Real.sin θ ^ 2 * (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                    r z)
+              r z)
+        ((fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2) p.2
+    else 0
+ident :
+  ∀ (a b z : ℝ),
+    deriv
+              (fun t =>
+                (fun a b z =>
+                    -a *
+                      deriv
+                        ((fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                        z)
+                  t b z)
+              a +
+            deriv
+              (fun t =>
+                (fun a b z =>
+                    -b *
+                      deriv
+                        ((fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                        z)
+                  a t z)
+              b +
+          deriv
+            ((fun a b z =>
+                2 *
+                    (fun r z =>
+                        rho r *
+                          (fun r z =>
+                              2 / Real.pi *
+                                ∫ (θ : ℝ) in 0..Real.pi,
+                                  Real.sin θ ^ 2 *
+                                    (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                            r z)
+                      ((fun a b => √(a ^ 2 + b ^ 2)) a b) z +
+                  (fun a b => √(a ^ 2 + b ^ 2)) a b *
+                    deriv
+                      (fun t =>
+                        (fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          t z)
+                      ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+              a b)
+            z =
+        0 ∧
+      deriv
+              (fun t =>
+                (fun a b z =>
+                    2 *
+                        (fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) a b) z +
+                      (fun a b => √(a ^ 2 + b ^ 2)) a b *
+                        deriv
+                          (fun t =>
+                            (fun r z =>
+                                rho r *
+                                  (fun r z =>
+                                      2 / Real.pi *
+                                        ∫ (θ : ℝ) in 0..Real.pi,
+                                          Real.sin θ ^ 2 *
+                                            (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ)
+                                              z)
+                                    r z)
+                              t z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                  a t z)
+              b -
+            deriv
+              ((fun a b z =>
+                  -b *
+                    deriv
+                      ((fun r z =>
+                          rho r *
+                            (fun r z =>
+                                2 / Real.pi *
+                                  ∫ (θ : ℝ) in 0..Real.pi,
+                                    Real.sin θ ^ 2 *
+                                      (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                              r z)
+                        ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                      z)
+                a b)
+              z =
+          -b *
+            (fun p =>
+                if 0 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 then
+                  (fun r z =>
+                      -(fun f r z =>
+                            iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r +
+                              iteratedDeriv 2 (f r) z)
+                          (fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          r z)
+                    ((fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2) p.2
+                else 0)
+              ((a, b), z) ∧
+        deriv
+                ((fun a b z =>
+                    -a *
+                      deriv
+                        ((fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                        z)
+                  a b)
+                z -
+              deriv
+                (fun t =>
+                  (fun a b z =>
+                      2 *
+                          (fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            ((fun a b => √(a ^ 2 + b ^ 2)) a b) z +
+                        (fun a b => √(a ^ 2 + b ^ 2)) a b *
+                          deriv
+                            (fun t =>
+                              (fun r z =>
+                                  rho r *
+                                    (fun r z =>
+                                        2 / Real.pi *
+                                          ∫ (θ : ℝ) in 0..Real.pi,
+                                            Real.sin θ ^ 2 *
+                                              (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ)
+                                                z)
+                                      r z)
+                                t z)
+                            ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                    t b z)
+                a =
+            a *
+              (fun p =>
+                  if 0 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 then
+                    (fun r z =>
+                        -(fun f r z =>
+                              iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r +
+                                iteratedDeriv 2 (f r) z)
+                            (fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            r z)
+                      ((fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2) p.2
+                  else 0)
+                ((a, b), z) ∧
+          deriv
+                (fun t =>
+                  (fun a b z =>
+                      -b *
+                        deriv
+                          ((fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                          z)
+                    t b z)
+                a -
+              deriv
+                (fun t =>
+                  (fun a b z =>
+                      -a *
+                        deriv
+                          ((fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                          z)
+                    a t z)
+                b =
+            0
+supportO :
+  ∀ (p : (ℝ × ℝ) × ℝ),
+    (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 < 1 ∨ 2 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 →
+      (fun p =>
+            if 0 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 then
+              (fun r z =>
+                  -(fun f r z =>
+                        iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                      (fun r z =>
+                        rho r *
+                          (fun r z =>
+                              2 / Real.pi *
+                                ∫ (θ : ℝ) in 0..Real.pi,
+                                  Real.sin θ ^ 2 *
+                                    (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                            r z)
+                      r z)
+                ((fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2) p.2
+            else 0)
+          p =
+        0
+offO :
+  ∀ (a b z : ℝ),
+    0 < (fun a b => √(a ^ 2 + b ^ 2)) a b →
+      (fun p =>
+            if 0 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 then
+              (fun r z =>
+                  -(fun f r z =>
+                        iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                      (fun r z =>
+                        rho r *
+                          (fun r z =>
+                              2 / Real.pi *
+                                ∫ (θ : ℝ) in 0..Real.pi,
+                                  Real.sin θ ^ 2 *
+                                    (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                            r z)
+                      r z)
+                ((fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2) p.2
+            else 0)
+          ((a, b), z) =
+        (fun r z =>
+            -(fun f r z =>
+                  iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                (fun r z =>
+                  rho r *
+                    (fun r z =>
+                        2 / Real.pi *
+                          ∫ (θ : ℝ) in 0..Real.pi,
+                            Real.sin θ ^ 2 *
+                              (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                      r z)
+                r z)
+          ((fun a b => √(a ^ 2 + b ^ 2)) a b) z
+axisO :
+  ∀ (z : ℝ),
+    (fun p =>
+          if 0 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 then
+            (fun r z =>
+                -(fun f r z =>
+                      iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                    (fun r z =>
+                      rho r *
+                        (fun r z =>
+                            2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 *
+                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                          r z)
+                    r z)
+              ((fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2) p.2
+          else 0)
+        ((0, 0), z) =
+      0
+b1 : ℝ → ℝ → ℝ → ℝ := ⋯
+b2 : ℝ → ℝ → ℝ → ℝ := ⋯
+b3 : ℝ → ℝ → ℝ → ℝ := ⋯
+w1 : ℝ → ℝ → ℝ → ℝ := ⋯
+w2 : ℝ → ℝ → ℝ → ℝ := ⋯
+cb : ContDiff ℝ N bc
+cb1 : ContDiff ℝ N fun x => b1 x.1.1 x.1.2 x.2
+cb2 : ContDiff ℝ N fun x => b2 x.1.1 x.1.2 x.2
+cw1 : ContDiff ℝ N fun x => w1 x.1.1 x.1.2 x.2
+cw2 : ContDiff ℝ N fun x => w2 x.1.1 x.1.2 x.2
+ocid : ∀ (a b z : ℝ), (if 0 < R a b then -L5 y (R a b) z else 0) = Oc ((a, b), z)
+old :
+  ∀ (a b z : ℝ),
+    deriv (fun t => b1 t b z) a + deriv (fun t => b2 a t z) b + deriv (b3 a b) z = 0 ∧
+      deriv (fun t => b3 a t z) b - deriv (b2 a b) z = -b * Oc ((a, b), z) ∧
+        deriv (b1 a b) z - deriv (fun t => b3 t b z) a = a * Oc ((a, b), z) ∧
+          deriv (fun t => b2 t b z) a - deriv (fun t => b1 a t z) b = 0
+cd : ContDiff ℝ N fun r => r ^ 2 + d ^ 2
+cff : ContDiff ℝ N f
+cgg : ContDiff ℝ N g
+crF : ∀ (z : ℝ), ContDiff ℝ N fun r => F r z
+da : ∀ (a b z : ℝ), 0 < R a b → deriv (fun t => Fc ((t, b), z)) a = deriv (fun r => F r z) (R a b) * (a / R a b)
+db : ∀ (a b z : ℝ), 0 < R a b → deriv (fun t => Fc ((a, t), z)) b = deriv (fun r => F r z) (R a b) * (b / R a b)
+wd : ∀ (a b z : ℝ), -b * deriv (fun t => Fc ((t, b), z)) a + a * deriv (fun t => Fc ((a, t), z)) b = 0
+euler :
+  ∀ (a b z : ℝ),
+    a * deriv (fun t => Fc ((t, b), z)) a + b * deriv (fun t => Fc ((a, t), z)) b =
+      R a b * deriv (fun r => F r z) (R a b)
+w1a : ∀ (a b z : ℝ), deriv (fun t => w1 t b z) a = -b * deriv (fun t => Fc ((t, b), z)) a
+w2b : ∀ (a b z : ℝ), deriv (fun t => w2 a t z) b = a * deriv (fun t => Fc ((a, t), z)) b
+w2a : ∀ (a b z : ℝ), deriv (fun t => w2 t b z) a = Fc ((a, b), z) + a * deriv (fun t => Fc ((t, b), z)) a
+w1b : ∀ (a b z : ℝ), deriv (fun t => w1 a t z) b = -Fc ((a, b), z) - b * deriv (fun t => Fc ((a, t), z)) b
+w1z : ∀ (a b z : ℝ), deriv (w1 a b) z = b * J (R a b) z
+w2z : ∀ (a b z : ℝ), deriv (w2 a b) z = -a * J (R a b) z
+u1eq : u1 = fun a b z => b1 a b z + w1 a b z
+u2eq : u2 = fun a b z => b2 a b z + w2 a b z
+u3eq : u3 = b3
+u1a : ∀ (a b z : ℝ), deriv (fun t => u1 t b z) a = deriv (fun t => b1 t b z) a + deriv (fun t => w1 t b z) a
+u2a : ∀ (a b z : ℝ), deriv (fun t => u2 t b z) a = deriv (fun t => b2 t b z) a + deriv (fun t => w2 t b z) a
+u1b : ∀ (a b z : ℝ), deriv (fun t => u1 a t z) b = deriv (fun t => b1 a t z) b + deriv (fun t => w1 a t z) b
+u2b : ∀ (a b z : ℝ), deriv (fun t => u2 a t z) b = deriv (fun t => b2 a t z) b + deriv (fun t => w2 a t z) b
+u1z : ∀ (a b z : ℝ), deriv (u1 a b) z = deriv (b1 a b) z + deriv (w1 a b) z
+u2z : ∀ (a b z : ℝ), deriv (u2 a b) z = deriv (b2 a b) z + deriv (w2 a b) z
+full :
+  ∀ (a b z : ℝ),
+    deriv (fun t => u1 t b z) a + deriv (fun t => u2 a t z) b + deriv (u3 a b) z = 0 ∧
+      curl1 a b z = -b * Oc ((a, b), z) + a * J (R a b) z ∧
+        curl2 a b z = a * Oc ((a, b), z) + b * J (R a b) z ∧
+          curl3 a b z = 2 * F (R a b) z + R a b * deriv (fun r => F r z) (R a b)
+cr : Continuous fun x => R x.1.1 x.1.2
+suppF : tsupport Fc ⊆ {x | R x.1.1 x.1.2 ≤ 1 / 2}
+outO : ∀ (x : (ℝ × ℝ) × ℝ), R x.1.1 x.1.2 < 1 ∨ 2 < R x.1.1 x.1.2 → Oc x = 0
+suppO : tsupport Oc ⊆ {x | 1 ≤ R x.1.1 x.1.2 ∧ R x.1.1 x.1.2 ≤ 2}
+a b z : ℝ
+hp : 0 < R a b
+⊢ a ^ 2 * Oc ((a, b), z) * 2 + Oc ((a, b), z) * b ^ 2 * 2 - Oc ((a, b), z) * R a b ^ 2 * 2 = 0
+/local/brk/data/artifacts/attempt_bc9e33b43592485e9f2b681bfeabc957/Candidate.lean:217:4: error: unsolved goals
+case refine_2.refine_3
+GD :
+  have N := ↑⊤;
+  have q := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  have Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z;
+  have L5 := fun f r z =>
+    iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z;
+  have R := fun a b => √(a ^ 2 + b ^ 2);
+  ∀ (ρ : ℝ → ℝ),
+    ContDiff ℝ N ρ →
+      Function.Even ρ →
+        (∀ (r : ℝ), |r| ≤ 1 → ρ r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → ρ r = 0) →
+            have y := fun r z => ρ r * Y r z;
+            have Ω := fun r z => -L5 y r z;
+            have Ωc := fun p => if 0 < R p.1.1 p.1.2 then Ω (R p.1.1 p.1.2) p.2 else 0;
+            have b1 := fun a b z => -a * deriv (y (R a b)) z;
+            have b2 := fun a b z => -b * deriv (y (R a b)) z;
+            have b3 := fun a b z => 2 * y (R a b) z + R a b * deriv (fun t => y t z) (R a b);
+            (ContDiff ℝ N fun p => ((b1 p.1.1 p.1.2 p.2, b2 p.1.1 p.1.2 p.2), b3 p.1.1 p.1.2 p.2)) ∧
+              ContDiff ℝ N Ωc ∧
+                (∀ (a b z : ℝ),
+                    deriv (fun t => b1 t b z) a + deriv (fun t => b2 a t z) b + deriv (b3 a b) z = 0 ∧
+                      deriv (fun t => b3 a t z) b - deriv (b2 a b) z = -b * Ωc ((a, b), z) ∧
+                        deriv (b1 a b) z - deriv (fun t => b3 t b z) a = a * Ωc ((a, b), z) ∧
+                          deriv (fun t => b2 t b z) a - deriv (fun t => b1 a t z) b = 0) ∧
+                  (∀ (p : (ℝ × ℝ) × ℝ), R p.1.1 p.1.2 < 1 ∨ 2 < R p.1.1 p.1.2 → Ωc p = 0) ∧
+                    (∀ (a b z : ℝ), 0 < R a b → Ωc ((a, b), z) = Ω (R a b) z) ∧ ∀ (z : ℝ), Ωc ((0, 0), z) = 0
+SW :
+  have N := ↑⊤;
+  have q := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  have Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z;
+  have R := fun a b => √(a ^ 2 + b ^ 2);
+  have L5 := fun f r z =>
+    iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z;
+  ∀ (rho : ℝ → ℝ),
+    ContDiff ℝ N rho →
+      Function.Even rho →
+        (∀ (r : ℝ), |r| ≤ 1 → rho r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → rho r = 0) →
+            have y := fun r z => rho r * Y r z;
+            have yc := fun x => y (R x.1.1 x.1.2) x.2;
+            have bc := fun x =>
+              ((-x.1.1 * deriv (y (R x.1.1 x.1.2)) x.2, -x.1.2 * deriv (y (R x.1.1 x.1.2)) x.2),
+                2 * y (R x.1.1 x.1.2) x.2 + R x.1.1 x.1.2 * deriv (fun r => y r x.2) (R x.1.1 x.1.2));
+            have Omega := fun r z => if r = 0 then 0 else -L5 y r z;
+            have Oc := fun x => Omega (R x.1.1 x.1.2) x.2;
+            ∀ (chi : ℝ → ℝ),
+              ContDiff ℝ N chi →
+                Function.Even chi →
+                  (∀ (r : ℝ), |r| ≤ 1 / 4 → chi r = 1) →
+                    (∀ (r : ℝ), 1 / 2 ≤ |r| → chi r = 0) →
+                      ∀ (d : ℝ),
+                        0 < d →
+                          d ≤ 1 / 4 →
+                            ∀ (gamma sigma : ℝ),
+                              have ell := (d ^ 4)⁻¹;
+                              have A := fun z => Real.exp (-z ^ 2);
+                              have B := fun z => -2 * z * Real.exp (-z ^ 2);
+                              have f := fun r => chi r / (r ^ 2 + d ^ 2);
+                              have g := fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2;
+                              have F := fun r z => gamma * (f r * A (z / ell) + sigma * g r * B z);
+                              have Fc := fun x => F (R x.1.1 x.1.2) x.2;
+                              have wc := fun x => ((-x.1.2 * Fc x, x.1.1 * Fc x), 0);
+                              have uc := fun x => bc x + wc x;
+                              ∃ sf sw su so,
+                                (∀ (x : (ℝ × ℝ) × ℝ), sf x = Fc x) ∧
+                                  (∀ (x : (ℝ × ℝ) × ℝ), sw x = wc x) ∧
+                                    (∀ (x : (ℝ × ℝ) × ℝ), su x = uc x) ∧
+                                      (∀ (x : (ℝ × ℝ) × ℝ), so x = Oc x) ∧
+                                        ContDiff ℝ N Fc ∧
+                                          ContDiff ℝ N wc ∧
+                                            ContDiff ℝ N uc ∧
+                                              (∀ (x : (ℝ × ℝ) × ℝ), 1 / 2 ≤ R x.1.1 x.1.2 → Fc x = 0 ∧ wc x = 0) ∧
+                                                (∀ (n : ℕ) (x : (ℝ × ℝ) × ℝ),
+                                                    1 / 2 < R x.1.1 x.1.2 → iteratedFDeriv ℝ n Fc x = 0) ∧
+                                                  ∀ (z : ℝ),
+                                                    wc ((0, 0), z) = 0 ∧
+                                                      uc ((0, 0), z) = ((0, 0), 2 * Real.exp (-z ^ 2))
+N : WithTop ℕ∞ := ↑⊤
+q : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (theta : ℝ) in 0..Real.pi, Real.sin theta ^ 2 * q (r * Real.cos theta) z
+R : ℝ → ℝ → ℝ := fun a b => √(a ^ 2 + b ^ 2)
+L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ :=
+  fun v r z => iteratedDeriv 2 (fun t => v t z) r + 3 / r * deriv (fun t => v t z) r + iteratedDeriv 2 (v r) z
+SA :
+  ∀ (f : (ℝ × ℝ) × ℝ → ℝ),
+    ContDiff ℝ N f → ∀ (a b z : ℝ), HasDerivAt (fun t => f ((t, b), z)) (deriv (fun t => f ((t, b), z)) a) a
+SB :
+  ∀ (f : (ℝ × ℝ) × ℝ → ℝ),
+    ContDiff ℝ N f → ∀ (a b z : ℝ), HasDerivAt (fun t => f ((a, t), z)) (deriv (fun t => f ((a, t), z)) b) b
+SZ :
+  ∀ (f : (ℝ × ℝ) × ℝ → ℝ),
+    ContDiff ℝ N f → ∀ (a b z : ℝ), HasDerivAt (fun t => f ((a, b), t)) (deriv (fun t => f ((a, b), t)) z) z
+ADDa :
+  ∀ (f g : (ℝ × ℝ) × ℝ → ℝ),
+    ContDiff ℝ N f →
+      ContDiff ℝ N g →
+        ∀ (a b z : ℝ),
+          deriv (fun t => f ((t, b), z) + g ((t, b), z)) a =
+            deriv (fun t => f ((t, b), z)) a + deriv (fun t => g ((t, b), z)) a
+ADDb :
+  ∀ (f g : (ℝ × ℝ) × ℝ → ℝ),
+    ContDiff ℝ N f →
+      ContDiff ℝ N g →
+        ∀ (a b z : ℝ),
+          deriv (fun t => f ((a, t), z) + g ((a, t), z)) b =
+            deriv (fun t => f ((a, t), z)) b + deriv (fun t => g ((a, t), z)) b
+ADDz :
+  ∀ (f g : (ℝ × ℝ) × ℝ → ℝ),
+    ContDiff ℝ N f →
+      ContDiff ℝ N g →
+        ∀ (a b z : ℝ),
+          deriv (fun t => f ((a, b), t) + g ((a, b), t)) z =
+            deriv (fun t => f ((a, b), t)) z + deriv (fun t => g ((a, b), t)) z
+r2 : ∀ (a b : ℝ), R a b ^ 2 = a ^ 2 + b ^ 2
+Rzero : ∀ (a b : ℝ), R a b = 0 → a = 0 ∧ b = 0
+RA : ∀ (a b : ℝ), 0 < R a b → HasDerivAt (fun t => R t b) (a / R a b) a
+RB : ∀ (a b : ℝ), 0 < R a b → HasDerivAt (fun t => R a t) (b / R a b) b
+rho : ℝ → ℝ
+hrho : ContDiff ℝ (↑⊤) rho
+rhoEven : Function.Even rho
+rhoInner : ∀ (r : ℝ), |r| ≤ 1 → rho r = 1
+rhoOuter : ∀ (r : ℝ), 2 ≤ |r| → rho r = 0
+y : ℝ → ℝ → ℝ := fun r z => rho r * Y r z
+yc : (ℝ × ℝ) × ℝ → ℝ := fun x => y (R x.1.1 x.1.2) x.2
+bc : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ :=
+  fun x =>
+    ((-x.1.1 * deriv (y (R x.1.1 x.1.2)) x.2, -x.1.2 * deriv (y (R x.1.1 x.1.2)) x.2),
+      2 * y (R x.1.1 x.1.2) x.2 + R x.1.1 x.1.2 * deriv (fun r => y r x.2) (R x.1.1 x.1.2))
+Omega : ℝ → ℝ → ℝ := fun r z => if r = 0 then 0 else -L5 y r z
+Oc : (ℝ × ℝ) × ℝ → ℝ := fun x => Omega (R x.1.1 x.1.2) x.2
+chi : ℝ → ℝ
+hchi : ContDiff ℝ (↑⊤) chi
+chiEven : Function.Even chi
+chiInner : ∀ (r : ℝ), |r| ≤ 1 / 4 → chi r = 1
+chiOuter : ∀ (r : ℝ), 1 / 2 ≤ |r| → chi r = 0
+d : ℝ
+hd : 0 < d
+hdmax : d ≤ 1 / 4
+gamma sigma : ℝ
+ell : ℝ := (d ^ 4)⁻¹
+A : ℝ → ℝ := fun z => Real.exp (-z ^ 2)
+B : ℝ → ℝ := fun z => -2 * z * Real.exp (-z ^ 2)
+f : ℝ → ℝ := fun r => chi r / (r ^ 2 + d ^ 2)
+g : ℝ → ℝ := fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2
+F : ℝ → ℝ → ℝ := fun r z => gamma * (f r * A (z / ell) + sigma * g r * B z)
+Fc : (ℝ × ℝ) × ℝ → ℝ := fun x => F (R x.1.1 x.1.2) x.2
+wc : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ := fun x => ((-x.1.2 * Fc x, x.1.1 * Fc x), 0)
+uc : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ := fun x => bc x + wc x
+J : ℝ → ℝ → ℝ := fun r z => -deriv (F r) z
+u1 : ℝ → ℝ → ℝ → ℝ := fun a b z => (uc ((a, b), z)).1.1
+u2 : ℝ → ℝ → ℝ → ℝ := fun a b z => (uc ((a, b), z)).1.2
+u3 : ℝ → ℝ → ℝ → ℝ := fun a b z => (uc ((a, b), z)).2
+curl1 : ℝ → ℝ → ℝ → ℝ := fun a b z => deriv (fun t => u3 a t z) b - deriv (u2 a b) z
+curl2 : ℝ → ℝ → ℝ → ℝ := fun a b z => deriv (u1 a b) z - deriv (fun t => u3 t b z) a
+curl3 : ℝ → ℝ → ℝ → ℝ := fun a b z => deriv (fun t => u2 t b z) a - deriv (fun t => u1 a t z) b
+sf : SchwartzMap ((ℝ × ℝ) × ℝ) ℝ
+sw su : SchwartzMap ((ℝ × ℝ) × ℝ) ((ℝ × ℝ) × ℝ)
+so : SchwartzMap ((ℝ × ℝ) × ℝ) ℝ
+hsf :
+  ∀ (x : (ℝ × ℝ) × ℝ),
+    sf x =
+      (fun x =>
+          (fun r z =>
+              gamma *
+                ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                  sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                    (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+            ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+        x
+hsw :
+  ∀ (x : (ℝ × ℝ) × ℝ),
+    sw x =
+      (fun x =>
+          ((-x.1.2 *
+                (fun x =>
+                    (fun r z =>
+                        gamma *
+                          ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                            sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                              (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                      ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                  x,
+              x.1.1 *
+                (fun x =>
+                    (fun r z =>
+                        gamma *
+                          ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                            sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                              (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                      ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                  x),
+            0))
+        x
+hsu :
+  ∀ (x : (ℝ × ℝ) × ℝ),
+    su x =
+      (fun x =>
+          (fun x =>
+                ((-x.1.1 *
+                      deriv
+                        ((fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2))
+                        x.2,
+                    -x.1.2 *
+                      deriv
+                        ((fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2))
+                        x.2),
+                  2 *
+                      (fun r z =>
+                          rho r *
+                            (fun r z =>
+                                2 / Real.pi *
+                                  ∫ (θ : ℝ) in 0..Real.pi,
+                                    Real.sin θ ^ 2 *
+                                      (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                              r z)
+                        ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2 +
+                    (fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2 *
+                      deriv
+                        (fun r =>
+                          (fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            r x.2)
+                        ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2)))
+              x +
+            (fun x =>
+                ((-x.1.2 *
+                      (fun x =>
+                          (fun r z =>
+                              gamma *
+                                ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                                  sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                    (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                            ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                        x,
+                    x.1.1 *
+                      (fun x =>
+                          (fun r z =>
+                              gamma *
+                                ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                                  sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                    (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                            ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                        x),
+                  0))
+              x)
+        x
+hso :
+  ∀ (x : (ℝ × ℝ) × ℝ),
+    so x =
+      (fun x =>
+          (fun r z =>
+              if r = 0 then 0
+              else
+                -(fun f r z =>
+                      iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                    (fun r z =>
+                      rho r *
+                        (fun r z =>
+                            2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 *
+                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                          r z)
+                    r z)
+            ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+        x
+cf :
+  ContDiff ℝ ↑⊤ fun x =>
+    (fun r z =>
+        gamma *
+          ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+            sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r * (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+      ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2
+cw :
+  ContDiff ℝ ↑⊤ fun x =>
+    ((-x.1.2 *
+          (fun x =>
+              (fun r z =>
+                  gamma *
+                    ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                      sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                        (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+            x,
+        x.1.1 *
+          (fun x =>
+              (fun r z =>
+                  gamma *
+                    ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                      sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                        (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+            x),
+      0)
+cu :
+  ContDiff ℝ ↑⊤ fun x =>
+    (fun x =>
+          ((-x.1.1 *
+                deriv
+                  ((fun r z =>
+                      rho r *
+                        (fun r z =>
+                            2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 *
+                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                          r z)
+                    ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2))
+                  x.2,
+              -x.1.2 *
+                deriv
+                  ((fun r z =>
+                      rho r *
+                        (fun r z =>
+                            2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 *
+                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                          r z)
+                    ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2))
+                  x.2),
+            2 *
+                (fun r z =>
+                    rho r *
+                      (fun r z =>
+                          2 / Real.pi *
+                            ∫ (θ : ℝ) in 0..Real.pi,
+                              Real.sin θ ^ 2 *
+                                (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                        r z)
+                  ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2 +
+              (fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2 *
+                deriv
+                  (fun r =>
+                    (fun r z =>
+                        rho r *
+                          (fun r z =>
+                              2 / Real.pi *
+                                ∫ (θ : ℝ) in 0..Real.pi,
+                                  Real.sin θ ^ 2 *
+                                    (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                            r z)
+                      r x.2)
+                  ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2)))
+        x +
+      (fun x =>
+          ((-x.1.2 *
+                (fun x =>
+                    (fun r z =>
+                        gamma *
+                          ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                            sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                              (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                      ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                  x,
+              x.1.1 *
+                (fun x =>
+                    (fun r z =>
+                        gamma *
+                          ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                            sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                              (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                      ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                  x),
+            0))
+        x
+vanish :
+  ∀ (x : (ℝ × ℝ) × ℝ),
+    1 / 2 ≤ (fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2 →
+      (fun x =>
+              (fun r z =>
+                  gamma *
+                    ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                      sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                        (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+            x =
+          0 ∧
+        (fun x =>
+              ((-x.1.2 *
+                    (fun x =>
+                        (fun r z =>
+                            gamma *
+                              ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                                sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                  (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                          ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                      x,
+                  x.1.1 *
+                    (fun x =>
+                        (fun r z =>
+                            gamma *
+                              ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                                sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                  (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                          ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                      x),
+                0))
+            x =
+          0
+jets :
+  ∀ (n : ℕ) (x : (ℝ × ℝ) × ℝ),
+    1 / 2 < (fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2 →
+      iteratedFDeriv ℝ n
+          (fun x =>
+            (fun r z =>
+                gamma *
+                  ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                    sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                      (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+              ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+          x =
+        0
+axis :
+  ∀ (z : ℝ),
+    (fun x =>
+            ((-x.1.2 *
+                  (fun x =>
+                      (fun r z =>
+                          gamma *
+                            ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                              sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                        ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                    x,
+                x.1.1 *
+                  (fun x =>
+                      (fun r z =>
+                          gamma *
+                            ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                              sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                        ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                    x),
+              0))
+          ((0, 0), z) =
+        0 ∧
+      (fun x =>
+            (fun x =>
+                  ((-x.1.1 *
+                        deriv
+                          ((fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2))
+                          x.2,
+                      -x.1.2 *
+                        deriv
+                          ((fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2))
+                          x.2),
+                    2 *
+                        (fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2 +
+                      (fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2 *
+                        deriv
+                          (fun r =>
+                            (fun r z =>
+                                rho r *
+                                  (fun r z =>
+                                      2 / Real.pi *
+                                        ∫ (θ : ℝ) in 0..Real.pi,
+                                          Real.sin θ ^ 2 *
+                                            (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ)
+                                              z)
+                                    r z)
+                              r x.2)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2)))
+                x +
+              (fun x =>
+                  ((-x.1.2 *
+                        (fun x =>
+                            (fun r z =>
+                                gamma *
+                                  ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                                    sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                      (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                              ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                          x,
+                      x.1.1 *
+                        (fun x =>
+                            (fun r z =>
+                                gamma *
+                                  ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                                    sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                      (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                              ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                          x),
+                    0))
+                x)
+          ((0, 0), z) =
+        ((0, 0), 2 * Real.exp (-z ^ 2))
+cbg :
+  ContDiff ℝ ↑⊤ fun p =>
+    (((fun a b z =>
+            -a *
+              deriv
+                ((fun r z =>
+                    rho r *
+                      (fun r z =>
+                          2 / Real.pi *
+                            ∫ (θ : ℝ) in 0..Real.pi,
+                              Real.sin θ ^ 2 *
+                                (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                        r z)
+                  ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                z)
+          p.1.1 p.1.2 p.2,
+        (fun a b z =>
+            -b *
+              deriv
+                ((fun r z =>
+                    rho r *
+                      (fun r z =>
+                          2 / Real.pi *
+                            ∫ (θ : ℝ) in 0..Real.pi,
+                              Real.sin θ ^ 2 *
+                                (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                        r z)
+                  ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                z)
+          p.1.1 p.1.2 p.2),
+      (fun a b z =>
+          2 *
+              (fun r z =>
+                  rho r *
+                    (fun r z =>
+                        2 / Real.pi *
+                          ∫ (θ : ℝ) in 0..Real.pi,
+                            Real.sin θ ^ 2 *
+                              (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                      r z)
+                ((fun a b => √(a ^ 2 + b ^ 2)) a b) z +
+            (fun a b => √(a ^ 2 + b ^ 2)) a b *
+              deriv
+                (fun t =>
+                  (fun r z =>
+                      rho r *
+                        (fun r z =>
+                            2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 *
+                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                          r z)
+                    t z)
+                ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+        p.1.1 p.1.2 p.2)
+co :
+  ContDiff ℝ ↑⊤ fun p =>
+    if 0 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 then
+      (fun r z =>
+          -(fun f r z =>
+                iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+              (fun r z =>
+                rho r *
+                  (fun r z =>
+                      2 / Real.pi *
+                        ∫ (θ : ℝ) in 0..Real.pi,
+                          Real.sin θ ^ 2 * (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                    r z)
+              r z)
+        ((fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2) p.2
+    else 0
+ident :
+  ∀ (a b z : ℝ),
+    deriv
+              (fun t =>
+                (fun a b z =>
+                    -a *
+                      deriv
+                        ((fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                        z)
+                  t b z)
+              a +
+            deriv
+              (fun t =>
+                (fun a b z =>
+                    -b *
+                      deriv
+                        ((fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                        z)
+                  a t z)
+              b +
+          deriv
+            ((fun a b z =>
+                2 *
+                    (fun r z =>
+                        rho r *
+                          (fun r z =>
+                              2 / Real.pi *
+                                ∫ (θ : ℝ) in 0..Real.pi,
+                                  Real.sin θ ^ 2 *
+                                    (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                            r z)
+                      ((fun a b => √(a ^ 2 + b ^ 2)) a b) z +
+                  (fun a b => √(a ^ 2 + b ^ 2)) a b *
+                    deriv
+                      (fun t =>
+                        (fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          t z)
+                      ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+              a b)
+            z =
+        0 ∧
+      deriv
+              (fun t =>
+                (fun a b z =>
+                    2 *
+                        (fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) a b) z +
+                      (fun a b => √(a ^ 2 + b ^ 2)) a b *
+                        deriv
+                          (fun t =>
+                            (fun r z =>
+                                rho r *
+                                  (fun r z =>
+                                      2 / Real.pi *
+                                        ∫ (θ : ℝ) in 0..Real.pi,
+                                          Real.sin θ ^ 2 *
+                                            (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ)
+                                              z)
+                                    r z)
+                              t z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                  a t z)
+              b -
+            deriv
+              ((fun a b z =>
+                  -b *
+                    deriv
+                      ((fun r z =>
+                          rho r *
+                            (fun r z =>
+                                2 / Real.pi *
+                                  ∫ (θ : ℝ) in 0..Real.pi,
+                                    Real.sin θ ^ 2 *
+                                      (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                              r z)
+                        ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                      z)
+                a b)
+              z =
+          -b *
+            (fun p =>
+                if 0 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 then
+                  (fun r z =>
+                      -(fun f r z =>
+                            iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r +
+                              iteratedDeriv 2 (f r) z)
+                          (fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          r z)
+                    ((fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2) p.2
+                else 0)
+              ((a, b), z) ∧
+        deriv
+                ((fun a b z =>
+                    -a *
+                      deriv
+                        ((fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                        z)
+                  a b)
+                z -
+              deriv
+                (fun t =>
+                  (fun a b z =>
+                      2 *
+                          (fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            ((fun a b => √(a ^ 2 + b ^ 2)) a b) z +
+                        (fun a b => √(a ^ 2 + b ^ 2)) a b *
+                          deriv
+                            (fun t =>
+                              (fun r z =>
+                                  rho r *
+                                    (fun r z =>
+                                        2 / Real.pi *
+                                          ∫ (θ : ℝ) in 0..Real.pi,
+                                            Real.sin θ ^ 2 *
+                                              (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ)
+                                                z)
+                                      r z)
+                                t z)
+                            ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                    t b z)
+                a =
+            a *
+              (fun p =>
+                  if 0 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 then
+                    (fun r z =>
+                        -(fun f r z =>
+                              iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r +
+                                iteratedDeriv 2 (f r) z)
+                            (fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            r z)
+                      ((fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2) p.2
+                  else 0)
+                ((a, b), z) ∧
+          deriv
+                (fun t =>
+                  (fun a b z =>
+                      -b *
+                        deriv
+                          ((fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                          z)
+                    t b z)
+                a -
+              deriv
+                (fun t =>
+                  (fun a b z =>
+                      -a *
+                        deriv
+                          ((fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                          z)
+                    a t z)
+                b =
+            0
+supportO :
+  ∀ (p : (ℝ × ℝ) × ℝ),
+    (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 < 1 ∨ 2 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 →
+      (fun p =>
+            if 0 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 then
+              (fun r z =>
+                  -(fun f r z =>
+                        iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                      (fun r z =>
+                        rho r *
+                          (fun r z =>
+                              2 / Real.pi *
+                                ∫ (θ : ℝ) in 0..Real.pi,
+                                  Real.sin θ ^ 2 *
+                                    (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                            r z)
+                      r z)
+                ((fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2) p.2
+            else 0)
+          p =
+        0
+offO :
+  ∀ (a b z : ℝ),
+    0 < (fun a b => √(a ^ 2 + b ^ 2)) a b →
+      (fun p =>
+            if 0 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 then
+              (fun r z =>
+                  -(fun f r z =>
+                        iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                      (fun r z =>
+                        rho r *
+                          (fun r z =>
+                              2 / Real.pi *
+                                ∫ (θ : ℝ) in 0..Real.pi,
+                                  Real.sin θ ^ 2 *
+                                    (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                            r z)
+                      r z)
+                ((fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2) p.2
+            else 0)
+          ((a, b), z) =
+        (fun r z =>
+            -(fun f r z =>
+                  iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                (fun r z =>
+                  rho r *
+                    (fun r z =>
+                        2 / Real.pi *
+                          ∫ (θ : ℝ) in 0..Real.pi,
+                            Real.sin θ ^ 2 *
+                              (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                      r z)
+                r z)
+          ((fun a b => √(a ^ 2 + b ^ 2)) a b) z
+axisO :
+  ∀ (z : ℝ),
+    (fun p =>
+          if 0 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 then
+            (fun r z =>
+                -(fun f r z =>
+                      iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                    (fun r z =>
+                      rho r *
+                        (fun r z =>
+                            2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 *
+                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                          r z)
+                    r z)
+              ((fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2) p.2
+          else 0)
+        ((0, 0), z) =
+      0
+b1 : ℝ → ℝ → ℝ → ℝ := fun a b z => -a * deriv (y (R a b)) z
+b2 : ℝ → ℝ → ℝ → ℝ := fun a b z => -b * deriv (y (R a b)) z
+b3 : ℝ → ℝ → ℝ → ℝ := fun a b z => 2 * y (R a b) z + R a b * deriv (fun r => y r z) (R a b)
+w1 : ℝ → ℝ → ℝ → ℝ := fun a b z => -b * Fc ((a, b), z)
+w2 : ℝ → ℝ → ℝ → ℝ := fun a b z => a * Fc ((a, b), z)
+cb : ContDiff ℝ N bc
+cb1 : ContDiff ℝ N fun x => b1 x.1.1 x.1.2 x.2
+cb2 : ContDiff ℝ N fun x => b2 x.1.1 x.1.2 x.2
+cw1 : ContDiff ℝ N fun x => w1 x.1.1 x.1.2 x.2
+cw2 : ContDiff ℝ N fun x => w2 x.1.1 x.1.2 x.2
+ocid : ∀ (a b z : ℝ), (if 0 < R a b then -L5 y (R a b) z else 0) = Oc ((a, b), z)
+old :
+  ∀ (a b z : ℝ),
+    deriv (fun t => b1 t b z) a + deriv (fun t => b2 a t z) b + deriv (b3 a b) z = 0 ∧
+      deriv (fun t => b3 a t z) b - deriv (b2 a b) z = -b * Oc ((a, b), z) ∧
+        deriv (b1 a b) z - deriv (fun t => b3 t b z) a = a * Oc ((a, b), z) ∧
+          deriv (fun t => b2 t b z) a - deriv (fun t => b1 a t z) b = 0
+cd : ContDiff ℝ N fun r => r ^ 2 + d ^ 2
+cff : ContDiff ℝ N f
+cgg : ContDiff ℝ N g
+crF : ∀ (z : ℝ), ContDiff ℝ N fun r => F r z
+da : ∀ (a b z : ℝ), 0 < R a b → deriv (fun t => Fc ((t, b), z)) a = deriv (fun r => F r z) (R a b) * (a / R a b)
+db : ∀ (a b z : ℝ), 0 < R a b → deriv (fun t => Fc ((a, t), z)) b = deriv (fun r => F r z) (R a b) * (b / R a b)
+wd : ∀ (a b z : ℝ), -b * deriv (fun t => Fc ((t, b), z)) a + a * deriv (fun t => Fc ((a, t), z)) b = 0
+euler :
+  ∀ (a b z : ℝ),
+    a * deriv (fun t => Fc ((t, b), z)) a + b * deriv (fun t => Fc ((a, t), z)) b =
+      R a b * deriv (fun r => F r z) (R a b)
+w1a : ∀ (a b z : ℝ), deriv (fun t => w1 t b z) a = -b * deriv (fun t => Fc ((t, b), z)) a
+w2b : ∀ (a b z : ℝ), deriv (fun t => w2 a t z) b = a * deriv (fun t => Fc ((a, t), z)) b
+w2a : ∀ (a b z : ℝ), deriv (fun t => w2 t b z) a = Fc ((a, b), z) + a * deriv (fun t => Fc ((t, b), z)) a
+w1b : ∀ (a b z : ℝ), deriv (fun t => w1 a t z) b = -Fc ((a, b), z) - b * deriv (fun t => Fc ((a, t), z)) b
+w1z : ∀ (a b z : ℝ), deriv (w1 a b) z = b * J (R a b) z
+w2z : ∀ (a b z : ℝ), deriv (w2 a b) z = -a * J (R a b) z
+u1eq : u1 = fun a b z => b1 a b z + w1 a b z
+u2eq : u2 = fun a b z => b2 a b z + w2 a b z
+u3eq : u3 = b3
+u1a : ∀ (a b z : ℝ), deriv (fun t => u1 t b z) a = deriv (fun t => b1 t b z) a + deriv (fun t => w1 t b z) a
+u2a : ∀ (a b z : ℝ), deriv (fun t => u2 t b z) a = deriv (fun t => b2 t b z) a + deriv (fun t => w2 t b z) a
+u1b : ∀ (a b z : ℝ), deriv (fun t => u1 a t z) b = deriv (fun t => b1 a t z) b + deriv (fun t => w1 a t z) b
+u2b : ∀ (a b z : ℝ), deriv (fun t => u2 a t z) b = deriv (fun t => b2 a t z) b + deriv (fun t => w2 a t z) b
+u1z : ∀ (a b z : ℝ), deriv (u1 a b) z = deriv (b1 a b) z + deriv (w1 a b) z
+u2z : ∀ (a b z : ℝ), deriv (u2 a b) z = deriv (b2 a b) z + deriv (w2 a b) z
+full :
+  ∀ (a b z : ℝ),
+    deriv (fun t => u1 t b z) a + deriv (fun t => u2 a t z) b + deriv (u3 a b) z = 0 ∧
+      curl1 a b z = -b * Oc ((a, b), z) + a * J (R a b) z ∧
+        curl2 a b z = a * Oc ((a, b), z) + b * J (R a b) z ∧
+          curl3 a b z = 2 * F (R a b) z + R a b * deriv (fun r => F r z) (R a b)
+cr : Continuous fun x => R x.1.1 x.1.2
+suppF : tsupport Fc ⊆ {x | R x.1.1 x.1.2 ≤ 1 / 2}
+outO : ∀ (x : (ℝ × ℝ) × ℝ), R x.1.1 x.1.2 < 1 ∨ 2 < R x.1.1 x.1.2 → Oc x = 0
+suppO : tsupport Oc ⊆ {x | 1 ≤ R x.1.1 x.1.2 ∧ R x.1.1 x.1.2 ≤ 2}
+z : ℝ
+ho : Oc ((0, 0), z) = 0
+⊢ 2 * F (√(0 ^ 2 + 0 ^ 2)) z + √(0 ^ 2 + 0 ^ 2) * deriv (fun r => F r z) √(0 ^ 2 + 0 ^ 2) = 2 * F 0 z
+/local/brk/data/artifacts/attempt_bc9e33b43592485e9f2b681bfeabc957/Candidate.lean:228:5: error: Tactic `rfl` failed: The left-hand side
+  ((-a * deriv (y (R a b)) z, -b * deriv (y (R a b)) z), 2 * y (R a b) z + R a b * deriv (fun r => y r z) (R a b)) +
+    ((-b * F (R a b) z, a * F (R a b) z), 0)
+is not definitionally equal to the right-hand side
+  ((-a * deriv (y (R a b)) z - b * F (R a b) z, -b * deriv (y (R a b)) z + a * F (R a b) z),
+    2 * y (R a b) z + R a b * deriv (fun r => y r z) (R a b))
+
+GD :
+  have N := ↑⊤;
+  have q := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  have Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z;
+  have L5 := fun f r z =>
+    iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z;
+  have R := fun a b => √(a ^ 2 + b ^ 2);
+  ∀ (ρ : ℝ → ℝ),
+    ContDiff ℝ N ρ →
+      Function.Even ρ →
+        (∀ (r : ℝ), |r| ≤ 1 → ρ r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → ρ r = 0) →
+            have y := fun r z => ρ r * Y r z;
+            have Ω := fun r z => -L5 y r z;
+            have Ωc := fun p => if 0 < R p.1.1 p.1.2 then Ω (R p.1.1 p.1.2) p.2 else 0;
+            have b1 := fun a b z => -a * deriv (y (R a b)) z;
+            have b2 := fun a b z => -b * deriv (y (R a b)) z;
+            have b3 := fun a b z => 2 * y (R a b) z + R a b * deriv (fun t => y t z) (R a b);
+            (ContDiff ℝ N fun p => ((b1 p.1.1 p.1.2 p.2, b2 p.1.1 p.1.2 p.2), b3 p.1.1 p.1.2 p.2)) ∧
+              ContDiff ℝ N Ωc ∧
+                (∀ (a b z : ℝ),
+                    deriv (fun t => b1 t b z) a + deriv (fun t => b2 a t z) b + deriv (b3 a b) z = 0 ∧
+                      deriv (fun t => b3 a t z) b - deriv (b2 a b) z = -b * Ωc ((a, b), z) ∧
+                        deriv (b1 a b) z - deriv (fun t => b3 t b z) a = a * Ωc ((a, b), z) ∧
+                          deriv (fun t => b2 t b z) a - deriv (fun t => b1 a t z) b = 0) ∧
+                  (∀ (p : (ℝ × ℝ) × ℝ), R p.1.1 p.1.2 < 1 ∨ 2 < R p.1.1 p.1.2 → Ωc p = 0) ∧
+                    (∀ (a b z : ℝ), 0 < R a b → Ωc ((a, b), z) = Ω (R a b) z) ∧ ∀ (z : ℝ), Ωc ((0, 0), z) = 0
+SW :
+  have N := ↑⊤;
+  have q := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  have Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z;
+  have R := fun a b => √(a ^ 2 + b ^ 2);
+  have L5 := fun f r z =>
+    iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z;
+  ∀ (rho : ℝ → ℝ),
+    ContDiff ℝ N rho →
+      Function.Even rho →
+        (∀ (r : ℝ), |r| ≤ 1 → rho r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → rho r = 0) →
+            have y := fun r z => rho r * Y r z;
+            have yc := fun x => y (R x.1.1 x.1.2) x.2;
+            have bc := fun x =>
+              ((-x.1.1 * deriv (y (R x.1.1 x.1.2)) x.2, -x.1.2 * deriv (y (R x.1.1 x.1.2)) x.2),
+                2 * y (R x.1.1 x.1.2) x.2 + R x.1.1 x.1.2 * deriv (fun r => y r x.2) (R x.1.1 x.1.2));
+            have Omega := fun r z => if r = 0 then 0 else -L5 y r z;
+            have Oc := fun x => Omega (R x.1.1 x.1.2) x.2;
+            ∀ (chi : ℝ → ℝ),
+              ContDiff ℝ N chi →
+                Function.Even chi →
+                  (∀ (r : ℝ), |r| ≤ 1 / 4 → chi r = 1) →
+                    (∀ (r : ℝ), 1 / 2 ≤ |r| → chi r = 0) →
+                      ∀ (d : ℝ),
+                        0 < d →
+                          d ≤ 1 / 4 →
+                            ∀ (gamma sigma : ℝ),
+                              have ell := (d ^ 4)⁻¹;
+                              have A := fun z => Real.exp (-z ^ 2);
+                              have B := fun z => -2 * z * Real.exp (-z ^ 2);
+                              have f := fun r => chi r / (r ^ 2 + d ^ 2);
+                              have g := fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2;
+                              have F := fun r z => gamma * (f r * A (z / ell) + sigma * g r * B z);
+                              have Fc := fun x => F (R x.1.1 x.1.2) x.2;
+                              have wc := fun x => ((-x.1.2 * Fc x, x.1.1 * Fc x), 0);
+                              have uc := fun x => bc x + wc x;
+                              ∃ sf sw su so,
+                                (∀ (x : (ℝ × ℝ) × ℝ), sf x = Fc x) ∧
+                                  (∀ (x : (ℝ × ℝ) × ℝ), sw x = wc x) ∧
+                                    (∀ (x : (ℝ × ℝ) × ℝ), su x = uc x) ∧
+                                      (∀ (x : (ℝ × ℝ) × ℝ), so x = Oc x) ∧
+                                        ContDiff ℝ N Fc ∧
+                                          ContDiff ℝ N wc ∧
+                                            ContDiff ℝ N uc ∧
+                                              (∀ (x : (ℝ × ℝ) × ℝ), 1 / 2 ≤ R x.1.1 x.1.2 → Fc x = 0 ∧ wc x = 0) ∧
+                                                (∀ (n : ℕ) (x : (ℝ × ℝ) × ℝ),
+                                                    1 / 2 < R x.1.1 x.1.2 → iteratedFDeriv ℝ n Fc x = 0) ∧
+                                                  ∀ (z : ℝ),
+                                                    wc ((0, 0), z) = 0 ∧
+                                                      uc ((0, 0), z) = ((0, 0), 2 * Real.exp (-z ^ 2))
+N : WithTop ℕ∞ := ↑⊤
+q : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (theta : ℝ) in 0..Real.pi, Real.sin theta ^ 2 * q (r * Real.cos theta) z
+R : ℝ → ℝ → ℝ := fun a b => √(a ^ 2 + b ^ 2)
+L5 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ :=
+  fun v r z => iteratedDeriv 2 (fun t => v t z) r + 3 / r * deriv (fun t => v t z) r + iteratedDeriv 2 (v r) z
+SA :
+  ∀ (f : (ℝ × ℝ) × ℝ → ℝ),
+    ContDiff ℝ N f → ∀ (a b z : ℝ), HasDerivAt (fun t => f ((t, b), z)) (deriv (fun t => f ((t, b), z)) a) a
+SB :
+  ∀ (f : (ℝ × ℝ) × ℝ → ℝ),
+    ContDiff ℝ N f → ∀ (a b z : ℝ), HasDerivAt (fun t => f ((a, t), z)) (deriv (fun t => f ((a, t), z)) b) b
+SZ :
+  ∀ (f : (ℝ × ℝ) × ℝ → ℝ),
+    ContDiff ℝ N f → ∀ (a b z : ℝ), HasDerivAt (fun t => f ((a, b), t)) (deriv (fun t => f ((a, b), t)) z) z
+ADDa :
+  ∀ (f g : (ℝ × ℝ) × ℝ → ℝ),
+    ContDiff ℝ N f →
+      ContDiff ℝ N g →
+        ∀ (a b z : ℝ),
+          deriv (fun t => f ((t, b), z) + g ((t, b), z)) a =
+            deriv (fun t => f ((t, b), z)) a + deriv (fun t => g ((t, b), z)) a
+ADDb :
+  ∀ (f g : (ℝ × ℝ) × ℝ → ℝ),
+    ContDiff ℝ N f →
+      ContDiff ℝ N g →
+        ∀ (a b z : ℝ),
+          deriv (fun t => f ((a, t), z) + g ((a, t), z)) b =
+            deriv (fun t => f ((a, t), z)) b + deriv (fun t => g ((a, t), z)) b
+ADDz :
+  ∀ (f g : (ℝ × ℝ) × ℝ → ℝ),
+    ContDiff ℝ N f →
+      ContDiff ℝ N g →
+        ∀ (a b z : ℝ),
+          deriv (fun t => f ((a, b), t) + g ((a, b), t)) z =
+            deriv (fun t => f ((a, b), t)) z + deriv (fun t => g ((a, b), t)) z
+r2 : ∀ (a b : ℝ), R a b ^ 2 = a ^ 2 + b ^ 2
+Rzero : ∀ (a b : ℝ), R a b = 0 → a = 0 ∧ b = 0
+RA : ∀ (a b : ℝ), 0 < R a b → HasDerivAt (fun t => R t b) (a / R a b) a
+RB : ∀ (a b : ℝ), 0 < R a b → HasDerivAt (fun t => R a t) (b / R a b) b
+rho : ℝ → ℝ
+hrho : ContDiff ℝ (↑⊤) rho
+rhoEven : Function.Even rho
+rhoInner : ∀ (r : ℝ), |r| ≤ 1 → rho r = 1
+rhoOuter : ∀ (r : ℝ), 2 ≤ |r| → rho r = 0
+y : ℝ → ℝ → ℝ := fun r z => rho r * Y r z
+yc : (ℝ × ℝ) × ℝ → ℝ := fun x => y (R x.1.1 x.1.2) x.2
+bc : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ :=
+  fun x =>
+    ((-x.1.1 * deriv (y (R x.1.1 x.1.2)) x.2, -x.1.2 * deriv (y (R x.1.1 x.1.2)) x.2),
+      2 * y (R x.1.1 x.1.2) x.2 + R x.1.1 x.1.2 * deriv (fun r => y r x.2) (R x.1.1 x.1.2))
+Omega : ℝ → ℝ → ℝ := fun r z => if r = 0 then 0 else -L5 y r z
+Oc : (ℝ × ℝ) × ℝ → ℝ := fun x => Omega (R x.1.1 x.1.2) x.2
+chi : ℝ → ℝ
+hchi : ContDiff ℝ (↑⊤) chi
+chiEven : Function.Even chi
+chiInner : ∀ (r : ℝ), |r| ≤ 1 / 4 → chi r = 1
+chiOuter : ∀ (r : ℝ), 1 / 2 ≤ |r| → chi r = 0
+d : ℝ
+hd : 0 < d
+hdmax : d ≤ 1 / 4
+gamma sigma : ℝ
+ell : ℝ := (d ^ 4)⁻¹
+A : ℝ → ℝ := fun z => Real.exp (-z ^ 2)
+B : ℝ → ℝ := fun z => -2 * z * Real.exp (-z ^ 2)
+f : ℝ → ℝ := fun r => chi r / (r ^ 2 + d ^ 2)
+g : ℝ → ℝ := fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2
+F : ℝ → ℝ → ℝ := fun r z => gamma * (f r * A (z / ell) + sigma * g r * B z)
+Fc : (ℝ × ℝ) × ℝ → ℝ := fun x => F (R x.1.1 x.1.2) x.2
+wc : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ := fun x => ((-x.1.2 * Fc x, x.1.1 * Fc x), 0)
+uc : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ := fun x => bc x + wc x
+J : ℝ → ℝ → ℝ := fun r z => -deriv (F r) z
+u1 : ℝ → ℝ → ℝ → ℝ := fun a b z => (uc ((a, b), z)).1.1
+u2 : ℝ → ℝ → ℝ → ℝ := fun a b z => (uc ((a, b), z)).1.2
+u3 : ℝ → ℝ → ℝ → ℝ := fun a b z => (uc ((a, b), z)).2
+curl1 : ℝ → ℝ → ℝ → ℝ := fun a b z => deriv (fun t => u3 a t z) b - deriv (u2 a b) z
+curl2 : ℝ → ℝ → ℝ → ℝ := fun a b z => deriv (u1 a b) z - deriv (fun t => u3 t b z) a
+curl3 : ℝ → ℝ → ℝ → ℝ := fun a b z => deriv (fun t => u2 t b z) a - deriv (fun t => u1 a t z) b
+sf : SchwartzMap ((ℝ × ℝ) × ℝ) ℝ
+sw su : SchwartzMap ((ℝ × ℝ) × ℝ) ((ℝ × ℝ) × ℝ)
+so : SchwartzMap ((ℝ × ℝ) × ℝ) ℝ
+hsf :
+  ∀ (x : (ℝ × ℝ) × ℝ),
+    sf x =
+      (fun x =>
+          (fun r z =>
+              gamma *
+                ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                  sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                    (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+            ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+        x
+hsw :
+  ∀ (x : (ℝ × ℝ) × ℝ),
+    sw x =
+      (fun x =>
+          ((-x.1.2 *
+                (fun x =>
+                    (fun r z =>
+                        gamma *
+                          ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                            sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                              (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                      ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                  x,
+              x.1.1 *
+                (fun x =>
+                    (fun r z =>
+                        gamma *
+                          ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                            sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                              (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                      ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                  x),
+            0))
+        x
+hsu :
+  ∀ (x : (ℝ × ℝ) × ℝ),
+    su x =
+      (fun x =>
+          (fun x =>
+                ((-x.1.1 *
+                      deriv
+                        ((fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2))
+                        x.2,
+                    -x.1.2 *
+                      deriv
+                        ((fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2))
+                        x.2),
+                  2 *
+                      (fun r z =>
+                          rho r *
+                            (fun r z =>
+                                2 / Real.pi *
+                                  ∫ (θ : ℝ) in 0..Real.pi,
+                                    Real.sin θ ^ 2 *
+                                      (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                              r z)
+                        ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2 +
+                    (fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2 *
+                      deriv
+                        (fun r =>
+                          (fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            r x.2)
+                        ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2)))
+              x +
+            (fun x =>
+                ((-x.1.2 *
+                      (fun x =>
+                          (fun r z =>
+                              gamma *
+                                ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                                  sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                    (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                            ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                        x,
+                    x.1.1 *
+                      (fun x =>
+                          (fun r z =>
+                              gamma *
+                                ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                                  sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                    (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                            ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                        x),
+                  0))
+              x)
+        x
+hso :
+  ∀ (x : (ℝ × ℝ) × ℝ),
+    so x =
+      (fun x =>
+          (fun r z =>
+              if r = 0 then 0
+              else
+                -(fun f r z =>
+                      iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                    (fun r z =>
+                      rho r *
+                        (fun r z =>
+                            2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 *
+                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                          r z)
+                    r z)
+            ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+        x
+cf :
+  ContDiff ℝ ↑⊤ fun x =>
+    (fun r z =>
+        gamma *
+          ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+            sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r * (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+      ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2
+cw :
+  ContDiff ℝ ↑⊤ fun x =>
+    ((-x.1.2 *
+          (fun x =>
+              (fun r z =>
+                  gamma *
+                    ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                      sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                        (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+            x,
+        x.1.1 *
+          (fun x =>
+              (fun r z =>
+                  gamma *
+                    ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                      sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                        (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+            x),
+      0)
+cu :
+  ContDiff ℝ ↑⊤ fun x =>
+    (fun x =>
+          ((-x.1.1 *
+                deriv
+                  ((fun r z =>
+                      rho r *
+                        (fun r z =>
+                            2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 *
+                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                          r z)
+                    ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2))
+                  x.2,
+              -x.1.2 *
+                deriv
+                  ((fun r z =>
+                      rho r *
+                        (fun r z =>
+                            2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 *
+                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                          r z)
+                    ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2))
+                  x.2),
+            2 *
+                (fun r z =>
+                    rho r *
+                      (fun r z =>
+                          2 / Real.pi *
+                            ∫ (θ : ℝ) in 0..Real.pi,
+                              Real.sin θ ^ 2 *
+                                (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                        r z)
+                  ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2 +
+              (fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2 *
+                deriv
+                  (fun r =>
+                    (fun r z =>
+                        rho r *
+                          (fun r z =>
+                              2 / Real.pi *
+                                ∫ (θ : ℝ) in 0..Real.pi,
+                                  Real.sin θ ^ 2 *
+                                    (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                            r z)
+                      r x.2)
+                  ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2)))
+        x +
+      (fun x =>
+          ((-x.1.2 *
+                (fun x =>
+                    (fun r z =>
+                        gamma *
+                          ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                            sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                              (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                      ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                  x,
+              x.1.1 *
+                (fun x =>
+                    (fun r z =>
+                        gamma *
+                          ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                            sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                              (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                      ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                  x),
+            0))
+        x
+vanish :
+  ∀ (x : (ℝ × ℝ) × ℝ),
+    1 / 2 ≤ (fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2 →
+      (fun x =>
+              (fun r z =>
+                  gamma *
+                    ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                      sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                        (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+            x =
+          0 ∧
+        (fun x =>
+              ((-x.1.2 *
+                    (fun x =>
+                        (fun r z =>
+                            gamma *
+                              ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                                sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                  (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                          ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                      x,
+                  x.1.1 *
+                    (fun x =>
+                        (fun r z =>
+                            gamma *
+                              ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                                sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                  (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                          ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                      x),
+                0))
+            x =
+          0
+jets :
+  ∀ (n : ℕ) (x : (ℝ × ℝ) × ℝ),
+    1 / 2 < (fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2 →
+      iteratedFDeriv ℝ n
+          (fun x =>
+            (fun r z =>
+                gamma *
+                  ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                    sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                      (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+              ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+          x =
+        0
+axis :
+  ∀ (z : ℝ),
+    (fun x =>
+            ((-x.1.2 *
+                  (fun x =>
+                      (fun r z =>
+                          gamma *
+                            ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                              sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                        ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                    x,
+                x.1.1 *
+                  (fun x =>
+                      (fun r z =>
+                          gamma *
+                            ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                              sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                        ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                    x),
+              0))
+          ((0, 0), z) =
+        0 ∧
+      (fun x =>
+            (fun x =>
+                  ((-x.1.1 *
+                        deriv
+                          ((fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2))
+                          x.2,
+                      -x.1.2 *
+                        deriv
+                          ((fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2))
+                          x.2),
+                    2 *
+                        (fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2 +
+                      (fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2 *
+                        deriv
+                          (fun r =>
+                            (fun r z =>
+                                rho r *
+                                  (fun r z =>
+                                      2 / Real.pi *
+                                        ∫ (θ : ℝ) in 0..Real.pi,
+                                          Real.sin θ ^ 2 *
+                                            (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ)
+                                              z)
+                                    r z)
+                              r x.2)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2)))
+                x +
+              (fun x =>
+                  ((-x.1.2 *
+                        (fun x =>
+                            (fun r z =>
+                                gamma *
+                                  ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                                    sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                      (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                              ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                          x,
+                      x.1.1 *
+                        (fun x =>
+                            (fun r z =>
+                                gamma *
+                                  ((fun r => chi r / (r ^ 2 + d ^ 2)) r * (fun z => Real.exp (-z ^ 2)) (z / (d ^ 4)⁻¹) +
+                                    sigma * (fun r => -(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) r *
+                                      (fun z => -2 * z * Real.exp (-z ^ 2)) z))
+                              ((fun a b => √(a ^ 2 + b ^ 2)) x.1.1 x.1.2) x.2)
+                          x),
+                    0))
+                x)
+          ((0, 0), z) =
+        ((0, 0), 2 * Real.exp (-z ^ 2))
+cbg :
+  ContDiff ℝ ↑⊤ fun p =>
+    (((fun a b z =>
+            -a *
+              deriv
+                ((fun r z =>
+                    rho r *
+                      (fun r z =>
+                          2 / Real.pi *
+                            ∫ (θ : ℝ) in 0..Real.pi,
+                              Real.sin θ ^ 2 *
+                                (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                        r z)
+                  ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                z)
+          p.1.1 p.1.2 p.2,
+        (fun a b z =>
+            -b *
+              deriv
+                ((fun r z =>
+                    rho r *
+                      (fun r z =>
+                          2 / Real.pi *
+                            ∫ (θ : ℝ) in 0..Real.pi,
+                              Real.sin θ ^ 2 *
+                                (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                        r z)
+                  ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                z)
+          p.1.1 p.1.2 p.2),
+      (fun a b z =>
+          2 *
+              (fun r z =>
+                  rho r *
+                    (fun r z =>
+                        2 / Real.pi *
+                          ∫ (θ : ℝ) in 0..Real.pi,
+                            Real.sin θ ^ 2 *
+                              (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                      r z)
+                ((fun a b => √(a ^ 2 + b ^ 2)) a b) z +
+            (fun a b => √(a ^ 2 + b ^ 2)) a b *
+              deriv
+                (fun t =>
+                  (fun r z =>
+                      rho r *
+                        (fun r z =>
+                            2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 *
+                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                          r z)
+                    t z)
+                ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+        p.1.1 p.1.2 p.2)
+co :
+  ContDiff ℝ ↑⊤ fun p =>
+    if 0 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 then
+      (fun r z =>
+          -(fun f r z =>
+                iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+              (fun r z =>
+                rho r *
+                  (fun r z =>
+                      2 / Real.pi *
+                        ∫ (θ : ℝ) in 0..Real.pi,
+                          Real.sin θ ^ 2 * (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                    r z)
+              r z)
+        ((fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2) p.2
+    else 0
+ident :
+  ∀ (a b z : ℝ),
+    deriv
+              (fun t =>
+                (fun a b z =>
+                    -a *
+                      deriv
+                        ((fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                        z)
+                  t b z)
+              a +
+            deriv
+              (fun t =>
+                (fun a b z =>
+                    -b *
+                      deriv
+                        ((fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                        z)
+                  a t z)
+              b +
+          deriv
+            ((fun a b z =>
+                2 *
+                    (fun r z =>
+                        rho r *
+                          (fun r z =>
+                              2 / Real.pi *
+                                ∫ (θ : ℝ) in 0..Real.pi,
+                                  Real.sin θ ^ 2 *
+                                    (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                            r z)
+                      ((fun a b => √(a ^ 2 + b ^ 2)) a b) z +
+                  (fun a b => √(a ^ 2 + b ^ 2)) a b *
+                    deriv
+                      (fun t =>
+                        (fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          t z)
+                      ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+              a b)
+            z =
+        0 ∧
+      deriv
+              (fun t =>
+                (fun a b z =>
+                    2 *
+                        (fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) a b) z +
+                      (fun a b => √(a ^ 2 + b ^ 2)) a b *
+                        deriv
+                          (fun t =>
+                            (fun r z =>
+                                rho r *
+                                  (fun r z =>
+                                      2 / Real.pi *
+                                        ∫ (θ : ℝ) in 0..Real.pi,
+                                          Real.sin θ ^ 2 *
+                                            (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ)
+                                              z)
+                                    r z)
+                              t z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                  a t z)
+              b -
+            deriv
+              ((fun a b z =>
+                  -b *
+                    deriv
+                      ((fun r z =>
+                          rho r *
+                            (fun r z =>
+                                2 / Real.pi *
+                                  ∫ (θ : ℝ) in 0..Real.pi,
+                                    Real.sin θ ^ 2 *
+                                      (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                              r z)
+                        ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                      z)
+                a b)
+              z =
+          -b *
+            (fun p =>
+                if 0 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 then
+                  (fun r z =>
+                      -(fun f r z =>
+                            iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r +
+                              iteratedDeriv 2 (f r) z)
+                          (fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          r z)
+                    ((fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2) p.2
+                else 0)
+              ((a, b), z) ∧
+        deriv
+                ((fun a b z =>
+                    -a *
+                      deriv
+                        ((fun r z =>
+                            rho r *
+                              (fun r z =>
+                                  2 / Real.pi *
+                                    ∫ (θ : ℝ) in 0..Real.pi,
+                                      Real.sin θ ^ 2 *
+                                        (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                r z)
+                          ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                        z)
+                  a b)
+                z -
+              deriv
+                (fun t =>
+                  (fun a b z =>
+                      2 *
+                          (fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            ((fun a b => √(a ^ 2 + b ^ 2)) a b) z +
+                        (fun a b => √(a ^ 2 + b ^ 2)) a b *
+                          deriv
+                            (fun t =>
+                              (fun r z =>
+                                  rho r *
+                                    (fun r z =>
+                                        2 / Real.pi *
+                                          ∫ (θ : ℝ) in 0..Real.pi,
+                                            Real.sin θ ^ 2 *
+                                              (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ)
+                                                z)
+                                      r z)
+                                t z)
+                            ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                    t b z)
+                a =
+            a *
+              (fun p =>
+                  if 0 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 then
+                    (fun r z =>
+                        -(fun f r z =>
+                              iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r +
+                                iteratedDeriv 2 (f r) z)
+                            (fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            r z)
+                      ((fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2) p.2
+                  else 0)
+                ((a, b), z) ∧
+          deriv
+                (fun t =>
+                  (fun a b z =>
+                      -b *
+                        deriv
+                          ((fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                          z)
+                    t b z)
+                a -
+              deriv
+                (fun t =>
+                  (fun a b z =>
+                      -a *
+                        deriv
+                          ((fun r z =>
+                              rho r *
+                                (fun r z =>
+                                    2 / Real.pi *
+                                      ∫ (θ : ℝ) in 0..Real.pi,
+                                        Real.sin θ ^ 2 *
+                                          (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                                  r z)
+                            ((fun a b => √(a ^ 2 + b ^ 2)) a b))
+                          z)
+                    a t z)
+                b =
+            0
+supportO :
+  ∀ (p : (ℝ × ℝ) × ℝ),
+    (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 < 1 ∨ 2 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 →
+      (fun p =>
+            if 0 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 then
+              (fun r z =>
+                  -(fun f r z =>
+                        iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                      (fun r z =>
+                        rho r *
+                          (fun r z =>
+                              2 / Real.pi *
+                                ∫ (θ : ℝ) in 0..Real.pi,
+                                  Real.sin θ ^ 2 *
+                                    (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                            r z)
+                      r z)
+                ((fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2) p.2
+            else 0)
+          p =
+        0
+offO :
+  ∀ (a b z : ℝ),
+    0 < (fun a b => √(a ^ 2 + b ^ 2)) a b →
+      (fun p =>
+            if 0 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 then
+              (fun r z =>
+                  -(fun f r z =>
+                        iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                      (fun r z =>
+                        rho r *
+                          (fun r z =>
+                              2 / Real.pi *
+                                ∫ (θ : ℝ) in 0..Real.pi,
+                                  Real.sin θ ^ 2 *
+                                    (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                            r z)
+                      r z)
+                ((fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2) p.2
+            else 0)
+          ((a, b), z) =
+        (fun r z =>
+            -(fun f r z =>
+                  iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                (fun r z =>
+                  rho r *
+                    (fun r z =>
+                        2 / Real.pi *
+                          ∫ (θ : ℝ) in 0..Real.pi,
+                            Real.sin θ ^ 2 *
+                              (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                      r z)
+                r z)
+          ((fun a b => √(a ^ 2 + b ^ 2)) a b) z
+axisO :
+  ∀ (z : ℝ),
+    (fun p =>
+          if 0 < (fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2 then
+            (fun r z =>
+                -(fun f r z =>
+                      iteratedDeriv 2 (fun t => f t z) r + 3 / r * deriv (fun t => f t z) r + iteratedDeriv 2 (f r) z)
+                    (fun r z =>
+                      rho r *
+                        (fun r z =>
+                            2 / Real.pi *
+                              ∫ (θ : ℝ) in 0..Real.pi,
+                                Real.sin θ ^ 2 *
+                                  (fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re) (r * Real.cos θ) z)
+                          r z)
+                    r z)
+              ((fun a b => √(a ^ 2 + b ^ 2)) p.1.1 p.1.2) p.2
+          else 0)
+        ((0, 0), z) =
+      0
+b1 : ℝ → ℝ → ℝ → ℝ := fun a b z => -a * deriv (y (R a b)) z
+b2 : ℝ → ℝ → ℝ → ℝ := fun a b z => -b * deriv (y (R a b)) z
+b3 : ℝ → ℝ → ℝ → ℝ := fun a b z => 2 * y (R a b) z + R a b * deriv (fun r => y r z) (R a b)
+w1 : ℝ → ℝ → ℝ → ℝ := fun a b z => -b * Fc ((a, b), z)
+w2 : ℝ → ℝ → ℝ → ℝ := fun a b z => a * Fc ((a, b), z)
+cb : ContDiff ℝ N bc
+cb1 : ContDiff ℝ N fun x => b1 x.1.1 x.1.2 x.2
+cb2 : ContDiff ℝ N fun x => b2 x.1.1 x.1.2 x.2
+cw1 : ContDiff ℝ N fun x => w1 x.1.1 x.1.2 x.2
+cw2 : ContDiff ℝ N fun x => w2 x.1.1 x.1.2 x.2
+ocid : ∀ (a b z : ℝ), (if 0 < R a b then -L5 y (R a b) z else 0) = Oc ((a, b), z)
+old :
+  ∀ (a b z : ℝ),
+    deriv (fun t => b1 t b z) a + deriv (fun t => b2 a t z) b + deriv (b3 a b) z = 0 ∧
+      deriv (fun t => b3 a t z) b - deriv (b2 a b) z = -b * Oc ((a, b), z) ∧
+        deriv (b1 a b) z - deriv (fun t => b3 t b z) a = a * Oc ((a, b), z) ∧
+          deriv (fun t => b2 t b z) a - deriv (fun t => b1 a t z) b = 0
+cd : ContDiff ℝ N fun r => r ^ 2 + d ^ 2
+cff : ContDiff ℝ N f
+cgg : ContDiff ℝ N g
+crF : ∀ (z : ℝ), ContDiff ℝ N fun r => F r z
+da : ∀ (a b z : ℝ), 0 < R a b → deriv (fun t => Fc ((t, b), z)) a = deriv (fun r => F r z) (R a b) * (a / R a b)
+db : ∀ (a b z : ℝ), 0 < R a b → deriv (fun t => Fc ((a, t), z)) b = deriv (fun r => F r z) (R a b) * (b / R a b)
+wd : ∀ (a b z : ℝ), -b * deriv (fun t => Fc ((t, b), z)) a + a * deriv (fun t => Fc ((a, t), z)) b = 0
+euler :
+  ∀ (a b z : ℝ),
+    a * deriv (fun t => Fc ((t, b), z)) a + b * deriv (fun t => Fc ((a, t), z)) b =
+      R a b * deriv (fun r => F r z) (R a b)
+w1a : ∀ (a b z : ℝ), deriv (fun t => w1 t b z) a = -b * deriv (fun t => Fc ((t, b), z)) a
+w2b : ∀ (a b z : ℝ), deriv (fun t => w2 a t z) b = a * deriv (fun t => Fc ((a, t), z)) b
+w2a : ∀ (a b z : ℝ), deriv (fun t => w2 t b z) a = Fc ((a, b), z) + a * deriv (fun t => Fc ((t, b), z)) a
+w1b : ∀ (a b z : ℝ), deriv (fun t => w1 a t z) b = -Fc ((a, b), z) - b * deriv (fun t => Fc ((a, t), z)) b
+w1z : ∀ (a b z : ℝ), deriv (w1 a b) z = b * J (R a b) z
+w2z : ∀ (a b z : ℝ), deriv (w2 a b) z = -a * J (R a b) z
+u1eq : u1 = fun a b z => b1 a b z + w1 a b z
+u2eq : u2 = fun a b z => b2 a b z + w2 a b z
+u3eq : u3 = b3
+u1a : ∀ (a b z : ℝ), deriv (fun t => u1 t b z) a = deriv (fun t => b1 t b z) a + deriv (fun t => w1 t b z) a
+u2a : ∀ (a b z : ℝ), deriv (fun t => u2 t b z) a = deriv (fun t => b2 t b z) a + deriv (fun t => w2 t b z) a
+u1b : ∀ (a b z : ℝ), deriv (fun t => u1 a t z) b = deriv (fun t => b1 a t z) b + deriv (fun t => w1 a t z) b
+u2b : ∀ (a b z : ℝ), deriv (fun t => u2 a t z) b = deriv (fun t => b2 a t z) b + deriv (fun t => w2 a t z) b
+u1z : ∀ (a b z : ℝ), deriv (u1 a b) z = deriv (b1 a b) z + deriv (w1 a b) z
+u2z : ∀ (a b z : ℝ), deriv (u2 a b) z = deriv (b2 a b) z + deriv (w2 a b) z
+full :
+  ∀ (a b z : ℝ),
+    deriv (fun t => u1 t b z) a + deriv (fun t => u2 a t z) b + deriv (u3 a b) z = 0 ∧
+      curl1 a b z = -b * Oc ((a, b), z) + a * J (R a b) z ∧
+        curl2 a b z = a * Oc ((a, b), z) + b * J (R a b) z ∧
+          curl3 a b z = 2 * F (R a b) z + R a b * deriv (fun r => F r z) (R a b)
+cr : Continuous fun x => R x.1.1 x.1.2
+suppF : tsupport Fc ⊆ {x | R x.1.1 x.1.2 ≤ 1 / 2}
+outO : ∀ (x : (ℝ × ℝ) × ℝ), R x.1.1 x.1.2 < 1 ∨ 2 < R x.1.1 x.1.2 → Oc x = 0
+suppO : tsupport Oc ⊆ {x | 1 ≤ R x.1.1 x.1.2 ∧ R x.1.1 x.1.2 ≤ 2}
+a✝ b✝ z✝ theta : ℝ
+rt : R (a✝ * Real.cos theta - b✝ * Real.sin theta) (a✝ * Real.sin theta + b✝ * Real.cos theta) = R a✝ b✝
+a b z : ℝ
+⊢ ((-a * deriv (y (R a b)) z, -b * deriv (y (R a b)) z), 2 * y (R a b) z + R a b * deriv (fun r => y r z) (R a b)) +
+      ((-b * F (R a b) z, a * F (R a b) z), 0) =
+    ((-a * deriv (y (R a b)) z - b * F (R a b) z, -b * deriv (y (R a b)) z + a * F (R a b) z),
+      2 * y (R a b) z + R a b * deriv (fun r => y r z) (R a b))
+/local/brk/data/artifacts/attempt_bc9e33b43592485e9f2b681bfeabc957/Candidate.lean:49:114: warning: This simp argument is unused:
+  Pi.pow_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [id_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_bc9e33b43592485e9f2b681bfeabc957/Candidate.lean:155:103: warning: This simp argument is unused:
+  Pi.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [id_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_bc9e33b43592485e9f2b681bfeabc957/Candidate.lean:158:107: warning: This simp argument is unused:
+  Pi.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [id_eq, Pi.neg_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_bc9e33b43592485e9f2b681bfeabc957/Candidate.lean:217:43: warning: This simp argument is unused:
+  zero_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [R, add_zero, Real.sqrt_zero, zero_mul, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_bc9e33b43592485e9f2b681bfeabc957/Candidate.lean:217:52: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [R, zero_pow, Real.sqrt_zero, zero_mul, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_bc9e33b43592485e9f2b681bfeabc957/Candidate.lean:217:61: warning: This simp argument is unused:
+  Real.sqrt_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [R, zero_pow, add_zero, zero_mul, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_bc9e33b43592485e9f2b681bfeabc957/Candidate.lean:217:76: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [R, zero_pow, add_zero, Real.sqrt_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_bc9e33b43592485e9f2b681bfeabc957/Candidate.lean:217:85: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [R, zero_pow, add_zero, Real.sqrt_zero, zero_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_bc9e33b43592485e9f2b681bfeabc957/Candidate.lean:227:28: warning: This simp argument is unused:
+  Prod.fst_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [uc, bc, wc, Fc, Prod.snd_add, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_bc9e33b43592485e9f2b681bfeabc957/Candidate.lean:227:41: warning: This simp argument is unused:
+  Prod.snd_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [uc, bc, wc, Fc, Prod.fst_add, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_bc9e33b43592485e9f2b681bfeabc957/Candidate.lean:227:54: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [uc, bc, wc, Fc, Prod.fst_add, Prod.snd_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
