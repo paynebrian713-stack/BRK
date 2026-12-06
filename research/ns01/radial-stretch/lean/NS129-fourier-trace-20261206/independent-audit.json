@@ -1,0 +1,420 @@
+{
+  "status": "passed",
+  "kind": "internal independent exact Gaussian/Fourier calculations with separately labeled numerical point diagnostics",
+  "reads_candidate_or_receipts": false,
+  "exact_equalities": 39,
+  "specific_error_controls": 15,
+  "profile_cases": 4,
+  "numerical_point_diagnostics": 28,
+  "checks": [
+    {
+      "label": "actual defining Gaussian Fourier integral",
+      "residual": "0"
+    },
+    {
+      "label": "real Gaussian exact first derivative Fourier multiplier",
+      "residual": "0"
+    },
+    {
+      "label": "real Gaussian exact second derivative Fourier multiplier",
+      "residual": "0"
+    },
+    {
+      "label": "real Gaussian axial Plancherel",
+      "residual": "0"
+    },
+    {
+      "label": "real Gaussian derivative Plancherel",
+      "residual": "0"
+    },
+    {
+      "label": "real Gaussian physical product partial Fourier isometry",
+      "residual": "0"
+    },
+    {
+      "label": "complex axial polynomial exact first derivative Fourier multiplier",
+      "residual": "0"
+    },
+    {
+      "label": "complex axial polynomial exact second derivative Fourier multiplier",
+      "residual": "0"
+    },
+    {
+      "label": "complex axial polynomial axial Plancherel",
+      "residual": "0"
+    },
+    {
+      "label": "complex axial polynomial derivative Plancherel",
+      "residual": "0"
+    },
+    {
+      "label": "complex axial polynomial physical product partial Fourier isometry",
+      "residual": "0"
+    },
+    {
+      "label": "zero axis exact first derivative Fourier multiplier",
+      "residual": "0"
+    },
+    {
+      "label": "zero axis exact second derivative Fourier multiplier",
+      "residual": "0"
+    },
+    {
+      "label": "zero axis axial Plancherel",
+      "residual": "0"
+    },
+    {
+      "label": "zero axis derivative Plancherel",
+      "residual": "0"
+    },
+    {
+      "label": "zero axis physical product partial Fourier isometry",
+      "residual": "0"
+    },
+    {
+      "label": "non-even radial Schwartz exact first derivative Fourier multiplier",
+      "residual": "0"
+    },
+    {
+      "label": "non-even radial Schwartz exact second derivative Fourier multiplier",
+      "residual": "0"
+    },
+    {
+      "label": "non-even radial Schwartz axial Plancherel",
+      "residual": "0"
+    },
+    {
+      "label": "non-even radial Schwartz derivative Plancherel",
+      "residual": "0"
+    },
+    {
+      "label": "non-even radial Schwartz physical product partial Fourier isometry",
+      "residual": "0"
+    },
+    {
+      "label": "actual physical source scaling lambda=1/2",
+      "residual": "0"
+    },
+    {
+      "label": "actual spectral source scaling lambda=1/2",
+      "residual": "0"
+    },
+    {
+      "label": "actual slice scaling lambda=1/2 r=0",
+      "residual": "0"
+    },
+    {
+      "label": "actual slice scaling lambda=1/2 r=1",
+      "residual": "0"
+    },
+    {
+      "label": "actual physical source scaling lambda=2",
+      "residual": "0"
+    },
+    {
+      "label": "actual spectral source scaling lambda=2",
+      "residual": "0"
+    },
+    {
+      "label": "actual slice scaling lambda=2 r=0",
+      "residual": "0"
+    },
+    {
+      "label": "actual slice scaling lambda=2 r=1",
+      "residual": "0"
+    },
+    {
+      "label": "actual physical source scaling lambda=3/2",
+      "residual": "0"
+    },
+    {
+      "label": "actual spectral source scaling lambda=3/2",
+      "residual": "0"
+    },
+    {
+      "label": "actual slice scaling lambda=3/2 r=0",
+      "residual": "0"
+    },
+    {
+      "label": "actual slice scaling lambda=3/2 r=1",
+      "residual": "0"
+    },
+    {
+      "label": "unitary angular normalization beta=1/2",
+      "residual": "0"
+    },
+    {
+      "label": "native to angular amplitude beta=1/2",
+      "residual": "0"
+    },
+    {
+      "label": "unitary angular normalization beta=1",
+      "residual": "0"
+    },
+    {
+      "label": "native to angular amplitude beta=1",
+      "residual": "0"
+    },
+    {
+      "label": "unitary angular normalization beta=3/2",
+      "residual": "0"
+    },
+    {
+      "label": "native to angular amplitude beta=3/2",
+      "residual": "0"
+    }
+  ],
+  "error_controls": [
+    {
+      "label": "omit 2pi in the frequency multiplier",
+      "actual_minus_wrong": "sqrt(pi)*(-1 + 2*pi)*exp(-pi**2)",
+      "meaning": "the actual derivative multiplier has angular wave number 2pi xi"
+    },
+    {
+      "label": "omit imaginary derivative factor",
+      "actual_minus_wrong": "2*pi**(3/2)*(-1 + I)*exp(-pi**2)",
+      "meaning": "pointwise derivative Fourier identity includes I even though its norm is one"
+    },
+    {
+      "label": "wrong derivative Fourier sign",
+      "actual_minus_wrong": "4*I*pi**(3/2)*exp(-pi**2)",
+      "meaning": "the negative-exponent Fourier convention gives positive I for transforming a derivative"
+    },
+    {
+      "label": "wrong second derivative sign",
+      "actual_minus_wrong": "-8*pi**(5/2)*exp(-pi**2)",
+      "meaning": "the axial Laplacian contributes minus the angular wave number squared"
+    },
+    {
+      "label": "omit angular amplitude/Jacobian compensation",
+      "actual_minus_wrong": "sqrt(2)*sqrt(pi)*(-1/2 + pi)",
+      "meaning": "substitution k=2pi xi alone is not unitary in dk"
+    },
+    {
+      "label": "insert a physical angular factor",
+      "actual_minus_wrong": "55*sqrt(2)*sqrt(pi)*(1 - 2*pi)/8",
+      "meaning": "physical target is r dr dz with no additional 2pi"
+    },
+    {
+      "label": "require total-division operator link at the axis",
+      "actual_minus_wrong": "-6*sqrt(pi)",
+      "meaning": "for radial exp(-r^2) at xi=0, classical L at r=0 differs from total division by 6 sqrt(pi)"
+    },
+    {
+      "label": "delete zero Fourier mode",
+      "actual_minus_wrong": "sqrt(pi)",
+      "meaning": "the derivative multiplier vanishes at zero while the Gaussian Fourier value does not"
+    },
+    {
+      "label": "drop the actual operator identification",
+      "actual_minus_wrong": "sqrt(2)*sqrt(pi)/2",
+      "meaning": "U is a Gaussian and H=0: the claimed budget fails when H is no longer tied to L of the actual Fourier section"
+    },
+    {
+      "label": "drop actual U Fourier identification",
+      "actual_minus_wrong": "sqrt(2)*sqrt(pi)/2",
+      "meaning": "q=0 and H=0 obey the remaining identities, but a nonzero Gaussian U has a positive derivative slice"
+    },
+    {
+      "label": "discard pure imaginary physical field",
+      "actual_minus_wrong": "55*sqrt(2)*sqrt(pi)/8",
+      "meaning": "the complex physical norm retains the imaginary component"
+    },
+    {
+      "label": "replace radial r dr by dr at a physical slice",
+      "actual_minus_wrong": "-83*sqrt(2)*sqrt(pi)/4 + 17",
+      "meaning": "the radial measure has an explicit r weight"
+    },
+    {
+      "label": "replace actual derivative consumer by U",
+      "actual_minus_wrong": "sqrt(pi)/2",
+      "meaning": "for exp(-2 z^2) the actual U_z squared norm differs from the actual U squared norm; no freely renamed budget is used"
+    },
+    {
+      "label": "exchange sup and integral as equality",
+      "actual_minus_wrong": "1",
+      "meaning": "the two-by-two array [[1,0],[0,1]] has integral of rowwise sup 2 and sup of row integrals 1; this is a finite logic control, not a PDE counterexample"
+    },
+    {
+      "label": "use a one-dimensional scale factor for the physical source",
+      "actual_minus_wrong": "1377025*sqrt(3)*sqrt(pi)/110592",
+      "meaning": "under joint coordinate dilation lambda=2 the physical square scales by |c|^2/lambda, not |c|^2/lambda^2"
+    }
+  ],
+  "cases": [
+    {
+      "profile": "real Gaussian",
+      "physical_source_square": "55*sqrt(2)*sqrt(pi)/8",
+      "spectral_source_square": "55*sqrt(2)*sqrt(pi)/8",
+      "axial_derivative_square": "sqrt(2)*sqrt(pi)/2"
+    },
+    {
+      "profile": "complex axial polynomial",
+      "physical_source_square": "275405*sqrt(3)*sqrt(pi)/27648",
+      "spectral_source_square": "275405*sqrt(3)*sqrt(pi)/27648",
+      "axial_derivative_square": "49*sqrt(3)*sqrt(pi)/72"
+    },
+    {
+      "profile": "zero axis",
+      "physical_source_square": "6667*sqrt(3)*sqrt(pi)/2592",
+      "spectral_source_square": "6667*sqrt(3)*sqrt(pi)/2592",
+      "axial_derivative_square": "247*sqrt(3)*sqrt(pi)/192"
+    },
+    {
+      "profile": "non-even radial Schwartz",
+      "physical_source_square": "-27278301*pi/5120000 + 215137423*sqrt(10)*sqrt(pi)/32000000",
+      "spectral_source_square": "-27278301*pi/5120000 + 215137423*sqrt(10)*sqrt(pi)/32000000",
+      "axial_derivative_square": "431*sqrt(10)*sqrt(pi)/1280"
+    }
+  ],
+  "point_diagnostics": [
+    {
+      "profile": "real Gaussian",
+      "r": "0",
+      "squared_slack_80digit": "13.473126976141627700484738405859368234912553730778418451885839222839828393517151"
+    },
+    {
+      "profile": "real Gaussian",
+      "r": "1/7",
+      "squared_slack_80digit": "13.623504213699444506646588829270298503893471214850830027558746649172819734877141"
+    },
+    {
+      "profile": "real Gaussian",
+      "r": "1/2",
+      "squared_slack_80digit": "14.952549036488707245690476112943472673868872713524756420538178784563166939533826"
+    },
+    {
+      "profile": "real Gaussian",
+      "r": "1",
+      "squared_slack_80digit": "16.724216516813996098299937956599502578726484944056411726005249032839001548030890"
+    },
+    {
+      "profile": "real Gaussian",
+      "r": "3/2",
+      "squared_slack_80digit": "17.191300200849824348923628115484450669352055468767793043471812054416979254749508"
+    },
+    {
+      "profile": "real Gaussian",
+      "r": "2",
+      "squared_slack_80digit": "17.231808067925854772242049899009392557848018723959440217424511671106454402888584"
+    },
+    {
+      "profile": "real Gaussian",
+      "r": "5",
+      "squared_slack_80digit": "17.233069388088128454107661134240396624457560506958561518865154352372640889998565"
+    },
+    {
+      "profile": "complex axial polynomial",
+      "r": "0",
+      "squared_slack_80digit": "24.312559243906171871963670261597088336144208190173624154800033497729422057906094"
+    },
+    {
+      "profile": "complex axial polynomial",
+      "r": "1/7",
+      "squared_slack_80digit": "24.229309550568400462625451536803128683789206804415148810783807253723975829035858"
+    },
+    {
+      "profile": "complex axial polynomial",
+      "r": "1/2",
+      "squared_slack_80digit": "23.563045538611055486767877592349740110409832519241828779484869457665150853831243"
+    },
+    {
+      "profile": "complex axial polynomial",
+      "r": "1",
+      "squared_slack_80digit": "23.971658536562392188595286528990846664523441402859637752661259123348561095867149"
+    },
+    {
+      "profile": "complex axial polynomial",
+      "r": "3/2",
+      "squared_slack_80digit": "27.284310291779594287949788237746104241545623438169642934179036389404526385721036"
+    },
+    {
+      "profile": "complex axial polynomial",
+      "r": "2",
+      "squared_slack_80digit": "29.823910522289126198059303477089442543283960994929221757752177861107398656689042"
+    },
+    {
+      "profile": "complex axial polynomial",
+      "r": "5",
+      "squared_slack_80digit": "30.580435330064269469167997288034168145237889468097981105209791464605626886624184"
+    },
+    {
+      "profile": "zero axis",
+      "r": "0",
+      "squared_slack_80digit": "7.8964342151380078156170956980749176230741651741733181578752271702352300825000916"
+    },
+    {
+      "profile": "zero axis",
+      "r": "1/7",
+      "squared_slack_80digit": "7.8917925807941855999976372948898998502235049089097439978223589596137116613133709"
+    },
+    {
+      "profile": "zero axis",
+      "r": "1/2",
+      "squared_slack_80digit": "7.5466407442042910321432110155377399353558043187286187694504273866731248299034443"
+    },
+    {
+      "profile": "zero axis",
+      "r": "1",
+      "squared_slack_80digit": "7.3065468456465393200779599479996564366170784247414943070458130406370219529754448"
+    },
+    {
+      "profile": "zero axis",
+      "r": "3/2",
+      "squared_slack_80digit": "7.8262030576136967002036892287111499586854743007667906223053016037435320212796239"
+    },
+    {
+      "profile": "zero axis",
+      "r": "2",
+      "squared_slack_80digit": "7.8952694489827734335667192810470072092246188280839904064896645979188302784773521"
+    },
+    {
+      "profile": "zero axis",
+      "r": "5",
+      "squared_slack_80digit": "7.8964342151380078156170956980550819739409822096664549547585336856885704419392229"
+    },
+    {
+      "profile": "non-even radial Schwartz",
+      "r": "0",
+      "squared_slack_80digit": "15.282932422292288661293881291192616030490903889746709260112375084007925472025978"
+    },
+    {
+      "profile": "non-even radial Schwartz",
+      "r": "1/7",
+      "squared_slack_80digit": "15.533142581623501804104765954492671333852056398520757111166992433738196932422847"
+    },
+    {
+      "profile": "non-even radial Schwartz",
+      "r": "1/2",
+      "squared_slack_80digit": "17.109238950451477732653122035176926322709857819914754327638618040750937205634393"
+    },
+    {
+      "profile": "non-even radial Schwartz",
+      "r": "1",
+      "squared_slack_80digit": "19.085815564180225908162846111952212456217575880927083829472573021698443218427433"
+    },
+    {
+      "profile": "non-even radial Schwartz",
+      "r": "3/2",
+      "squared_slack_80digit": "20.553996604459518461361255274003888244913618551772984550813862747770404868779076"
+    },
+    {
+      "profile": "non-even radial Schwartz",
+      "r": "2",
+      "squared_slack_80digit": "20.924028229704660461076353188439606920783485237662822805582030146946168883125787"
+    },
+    {
+      "profile": "non-even radial Schwartz",
+      "r": "5",
+      "squared_slack_80digit": "20.944849330731758823957479327321781570196904690837030634950988554190152688068577"
+    }
+  ],
+  "not_certified": [
+    "original U interface coverage",
+    "whole original P02",
+    "full original minimax combination",
+    "new optimality or originality",
+    "external peer review",
+    "PDE/NS"
+  ]
+}

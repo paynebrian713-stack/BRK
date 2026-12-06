@@ -1,0 +1,16 @@
+∀ (U H : ℝ → SchwartzMap ℝ ℂ) (q : ℝ → SchwartzMap ℝ ℂ),
+let omega : ℝ → ℝ := fun xi => 2*Real.pi*xi
+let fh : ℝ → SchwartzMap ℝ ℂ := fun r => SchwartzMap.fourierTransformCLM ℂ (H r)
+let L : ℝ → ℝ → ℂ := fun xi r => deriv (deriv (q xi)) r+3*(deriv (q xi) r/(r:ℂ))-((omega xi)^2:ℂ)*q xi r
+let m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))
+let radial : MeasureTheory.Measure ℝ := m0.withDensity (fun r => ENNReal.ofReal r)
+let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume
+let HP : ℝ×ℝ → ℂ := fun x => H x.1 x.2
+let HS : ℝ×ℝ → ℂ := fun x => fh x.1 x.2
+let V : ℝ → ℝ → ℂ := fun r z => deriv (U r) z
+let n2 : (ℝ×ℝ → ℂ) → ℝ := fun g => (MeasureTheory.eLpNorm g 2 mu).toReal
+let nz : (ℝ → ℂ) → ℝ := fun g => (MeasureTheory.eLpNorm g 2 MeasureTheory.volume).toReal
+(∀ r xi : ℝ,q xi r=SchwartzMap.fourierTransformCLM ℂ (U r) xi) →
+(∀ xi : ℝ,deriv (q xi) 0=0) →
+(∀ r : ℝ,0<r → ∀ xi : ℝ,fh r xi=L xi r) →
+Measurable HP → Measurable HS → MeasureTheory.MemLp HP 2 mu →

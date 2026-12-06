@@ -1,0 +1,17 @@
+/local/brk/data/artifacts/attempt_efeea41b7d0c411b88523aac47ae015f/Candidate.lean:12:3: error: Type mismatch: After simplification, term
+  hh
+ has type
+  @Eq ℂ (FourierTransform.fourier (deriv ⇑f) xi) (2 * ↑Real.pi * Complex.I * ↑xi * FourierTransform.fourier (⇑f) xi)
+but is expected to have type
+  @Eq ℂ (ph xi) (2 * ↑Real.pi * Complex.I * ↑xi * fh xi)
+/local/brk/data/artifacts/attempt_efeea41b7d0c411b88523aac47ae015f/Candidate.lean:22:41: error(lean.invalidField): Invalid field `congr`: The environment does not contain `WithTop.LT.congr`, so it is not possible to project the field `congr` from an expression
+  MeasureTheory.MemLp.const_mul (SchwartzMap.memLp ph 2 ?m.202) (-Complex.I)
+of type
+  WithTop.LT (MeasureTheory.eLpNorm (fun x => -Complex.I * ph x) 2 ?m.202) ⊤
+/local/brk/data/artifacts/attempt_efeea41b7d0c411b88523aac47ae015f/Candidate.lean:27:70: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

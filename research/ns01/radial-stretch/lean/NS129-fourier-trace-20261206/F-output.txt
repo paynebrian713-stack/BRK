@@ -1,0 +1,8 @@
+(∀ xi : ℝ,ph xi=Complex.I*M xi) ∧
+MeasureTheory.MemLp M 2 MeasureTheory.volume ∧
+MeasureTheory.Integrable (fun xi : ℝ => ‖M xi‖^2) ∧
+MeasureTheory.Integrable (fun xi : ℝ => ‖ph xi‖^2) ∧
+(∫ xi : ℝ,‖ph xi‖^2)=(∫ z : ℝ,‖deriv f z‖^2) ∧
+(∫ xi : ℝ,‖M xi‖^2)=(∫ z : ℝ,‖deriv f z‖^2) ∧
+(∫ xi : ℝ,‖fh xi‖^2)=(∫ z : ℝ,‖f z‖^2) ∧
+n2 M=n2 p ∧ n2 fh=n2 f

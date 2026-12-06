@@ -1,0 +1,14 @@
+∀ f : SchwartzMap ℝ ℂ,
+let p : SchwartzMap ℝ ℂ := SchwartzMap.derivCLM ℝ ℂ f
+let fh : SchwartzMap ℝ ℂ := SchwartzMap.fourierTransformCLM ℂ f
+let ph : SchwartzMap ℝ ℂ := SchwartzMap.fourierTransformCLM ℂ p
+let M : ℝ → ℂ := fun xi => ((2*Real.pi*xi:ℝ):ℂ)*fh xi
+let n2 : (ℝ → ℂ) → ℝ := fun g => (MeasureTheory.eLpNorm g 2 MeasureTheory.volume).toReal
+(∀ xi : ℝ,ph xi=Complex.I*M xi) ∧
+MeasureTheory.MemLp M 2 MeasureTheory.volume ∧
+MeasureTheory.Integrable (fun xi : ℝ => ‖M xi‖^2) ∧
+MeasureTheory.Integrable (fun xi : ℝ => ‖ph xi‖^2) ∧
+(∫ xi : ℝ,‖ph xi‖^2)=(∫ z : ℝ,‖deriv f z‖^2) ∧
+(∫ xi : ℝ,‖M xi‖^2)=(∫ z : ℝ,‖deriv f z‖^2) ∧
+(∫ xi : ℝ,‖fh xi‖^2)=(∫ z : ℝ,‖f z‖^2) ∧
+n2 M=n2 p ∧ n2 fh=n2 f

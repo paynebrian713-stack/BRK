@@ -1,0 +1,13 @@
+/local/brk/data/artifacts/attempt_d4fbdddfdbf747ba842c1300342488fa/Candidate.lean:70:67: error: Type mismatch
+  SchwartzMap.memLp pR 2 ?m.1294
+has type
+  MeasureTheory.MemLp (⇑pR) 2 ?m.1294
+but is expected to have type
+  MeasureTheory.MemLp (V r) 2 MeasureTheory.volume
+/local/brk/data/artifacts/attempt_d4fbdddfdbf747ba842c1300342488fa/Candidate.lean:89:11: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_pow, Complex.norm_real, Real.norm_eq_abs, sq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
