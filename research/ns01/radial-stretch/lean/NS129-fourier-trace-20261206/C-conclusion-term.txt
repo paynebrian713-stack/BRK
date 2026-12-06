@@ -1,0 +1,22 @@
+∀ v : SchwartzMap ℝ ℂ,deriv v 0=0 → ∀ k : ℝ,
+let p : ℝ → ℂ := deriv v
+let a : ℝ → ℂ := deriv p
+let G : ℝ → ℂ := fun r => p r / (r:ℂ)
+let A : ℝ → ℂ := fun r => a r+G r-(k^2:ℂ)*v r
+let L : ℝ → ℂ := fun r => a r+3*G r-(k^2:ℂ)*v r
+let m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))
+let radial : MeasureTheory.Measure ℝ := m0.withDensity (fun r => ENNReal.ofReal r)
+let n2 : (ℝ → ℂ) → ℝ := fun f => (MeasureTheory.eLpNorm f 2 radial).toReal
+let sq : ℂ → ℝ := fun x : ℂ => ‖x‖^2
+(MeasureTheory.IntegrableOn (fun r : ℝ => r*sq (L r)) (Set.Ioi (0:ℝ)) ∧
+MeasureTheory.IntegrableOn (fun r : ℝ => r*sq (A r)) (Set.Ioi (0:ℝ)) ∧
+MeasureTheory.IntegrableOn (fun r : ℝ => r*sq (G r)) (Set.Ioi (0:ℝ)) ∧
+MeasureTheory.MemLp L 2 radial ∧ MeasureTheory.MemLp A 2 radial ∧ MeasureTheory.MemLp G 2 radial ∧
+(∫ r in Set.Ioi (0:ℝ),r*sq (L r))=(∫ r in Set.Ioi (0:ℝ),r*sq (A r))+8*(∫ r in Set.Ioi (0:ℝ),r*sq (G r))+2*k^2*sq (v 0) ∧
+n2 L^2=n2 A^2+8*n2 G^2+2*k^2*sq (v 0) ∧
+8*n2 G^2≤n2 L^2 ∧ n2 G≤n2 L/Real.sqrt 8 ∧
+2*k^2*sq (v 0)≤n2 L^2 ∧ ‖(k:ℂ)*v 0‖≤n2 L/Real.sqrt 2
+) ∧
+∀ r : ℝ,0≤r →
+3*k^2*sq (v r)≤n2 L^2 ∧
+‖(k:ℂ)*v r‖≤n2 L/Real.sqrt 3 ∧ ‖(k:ℂ)*v r‖≤n2 L/Real.sqrt 2

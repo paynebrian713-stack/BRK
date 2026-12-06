@@ -1,0 +1,7 @@
+MeasureTheory.Integrable (fun x : ℝ×ℝ => ‖HS x‖^2) mu ∧
+MeasureTheory.MemLp HS 2 mu ∧
+(∫ x : ℝ×ℝ,‖HS x‖^2 ∂mu)=(∫ x : ℝ×ℝ,‖HP x‖^2 ∂mu) ∧
+n2 HS=n2 HP ∧
+∀ r : ℝ,0≤r → MeasureTheory.MemLp (V r) 2 MeasureTheory.volume ∧
+3*nz (V r)^2≤n2 HP^2 ∧
+nz (V r)≤n2 HP/Real.sqrt 3 ∧ nz (V r)≤n2 HP/Real.sqrt 2
