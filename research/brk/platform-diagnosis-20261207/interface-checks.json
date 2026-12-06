@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "source_main": "07347e00f2ac59272a766bc715dadc36bfc23560",
+  "checks": [
+    {
+      "tool": "get_research_state",
+      "state": "connection-error",
+      "message": "McpServerError: MCP SSE probe returned 429 from openai.org",
+      "current_research_state_confirmed": false
+    },
+    {
+      "tool": "get_lean_capabilities",
+      "state": "connection-error",
+      "message": "McpServerError: MCP SSE probe returned 429 from openai.org",
+      "current_research_state_confirmed": false
+    },
+    {
+      "tool": "get_workspace_capabilities",
+      "state": "connection-error",
+      "message": "McpServerError: MCP SSE probe returned 429 from openai.org",
+      "current_research_state_confirmed": false
+    }
+  ],
+  "ssh_original": "DNS resolution failed",
+  "provider_queries": "provider-summary.json",
+  "storage_check": "storage-readback.stdout.json",
+  "active_BRK_instances": 0,
+  "production_cutover": false,
+  "allocations": 0,
+  "lease_extensions": 0,
+  "new_Lean_execution": false,
+  "third_party_messages_sent": false,
+  "repair_status": "read-only diagnosis completed; no running BRK node; new bounded allocation requires renewed explicit resource authorization under prior one-node cap",
+  "history_gap_preserved": true
+}
