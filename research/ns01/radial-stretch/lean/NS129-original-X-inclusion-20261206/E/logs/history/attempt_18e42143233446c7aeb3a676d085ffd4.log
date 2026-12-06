@@ -1,0 +1,251 @@
+/local/brk/data/artifacts/attempt_18e42143233446c7aeb3a676d085ffd4/Candidate.lean:187:16: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_18e42143233446c7aeb3a676d085ffd4/Candidate.lean:185:3: error: unsolved goals
+case pos
+radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+q : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z
+J : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => -deriv (F r) z
+jr : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (fun t => J F t z) r
+jz : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => deriv (J F r) z
+R : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun F r z => F r (-z)
+Tau : ℝ → (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun L F r z => F r (z - L)
+n2 : (ℝ → ℝ → ℝ) → ℝ := fun G => (MeasureTheory.eLpNorm (fun x => G x.1 x.2) 2 mu).toReal
+FT : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℂ :=
+  fun F r k => ↑(√(2 * Real.pi))⁻¹ * ∫ (z : ℝ), Complex.exp (↑(-k * z) * Complex.I) * ↑(F r z)
+W : (ℝ → ℝ → ℝ) → ℝ → ℝ := fun F r => sSup (Set.range fun z => |r ^ 2 * F r z|)
+M : (ℝ → ℝ → ℝ) → ℝ := fun F => (MeasureTheory.eLpNorm (fun x => x.1 ^ 2 * F x.1 x.2) ⊤ mu).toReal
+lam : (ℝ → ℝ → ℝ) → ℝ := fun F => √(n2 F * n2 (J F))
+Valid : (ℝ → ℝ → ℝ) → Prop :=
+  fun F =>
+    MeasureTheory.MemLp (fun x => F x.1 x.2) 2 mu ∧
+      MeasureTheory.MemLp (fun x => J F x.1 x.2) 2 mu ∧
+        MeasureTheory.MemLp (fun x => jr F x.1 x.2) 2 mu ∧
+          MeasureTheory.MemLp (fun x => jz F x.1 x.2) 2 mu ∧
+            MeasureTheory.MemLp (fun x => x.1 * F x.1 x.2) 2 mu ∧
+              MeasureTheory.MemLp (fun x => x.1 ^ 2 * F x.1 x.2) ⊤ mu ∧
+                ∀ (r : ℝ), MeasureTheory.Integrable (F r) MeasureTheory.volume
+rho : ℝ → ℝ
+hrho : ContDiff ℝ (↑⊤) rho
+rhoEven : Function.Even rho
+rhoInner : ∀ (r : ℝ), |r| ≤ 1 → rho r = 1
+rhoOuter : ∀ (r : ℝ), 2 ≤ |r| → rho r = 0
+y : ℝ → ℝ → ℝ := fun r z => rho r * Y r z
+U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z
+V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z
+P : ℝ → ℝ → ℝ := fun r z => deriv (fun t => U t z) r
+br : ℝ → ℝ → ℝ := fun r z => r * U r z
+bz : ℝ → ℝ → ℝ := fun r z => 2 * y r z + r * deriv (fun t => y t z) r
+Omega : ℝ → ℝ → ℝ :=
+  fun r z =>
+    if r = 0 then 0
+    else -(deriv (fun t => deriv (fun s => y s z) t) r + 3 / r * deriv (fun t => y t z) r + deriv (deriv (y r)) z)
+Oz : ℝ → ℝ → ℝ := fun r z => deriv (Omega r) z
+velocity : (ℝ → ℝ → ℝ) → ℝ → ℝ → Fin 3 → ℝ := fun F r z => ![br r z, r * F r z, bz r z]
+energy : (ℝ → ℝ → ℝ) → ℝ := fun F => ∫ (x : ℝ × ℝ), ∑ i, velocity F x.1 x.2 i ^ 2 ∂mu
+M1 : (ℝ → ℝ → ℝ) → ℝ := fun F => (1 + M F) * √(energy F)
+M0 : (ℝ → ℝ → ℝ) → ℝ := fun F => (n2 (J F) + n2 Omega) * M1 F ^ 3
+N : (ℝ → ℝ → ℝ) → Fin 8 → ℝ := fun F => ![energy F, M F, M0 F, M1 F, lam F, n2 (jr F), n2 (jz F), n2 Oz]
+Rec : Type := ({ r // 0 ≤ r } → ℝ) × ({ r // 0 ≤ r } → ℝ → ℝ) × ({ r // 0 ≤ r } → ℝ → ℝ) × (Fin 8 → ℝ)
+Pi : (ℝ → ℝ → ℝ) → Rec := fun F => (fun r => W F ↑r, fun r z => Omega (↑r) z, fun r k => ‖FT F (↑r) k‖, N F)
+T : (ℝ → ℝ → ℝ) → ℝ :=
+  fun F => ∫ (x : ℝ × ℝ), x.1 * F x.1 x.2 * (jz F x.1 x.2 * P x.1 x.2 - jr F x.1 x.2 * V x.1 x.2) ∂mu
+Q : ℝ → (ℝ → ℝ → ℝ) → ℝ :=
+  fun radius F => ∫ (x : ℝ × ℝ), if x.1 < radius then (x.1 * F x.1 x.2 * V x.1 x.2) ^ 2 else 0 ∂mu
+RecQ : Type := Rec × ({ radius // 0 < radius } → ℝ)
+PiQ : (ℝ → ℝ → ℝ) → RecQ := fun F => (Pi F, fun radius => Q (↑radius) F)
+D : ℝ → (ℝ → ℝ → ℝ) → ℝ := fun eps F => eps * (n2 (jr F) + n2 (jz F)) * n2 Oz
+C : ℝ → (ℝ → ℝ → ℝ) → ℝ := fun eps F => T F / D eps F
+Budget : ℝ → ℝ → (ℝ → ℝ → ℝ) → Prop :=
+  fun eps K F =>
+    (∀ (r z : ℝ), 1 / 2 < r → F r z = 0) ∧
+      (∀ (r z : ℝ), 0 ≤ r → r < 1 ∨ 2 < r → Omega r z = 0) ∧ M F ≤ eps ∧ lam F ≤ eps * K ∧ 0 < D eps F
+a : ℝ := 1 / 4
+b : ℝ := 1 / 2
+Hyp : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+  fun chi C0 C1 =>
+    ContDiff ℝ 1 chi ∧
+      (∀ r ∈ Set.Icc 0 a, chi r = 1) ∧
+        (∀ (r : ℝ), b ≤ r → chi r = 0) ∧
+          0 ≤ C0 ∧ 0 ≤ C1 ∧ (∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0) ∧ ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+chi : ℝ → ℝ
+hchi : ContDiff ℝ (↑⊤) chi
+chiEven : Function.Even chi
+chiInner : ∀ (r : ℝ), |r| ≤ 1 / 4 → chi r = 1
+chiOuter : ∀ (r : ℝ), 1 / 2 ≤ |r| → chi r = 0
+C0 C1 : ℝ
+hC0 : 0 ≤ C0
+hC1 : 0 ≤ C1
+bC0 : ∀ (r : ℝ), 0 ≤ r → |chi r| ≤ C0
+bC1 : ∀ (r : ℝ), 0 ≤ r → |deriv chi r| ≤ C1
+O : ℝ := n2 Oz
+I0 : ℝ := √(Real.pi / 2)
+m : ℝ := 3 * I0
+Bf : ℝ := 2 * C0 ^ 2 + 3 / 16 * C1 ^ 2
+KD : ℝ := 647 * Real.exp (1 / 2) * I0
+KZ : ℝ := 57 / 16 * I0
+KB : ℝ := 87 / 8 * Real.exp (1 / 2) * √(Real.pi / 4)
+CR : ℝ := 5 * (Bf * I0 + 3 / 8 * C1 ^ 2 * m + C0 ^ 2 / 64 * KD + C0 ^ 2 / 64 * KZ + C0 ^ 2 / 8 * KB)
+E2 : ℝ := Real.log 4 + 3 / 2 + 3 / 32 * (C1 * Real.log 4 + 4 * C0) ^ 2
+Cj : ℝ := Bf * I0 + m * E2
+E3 : ℝ := Real.log 4 + 3 / 2 + C0 ^ 2 * Real.log 2
+Z : ℝ := 7 / 4 * I0
+KDV : ℝ := (104 * Real.exp (1 / 2) + 83 * Real.exp (1 / 4)) * I0
+Ch : ℝ := m * E3 + C0 ^ 2 / 8 * KDV + C0 ^ 2 / 32 * Z + C0 ^ 2 / 8 * KB
+Lg : ℝ := C0 ^ 2 * (1 / 2) ^ 2 / 2 * (Real.log (1 / 2) ^ 2 - Real.log (1 / 2) + 1 / 2)
+CJz : ℝ := √(C0 ^ 2 * m / 2 + 15 * I0 * Lg)
+CT : ℝ := 2 * C0 * CJz * O / √8
+S0 : ℝ := max (max 1 (Real.log 4)) (max (2 * max Cj Ch / m) ((Cj + Ch + CR + 2 * CT) / m))
+CF : ℝ := √(C0 ^ 2 * I0 / 2 + I0 * Lg)
+CJ : ℝ := √(C0 ^ 2 * I0 / 2 + 3 * I0 * Lg)
+CL : ℝ := √(CF * CJ)
+c0 : ℝ := (2 * C0)⁻¹
+Cs : ℝ := max 0 (2 / 3 * Real.log (c0 * CL))
+K0 : ℝ := Real.exp (max (3 / 2 * (S0 + Cs)) (3 * Cs))
+csharp : ℝ := c0 * m / (2 * √3 * O * (√(m + Cj) + CJz))
+Rad : ℝ → ℝ → ℝ := fun x y => √(x ^ 2 + y ^ 2)
+Fc : (ℝ → ℝ → ℝ) → (ℝ × ℝ) × ℝ → ℝ := fun F x => F (Rad x.1.1 x.1.2) x.2
+Oc : (ℝ × ℝ) × ℝ → ℝ := fun x => Omega (Rad x.1.1 x.1.2) x.2
+Cart : (ℝ → ℝ → ℝ) → (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ :=
+  fun F x =>
+    ((-x.1.1 * deriv (y (Rad x.1.1 x.1.2)) x.2 - x.1.2 * Fc F x,
+        -x.1.2 * deriv (y (Rad x.1.1 x.1.2)) x.2 + x.1.1 * Fc F x),
+      2 * y (Rad x.1.1 x.1.2) x.2 + Rad x.1.1 x.1.2 * deriv (fun r => y r x.2) (Rad x.1.1 x.1.2))
+u1 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => (Cart F ((a, b), z)).1.1
+u2 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => (Cart F ((a, b), z)).1.2
+u3 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => (Cart F ((a, b), z)).2
+curl1 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => deriv (fun t => u3 F a t z) b - deriv (u2 F a b) z
+curl2 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => deriv (u1 F a b) z - deriv (fun t => u3 F t b z) a
+curl3 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => deriv (fun t => u2 F t b z) a - deriv (fun t => u1 F a t z) b
+Geo : (ℝ → ℝ → ℝ) → Prop :=
+  fun F =>
+    (∃ su, ∀ (x : (ℝ × ℝ) × ℝ), su x = Cart F x) ∧
+      (∃ so, ∀ (x : (ℝ × ℝ) × ℝ), so x = Oc x) ∧
+        (∀ (a b z : ℝ), deriv (fun t => u1 F t b z) a + deriv (fun t => u2 F a t z) b + deriv (u3 F a b) z = 0) ∧
+          (∀ (a b z : ℝ), 0 < Rad a b → (a * curl2 F a b z - b * curl1 F a b z) / Rad a b ^ 2 = Oc ((a, b), z)) ∧
+            tsupport (Fc F) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2} ∧
+              tsupport Oc ⊆ {x | 1 ≤ Rad x.1.1 x.1.2 ∧ Rad x.1.1 x.1.2 ≤ 2} ∧
+                (∀ (z : ℝ), Oc ((0, 0), z) = 0 ∧ curl1 F 0 0 z = 0 ∧ curl2 F 0 0 z = 0 ∧ curl3 F 0 0 z = 2 * F 0 z) ∧
+                  (∀ (a b z theta : ℝ),
+                      Cart F ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+                        (((Cart F ((a, b), z)).1.1 * Real.cos theta - (Cart F ((a, b), z)).1.2 * Real.sin theta,
+                            (Cart F ((a, b), z)).1.1 * Real.sin theta + (Cart F ((a, b), z)).1.2 * Real.cos theta),
+                          (Cart F ((a, b), z)).2)) ∧
+                    ∀ (r z : ℝ), 0 ≤ r → Cart F ((r, 0), z) = ((br r z, r * F r z), bz r z)
+XC : ℝ → ℝ → Type := fun eps K => { F // Valid F ∧ Geo F ∧ Budget eps K F }
+PX : (eps K : ℝ) → XC eps K → Rec := fun eps K u => Pi ↑u
+PQX : (eps K : ℝ) → XC eps K → RecQ := fun eps K u => PiQ ↑u
+IX : ℝ → ℝ → Type := fun eps K => { rec // rec ∈ Set.range (PX eps K) }
+IQX : ℝ → ℝ → Type := fun eps K => { rec // rec ∈ Set.range (PQX eps K) }
+ReadX : (eps K : ℝ) → XC eps K → IX eps K := fun eps K u => ⟨PX eps K u, ⋯⟩
+ReadQX : (eps K : ℝ) → XC eps K → IQX eps K := fun eps K u => ⟨PQX eps K u, ⋯⟩
+FS : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+  fun d gamma s r z =>
+    gamma *
+      (chi r / (r ^ 2 + d ^ 2) * Real.exp (-(z / (d ^ 4)⁻¹) ^ 2) +
+        s * (-(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) * (-2 * z * Real.exp (-z ^ 2)))
+Vec : Type := (ℝ × ℝ) × ℝ
+Field : Type := Vec → Vec
+c1 : Field → ℝ → ℝ → ℝ → ℝ := fun u a b z => (u ((a, b), z)).1.1
+c2 : Field → ℝ → ℝ → ℝ → ℝ := fun u a b z => (u ((a, b), z)).1.2
+c3 : Field → ℝ → ℝ → ℝ → ℝ := fun u a b z => (u ((a, b), z)).2
+w2 : Field → ℝ → ℝ → ℝ → ℝ := fun u a b z => deriv (c1 u a b) z - deriv (fun t => c3 u t b z) a
+w3 : Field → ℝ → ℝ → ℝ → ℝ := fun u a b z => deriv (fun t => c2 u t b z) a - deriv (fun t => c1 u a t z) b
+FP : Field → ℝ → ℝ → ℝ := fun u r z => if r = 0 then w3 u 0 0 z / 2 else c2 u r 0 z / r
+UP : Field → ℝ → ℝ → ℝ := fun u r z => if r = 0 then deriv (fun t => c1 u t 0 z) 0 else c1 u r 0 z / r
+OP : Field → ℝ → ℝ → ℝ := fun u r z => if r = 0 then 0 else w2 u r 0 z / r
+OPz : Field → ℝ → ℝ → ℝ := fun u r z => deriv (OP u r) z
+PP : Field → ℝ → ℝ → ℝ := fun u r z => deriv (fun t => UP u t z) r
+VP : Field → ℝ → ℝ → ℝ := fun u r z => deriv (UP u r) z
+EP : Field → ℝ := fun u => ∫ (x : ℝ × ℝ), c1 u x.1 0 x.2 ^ 2 + c2 u x.1 0 x.2 ^ 2 + c3 u x.1 0 x.2 ^ 2 ∂mu
+MP1 : Field → ℝ := fun u => (1 + M (FP u)) * √(EP u)
+MP0 : Field → ℝ := fun u => (n2 (J (FP u)) + n2 (OP u)) * MP1 u ^ 3
+NP : Field → Fin 8 → ℝ :=
+  fun u => ![EP u, M (FP u), MP0 u, MP1 u, lam (FP u), n2 (jr (FP u)), n2 (jz (FP u)), n2 (OPz u)]
+PiP : Field → Rec := fun u => (fun r => W (FP u) ↑r, fun r z => OP u (↑r) z, fun r k => ‖FT (FP u) (↑r) k‖, NP u)
+TP : Field → ℝ :=
+  fun u => ∫ (x : ℝ × ℝ), c2 u x.1 0 x.2 * (jz (FP u) x.1 x.2 * PP u x.1 x.2 - jr (FP u) x.1 x.2 * VP u x.1 x.2) ∂mu
+QP : ℝ → Field → ℝ := fun radius u => ∫ (x : ℝ × ℝ), if x.1 < radius then (c2 u x.1 0 x.2 * VP u x.1 x.2) ^ 2 else 0 ∂mu
+PiQP : Field → RecQ := fun u => (PiP u, fun radius => QP (↑radius) u)
+DP : ℝ → Field → ℝ := fun eps u => eps * (n2 (jr (FP u)) + n2 (jz (FP u))) * n2 (OPz u)
+CP : ℝ → Field → ℝ := fun eps u => TP u / DP eps u
+Phys : Field → Prop :=
+  fun u =>
+    (∃ su, ∀ (x : Vec), su x = u x) ∧
+      (∀ (a b z : ℝ), deriv (fun t => c1 u t b z) a + deriv (fun t => c2 u a t z) b + deriv (c3 u a b) z = 0) ∧
+        ∀ (a b z theta : ℝ),
+          u ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+            (((u ((a, b), z)).1.1 * Real.cos theta - (u ((a, b), z)).1.2 * Real.sin theta,
+                (u ((a, b), z)).1.1 * Real.sin theta + (u ((a, b), z)).1.2 * Real.cos theta),
+              (u ((a, b), z)).2)
+XP : ℝ → ℝ → Type :=
+  fun eps K =>
+    { u //
+      Phys u ∧
+        (tsupport fun x => FP u (Rad x.1.1 x.1.2) x.2) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2} ∧
+          (tsupport fun x => OP u (Rad x.1.1 x.1.2) x.2) ⊆ {x | 1 ≤ Rad x.1.1 x.1.2 ∧ Rad x.1.1 x.1.2 ≤ 2} ∧
+            M (FP u) ≤ eps ∧ lam (FP u) ≤ eps * K ∧ 0 < DP eps u }
+IP : ℝ → ℝ → Type := fun eps K => { rec // rec ∈ Set.range fun u => PiP ↑u }
+IQP : ℝ → ℝ → Type := fun eps K => { rec // rec ∈ Set.range fun u => PiQP ↑u }
+ReadP : (eps K : ℝ) → XP eps K → IP eps K := fun eps K u => ⟨PiP ↑u, ⋯⟩
+ReadQP : (eps K : ℝ) → XP eps K → IQP eps K := fun eps K u => ⟨PiQP ↑u, ⋯⟩
+eps K : ℝ
+v : XC eps K
+gs : ∃ su, ∀ (x : (ℝ × ℝ) × ℝ), su x = Cart (↑v) x
+gos : ∃ so, ∀ (x : (ℝ × ℝ) × ℝ), so x = Oc x
+gdiv : ∀ (a b z : ℝ), deriv (fun t => u1 (↑v) t b z) a + deriv (fun t => u2 (↑v) a t z) b + deriv (u3 (↑v) a b) z = 0
+gomega : ∀ (a b z : ℝ), 0 < Rad a b → (a * curl2 (↑v) a b z - b * curl1 (↑v) a b z) / Rad a b ^ 2 = Oc ((a, b), z)
+gFsupp : tsupport (Fc ↑v) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2}
+gOsupp : tsupport Oc ⊆ {x | 1 ≤ Rad x.1.1 x.1.2 ∧ Rad x.1.1 x.1.2 ≤ 2}
+gaxis : ∀ (z : ℝ), Oc ((0, 0), z) = 0 ∧ curl1 (↑v) 0 0 z = 0 ∧ curl2 (↑v) 0 0 z = 0 ∧ curl3 (↑v) 0 0 z = 2 * ↑v 0 z
+grot :
+  ∀ (a b z theta : ℝ),
+    Cart ↑v ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+      (((Cart ↑v ((a, b), z)).1.1 * Real.cos theta - (Cart ↑v ((a, b), z)).1.2 * Real.sin theta,
+          (Cart ↑v ((a, b), z)).1.1 * Real.sin theta + (Cart ↑v ((a, b), z)).1.2 * Real.cos theta),
+        (Cart ↑v ((a, b), z)).2)
+gsec : ∀ (r z : ℝ), 0 ≤ r → Cart ↑v ((r, 0), z) = ((br r z, r * ↑v r z), bz r z)
+rr : ∀ (r : ℝ), 0 ≤ r → Rad r 0 = r
+sec1 : ∀ (r z : ℝ), 0 ≤ r → c1 (Cart ↑v) r 0 z = br r z
+sec2 : ∀ (r z : ℝ), 0 ≤ r → c2 (Cart ↑v) r 0 z = r * ↑v r z
+sec3 : ∀ (r z : ℝ), 0 ≤ r → c3 (Cart ↑v) r 0 z = bz r z
+z : ℝ
+hr : 0 ≤ 0
+⊢ (if True then ↑v 0 z else 0) = ↑v 0 z
+/local/brk/data/artifacts/attempt_18e42143233446c7aeb3a676d085ffd4/Candidate.lean:189:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/data/artifacts/attempt_18e42143233446c7aeb3a676d085ffd4/Candidate.lean:199:9: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/data/artifacts/attempt_18e42143233446c7aeb3a676d085ffd4/Candidate.lean:201:69: error: No goals to be solved
+/local/brk/data/artifacts/attempt_18e42143233446c7aeb3a676d085ffd4/Candidate.lean:204:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/data/artifacts/attempt_18e42143233446c7aeb3a676d085ffd4/Candidate.lean:226:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_18e42143233446c7aeb3a676d085ffd4/Candidate.lean:187:16: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [(gaxis z).2.2.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
