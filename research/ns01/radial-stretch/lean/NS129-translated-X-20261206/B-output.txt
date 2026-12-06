@@ -1,0 +1,12 @@
+0<csharp ∧ 1<K0 ∧
+∀ eps : ℝ,0<eps → eps≤1 → ∀ K : ℝ,K0≤K →
+let S : ℝ := (2/3)*Real.log K-Cs
+let d : ℝ := Real.exp (-S)
+let gamma : ℝ := c0*eps
+0<d ∧ d≤(1/4:ℝ) ∧ 0<gamma ∧
+∀ s : ℝ,(s=1 ∨ s=-1) → ∃ u0 : XC eps K,
+ u0.val=FS d gamma s ∧ 0<D eps u0.val ∧
+ csharp*Real.sqrt (Real.log K)≤s*C eps u0.val ∧
+ ∀ L : ℝ,∃ uL : XC eps K,
+ uL.val=Tau L (FS d gamma s) ∧ ReadX eps K uL=ReadX eps K u0 ∧
+ energy uL.val=energy u0.val ∧ N uL.val=N u0.val ∧ D eps uL.val=D eps u0.val
