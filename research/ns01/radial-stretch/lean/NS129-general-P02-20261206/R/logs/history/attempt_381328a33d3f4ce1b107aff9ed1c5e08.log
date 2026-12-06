@@ -1,0 +1,74 @@
+/local/brk/data/artifacts/attempt_381328a33d3f4ce1b107aff9ed1c5e08/Candidate.lean:125:88: error(lean.unknownIdentifier): Unknown constant `Filter.atTop_le_cocompact`
+/local/brk/data/artifacts/attempt_381328a33d3f4ce1b107aff9ed1c5e08/Candidate.lean:126:103: error(lean.unknownIdentifier): Unknown constant `Filter.atTop_le_cocompact`
+/local/brk/data/artifacts/attempt_381328a33d3f4ce1b107aff9ed1c5e08/Candidate.lean:144:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : ℝ), ((fun r => r * A r ^ 2) + fun x => 8 * (x * G x ^ 2)) a + 2 * D a ∂m0
+in the target expression
+  ∫ (r : ℝ), r * A r ^ 2 + 8 * (r * G r ^ 2) + 2 * D r ∂m0 =
+    ∫ (r : ℝ), r * A r ^ 2 ∂m0 + 8 * ∫ (r : ℝ), r * G r ^ 2 ∂m0 + 2 * k ^ 2 * v 0 ^ 2
+
+v : SchwartzMap ℝ ℝ
+axis : deriv (⇑v) 0 = 0
+k : ℝ
+p : ℝ → ℝ := deriv ⇑v
+a : ℝ → ℝ := deriv p
+G : ℝ → ℝ := fun r => p r / r
+A : ℝ → ℝ := fun r => a r + G r - k ^ 2 * v r
+L : ℝ → ℝ := fun r => a r + 3 * G r - k ^ 2 * v r
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+radial : MeasureTheory.Measure ℝ := m0.withDensity fun r => ENNReal.ofReal r
+n2 : (ℝ → ℝ) → ℝ := fun f => (MeasureTheory.eLpNorm f 2 radial).toReal
+vp : SchwartzMap ℝ ℝ := (SchwartzMap.derivCLM ℝ ℝ) v
+va : SchwartzMap ℝ ℝ := (SchwartzMap.derivCLM ℝ ℝ) vp
+vpv : ∀ (r : ℝ), vp r = p r
+vav : ∀ (r : ℝ), va r = a r
+pv0 : p 0 = 0
+cp : Continuous p
+ca : Continuous a
+mg : Measurable G
+ma : Measurable A
+ml : Measurable L
+aePos : ∀ᵐ (r : ℝ) ∂m0, 0 < r
+prodS : ∀ (f g : SchwartzMap ℝ ℝ), MeasureTheory.Integrable (fun r => f r * g r) MeasureTheory.volume
+wSq : ∀ (f : SchwartzMap ℝ ℝ), MeasureTheory.Integrable (fun r => r * f r ^ 2) m0
+K : ℝ := (SchwartzMap.seminorm ℝ 0 0) va
+K0 : 0 ≤ K
+ab : ∀ (r : ℝ), |a r| ≤ K
+ratio : ∀ (r : ℝ), 0 < r → |G r| ≤ K
+gInt : MeasureTheory.Integrable (fun r => r * G r ^ 2) m0
+weightEq : ∀ (f : ℝ → ℝ), (fun r => (ENNReal.ofReal r).toReal • f r ^ 2) =ᵐ[m0] fun r => r * f r ^ 2
+toPhys :
+  ∀ (f : ℝ → ℝ), Measurable f → MeasureTheory.Integrable (fun r => r * f r ^ 2) m0 → MeasureTheory.MemLp f 2 radial
+toWeight : ∀ (f : ℝ → ℝ), MeasureTheory.MemLp f 2 radial → MeasureTheory.Integrable (fun r => r * f r ^ 2) m0
+nv : MeasureTheory.MemLp (fun r => v r) 2 radial
+na : MeasureTheory.MemLp a 2 radial
+ng : MeasureTheory.MemLp G 2 radial
+nA : MeasureTheory.MemLp A 2 radial
+nL : MeasureTheory.MemLp L 2 radial
+iA : MeasureTheory.Integrable (fun r => r * A r ^ 2) m0
+iL : MeasureTheory.Integrable (fun r => r * L r ^ 2) m0
+normW : ∀ (f : ℝ → ℝ), MeasureTheory.MemLp f 2 radial → n2 f ^ 2 = ∫ (r : ℝ) in Set.Ioi 0, r * f r ^ 2
+H : ℝ → ℝ := fun r => p r ^ 2 - k ^ 2 * v r ^ 2
+D : ℝ → ℝ := fun r => 2 * p r * a r - 2 * k ^ 2 * v r * p r
+hd : ∀ (r : ℝ), HasDerivAt H (D r) r
+iD : MeasureTheory.IntegrableOn D (Set.Ioi 0) MeasureTheory.volume
+vpLim : Filter.Tendsto p Filter.atTop (nhds 0)
+vLim : Filter.Tendsto (fun r => v r) Filter.atTop (nhds 0)
+hLim : Filter.Tendsto H Filter.atTop (nhds 0)
+ftc : ∫ (r : ℝ) in Set.Ioi 0, D r = k ^ 2 * v 0 ^ 2
+point : ∀ (r : ℝ), 0 < r → r * L r ^ 2 = r * A r ^ 2 + 8 * (r * G r ^ 2) + 2 * D r
+⊢ ∫ (r : ℝ), r * A r ^ 2 + 8 * (r * G r ^ 2) + 2 * D r ∂m0 =
+    ∫ (r : ℝ), r * A r ^ 2 ∂m0 + 8 * ∫ (r : ℝ), r * G r ^ 2 ∂m0 + 2 * k ^ 2 * v 0 ^ 2
+/local/brk/data/artifacts/attempt_381328a33d3f4ce1b107aff9ed1c5e08/Candidate.lean:109:11: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.norm_eq_abs, hr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_381328a33d3f4ce1b107aff9ed1c5e08/Candidate.lean:128:78: warning: This simp argument is unused:
+  H
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
