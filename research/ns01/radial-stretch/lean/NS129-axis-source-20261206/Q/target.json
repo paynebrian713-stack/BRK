@@ -1,0 +1,10 @@
+{
+  "kind": "lean_goal",
+  "imports": [
+    "Mathlib.Analysis.Distribution.SchwartzSpace.Fourier",
+    "Mathlib.Analysis.Calculus.ParametricIntegral",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+    "Mathlib.Tactic"
+  ],
+  "term": "∀ G : SchwartzMap (ℝ×ℝ) ℂ,(∀ z : ℝ,G (0,z)=0) →\nlet P : ℝ×ℝ → ℂ := fun x => fderiv ℝ G x (1,0)\nlet Q : ℝ×ℝ → ℂ := fun x => if x.1=0 then P x else G x/(x.1:ℂ)\nContDiff ℝ (↑(⊤:ℕ∞)) Q ∧\n(∀ r z : ℝ,Q (r,z)=∫ t in Set.Icc (0:ℝ) 1,P (t*r,z)) ∧\n(∀ z : ℝ,Q (0,z)=P (0,z)) ∧\n(∀ k : ℕ,∃ C : ℝ,0≤C ∧ ∀ x : ℝ×ℝ,‖x‖^k*‖Q x‖≤C)\n"
+}

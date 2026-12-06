@@ -1,0 +1,473 @@
+{
+  "passed": true,
+  "scope": "Internal finite exact source/axis/Fourier audit; not universal proof, NS counterexample or external review",
+  "reads_Lean_or_receipts": false,
+  "exact_equalities": [
+    {
+      "label": "actual defining negative-exponent Fourier Gaussian integral",
+      "residual": "0"
+    },
+    {
+      "label": "Gaussian original radial axis condition",
+      "residual": "0"
+    },
+    {
+      "label": "Gaussian actual off-axis quotient",
+      "residual": "0"
+    },
+    {
+      "label": "Gaussian classical quotient axis limit",
+      "residual": "0"
+    },
+    {
+      "label": "Gaussian source assembled from actual derivatives",
+      "residual": "0"
+    },
+    {
+      "label": "Gaussian classical source axis value",
+      "residual": "0"
+    },
+    {
+      "label": "Gaussian actual partial Fourier source squared norm",
+      "residual": "0"
+    },
+    {
+      "label": "Gaussian source Fourier operator in native convention",
+      "residual": "0"
+    },
+    {
+      "label": "complex nonseparable polynomial original radial axis condition",
+      "residual": "0"
+    },
+    {
+      "label": "complex nonseparable polynomial actual off-axis quotient",
+      "residual": "0"
+    },
+    {
+      "label": "complex nonseparable polynomial classical quotient axis limit",
+      "residual": "0"
+    },
+    {
+      "label": "complex nonseparable polynomial source assembled from actual derivatives",
+      "residual": "0"
+    },
+    {
+      "label": "complex nonseparable polynomial classical source axis value",
+      "residual": "0"
+    },
+    {
+      "label": "complex nonseparable polynomial actual partial Fourier source squared norm",
+      "residual": "0"
+    },
+    {
+      "label": "complex nonseparable polynomial source Fourier operator in native convention",
+      "residual": "0"
+    },
+    {
+      "label": "non-even radial cubic original radial axis condition",
+      "residual": "0"
+    },
+    {
+      "label": "non-even radial cubic actual off-axis quotient",
+      "residual": "0"
+    },
+    {
+      "label": "non-even radial cubic classical quotient axis limit",
+      "residual": "0"
+    },
+    {
+      "label": "non-even radial cubic source assembled from actual derivatives",
+      "residual": "0"
+    },
+    {
+      "label": "non-even radial cubic classical source axis value",
+      "residual": "0"
+    },
+    {
+      "label": "non-even radial cubic actual partial Fourier source squared norm",
+      "residual": "0"
+    },
+    {
+      "label": "non-even radial cubic source Fourier operator in native convention",
+      "residual": "0"
+    },
+    {
+      "label": "zero radial polynomial with complex axial part original radial axis condition",
+      "residual": "0"
+    },
+    {
+      "label": "zero radial polynomial with complex axial part actual off-axis quotient",
+      "residual": "0"
+    },
+    {
+      "label": "zero radial polynomial with complex axial part classical quotient axis limit",
+      "residual": "0"
+    },
+    {
+      "label": "zero radial polynomial with complex axial part source assembled from actual derivatives",
+      "residual": "0"
+    },
+    {
+      "label": "zero radial polynomial with complex axial part classical source axis value",
+      "residual": "0"
+    },
+    {
+      "label": "zero radial polynomial with complex axial part actual partial Fourier source squared norm",
+      "residual": "0"
+    },
+    {
+      "label": "zero radial polynomial with complex axial part source Fourier operator in native convention",
+      "residual": "0"
+    },
+    {
+      "label": "actual Gaussian Taylor-integral quotient",
+      "residual": "0"
+    },
+    {
+      "label": "Taylor-integral quotient at axis",
+      "residual": "0"
+    },
+    {
+      "label": "Gaussian actual Taylor-integral primitive derivative",
+      "residual": "0"
+    },
+    {
+      "label": "complex nonseparable polynomial actual Taylor-integral primitive derivative",
+      "residual": "0"
+    },
+    {
+      "label": "non-even radial cubic actual Taylor-integral primitive derivative",
+      "residual": "0"
+    },
+    {
+      "label": "zero radial polynomial with complex axial part actual Taylor-integral primitive derivative",
+      "residual": "0"
+    },
+    {
+      "label": "coupled pair actual axis input",
+      "residual": "0"
+    },
+    {
+      "label": "coupled pair classical quotient limit",
+      "residual": "0"
+    },
+    {
+      "label": "coupled pair actual source axis limit",
+      "residual": "0"
+    },
+    {
+      "label": "actual source squared norm scaling lambda=1/2",
+      "residual": "0"
+    },
+    {
+      "label": "actual Fourier squared norm scaling lambda=1/2",
+      "residual": "0"
+    },
+    {
+      "label": "actual source squared norm scaling lambda=2",
+      "residual": "0"
+    },
+    {
+      "label": "actual Fourier squared norm scaling lambda=2",
+      "residual": "0"
+    },
+    {
+      "label": "actual source squared norm scaling lambda=3/2",
+      "residual": "0"
+    },
+    {
+      "label": "actual Fourier squared norm scaling lambda=3/2",
+      "residual": "0"
+    },
+    {
+      "label": "moving-centre actual axis condition",
+      "residual": "0"
+    },
+    {
+      "label": "moving-centre actual source after change of variables",
+      "residual": "0"
+    }
+  ],
+  "negative_controls": [
+    {
+      "label": "total-division quotient at axis",
+      "actual_minus_wrong": "-2",
+      "why": "actual Gaussian quotient limit is -2 at z=0"
+    },
+    {
+      "label": "source factor four at axis",
+      "actual_minus_wrong": "-6",
+      "why": "axis source is 4U_rr+U_zz, not U_rr+U_zz"
+    },
+    {
+      "label": "old raw source is not continuous on axis",
+      "actual_minus_wrong": "-6",
+      "why": "the prior positive-radius object was not a classical axis extension"
+    },
+    {
+      "label": "wrong radial physical measure",
+      "actual_minus_wrong": "75*sqrt(2)*sqrt(pi)/16",
+      "why": "the physical measure is r dr dz, not five-dimensional r^3 dr dz"
+    },
+    {
+      "label": "extra angular 2pi factor",
+      "actual_minus_wrong": "55*sqrt(2)*sqrt(pi)*(1 - 2*pi)/8",
+      "why": "the original norm has no extra angular factor"
+    },
+    {
+      "label": "omit coefficient three in source",
+      "actual_minus_wrong": "6*sqrt(2)*sqrt(pi)",
+      "why": "the actual source includes 3Q"
+    },
+    {
+      "label": "wrong axial Fourier sign",
+      "actual_minus_wrong": "-8*pi**(5/2)",
+      "why": "actual axial second derivative transforms to negative omega squared"
+    },
+    {
+      "label": "replace source by a different field",
+      "actual_minus_wrong": "-165*sqrt(2)*sqrt(pi)/8",
+      "why": "scaling H by two changes its squared norm by four"
+    },
+    {
+      "label": "confuse norm and squared-norm scaling",
+      "actual_minus_wrong": "3**(3/4)*pi**(1/4)*(-sqrt(1156895) + sqrt(2313790))/576",
+      "why": "lambda=2 gives square factor 1/2 and norm factor 1/sqrt2"
+    },
+    {
+      "label": "drop the actual axis hypothesis",
+      "actual_minus_wrong": "3",
+      "why": "the actual source has a nonzero 1/r pole without U_r(0,z)=0"
+    },
+    {
+      "label": "check the axis at only one z",
+      "actual_minus_wrong": "3*exp(-1)",
+      "why": "U_r(0,0)=0 alone leaves poles for other z"
+    },
+    {
+      "label": "pole is not L2 for r dr",
+      "actual_minus_wrong": "oo",
+      "why": "the radial pole has logarithmically divergent squared norm"
+    },
+    {
+      "label": "rowwise Schwartz and axis condition do not give the source budget",
+      "actual_minus_wrong": "oo",
+      "why": "the actual axial squared source norm grows like a positive multiple of r^4 exp(2r^2)"
+    }
+  ],
+  "polynomial_profiles": [
+    {
+      "profile": "Gaussian",
+      "U_polynomial": "1",
+      "a": "1",
+      "b": "1",
+      "Q_polynomial": "-2",
+      "source_polynomial": "4*r**2 + 4*z**2 - 10",
+      "source_physical_square": "55*sqrt(2)*sqrt(pi)/8",
+      "source_spectral_square": "55*sqrt(2)*sqrt(pi)/8"
+    },
+    {
+      "profile": "complex nonseparable polynomial",
+      "U_polynomial": "r**2*z**2 + r**2 + I*z + 1",
+      "a": "2/3",
+      "b": "3/2",
+      "Q_polynomial": "-4*r**2*z**2/3 - 4*r**2/3 + 2*z**2 - 4*I*z/3 + 2/3",
+      "source_polynomial": "16*r**4*z**2/9 + 16*r**4/9 + 9*r**2*z**4 - 50*r**2*z**2/3 + 16*I*r**2*z/9 - 89*r**2/9 + 9*I*z**3 + 17*z**2 - 43*I*z/3 - 1/3",
+      "source_physical_square": "231379*sqrt(3)*sqrt(pi)/27648",
+      "source_spectral_square": "231379*sqrt(3)*sqrt(pi)/27648"
+    },
+    {
+      "profile": "non-even radial cubic",
+      "U_polynomial": "r**3*(I*z + 1) + z**2",
+      "a": "3/2",
+      "b": "2/3",
+      "Q_polynomial": "-3*I*r**3*z - 3*r**3 + 3*I*r*z + 3*r - 3*z**2",
+      "source_polynomial": "9*I*r**5*z + 9*r**5 + 16*I*r**3*z**3/9 + 16*r**3*z**2/9 - 34*I*r**3*z - 94*r**3/3 + 9*r**2*z**2 + 15*I*r*z + 15*r + 16*z**4/9 - 56*z**2/3 + 2",
+      "source_physical_square": "-413*pi/256 + 66277*sqrt(3)*sqrt(pi)/10368",
+      "source_spectral_square": "-413*pi/256 + 66277*sqrt(3)*sqrt(pi)/10368"
+    },
+    {
+      "profile": "zero radial polynomial with complex axial part",
+      "U_polynomial": "r**2 + I*z**3",
+      "a": "5/4",
+      "b": "4/5",
+      "Q_polynomial": "-5*r**2/2 - 5*I*z**3/2 + 2",
+      "source_polynomial": "25*r**4/4 + 25*I*r**2*z**3/4 + 64*r**2*z**2/25 - 108*r**2/5 + 64*I*z**5/25 - 106*I*z**3/5 + 6*I*z + 8",
+      "source_physical_square": "363438703*sqrt(10)*sqrt(pi)/102400000",
+      "source_spectral_square": "363438703*sqrt(10)*sqrt(pi)/102400000"
+    }
+  ],
+  "coupled_profile": {
+    "axis_input_zero": true,
+    "source_limit_checked": true
+  },
+  "moving_centre": {
+    "source_row_square": "sqrt(2)*sqrt(pi)*(48*r**4*exp(4*r**2) - 16*r**4*exp(2*r**2) + 16*r**4 + 24*r**2*exp(2*r**2) - 72*r**2 + 64*exp(2*r**2) + 83)*exp(-2*r**2)/2",
+    "positive_leading_constant": "24*sqrt(2)*sqrt(pi)",
+    "asymptotic_scale": "r^4 exp(2r^2)"
+  },
+  "geometric_diagnostics": [
+    {
+      "r": "0",
+      "z": "-2",
+      "t": "0",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "0",
+      "z": "-2",
+      "t": "1/3",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "0",
+      "z": "-2",
+      "t": "1",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "0",
+      "z": "0",
+      "t": "0",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "0",
+      "z": "0",
+      "t": "1/3",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "0",
+      "z": "0",
+      "t": "1",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "0",
+      "z": "3/2",
+      "t": "0",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "0",
+      "z": "3/2",
+      "t": "1/3",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "0",
+      "z": "3/2",
+      "t": "1",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "1/4",
+      "z": "-2",
+      "t": "0",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "1/4",
+      "z": "-2",
+      "t": "1/3",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "1/4",
+      "z": "-2",
+      "t": "1",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "1/4",
+      "z": "0",
+      "t": "0",
+      "exact_norm_slack": "3/4"
+    },
+    {
+      "r": "1/4",
+      "z": "0",
+      "t": "1/3",
+      "exact_norm_slack": "5/6"
+    },
+    {
+      "r": "1/4",
+      "z": "0",
+      "t": "1",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "1/4",
+      "z": "3/2",
+      "t": "0",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "1/4",
+      "z": "3/2",
+      "t": "1/3",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "1/4",
+      "z": "3/2",
+      "t": "1",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "1",
+      "z": "-2",
+      "t": "0",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "1",
+      "z": "-2",
+      "t": "1/3",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "1",
+      "z": "-2",
+      "t": "1",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "1",
+      "z": "0",
+      "t": "0",
+      "exact_norm_slack": "0"
+    },
+    {
+      "r": "1",
+      "z": "0",
+      "t": "1/3",
+      "exact_norm_slack": "1/3"
+    },
+    {
+      "r": "1",
+      "z": "0",
+      "t": "1",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "1",
+      "z": "3/2",
+      "t": "0",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "1",
+      "z": "3/2",
+      "t": "1/3",
+      "exact_norm_slack": "1"
+    },
+    {
+      "r": "1",
+      "z": "3/2",
+      "t": "1",
+      "exact_norm_slack": "1"
+    }
+  ]
+}

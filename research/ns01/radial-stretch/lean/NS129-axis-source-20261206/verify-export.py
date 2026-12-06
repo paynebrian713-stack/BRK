@@ -1,0 +1,101 @@
+"""Offline byte/statement/evidence audit. No Lean execution or live-current query."""
+import argparse,base64,hashlib,json,re,os
+from pathlib import Path
+ap=argparse.ArgumentParser();ap.add_argument('--output',default='verification.json');a=ap.parse_args()
+root=Path(__file__).resolve().parent
+if os.name=='nt' and not str(root).startswith('\\\\?\\'):root=Path('\\\\?\\'+str(root))
+checks=[]
+def read(p):return json.loads((root/p).read_bytes())
+def txt(p):return (root/p).read_bytes().decode()
+def sha(b):return hashlib.sha256(b).hexdigest()
+def ck(n,b):
+ if not b:raise AssertionError(n)
+ checks.append(n)
+m=read('manifest.json')['files'];ck('unique manifest paths',len(m)==len({x['path'] for x in m}))
+for x in m:
+ b=(root/x['path']).read_bytes();ck('immutable bytes '+x['path'],len(b)==x['bytes'] and sha(b)==x['sha256'])
+ix=read('formal-index.json');ck('two exact finite modules',[x['key'] for x in ix['modules']]==['Q','S'])
+for mod in ix['modules']:
+ k=mod['key'];t=read(k+'/formal-readback.json');goal=read(k+'/target.json');body=txt(k+'/proof-body.txt');fr=txt(k+'/FrozenBase.lean');candidate=(root/k/'Candidate.lean').read_bytes()
+ ck(k+' actual accepted snapshot',t['state']=='verified-lemma' and t['current'] and t['result']['acceptance_committed'])
+ ck(k+' immutable source target binding',t['id']==mod['task_id'] and t['candidate']['revision_hash']==mod['revision_hash'] and t['candidate']['workspace_id']==mod['workspace_id'] and t['result']['target_bundle_digest']==mod['target_digest'])
+ ck(k+' actual standard axioms',set(t['result']['actual_axiom_dependencies'])=={'Classical.choice','Quot.sound','propext'})
+ ck(k+' actual five successful stages',len(t['result']['stages'])==5 and all(x['run']['exit_code']==0 for x in t['result']['stages']))
+ ck(k+' exact proposed source bytes',len(body.encode())==mod['source_bytes'] and sha(body.encode())==mod['source_sha256'])
+ ck(k+' source goal import caps',len(body.encode())<=65536 and len(goal['term'].encode())==mod['goal_bytes']<=32768 and len(goal['imports'])<=8)
+ raw=re.search(r'let raw : String := ("(?:[^"\\]|\\.)*")',fr)
+ ck(k+' actual frozen target text',raw is not None and json.loads(raw.group(1))==goal['term'])
+ for name in goal['imports']:ck(k+' frozen import '+name,'import '+name in fr)
+ c=candidate.decode();start=c.index(':= by\n')+len(':= by\n');end=c.index('\nend BRKWorkspace',start)
+ ck(k+' actual complete candidate body',c[start:end].rstrip('\n')=='\n'.join('  '+x for x in body.splitlines()))
+ ck(k+' generated source hash',sha(candidate)==t['result']['generated_source_sha256'])
+ ck(k+' no admissions host commands or overrides',re.search(r'\b(sorry|admit|axiom|unsafe)\b',body) is None and 'IO.' not in body and 'set_option' not in body)
+ ck(k+' snapshot evidence integrity',all(t['validity'][x] for x in ['package_and_target_current','context_current','evidence_integrity']))
+ ck(k+' finite scope no settlement',t['debt_settlement'] is False and t['result']['debt_settlement'] is False and t['result']['consumer_binding_status']=='not-established')
+ for x in read(k+'/artifact-hash-checks.json'):
+  if x['bundle_path']:
+   b=(root/k/x['bundle_path']).read_bytes();ck(k+' actual artifact '+x['file'],len(b)==x['bytes'] and sha(b)==x['sha256'])
+ for stage in t['result']['stages']:
+  ck(k+' actual stage log '+stage['stage'],sha((root/k/'logs/formal'/(stage['stage']+'.log')).read_bytes())==stage['log_sha256'])
+q=read('Q/target.json')['term'];s=read('S/target.json')['term']
+ck('same complete Q conclusion',txt('Q-conclusion-term.txt')==q)
+ck('same complete S target',txt('S-stem.txt')==s)
+expected='have fullW : ('+txt('W-conclusion-term.txt')+') := by\n'+'\n'.join(' '+x for x in txt('W-proof-body.txt').splitlines())+'\n'
+expected+='have fullQ : ('+q+') := by\n'+'\n'.join(' '+x for x in txt('Q/proof-body.txt').splitlines())+'\n'+txt('S-suffix.txt')
+ck('S actually replays complete W and accepted Q',txt('S/proof-body.txt')==expected)
+ck('Q actual input and axis condition',q.startswith('∀ G : SchwartzMap (ℝ×ℝ) ℂ,(∀ z : ℝ,G (0,z)=0) →'))
+ck('Q classical quotient actual axis value','if x.1=0 then P x else G x/(x.1:ℂ)' in q)
+ck('Q actual C infinity not analytic top','ContDiff ℝ (↑(⊤:ℕ∞)) Q' in q)
+ck('Q actual all-radius Taylor representation','Q (r,z)=∫ t in Set.Icc (0:ℝ) 1,P (t*r,z)' in q)
+ck('Q all function-value decay output','∀ k : ℕ,∃ C : ℝ,0≤C ∧ ∀ x : ℝ×ℝ,‖x‖^k*‖Q x‖≤C' in q)
+ck('S actual sole outer input and explicit axis condition',s.startswith('∀ U : SchwartzMap (ℝ×ℝ) ℂ,(∀ z : ℝ,fderiv ℝ U (0,z) (1,0)=0) →'))
+ck('no physical or spectral budget input',all(x not in s[:s.index('∃ H :')] for x in ['MemLp','Integrable','Continuous','Gaussian','gaussian']))
+ck('S actual source and real physical measure','R2 x+3*Q x+Z2 x' in s and 'm0.withDensity (fun r => ENNReal.ofReal r)' in s and 'radial.prod MeasureTheory.volume' in s)
+ck('S same actual source row and Fourier tie','H r z=HP (r,z)' in s and 'SchwartzMap.fourierTransformCLM ℂ (H x.1) x.2' in s)
+ck('S physical source smooth measurable L2 outputs','ContDiff ℝ (↑(⊤:ℕ∞)) HP ∧ Measurable HP' in s and 'MeasureTheory.MemLp HP 2 mu' in s)
+ck('S spectral source joint continuous and L2 outputs','Continuous HS ∧ Measurable HS ∧ MeasureTheory.MemLp HS 2 mu' in s)
+ck('S both actual square integrability outputs',all('MeasureTheory.Integrable (fun x : ℝ×ℝ => ‖'+g+' x‖^2) mu' in s for g in ['HP','HS']))
+ck('S square integrals and norm isometry outputs','(∫ x : ℝ×ℝ,‖HS x‖^2 ∂mu)=(∫ x : ℝ×ℝ,‖HP x‖^2 ∂mu) ∧ n2 HS=n2 HP' in s)
+ck('S correct classical source axis','HP (0,z)=4*R2 (0,z)+Z2 (0,z)' in s)
+ck('S positive-radius identity preserved','0<r → ∀ z : ℝ,HP (r,z)=R2 (r,z)+3*(R1 (r,z)/(r:ℂ))+Z2 (r,z)' in s)
+ck('S actual axial second derivative identified','Z2 (r,z)=deriv (deriv (fun w : ℝ => U (r,w))) z' in s)
+for k in ['Q_classical_axis_smooth_Taylor_value_decay_closed_formal','S_complete_W_Q_replay_closed_formal','classical_source_axis_extension_formal','H_joint_measurability_formal','H_physical_MemLp_formal','H_spectral_joint_continuity_formal','H_spectral_MemLp_formal','H_actual_product_Plancherel_formal','arbitrary_complex_U','actual_U_axis_condition_still_explicit','prior_B_conditional_scope_preserved']:
+ ck('paid finite scope '+k,ix[k] is True)
+for k in ['Gaussian_or_separable_premises','Q_all_derivative_Schwartz_decay_formal','original_U_joint_Schwartz_paid','original_3D_axis_condition_paid','original_H_equals_Omega_z_paid','unconditional_whole_prior_chain_replay','full_original_P02_formal','W_full_class_budget_paid','all_class_upper_bound_paid','full_original_minimax_two_sided_formal','whole_original_X_equivalence_formal','whole_paper_formal','NS_formal','absolute_C_with_PiQ_lower_bound','uniform_fixed_epsilon_energy']:
+ ck('open or excluded scope '+k,ix[k] is False)
+ck('no new payment',ix['new_payment']==0)
+bnd=read('research-boundary-readback.json');state=bnd['state']
+ck('same research heads',bnd['contract']['head']==bnd['frontier']['head']==state['head'])
+ck('production debts open',len(state['debts'])==5 and state['consumers']==[] and state['payments']==[] and state['verified_results']==[])
+pred=read('predecessor-current-evidence.json');ck('two predecessor snapshots',len(pred)==2)
+for t in pred:
+ k='J' if t['id']=='lean_8c37945106a84899bbb71fa79011285d' else 'O';p=read('predecessor-'+k+'-formal-index.json')
+ ck('predecessor '+k+' exact current binding',t['state']=='verified-lemma' and t['current'] and t['head']==state['head'] and t['candidate']['revision_hash']==p['revision_hash'] and t['result']['target_bundle_digest']==p['target_digest'])
+h=read('execution-history.json');ats=h['all_attempts'];records=h['source_log_records'];diag=read('diagnostic-versions.json')
+ck('all actual attempts unique and counted',len(ats)==len({x['id'] for x in ats})==len(records)+len(h['preparations']))
+ck('all Q explore revisions retained',sorted(x['version'] for x in records if x['key']=='Q' and x['phase']=='explore')==list(range(1,4)))
+ck('all S explore revisions retained',sorted(x['version'] for x in records if x['key']=='S' and x['phase']=='explore')==list(range(1,19)))
+ck('two formal and two preparations',sum(x['phase']=='formal' for x in records)==len(h['preparations'])==2)
+ck('actual counts including diagnostics',h['counts']=={'explore':sum(x['phase']=='explore' for x in records),'formal':2,'diagnostic':sum(x['diagnostic_only'] for x in records),'preparation':2})
+ck('diagnostics explicitly identified',all(x['diagnostic_only']==(x['phase']=='explore' and x['version'] in diag[x['key']]) for x in records))
+ck('ordinary failed compilations retained',sum(x['state']=='unverified' and not x['diagnostic_only'] for x in records)==3)
+ck('all resource-limit attempts retained',sum(x['state']=='resource-limit' for x in records)==9)
+ck('diagnostics are not final certificates',all(not x['diagnostic_only'] or x['state']!='verified-lemma' for x in records))
+cpu=sum(x['record']['run']['user_cpu_seconds'] for at in ats for x in at['stages'] if x.get('record') and x['record'].get('run',{}).get('measurement_complete'))
+ck('actual completed CPU sum',abs(cpu-h['completed_stage_user_cpu_seconds'])<1e-8)
+ck('actual charged CPU sum',abs(sum(x['charged_cpu'] for x in ats)-h['charged_cpu_seconds'])<1e-8)
+ck('unknown measured attempts preserved',h['unknown_attempts']==[x['id'] for x in ats if not x['measurement_complete']])
+ck('unknown model and parent costs not zero',h['model_tokens'] is None and h['parent_cpu_seconds'] is None)
+ck('limits and no host Lean',h['limits_unchanged'] and h['host_lean_execution'] is False)
+for x in records:
+ ck('immutable history source '+x['revision'],sha((root/x['source_path']).read_bytes())==x['source_sha256'])
+ ck('immutable actual history log '+x['task_id'],sha((root/x['log_path']).read_bytes())==x['log_sha256'])
+ ck('failures not mathematical counterexamples '+x['task_id'],x['is_mathematical_counterexample'] is False)
+audit=read('independent-audit.json')
+ck('independent actual-function finite audit',audit['passed'] and audit['reads_Lean_or_receipts'] is False and len(audit['exact_equalities'])==46 and len(audit['negative_controls'])==13 and len(audit['polynomial_profiles'])==4 and len(audit['geometric_diagnostics'])==27)
+ck('coupled actual source and axis checked',audit['coupled_profile']['axis_input_zero'] and audit['coupled_profile']['source_limit_checked'])
+ck('moving-centre actual source norm checked',audit['moving_centre']['asymptotic_scale']=='r^4 exp(2r^2)' and audit['moving_centre']['positive_leading_constant']=='24*sqrt(2)*sqrt(pi)')
+lit=read('literature-source-index.json');ck('no originality or external review upgrade',lit['exhaustive_novelty_search'] is False and lit['external_peer_review'] is False)
+out={'passed':True,'check_count':len(checks),'checks':checks,'offline_only':True,'live_current_refreshed':False,'new_Lean_runs':0}
+Path(a.output).write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+print(json.dumps({k:v for k,v in out.items() if k!='checks'}))
