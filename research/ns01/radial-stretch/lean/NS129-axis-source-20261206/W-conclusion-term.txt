@@ -1,0 +1,6 @@
+∀ g : ℝ×ℝ → ℂ,Continuous g →
+(∀ k : ℕ,∃ C : ℝ,0≤C ∧ ∀ x : ℝ×ℝ,‖x‖^k*‖g x‖≤C) →
+let m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))
+let radial : MeasureTheory.Measure ℝ := m0.withDensity (fun r => ENNReal.ofReal r)
+let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume
+MeasureTheory.MemLp g 2 mu

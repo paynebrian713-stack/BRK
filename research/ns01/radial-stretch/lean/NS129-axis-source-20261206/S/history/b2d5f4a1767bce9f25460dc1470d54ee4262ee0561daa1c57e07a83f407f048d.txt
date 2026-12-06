@@ -1,0 +1,204 @@
+have fullW : (∀ g : ℝ×ℝ → ℂ,Continuous g →
+(∀ k : ℕ,∃ C : ℝ,0≤C ∧ ∀ x : ℝ×ℝ,‖x‖^k*‖g x‖≤C) →
+let m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))
+let radial : MeasureTheory.Measure ℝ := m0.withDensity (fun r => ENNReal.ofReal r)
+let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume
+MeasureTheory.MemLp g 2 mu
+) := by
+ intro g c rr
+ dsimp only
+ let m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))
+ let radial : MeasureTheory.Measure ℝ := m0.withDensity (fun r => ENNReal.ofReal r)
+ let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume
+ change MeasureTheory.MemLp g 2 mu
+ let n : ℕ := (MeasureTheory.volume : MeasureTheory.Measure ℝ).integrablePower
+ let wz : ℝ → ℝ := fun z => (1+‖z‖)^(-(n:ℝ))
+ have iz : MeasureTheory.Integrable wz := MeasureTheory.Measure.integrable_pow_neg_integrablePower MeasureTheory.volume
+ have iprod : MeasureTheory.Integrable (fun x : ℝ×ℝ => wz x.1*wz x.2) := by
+  change MeasureTheory.Integrable (fun x : ℝ×ℝ => wz x.1*wz x.2) ((MeasureTheory.volume : MeasureTheory.Measure ℝ).prod MeasureTheory.volume)
+  exact iz.mul_prod iz
+ let v : ℝ×ℝ → ℝ := fun x => (1+‖x‖)^(-((2*n:ℕ):ℝ))
+ have mv : Measurable v := by fun_prop
+ have hv (x : ℝ×ℝ) : ‖v x‖≤wz x.1*wz x.2 := by
+  rw [Real.norm_of_nonneg (by dsimp only [v];positivity)]
+  have hn1 : 1+‖x.1‖≤1+‖x‖ := by simp only [Prod.norm_def];gcongr;exact le_max_left _ _
+  have hn2 : 1+‖x.2‖≤1+‖x‖ := by simp only [Prod.norm_def];gcongr;exact le_max_right _ _
+  have hp : (1+‖x.1‖)^n*(1+‖x.2‖)^n≤(1+‖x‖)^(2*n) := by
+   calc
+    _≤(1+‖x‖)^n*(1+‖x‖)^n := by gcongr
+    _=(1+‖x‖)^(2*n) := by rw [←pow_add];congr 1;omega
+  dsimp only [v,wz]
+  rw [Real.rpow_neg (by positivity),Real.rpow_natCast,
+   Real.rpow_neg (by positivity),Real.rpow_natCast,
+   Real.rpow_neg (by positivity),Real.rpow_natCast,←mul_inv]
+  exact (inv_le_inv₀ (by positivity) (by positivity)).2 hp
+ have iv : MeasureTheory.Integrable v := iprod.mono' mv.aestronglyMeasurable (Filter.Eventually.of_forall hv)
+ letI : MeasureTheory.Measure.HasTemperateGrowth (MeasureTheory.volume : MeasureTheory.Measure (ℝ×ℝ)) := ⟨⟨2*n,iv⟩⟩
+ let N : ℕ := (MeasureTheory.volume : MeasureTheory.Measure (ℝ×ℝ)).integrablePower
+ obtain ⟨C0,p0,b0⟩ := rr 0
+ obtain ⟨C1,p1,b1⟩ := rr 1
+ obtain ⟨CN,pN,bN⟩ := rr (N+1)
+ have b0' (x : ℝ×ℝ) : ‖g x‖≤C0 := by simpa only [pow_zero,one_mul] using b0 x
+ have b1' (x : ℝ×ℝ) : ‖x‖*‖g x‖≤C1 := by simpa only [pow_one] using b1 x
+ let f : ℝ×ℝ → ℝ := fun x => max x.1 0*‖g x‖^2
+ have cf : Continuous f := by fun_prop
+ have hn (x : ℝ×ℝ) : max x.1 0≤‖x‖ := by
+  rw [Prod.norm_def]
+  exact max_le ((le_abs_self x.1).trans (le_max_left _ _)) (by positivity)
+ have hf (x : ℝ×ℝ) : ‖f x‖≤C1*C0 := by
+  rw [Real.norm_of_nonneg (by dsimp only [f];positivity)]
+  calc
+   _≤‖x‖*‖g x‖^2 := mul_le_mul_of_nonneg_right (hn x) (sq_nonneg _)
+   _=(‖x‖*‖g x‖)*‖g x‖ := by ring
+   _≤C1*C0 := mul_le_mul (b1' x) (b0' x) (norm_nonneg _) p1
+ have hfN (x : ℝ×ℝ) : ‖x‖^(0+N)*‖f x‖≤CN*C0 := by
+  rw [Real.norm_of_nonneg (by dsimp only [f];positivity)]
+  change ‖x‖^(0+N)*(max x.1 0*‖g x‖^2)≤CN*C0
+  calc
+   _≤‖x‖^N*(‖x‖*‖g x‖^2) := by simp only [zero_add];gcongr;exact hn x
+   _=(‖x‖^(N+1)*‖g x‖)*‖g x‖ := by rw [pow_succ];ring
+   _≤CN*C0 := mul_le_mul (bN x) (b0' x) (norm_nonneg _) pN
+ have iff0 : MeasureTheory.Integrable (fun x : ℝ×ℝ => ‖f x‖) := by
+  simpa only [pow_zero,one_mul] using integrable_of_le_of_pow_mul_le (μ:=(MeasureTheory.volume : MeasureTheory.Measure (ℝ×ℝ))) (f:=f) (k:=0) hf hfN cf.aestronglyMeasurable
+ have iff1 : MeasureTheory.Integrable f := iff0.congr (Filter.Eventually.of_forall (fun x => Real.norm_of_nonneg (by dsimp only [f];positivity)))
+ have ml : m0.prod MeasureTheory.volume≤(MeasureTheory.volume : MeasureTheory.Measure (ℝ×ℝ)) := by
+  change m0.prod MeasureTheory.volume≤(MeasureTheory.volume : MeasureTheory.Measure ℝ).prod MeasureTheory.volume
+  exact MeasureTheory.Measure.prod_mono MeasureTheory.Measure.restrict_le_self le_rfl
+ have iw : MeasureTheory.Integrable f (m0.prod MeasureTheory.volume) := iff1.mono_measure ml
+ apply (MeasureTheory.memLp_two_iff_integrable_sq_norm (μ:=mu) c.measurable.aestronglyMeasurable).2
+ change MeasureTheory.Integrable (fun x : ℝ×ℝ => ‖g x‖^2) ((m0.withDensity (fun r : ℝ => ENNReal.ofReal r)).prod MeasureTheory.volume)
+ rw [MeasureTheory.prod_withDensity_left (μ:=m0) (ν:=(MeasureTheory.volume : MeasureTheory.Measure ℝ)) (f:=fun r : ℝ => ENNReal.ofReal r) (by fun_prop)]
+ rw [MeasureTheory.integrable_withDensity_iff_integrable_smul' (μ:=m0.prod MeasureTheory.volume) (f:=fun x : ℝ×ℝ => ENNReal.ofReal x.1) (by fun_prop) (Filter.Eventually.of_forall (fun x : ℝ×ℝ => ENNReal.ofReal_lt_top))]
+ apply iw.congr
+ exact Filter.Eventually.of_forall (fun x => by
+  have he : (ENNReal.ofReal x.1).toReal=max x.1 0 := by
+   by_cases hp : 0≤x.1
+   · rw [ENNReal.toReal_ofReal hp,max_eq_left hp]
+   · rw [ENNReal.ofReal_of_nonpos (le_of_not_ge hp),ENNReal.toReal_zero,max_eq_right (le_of_not_ge hp)]
+  simp only [f,he,smul_eq_mul])
+have fullQ : (∀ G : SchwartzMap (ℝ×ℝ) ℂ,(∀ z : ℝ,G (0,z)=0) →
+let P : ℝ×ℝ → ℂ := fun x => fderiv ℝ G x (1,0)
+let Q : ℝ×ℝ → ℂ := fun x => if x.1=0 then P x else G x/(x.1:ℂ)
+ContDiff ℝ (↑(⊤:ℕ∞)) Q ∧
+(∀ r z : ℝ,Q (r,z)=∫ t in Set.Icc (0:ℝ) 1,P (t*r,z)) ∧
+(∀ z : ℝ,Q (0,z)=P (0,z)) ∧
+(∀ k : ℕ,∃ C : ℝ,0≤C ∧ ∀ x : ℝ×ℝ,‖x‖^k*‖Q x‖≤C)
+) := by
+ classical
+ intro G ha
+ dsimp only
+ let P : SchwartzMap (ℝ×ℝ) ℂ :=
+  SchwartzMap.evalCLM ℝ (ℝ×ℝ) ℂ (1,0) (SchwartzMap.fderivCLM ℝ (ℝ×ℝ) ℂ G)
+ let Q : ℝ×ℝ → ℂ := fun x => if x.1=0 then P x else G x/(x.1:ℂ)
+ let I : ℝ×ℝ → ℂ := fun x => ∫ t in Set.Icc (0:ℝ) 1,P (t*x.1,x.2)
+ have drow (r z : ℝ) : HasDerivAt (fun s : ℝ => G (s,z)) (P (r,z)) r := by
+  have hp : HasDerivAt (fun s : ℝ => (s,z)) (1,0) r := (hasDerivAt_id r).prodMk (hasDerivAt_const r z)
+  exact G.differentiableAt.hasFDerivAt.comp_hasDerivAt r hp
+ have qi (r z : ℝ) : Q (r,z)=I (r,z) := by
+  by_cases hr : r=0
+  · subst r
+    simp [Q,I]
+  · have hi : r • I (r,z)=G (r,z) := by
+     have hh := intervalIntegral.integral_unitInterval_deriv_eq_sub (𝕜:=ℝ)
+      (f:=fun s : ℝ => G (s,z)) (f':=fun s : ℝ => P (s,z)) (z₀:=0) (z₁:=r)
+      (by fun_prop)
+      (fun t ht => by simpa only [zero_add,smul_eq_mul] using drow (t*r) z)
+     rw [intervalIntegral.integral_of_le (by norm_num : (0:ℝ)≤1),←MeasureTheory.integral_Icc_eq_integral_Ioc] at hh
+     simpa only [zero_add,smul_eq_mul,ha,sub_zero,add_zero] using hh
+    have hc : (r:ℂ)*I (r,z)=G (r,z) := by simpa [Algebra.smul_def] using hi
+    have rn : (r:ℂ)≠0 := by exact_mod_cast hr
+    dsimp only [Q]
+    rw [if_neg hr]
+    exact (div_eq_iff rn).2 (by simpa only [mul_comm] using hc.symm)
+ have he : Q=I := funext (fun x => qi x.1 x.2)
+ have smoothI : ContDiff ℝ (↑(⊤:ℕ∞)) I := by
+  have sm : ContDiff ℝ (↑(⊤:ℕ∞)) (Function.uncurry (fun (x : ℝ×ℝ) (t : ℝ) => P (t*x.1,x.2))) := by
+   apply (P.smooth ⊤).comp
+   fun_prop
+  exact ContDiff.parametric_integral (μ:=MeasureTheory.volume) (k:=Set.Icc (0:ℝ) 1)
+   isCompact_Icc (by exact Set.Subset.rfl) (by simp) sm
+ have rapid (k : ℕ) : ∃ C : ℝ,0≤C ∧ ∀ x : ℝ×ℝ,‖x‖^k*‖Q x‖≤C := by
+  let A : ℝ := 2^k*(Finset.Iic (k,0)).sup (fun m => SchwartzMap.seminorm ℝ m.1 m.2) P
+  let C : ℝ := |A|+1
+  have cp : 0≤C := by positivity
+  have hp (x : ℝ×ℝ) : (1+‖x‖)^k*‖P x‖≤C := by
+   have hh : (1+‖x‖)^k*‖P x‖≤A := by
+    simpa only [A,norm_iteratedFDeriv_zero] using
+     SchwartzMap.one_add_le_sup_seminorm_apply (𝕜:=ℝ) (m:=(k,0)) (k:=k) (n:=0) le_rfl le_rfl P x
+   exact hh.trans ((le_abs_self A).trans (by dsimp only [C];linarith))
+  obtain ⟨B,bp,hb⟩ := G.decay k 0
+  have hb' (x : ℝ×ℝ) : ‖x‖^k*‖G x‖≤B := by simpa only [norm_iteratedFDeriv_zero] using hb x
+  refine ⟨C+B,by linarith,?_⟩
+  intro x
+  by_cases hs : ‖x.1‖≤1
+  · have hf (t : ℝ) : ‖x‖^k*‖P (t*x.1,x.2)‖≤C := by
+     have hn : ‖x‖≤1+‖(t*x.1,x.2)‖ := by
+      rw [Prod.norm_def]
+      apply max_le
+      · exact hs.trans (by have := norm_nonneg (t*x.1,x.2);linarith)
+      · exact (le_max_right ‖t*x.1‖ ‖x.2‖).trans (by simp [Prod.norm_def])
+     exact (by gcongr : ‖x‖^k*‖P (t*x.1,x.2)‖≤(1+‖(t*x.1,x.2)‖)^k*‖P (t*x.1,x.2)‖).trans (hp _)
+    have hh := MeasureTheory.norm_setIntegral_le_of_norm_le_const
+     (μ:=MeasureTheory.volume) (s:=Set.Icc (0:ℝ) 1)
+     (f:=fun t : ℝ => (‖x‖^k) • P (t*x.1,x.2)) (C:=C) (by simp)
+     (fun t ht => by simpa only [norm_smul,norm_pow,norm_norm] using hf t)
+    have hq : ‖x‖^k*‖Q x‖≤C := by
+     rw [he]
+     rw [MeasureTheory.integral_smul] at hh
+     have hh' : ‖(‖x‖^k) • I x‖≤C := by simpa [I,MeasureTheory.measureReal_def] using hh
+     simpa only [norm_smul,norm_pow,norm_norm] using hh'
+    exact hq.trans (by linarith)
+  · have hn : 1<‖x.1‖ := lt_of_not_ge hs
+    have hr : x.1≠0 := by intro h;rw [h,norm_zero] at hn;linarith
+    have hq : ‖Q x‖≤‖G x‖ := by
+     dsimp only [Q]
+     rw [if_neg hr,norm_div,Complex.norm_real]
+     exact div_le_self (norm_nonneg _) hn.le
+    exact (mul_le_mul_of_nonneg_left hq (by positivity)).trans ((hb' x).trans (by linarith))
+ refine ⟨?_,?_,?_,rapid⟩
+ · change ContDiff ℝ (↑(⊤:ℕ∞)) Q
+   rw [he];exact smoothI
+ · exact qi
+ · intro z;simp only [Q,ite_true]
+classical
+intro U ha
+dsimp only
+let D : SchwartzMap (ℝ×ℝ) ℂ → SchwartzMap (ℝ×ℝ) ℂ := fun G =>
+ SchwartzMap.evalCLM ℝ (ℝ×ℝ) ℂ (1,0) (SchwartzMap.fderivCLM ℝ (ℝ×ℝ) ℂ G)
+let Z : SchwartzMap (ℝ×ℝ) ℂ → SchwartzMap (ℝ×ℝ) ℂ := fun G =>
+ SchwartzMap.evalCLM ℝ (ℝ×ℝ) ℂ (0,1) (SchwartzMap.fderivCLM ℝ (ℝ×ℝ) ℂ G)
+let A : SchwartzMap (ℝ×ℝ) ℂ := D (D U)
+let B : SchwartzMap (ℝ×ℝ) ℂ := Z (Z U)
+let Q : ℝ×ℝ → ℂ := fun x => if x.1=0 then A x else D U x/(x.1:ℂ)
+let HP : ℝ×ℝ → ℂ := fun x => A x+3*Q x+B x
+let m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))
+let radial : MeasureTheory.Measure ℝ := m0.withDensity (fun r => ENNReal.ofReal r)
+let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume
+have axisD : ∀ z : ℝ,D U (0,z)=0 := ha
+obtain ⟨smQ,qi,qaxis,qrapid⟩ := fullQ (D U) axisD
+have smQ' : ContDiff ℝ (↑(⊤:ℕ∞)) Q := smQ
+have sm3 : ContDiff ℝ (↑(⊤:ℕ∞)) (fun x : ℝ×ℝ => (3:ℂ)*Q x) := contDiff_const.mul smQ'
+have sm : ContDiff ℝ (↑(⊤:ℕ∞)) HP :=
+ ((A.smooth ⊤).add sm3).add (B.smooth ⊤)
+have cg : Continuous HP := sm.continuous
+have rapid (k : ℕ) : ∃ C : ℝ,0≤C ∧ ∀ x : ℝ×ℝ,‖x‖^k*‖HP x‖≤C := by
+ obtain ⟨CA,pa,ba⟩ := A.decay k 0
+ obtain ⟨CB,pb,bb⟩ := B.decay k 0
+ obtain ⟨CQ,pq,bq⟩ := qrapid k
+ change ∀ x : ℝ×ℝ,‖x‖^k*‖Q x‖≤CQ at bq
+ have ba' (x : ℝ×ℝ) : ‖x‖^k*‖A x‖≤CA := by simpa only [norm_iteratedFDeriv_zero] using ba x
+ have bb' (x : ℝ×ℝ) : ‖x‖^k*‖B x‖≤CB := by simpa only [norm_iteratedFDeriv_zero] using bb x
+ refine ⟨CA+3*CQ+CB,by positivity,?_⟩
+ intro x
+ have hn : ‖HP x‖≤‖A x‖+3*‖Q x‖+‖B x‖ := by
+  dsimp only [HP]
+  calc
+   _≤‖A x+3*Q x‖+‖B x‖ := norm_add_le _ _
+   _≤‖A x‖+‖(3:ℂ)*Q x‖+‖B x‖ := by gcongr;exact norm_add_le _ _
+   _=_ := by norm_num [norm_mul]
+ calc
+  _≤‖x‖^k*(‖A x‖+3*‖Q x‖+‖B x‖) := mul_le_mul_of_nonneg_left hn (by positivity)
+  _=‖x‖^k*‖A x‖+3*(‖x‖^k*‖Q x‖)+‖x‖^k*‖B x‖ := by ring
+  _≤_ := by linarith [ba' x,bb' x,bq x]
+have memP : MeasureTheory.MemLp HP 2 mu := fullW HP cg rapid
+fail "diagnostic completed physical source membership"

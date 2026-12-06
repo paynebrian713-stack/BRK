@@ -1,0 +1,38 @@
+/local/brk/data/artifacts/attempt_1d644acdd74f40b889de2837511c9f92/Candidate.lean:28:9: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/data/artifacts/attempt_1d644acdd74f40b889de2837511c9f92/Candidate.lean:64:6: error: Type mismatch: After simplification, term
+  hh
+ has type
+  ‖∫ (x_1 : ℝ) in Set.Icc 0 1, ↑‖x‖ ^ k * P (x_1 * x.1, x.2)‖ ≤ C
+but is expected to have type
+  ‖x‖ ^ k * ‖∫ (t : ℝ) in Set.Icc 0 1, P (t * x.1, x.2)‖ ≤ C
+/local/brk/data/artifacts/attempt_1d644acdd74f40b889de2837511c9f92/Candidate.lean:70:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/data/artifacts/attempt_1d644acdd74f40b889de2837511c9f92/Candidate.lean:74:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Q
+in the target expression
+  ContDiff ℝ ↑⊤ fun x => if x.1 = 0 then (fderiv ℝ (⇑G) x) (1, 0) else G x / ↑x.1
+
+case refine_1
+G : SchwartzMap (ℝ × ℝ) ℂ
+ha : ∀ (z : ℝ), G (0, z) = 0
+P : SchwartzMap (ℝ × ℝ) ℂ := (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℂ (1, 0)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℂ) G)
+Q : ℝ × ℝ → ℂ := fun x => if x.1 = 0 then P x else G x / ↑x.1
+I : ℝ × ℝ → ℂ := fun x => ∫ (t : ℝ) in Set.Icc 0 1, P (t * x.1, x.2)
+drow : ∀ (r z : ℝ), HasDerivAt (fun s => G (s, z)) (P (r, z)) r
+qi : ∀ (r z : ℝ), Q (r, z) = I (r, z)
+he : Q = I
+smoothI : ContDiff ℝ (↑⊤) I
+rapid : ∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖Q x‖ ≤ C
+⊢ ContDiff ℝ ↑⊤ fun x => if x.1 = 0 then (fderiv ℝ (⇑G) x) (1, 0) else G x / ↑x.1
+/local/brk/data/artifacts/attempt_1d644acdd74f40b889de2837511c9f92/Candidate.lean:76:23: warning: This simp argument is unused:
+  Q
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

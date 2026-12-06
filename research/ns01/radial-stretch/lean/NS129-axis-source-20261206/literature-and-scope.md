@@ -1,0 +1,12 @@
+# 一手来源与范围对照
+
+2026-12-06（Asia/Shanghai）。本轮核对的是标准Taylor积分余项和实际测度/积分接口，不是完整原创性检索。固定mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`，实际读取路径、内容哈希和未成功定位的路径均随索引保留。
+
+- [FundThmCalculus.lean](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean)：integral_unitInterval_deriv_eq_sub给出沿实线段的一阶积分余项。本轮对G(r,z)的真实deriv及G(0,z)=0逐项支付前件，轴值为真实G_r(0,z)，并非除零约定。
+- [ParametricIntegral.lean](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Calculus/ParametricIntegral.lean)：紧区间、有限测度上的ContDiff.parametric_integral用于商的联合C∞，不要求将商的光滑性当前件。
+- [SchwartzSpace/Basic.lean](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean)及[TemperateGrowth.lean](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Distribution/TemperateGrowth.lean)：前者给实际联合半范数，后者给从函数值与加权函数值界推真实可积性的定理。用于源预算的常数依赖给定U及阶数，不是原eps/K的统一能量常数。
+- [WithDensity.lean](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Measure/WithDensity.lean)、[L1Space/Integrable.lean](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Function/L1Space/Integrable.lean)：实际定理为MeasureTheory.prod_withDensity_left及integrable_withDensity_iff_integrable_smul'。这次读取排除了错误的Bochner/WithDensity文件定位，不把文件未取得当作缺少数学定理。
+- [Bochner/Basic.lean](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean)、[Integral/Prod.lean](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Integral/Prod.lean)及[SchwartzSpace/Fourier.lean](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Distribution/SchwartzSpace/Fourier.lean)：实际支配连续性、Fubini和逐行Plancherel用于同一H_P/H_S；没有把已知有界平方风险或有限表费用移入此源预算。
+- [Tao, 245C Notes 2](https://terrytao.wordpress.com/2009/04/06/the-fourier-transform/)，Schwartz定义、Exercise35及Theorem43：函数值快速衰减、完整Schwartz导数条件与Plancherel是不同层次。本轮Q的正式输出是C∞加全部函数值衰减，S使用这些输出支付实际L²；没有据此冒称Q的所有Schwartz导数半范数均已核验。
+
+此前#288正半轴源行与本轮经典源在r>0一致，轴上的定义不同，旧证书仍保留原范围。原三维U与Omega_z的识别、原全类上界及三个minimax的完整形式链尚不由本轮一般分析子结果自动得出。不宣称新Taylor/Fourier定理、外部同行评议、原创性确认或整篇Lean/NS。

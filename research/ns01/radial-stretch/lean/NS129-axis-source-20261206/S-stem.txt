@@ -1,0 +1,22 @@
+∀ U : SchwartzMap (ℝ×ℝ) ℂ,(∀ z : ℝ,fderiv ℝ U (0,z) (1,0)=0) →
+let R1 : ℝ×ℝ → ℂ := fun x => fderiv ℝ U x (1,0)
+let R2 : ℝ×ℝ → ℂ := fun x => fderiv ℝ R1 x (1,0)
+let Z1 : ℝ×ℝ → ℂ := fun x => fderiv ℝ U x (0,1)
+let Z2 : ℝ×ℝ → ℂ := fun x => fderiv ℝ Z1 x (0,1)
+let Q : ℝ×ℝ → ℂ := fun x => if x.1=0 then R2 x else R1 x/(x.1:ℂ)
+let HP : ℝ×ℝ → ℂ := fun x => R2 x+3*Q x+Z2 x
+let m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))
+let radial : MeasureTheory.Measure ℝ := m0.withDensity (fun r => ENNReal.ofReal r)
+let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume
+∃ H : ℝ → SchwartzMap ℝ ℂ,
+let HS : ℝ×ℝ → ℂ := fun x => SchwartzMap.fourierTransformCLM ℂ (H x.1) x.2
+let n2 : (ℝ×ℝ → ℂ) → ℝ := fun g => (MeasureTheory.eLpNorm g 2 mu).toReal
+(∀ r z : ℝ,H r z=HP (r,z)) ∧
+ContDiff ℝ (↑(⊤:ℕ∞)) HP ∧ Measurable HP ∧
+MeasureTheory.MemLp HP 2 mu ∧ MeasureTheory.Integrable (fun x : ℝ×ℝ => ‖HP x‖^2) mu ∧
+Continuous HS ∧ Measurable HS ∧ MeasureTheory.MemLp HS 2 mu ∧
+MeasureTheory.Integrable (fun x : ℝ×ℝ => ‖HS x‖^2) mu ∧
+(∫ x : ℝ×ℝ,‖HS x‖^2 ∂mu)=(∫ x : ℝ×ℝ,‖HP x‖^2 ∂mu) ∧ n2 HS=n2 HP ∧
+(∀ z : ℝ,HP (0,z)=4*R2 (0,z)+Z2 (0,z)) ∧
+(∀ r : ℝ,0<r → ∀ z : ℝ,HP (r,z)=R2 (r,z)+3*(R1 (r,z)/(r:ℂ))+Z2 (r,z)) ∧
+(∀ r z : ℝ,Z2 (r,z)=deriv (deriv (fun w : ℝ => U (r,w))) z)

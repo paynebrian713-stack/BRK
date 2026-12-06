@@ -1,0 +1,225 @@
+/local/brk/data/artifacts/attempt_909fd7652b89441f90566c85e4c046a2/Candidate.lean:36:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/data/artifacts/attempt_909fd7652b89441f90566c85e4c046a2/Candidate.lean:80:11: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/data/artifacts/attempt_909fd7652b89441f90566c85e4c046a2/Candidate.lean:105:26: error(lean.invalidField): Invalid field `const_mul`: The environment does not contain `Exists.const_mul`, so it is not possible to project the field `const_mul` from an expression
+  smQ
+of type
+  ∃ p,
+    HasFTaylorSeriesUpTo (↑⊤) (fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) x else (D U) x / ↑x.1) p
+/local/brk/data/artifacts/attempt_909fd7652b89441f90566c85e4c046a2/Candidate.lean:124:14: error: linarith failed to find a contradiction
+fullQ :
+  ∀ (G : SchwartzMap (ℝ × ℝ) ℂ),
+    (∀ (z : ℝ), G (0, z) = 0) →
+      let P := fun x => (fderiv ℝ (⇑G) x) (1, 0);
+      let Q := fun x => if x.1 = 0 then P x else G x / ↑x.1;
+      ContDiff ℝ (↑⊤) Q ∧
+        (∀ (r z : ℝ), Q (r, z) = ∫ (t : ℝ) in Set.Icc 0 1, P (t * r, z)) ∧
+          (∀ (z : ℝ), Q (0, z) = P (0, z)) ∧ ∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖Q x‖ ≤ C
+U : SchwartzMap (ℝ × ℝ) ℂ
+ha : ∀ (z : ℝ), (fderiv ℝ ⇑U (0, z)) (1, 0) = 0
+D : SchwartzMap (ℝ × ℝ) ℂ → SchwartzMap (ℝ × ℝ) ℂ :=
+  fun G => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℂ (1, 0)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℂ) G)
+Z : SchwartzMap (ℝ × ℝ) ℂ → SchwartzMap (ℝ × ℝ) ℂ :=
+  fun G => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℂ (0, 1)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℂ) G)
+A : SchwartzMap (ℝ × ℝ) ℂ := D (D U)
+B : SchwartzMap (ℝ × ℝ) ℂ := Z (Z U)
+Q : ℝ × ℝ → ℂ := fun x => if x.1 = 0 then A x else (D U) x / ↑x.1
+HP : ℝ × ℝ → ℂ := fun x => A x + 3 * Q x + B x
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+radial : MeasureTheory.Measure ℝ := m0.withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+axisD : ∀ (z : ℝ), (D U) (0, z) = 0
+smQ : ContDiff ℝ ↑⊤ fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) x else (D U) x / ↑x.1
+qi :
+  ∀ (r z : ℝ),
+    (fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) x else (D U) x / ↑x.1) (r, z) =
+      ∫ (t : ℝ) in Set.Icc 0 1, (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) (t * r, z)
+qaxis :
+  ∀ (z : ℝ),
+    (fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) x else (D U) x / ↑x.1) (0, z) =
+      (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) (0, z)
+qrapid :
+  ∀ (k : ℕ),
+    ∃ C,
+      0 ≤ C ∧
+        ∀ (x : ℝ × ℝ),
+          ‖x‖ ^ k * ‖(fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) x else (D U) x / ↑x.1) x‖ ≤ C
+sm : ContDiff ℝ (↑⊤) HP
+cg : Continuous HP
+k : ℕ
+CA : ℝ
+pa : 0 < CA
+ba : ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖iteratedFDeriv ℝ 0 (⇑A) x‖ ≤ CA
+CB : ℝ
+pb : 0 < CB
+bb : ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖iteratedFDeriv ℝ 0 (⇑B) x‖ ≤ CB
+CQ : ℝ
+pq : 0 ≤ CQ
+bq :
+  ∀ (x : ℝ × ℝ),
+    ‖x‖ ^ k * ‖(fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) x else (D U) x / ↑x.1) x‖ ≤ CQ
+ba' : ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖A x‖ ≤ CA
+bb' : ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖B x‖ ≤ CB
+x : ℝ × ℝ
+hn : ‖HP x‖ ≤ ‖A x‖ + 3 * ‖Q x‖ + ‖B x‖
+a✝ : CA + 3 * CQ + CB < ‖x‖ ^ k * ‖A x‖ + 3 * (‖x‖ ^ k * ‖Q x‖) + ‖x‖ ^ k * ‖B x‖
+⊢ False
+failed
+/local/brk/data/artifacts/attempt_909fd7652b89441f90566c85e4c046a2/Candidate.lean:148:61: error: Type mismatch
+  hn x
+has type
+  max x.1 0 ≤ ‖x‖
+but is expected to have type
+  f x ≤ ‖x‖ * ‖g x‖ ^ 2
+/local/brk/data/artifacts/attempt_909fd7652b89441f90566c85e4c046a2/Candidate.lean:160:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.prod_withDensity_left`
+/local/brk/data/artifacts/attempt_909fd7652b89441f90566c85e4c046a2/Candidate.lean:191:54: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (H ?r) ?z
+in the target expression
+  (fun a => Real.fourierChar (-inner ℝ a x.2) • (H x.1) a) z =
+    (fun a => Real.fourierChar (-inner ℝ a x.2) • HP (x.1, a)) z
+
+fullQ :
+  ∀ (G : SchwartzMap (ℝ × ℝ) ℂ),
+    (∀ (z : ℝ), G (0, z) = 0) →
+      let P := fun x => (fderiv ℝ (⇑G) x) (1, 0);
+      let Q := fun x => if x.1 = 0 then P x else G x / ↑x.1;
+      ContDiff ℝ (↑⊤) Q ∧
+        (∀ (r z : ℝ), Q (r, z) = ∫ (t : ℝ) in Set.Icc 0 1, P (t * r, z)) ∧
+          (∀ (z : ℝ), Q (0, z) = P (0, z)) ∧ ∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖Q x‖ ≤ C
+U : SchwartzMap (ℝ × ℝ) ℂ
+ha : ∀ (z : ℝ), (fderiv ℝ ⇑U (0, z)) (1, 0) = 0
+D : SchwartzMap (ℝ × ℝ) ℂ → SchwartzMap (ℝ × ℝ) ℂ :=
+  fun G => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℂ (1, 0)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℂ) G)
+Z : SchwartzMap (ℝ × ℝ) ℂ → SchwartzMap (ℝ × ℝ) ℂ :=
+  fun G => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℂ (0, 1)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℂ) G)
+A : SchwartzMap (ℝ × ℝ) ℂ := D (D U)
+B : SchwartzMap (ℝ × ℝ) ℂ := Z (Z U)
+Q : ℝ × ℝ → ℂ := fun x => if x.1 = 0 then A x else (D U) x / ↑x.1
+HP : ℝ × ℝ → ℂ := fun x => A x + 3 * Q x + B x
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+radial : MeasureTheory.Measure ℝ := m0.withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+axisD : ∀ (z : ℝ), (D U) (0, z) = 0
+smQ : ContDiff ℝ ↑⊤ fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) x else (D U) x / ↑x.1
+qi :
+  ∀ (r z : ℝ),
+    (fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) x else (D U) x / ↑x.1) (r, z) =
+      ∫ (t : ℝ) in Set.Icc 0 1, (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) (t * r, z)
+qaxis :
+  ∀ (z : ℝ),
+    (fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) x else (D U) x / ↑x.1) (0, z) =
+      (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) (0, z)
+qrapid :
+  ∀ (k : ℕ),
+    ∃ C,
+      0 ≤ C ∧
+        ∀ (x : ℝ × ℝ),
+          ‖x‖ ^ k * ‖(fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) x else (D U) x / ↑x.1) x‖ ≤ C
+sm : ContDiff ℝ (↑⊤) HP
+cg : Continuous HP
+rapid : ∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖HP x‖ ≤ C
+weightedLp :
+  ∀ (g : ℝ × ℝ → ℂ),
+    Continuous g → (∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖g x‖ ≤ C) → MeasureTheory.MemLp g 2 mu
+memP : MeasureTheory.MemLp HP 2 mu
+intP : MeasureTheory.Integrable (fun x => ‖HP x‖ ^ 2) mu
+sliceGrowth : ∀ (r : ℝ), Function.HasTemperateGrowth fun z => (r, z)
+sliceBound : ∀ (r : ℝ), ∃ k C, ∀ (z : ℝ), ‖z‖ ≤ C * (1 + ‖(r, z)‖) ^ k
+sl : SchwartzMap (ℝ × ℝ) ℂ → ℝ → SchwartzMap ℝ ℂ := fun G r => (SchwartzMap.compCLM ℝ ⋯ ⋯) G
+hsl : ∀ (G : SchwartzMap (ℝ × ℝ) ℂ) (r z : ℝ), (sl G r) z = G (r, z)
+H : ℝ → SchwartzMap ℝ ℂ := fun r => if r = 0 then 4 • sl A r + sl B r else sl A r + (3 / ↑r) • sl (D U) r + sl B r
+hrow : ∀ (r z : ℝ), (H r) z = HP (r, z)
+HS : ℝ × ℝ → ℂ := fun x => ((SchwartzMap.fourierTransformCLM ℂ) (H x.1)) x.2
+x : ℝ × ℝ
+z : ℝ
+⊢ (fun a => Real.fourierChar (-inner ℝ a x.2) • (H x.1) a) z =
+    (fun a => Real.fourierChar (-inner ℝ a x.2) • HP (x.1, a)) z
+/local/brk/data/artifacts/attempt_909fd7652b89441f90566c85e4c046a2/Candidate.lean:225:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun r => ∫ (xi : ℝ), ‖‖HS (r, xi)‖ ^ 2‖
+in the target expression
+  MeasureTheory.Integrable (fun x => ∫ (y : ℝ), ‖((fun x => ‖HS x‖) ^ 2) (x, y)‖ ∂MeasureTheory.volume) radial
+
+case right
+fullQ :
+  ∀ (G : SchwartzMap (ℝ × ℝ) ℂ),
+    (∀ (z : ℝ), G (0, z) = 0) →
+      let P := fun x => (fderiv ℝ (⇑G) x) (1, 0);
+      let Q := fun x => if x.1 = 0 then P x else G x / ↑x.1;
+      ContDiff ℝ (↑⊤) Q ∧
+        (∀ (r z : ℝ), Q (r, z) = ∫ (t : ℝ) in Set.Icc 0 1, P (t * r, z)) ∧
+          (∀ (z : ℝ), Q (0, z) = P (0, z)) ∧ ∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖Q x‖ ≤ C
+U : SchwartzMap (ℝ × ℝ) ℂ
+ha : ∀ (z : ℝ), (fderiv ℝ ⇑U (0, z)) (1, 0) = 0
+D : SchwartzMap (ℝ × ℝ) ℂ → SchwartzMap (ℝ × ℝ) ℂ :=
+  fun G => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℂ (1, 0)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℂ) G)
+Z : SchwartzMap (ℝ × ℝ) ℂ → SchwartzMap (ℝ × ℝ) ℂ :=
+  fun G => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℂ (0, 1)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℂ) G)
+A : SchwartzMap (ℝ × ℝ) ℂ := D (D U)
+B : SchwartzMap (ℝ × ℝ) ℂ := Z (Z U)
+Q : ℝ × ℝ → ℂ := fun x => if x.1 = 0 then A x else (D U) x / ↑x.1
+HP : ℝ × ℝ → ℂ := fun x => A x + 3 * Q x + B x
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+radial : MeasureTheory.Measure ℝ := m0.withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+axisD : ∀ (z : ℝ), (D U) (0, z) = 0
+smQ : ContDiff ℝ ↑⊤ fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) x else (D U) x / ↑x.1
+qi :
+  ∀ (r z : ℝ),
+    (fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) x else (D U) x / ↑x.1) (r, z) =
+      ∫ (t : ℝ) in Set.Icc 0 1, (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) (t * r, z)
+qaxis :
+  ∀ (z : ℝ),
+    (fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) x else (D U) x / ↑x.1) (0, z) =
+      (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) (0, z)
+qrapid :
+  ∀ (k : ℕ),
+    ∃ C,
+      0 ≤ C ∧
+        ∀ (x : ℝ × ℝ),
+          ‖x‖ ^ k * ‖(fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) x else (D U) x / ↑x.1) x‖ ≤ C
+sm : ContDiff ℝ (↑⊤) HP
+cg : Continuous HP
+rapid : ∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖HP x‖ ≤ C
+weightedLp :
+  ∀ (g : ℝ × ℝ → ℂ),
+    Continuous g → (∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖g x‖ ≤ C) → MeasureTheory.MemLp g 2 mu
+memP : MeasureTheory.MemLp HP 2 mu
+intP : MeasureTheory.Integrable (fun x => ‖HP x‖ ^ 2) mu
+sliceGrowth : ∀ (r : ℝ), Function.HasTemperateGrowth fun z => (r, z)
+sliceBound : ∀ (r : ℝ), ∃ k C, ∀ (z : ℝ), ‖z‖ ≤ C * (1 + ‖(r, z)‖) ^ k
+sl : SchwartzMap (ℝ × ℝ) ℂ → ℝ → SchwartzMap ℝ ℂ := fun G r => (SchwartzMap.compCLM ℝ ⋯ ⋯) G
+hsl : ∀ (G : SchwartzMap (ℝ × ℝ) ℂ) (r z : ℝ), (sl G r) z = G (r, z)
+H : ℝ → SchwartzMap ℝ ℂ := fun r => if r = 0 then 4 • sl A r + sl B r else sl A r + (3 / ↑r) • sl (D U) r + sl B r
+hrow : ∀ (r z : ℝ), (H r) z = HP (r, z)
+HS : ℝ × ℝ → ℂ := fun x => ((SchwartzMap.fourierTransformCLM ℂ) (H x.1)) x.2
+hspec : HS = fun x => ∫ (z : ℝ), Real.fourierChar (-inner ℝ z x.2) • HP (x.1, z)
+NZ : ℕ := MeasureTheory.volume.integrablePower
+w : ℝ → ℝ := fun z => (1 + ‖z‖) ^ (-↑NZ)
+iw : MeasureTheory.Integrable w MeasureTheory.volume
+C0 : ℝ
+p0 : 0 ≤ C0
+b0 : ∀ (x : ℝ × ℝ), ‖x‖ ^ 0 * ‖HP x‖ ≤ C0
+CN : ℝ
+pN : 0 ≤ CN
+bN : ∀ (x : ℝ × ℝ), ‖x‖ ^ NZ * ‖HP x‖ ≤ CN
+K : ℝ := 2 ^ NZ * (C0 + CN)
+dom : ∀ (r z : ℝ), ‖HP (r, z)‖ ≤ K * w z
+cs : Continuous HS
+rowEq : ∀ (r : ℝ), ∫ (xi : ℝ), ‖HS (r, xi)‖ ^ 2 = ∫ (z : ℝ), ‖HP (r, z)‖ ^ 2
+intMarg : MeasureTheory.Integrable (fun r => ∫ (z : ℝ), ‖HP (r, z)‖ ^ 2) radial
+he : (fun r => ∫ (xi : ℝ), ‖‖HS (r, xi)‖ ^ 2‖) = fun r => ∫ (z : ℝ), ‖HP (r, z)‖ ^ 2
+⊢ MeasureTheory.Integrable (fun x => ∫ (y : ℝ), ‖((fun x => ‖HS x‖) ^ 2) (x, y)‖ ∂MeasureTheory.volume) radial
+/local/brk/data/artifacts/attempt_909fd7652b89441f90566c85e4c046a2/Candidate.lean:255:12: error: `dsimp` made no progress
+/local/brk/data/artifacts/attempt_909fd7652b89441f90566c85e4c046a2/Candidate.lean:256:17: error: `dsimp` made no progress
+/local/brk/data/artifacts/attempt_909fd7652b89441f90566c85e4c046a2/Candidate.lean:87:24: warning: This simp argument is unused:
+  Q
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

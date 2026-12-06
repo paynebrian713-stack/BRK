@@ -1,0 +1,159 @@
+/local/brk/data/artifacts/attempt_415a78f506ab4aa7acad5ff34925671f/Candidate.lean:36:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/data/artifacts/attempt_415a78f506ab4aa7acad5ff34925671f/Candidate.lean:80:11: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+source:Q replay complete
+source:smooth complete
+/local/brk/data/artifacts/attempt_415a78f506ab4aa7acad5ff34925671f/Candidate.lean:130:2: error: diagnostic reached rapid source bound
+fullQ :
+  ∀ (G : SchwartzMap (ℝ × ℝ) ℂ),
+    (∀ (z : ℝ), G (0, z) = 0) →
+      let P := fun x => (fderiv ℝ (⇑G) x) (1, 0);
+      let Q := fun x => if x.1 = 0 then P x else G x / ↑x.1;
+      ContDiff ℝ (↑⊤) Q ∧
+        (∀ (r z : ℝ), Q (r, z) = ∫ (t : ℝ) in Set.Icc 0 1, P (t * r, z)) ∧
+          (∀ (z : ℝ), Q (0, z) = P (0, z)) ∧ ∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖Q x‖ ≤ C
+U : SchwartzMap (ℝ × ℝ) ℂ
+ha : ∀ (z : ℝ), (fderiv ℝ ⇑U (0, z)) (1, 0) = 0
+D : SchwartzMap (ℝ × ℝ) ℂ → SchwartzMap (ℝ × ℝ) ℂ :=
+  fun G => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℂ (1, 0)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℂ) G)
+Z : SchwartzMap (ℝ × ℝ) ℂ → SchwartzMap (ℝ × ℝ) ℂ :=
+  fun G => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℂ (0, 1)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℂ) G)
+A : SchwartzMap (ℝ × ℝ) ℂ := D (D U)
+B : SchwartzMap (ℝ × ℝ) ℂ := Z (Z U)
+Q : ℝ × ℝ → ℂ := fun x => if x.1 = 0 then A x else (D U) x / ↑x.1
+HP : ℝ × ℝ → ℂ := fun x => A x + 3 * Q x + B x
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+radial : MeasureTheory.Measure ℝ := m0.withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+axisD : ∀ (z : ℝ), (D U) (0, z) = 0
+smQ : ContDiff ℝ ↑⊤ fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) x else (D U) x / ↑x.1
+qi :
+  ∀ (r z : ℝ),
+    (fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) x else (D U) x / ↑x.1) (r, z) =
+      ∫ (t : ℝ) in Set.Icc 0 1, (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) (t * r, z)
+qaxis :
+  ∀ (z : ℝ),
+    (fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) x else (D U) x / ↑x.1) (0, z) =
+      (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) (0, z)
+qrapid :
+  ∀ (k : ℕ),
+    ∃ C,
+      0 ≤ C ∧
+        ∀ (x : ℝ × ℝ),
+          ‖x‖ ^ k * ‖(fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑(D U)) x) (1, 0)) x else (D U) x / ↑x.1) x‖ ≤ C
+smQ' : ContDiff ℝ (↑⊤) Q
+sm3 : ContDiff ℝ ↑⊤ fun x => 3 * Q x
+sm : ContDiff ℝ (↑⊤) HP
+cg : Continuous HP
+rapid : ∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖HP x‖ ≤ C
+⊢ ∃ H,
+    (∀ (r z : ℝ),
+        (H r) z =
+          ((fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) (r, z)) (1, 0) +
+              3 *
+                if r = 0 then (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) (r, z)) (1, 0)
+                else (fderiv ℝ ⇑U (r, z)) (1, 0) / ↑r) +
+            (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (0, 1)) (r, z)) (0, 1)) ∧
+      (ContDiff ℝ ↑⊤ fun x =>
+          ((fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) x) (1, 0) +
+              3 *
+                if x.1 = 0 then (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) x) (1, 0)
+                else (fderiv ℝ (⇑U) x) (1, 0) / ↑x.1) +
+            (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (0, 1)) x) (0, 1)) ∧
+        (Measurable fun x =>
+            ((fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) x) (1, 0) +
+                3 *
+                  if x.1 = 0 then (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) x) (1, 0)
+                  else (fderiv ℝ (⇑U) x) (1, 0) / ↑x.1) +
+              (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (0, 1)) x) (0, 1)) ∧
+          MeasureTheory.MemLp
+              (fun x =>
+                ((fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) x) (1, 0) +
+                    3 *
+                      if x.1 = 0 then (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) x) (1, 0)
+                      else (fderiv ℝ (⇑U) x) (1, 0) / ↑x.1) +
+                  (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (0, 1)) x) (0, 1))
+              2
+              (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                MeasureTheory.volume) ∧
+            MeasureTheory.Integrable
+                (fun x =>
+                  ‖((fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) x) (1, 0) +
+                          3 *
+                            if x.1 = 0 then (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) x) (1, 0)
+                            else (fderiv ℝ (⇑U) x) (1, 0) / ↑x.1) +
+                        (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (0, 1)) x) (0, 1)‖ ^
+                    2)
+                (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                  MeasureTheory.volume) ∧
+              (Continuous fun x => ((SchwartzMap.fourierTransformCLM ℂ) (H x.1)) x.2) ∧
+                (Measurable fun x => ((SchwartzMap.fourierTransformCLM ℂ) (H x.1)) x.2) ∧
+                  MeasureTheory.MemLp (fun x => ((SchwartzMap.fourierTransformCLM ℂ) (H x.1)) x.2) 2
+                      (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                        MeasureTheory.volume) ∧
+                    MeasureTheory.Integrable (fun x => ‖((SchwartzMap.fourierTransformCLM ℂ) (H x.1)) x.2‖ ^ 2)
+                        (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                          MeasureTheory.volume) ∧
+                      ∫ (x : ℝ × ℝ),
+                            ‖((SchwartzMap.fourierTransformCLM ℂ) (H x.1)) x.2‖ ^
+                              2 ∂((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r =>
+                                  ENNReal.ofReal r).prod
+                              MeasureTheory.volume =
+                          ∫ (x : ℝ × ℝ),
+                            ‖((fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) x) (1, 0) +
+                                    3 *
+                                      if x.1 = 0 then (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) x) (1, 0)
+                                      else (fderiv ℝ (⇑U) x) (1, 0) / ↑x.1) +
+                                  (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (0, 1)) x) (0, 1)‖ ^
+                              2 ∂((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r =>
+                                  ENNReal.ofReal r).prod
+                              MeasureTheory.volume ∧
+                        (MeasureTheory.eLpNorm (fun x => ((SchwartzMap.fourierTransformCLM ℂ) (H x.1)) x.2) 2
+                                (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r =>
+                                      ENNReal.ofReal r).prod
+                                  MeasureTheory.volume)).toReal =
+                            (MeasureTheory.eLpNorm
+                                (fun x =>
+                                  ((fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) x) (1, 0) +
+                                      3 *
+                                        if x.1 = 0 then (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) x) (1, 0)
+                                        else (fderiv ℝ (⇑U) x) (1, 0) / ↑x.1) +
+                                    (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (0, 1)) x) (0, 1))
+                                2
+                                (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r =>
+                                      ENNReal.ofReal r).prod
+                                  MeasureTheory.volume)).toReal ∧
+                          (∀ (z : ℝ),
+                              ((fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) (0, z)) (1, 0) +
+                                    3 *
+                                      if 0 = 0 then (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) (0, z)) (1, 0)
+                                      else (fderiv ℝ ⇑U (0, z)) (1, 0) / ↑0) +
+                                  (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (0, 1)) (0, z)) (0, 1) =
+                                4 * (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) (0, z)) (1, 0) +
+                                  (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (0, 1)) (0, z)) (0, 1)) ∧
+                            (∀ (r : ℝ),
+                                0 < r →
+                                  ∀ (z : ℝ),
+                                    ((fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) (r, z)) (1, 0) +
+                                          3 *
+                                            if r = 0 then (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) (r, z)) (1, 0)
+                                            else (fderiv ℝ ⇑U (r, z)) (1, 0) / ↑r) +
+                                        (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (0, 1)) (r, z)) (0, 1) =
+                                      (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) (r, z)) (1, 0) +
+                                          3 * ((fderiv ℝ ⇑U (r, z)) (1, 0) / ↑r) +
+                                        (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (0, 1)) (r, z)) (0, 1)) ∧
+                              ∀ (r z : ℝ),
+                                (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (0, 1)) (r, z)) (0, 1) =
+                                  deriv (deriv fun w => U (r, w)) z
+/local/brk/data/artifacts/attempt_415a78f506ab4aa7acad5ff34925671f/Candidate.lean:87:24: warning: This simp argument is unused:
+  Q
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

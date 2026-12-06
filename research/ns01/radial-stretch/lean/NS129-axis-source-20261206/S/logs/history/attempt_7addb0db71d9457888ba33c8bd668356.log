@@ -1,0 +1,23 @@
+/local/brk/data/artifacts/attempt_7addb0db71d9457888ba33c8bd668356/Candidate.lean:24:32: error: `fun_prop` was unable to prove `Continuous v`
+
+Issues:
+  No theorems found for `v` in order to prove `Continuous fun a => v a`
+  Failed to prove necessary assumption `autoParam (0 ≤ -↑(2 * n)) Real.continuous_rpow_const._auto_1` when applying theorem `Real.continuous_rpow_const`.
+/local/brk/data/artifacts/attempt_7addb0db71d9457888ba33c8bd668356/Candidate.lean:39:3: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_7addb0db71d9457888ba33c8bd668356/Candidate.lean:82:2: error: diagnostic completed entire weighted lemma
+fullW :
+  ∀ (g : ℝ × ℝ → ℂ),
+    Continuous g →
+      (∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖g x‖ ≤ C) →
+        let m0 := MeasureTheory.volume.restrict (Set.Ioi 0);
+        let radial := m0.withDensity fun r => ENNReal.ofReal r;
+        let mu := radial.prod MeasureTheory.volume;
+        MeasureTheory.MemLp g 2 mu
+⊢ target
