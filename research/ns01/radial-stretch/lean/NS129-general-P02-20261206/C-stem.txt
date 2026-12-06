@@ -1,0 +1,10 @@
+∀ v : SchwartzMap ℝ ℂ,deriv v 0=0 → ∀ k : ℝ,
+let p : ℝ → ℂ := deriv v
+let a : ℝ → ℂ := deriv p
+let G : ℝ → ℂ := fun r => p r / (r:ℂ)
+let A : ℝ → ℂ := fun r => a r+G r-(k^2:ℂ)*v r
+let L : ℝ → ℂ := fun r => a r+3*G r-(k^2:ℂ)*v r
+let m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))
+let radial : MeasureTheory.Measure ℝ := m0.withDensity (fun r => ENNReal.ofReal r)
+let n2 : (ℝ → ℂ) → ℝ := fun f => (MeasureTheory.eLpNorm f 2 radial).toReal
+let sq : ℂ → ℝ := fun x : ℂ => ‖x‖^2

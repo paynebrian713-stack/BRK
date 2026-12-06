@@ -1,0 +1,2820 @@
+{
+  "id": "lean_1bd525d491d242f697ca0b1fe454902a",
+  "task_id": "lean_1bd525d491d242f697ca0b1fe454902a",
+  "research": "NS_INTERACTION_DEV_V01",
+  "request": "m5p_b7082e4f49cb4729b671c8a8fa450c9b",
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "state": "goal-prepared",
+  "current": false,
+  "current_attempt": "attempt_61975ea10b74433b868a73386fca0492",
+  "candidate": {
+    "kind": "workspace_revision",
+    "mode": "prepare",
+    "research_id": "NS_INTERACTION_DEV_V01",
+    "revision_hash": null,
+    "workspace_id": "ws_b7082e4f49cb4729b671c8a8fa450c9b"
+  },
+  "statement": "BRKWorkspace.candidate : BRKWorkspace.target (actual goal frozen by kernel inspection)",
+  "source_preview": "import FrozenBase\n-- target preparation only\n",
+  "complete_evidence": "get_lean_attempts then read_lean_artifact",
+  "result": {
+    "acceptance_committed": false,
+    "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+    "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+    "actual_axiom_dependencies": null,
+    "actual_goal": {
+      "actual_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "goal": "M2Targets.goal0",
+      "nodes": [
+        [
+          "const",
+          "BRKWorkspace.target",
+          []
+        ],
+        [
+          "const",
+          "SchwartzMap",
+          [
+            "Lean.Level.zero",
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "const",
+          "Real",
+          []
+        ],
+        [
+          "app",
+          1,
+          2
+        ],
+        [
+          "app",
+          3,
+          2
+        ],
+        [
+          "const",
+          "Real.normedAddCommGroup",
+          []
+        ],
+        [
+          "app",
+          4,
+          5
+        ],
+        [
+          "const",
+          "InnerProductSpace.toNormedSpace",
+          [
+            "Lean.Level.zero",
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          7,
+          2
+        ],
+        [
+          "app",
+          8,
+          2
+        ],
+        [
+          "const",
+          "Real.instRCLike",
+          []
+        ],
+        [
+          "app",
+          9,
+          10
+        ],
+        [
+          "const",
+          "NormedAddCommGroup.toSeminormedAddCommGroup",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          12,
+          2
+        ],
+        [
+          "app",
+          13,
+          5
+        ],
+        [
+          "app",
+          11,
+          14
+        ],
+        [
+          "const",
+          "RCLike.toInnerProductSpaceReal",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          16,
+          2
+        ],
+        [
+          "app",
+          17,
+          10
+        ],
+        [
+          "app",
+          15,
+          18
+        ],
+        [
+          "app",
+          6,
+          19
+        ],
+        [
+          "app",
+          20,
+          5
+        ],
+        [
+          "app",
+          21,
+          19
+        ],
+        [
+          "const",
+          "Eq",
+          [
+            "Lean.Level.succ (Lean.Level.zero)"
+          ]
+        ],
+        [
+          "app",
+          23,
+          2
+        ],
+        [
+          "const",
+          "deriv",
+          [
+            "Lean.Level.zero",
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          25,
+          2
+        ],
+        [
+          "const",
+          "DenselyNormedField.toNontriviallyNormedField",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          27,
+          2
+        ],
+        [
+          "const",
+          "Real.denselyNormedField",
+          []
+        ],
+        [
+          "app",
+          28,
+          29
+        ],
+        [
+          "app",
+          26,
+          30
+        ],
+        [
+          "app",
+          31,
+          2
+        ],
+        [
+          "const",
+          "Real.instAddCommGroup",
+          []
+        ],
+        [
+          "app",
+          32,
+          33
+        ],
+        [
+          "const",
+          "Semiring.toModule",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          35,
+          2
+        ],
+        [
+          "const",
+          "CommSemiring.toSemiring",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          37,
+          2
+        ],
+        [
+          "const",
+          "Semifield.toCommSemiring",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          39,
+          2
+        ],
+        [
+          "const",
+          "Field.toSemifield",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          41,
+          2
+        ],
+        [
+          "const",
+          "NormedField.toField",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          43,
+          2
+        ],
+        [
+          "const",
+          "NontriviallyNormedField.toNormedField",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          45,
+          2
+        ],
+        [
+          "app",
+          46,
+          30
+        ],
+        [
+          "app",
+          44,
+          47
+        ],
+        [
+          "app",
+          42,
+          48
+        ],
+        [
+          "app",
+          40,
+          49
+        ],
+        [
+          "app",
+          38,
+          50
+        ],
+        [
+          "app",
+          36,
+          51
+        ],
+        [
+          "app",
+          34,
+          52
+        ],
+        [
+          "const",
+          "UniformSpace.toTopologicalSpace",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          54,
+          2
+        ],
+        [
+          "const",
+          "PseudoMetricSpace.toUniformSpace",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          56,
+          2
+        ],
+        [
+          "const",
+          "Real.pseudoMetricSpace",
+          []
+        ],
+        [
+          "app",
+          57,
+          58
+        ],
+        [
+          "app",
+          55,
+          59
+        ],
+        [
+          "app",
+          53,
+          60
+        ],
+        [
+          "const",
+          "DFunLike.coe",
+          [
+            "Lean.Level.succ (Lean.Level.zero)",
+            "Lean.Level.succ (Lean.Level.zero)",
+            "Lean.Level.succ (Lean.Level.zero)"
+          ]
+        ],
+        [
+          "app",
+          62,
+          22
+        ],
+        [
+          "app",
+          63,
+          2
+        ],
+        [
+          "lam",
+          "x._@.Mathlib.Basic.FunLike.Basic.2582841819._hygCtx._hyg.11",
+          "Lean.BinderInfo.default",
+          2,
+          2
+        ],
+        [
+          "app",
+          64,
+          65
+        ],
+        [
+          "const",
+          "SchwartzMap.instFunLike",
+          [
+            "Lean.Level.zero",
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          67,
+          2
+        ],
+        [
+          "app",
+          68,
+          2
+        ],
+        [
+          "app",
+          69,
+          5
+        ],
+        [
+          "app",
+          70,
+          19
+        ],
+        [
+          "app",
+          71,
+          5
+        ],
+        [
+          "app",
+          72,
+          19
+        ],
+        [
+          "app",
+          66,
+          73
+        ],
+        [
+          "bvar",
+          0
+        ],
+        [
+          "app",
+          74,
+          75
+        ],
+        [
+          "app",
+          61,
+          76
+        ],
+        [
+          "const",
+          "OfNat.ofNat",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          78,
+          2
+        ],
+        [
+          "nat",
+          "0"
+        ],
+        [
+          "app",
+          79,
+          80
+        ],
+        [
+          "const",
+          "Zero.toOfNat0",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          82,
+          2
+        ],
+        [
+          "const",
+          "Real.instZero",
+          []
+        ],
+        [
+          "app",
+          83,
+          84
+        ],
+        [
+          "app",
+          81,
+          85
+        ],
+        [
+          "app",
+          77,
+          86
+        ],
+        [
+          "app",
+          24,
+          87
+        ],
+        [
+          "app",
+          88,
+          86
+        ],
+        [
+          "forall",
+          "a._@._internal._hyg.0",
+          "Lean.BinderInfo.default",
+          2,
+          2
+        ],
+        [
+          "bvar",
+          2
+        ],
+        [
+          "app",
+          74,
+          91
+        ],
+        [
+          "app",
+          61,
+          92
+        ],
+        [
+          "app",
+          61,
+          75
+        ],
+        [
+          "const",
+          "HDiv.hDiv",
+          [
+            "Lean.Level.zero",
+            "Lean.Level.zero",
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          95,
+          2
+        ],
+        [
+          "app",
+          96,
+          2
+        ],
+        [
+          "app",
+          97,
+          2
+        ],
+        [
+          "const",
+          "instHDiv",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          99,
+          2
+        ],
+        [
+          "const",
+          "DivInvMonoid.toDiv",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          101,
+          2
+        ],
+        [
+          "const",
+          "Real.instDivInvMonoid",
+          []
+        ],
+        [
+          "app",
+          102,
+          103
+        ],
+        [
+          "app",
+          100,
+          104
+        ],
+        [
+          "app",
+          98,
+          105
+        ],
+        [
+          "app",
+          91,
+          75
+        ],
+        [
+          "app",
+          106,
+          107
+        ],
+        [
+          "app",
+          108,
+          75
+        ],
+        [
+          "lam",
+          "r",
+          "Lean.BinderInfo.default",
+          2,
+          109
+        ],
+        [
+          "const",
+          "HSub.hSub",
+          [
+            "Lean.Level.zero",
+            "Lean.Level.zero",
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          111,
+          2
+        ],
+        [
+          "app",
+          112,
+          2
+        ],
+        [
+          "app",
+          113,
+          2
+        ],
+        [
+          "const",
+          "instHSub",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          115,
+          2
+        ],
+        [
+          "const",
+          "Real.instSub",
+          []
+        ],
+        [
+          "app",
+          116,
+          117
+        ],
+        [
+          "app",
+          114,
+          118
+        ],
+        [
+          "const",
+          "HAdd.hAdd",
+          [
+            "Lean.Level.zero",
+            "Lean.Level.zero",
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          120,
+          2
+        ],
+        [
+          "app",
+          121,
+          2
+        ],
+        [
+          "app",
+          122,
+          2
+        ],
+        [
+          "const",
+          "instHAdd",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          124,
+          2
+        ],
+        [
+          "const",
+          "Real.instAdd",
+          []
+        ],
+        [
+          "app",
+          125,
+          126
+        ],
+        [
+          "app",
+          123,
+          127
+        ],
+        [
+          "app",
+          128,
+          107
+        ],
+        [
+          "bvar",
+          1
+        ],
+        [
+          "app",
+          130,
+          75
+        ],
+        [
+          "app",
+          129,
+          131
+        ],
+        [
+          "app",
+          119,
+          132
+        ],
+        [
+          "const",
+          "HMul.hMul",
+          [
+            "Lean.Level.zero",
+            "Lean.Level.zero",
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          134,
+          2
+        ],
+        [
+          "app",
+          135,
+          2
+        ],
+        [
+          "app",
+          136,
+          2
+        ],
+        [
+          "const",
+          "instHMul",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          138,
+          2
+        ],
+        [
+          "const",
+          "Real.instMul",
+          []
+        ],
+        [
+          "app",
+          139,
+          140
+        ],
+        [
+          "app",
+          137,
+          141
+        ],
+        [
+          "const",
+          "HPow.hPow",
+          [
+            "Lean.Level.zero",
+            "Lean.Level.zero",
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          143,
+          2
+        ],
+        [
+          "const",
+          "Nat",
+          []
+        ],
+        [
+          "app",
+          144,
+          145
+        ],
+        [
+          "app",
+          146,
+          2
+        ],
+        [
+          "const",
+          "instHPow",
+          [
+            "Lean.Level.zero",
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          148,
+          2
+        ],
+        [
+          "app",
+          149,
+          145
+        ],
+        [
+          "const",
+          "NPow.toPow",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          151,
+          2
+        ],
+        [
+          "const",
+          "Monoid.toNPow",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          153,
+          2
+        ],
+        [
+          "const",
+          "Real.instMonoid",
+          []
+        ],
+        [
+          "app",
+          154,
+          155
+        ],
+        [
+          "app",
+          152,
+          156
+        ],
+        [
+          "app",
+          150,
+          157
+        ],
+        [
+          "app",
+          147,
+          158
+        ],
+        [
+          "bvar",
+          4
+        ],
+        [
+          "app",
+          159,
+          160
+        ],
+        [
+          "app",
+          78,
+          145
+        ],
+        [
+          "nat",
+          "2"
+        ],
+        [
+          "app",
+          162,
+          163
+        ],
+        [
+          "const",
+          "instOfNatNat",
+          []
+        ],
+        [
+          "app",
+          165,
+          163
+        ],
+        [
+          "app",
+          164,
+          166
+        ],
+        [
+          "app",
+          161,
+          167
+        ],
+        [
+          "app",
+          142,
+          168
+        ],
+        [
+          "bvar",
+          6
+        ],
+        [
+          "app",
+          74,
+          170
+        ],
+        [
+          "app",
+          171,
+          75
+        ],
+        [
+          "app",
+          169,
+          172
+        ],
+        [
+          "app",
+          133,
+          173
+        ],
+        [
+          "lam",
+          "r",
+          "Lean.BinderInfo.default",
+          2,
+          174
+        ],
+        [
+          "bvar",
+          3
+        ],
+        [
+          "app",
+          176,
+          75
+        ],
+        [
+          "app",
+          128,
+          177
+        ],
+        [
+          "nat",
+          "3"
+        ],
+        [
+          "app",
+          79,
+          179
+        ],
+        [
+          "const",
+          "instOfNatAtLeastTwo",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          181,
+          2
+        ],
+        [
+          "app",
+          182,
+          179
+        ],
+        [
+          "const",
+          "Real.instNatCast",
+          []
+        ],
+        [
+          "app",
+          183,
+          184
+        ],
+        [
+          "const",
+          "BRKWorkspace.target._proof_1",
+          []
+        ],
+        [
+          "app",
+          185,
+          186
+        ],
+        [
+          "app",
+          180,
+          187
+        ],
+        [
+          "app",
+          142,
+          188
+        ],
+        [
+          "app",
+          189,
+          107
+        ],
+        [
+          "app",
+          178,
+          190
+        ],
+        [
+          "app",
+          119,
+          191
+        ],
+        [
+          "bvar",
+          5
+        ],
+        [
+          "app",
+          159,
+          193
+        ],
+        [
+          "app",
+          194,
+          167
+        ],
+        [
+          "app",
+          142,
+          195
+        ],
+        [
+          "bvar",
+          7
+        ],
+        [
+          "app",
+          74,
+          197
+        ],
+        [
+          "app",
+          198,
+          75
+        ],
+        [
+          "app",
+          196,
+          199
+        ],
+        [
+          "app",
+          192,
+          200
+        ],
+        [
+          "lam",
+          "r",
+          "Lean.BinderInfo.default",
+          2,
+          201
+        ],
+        [
+          "const",
+          "MeasureTheory.Measure",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          203,
+          2
+        ],
+        [
+          "const",
+          "Real.measurableSpace",
+          []
+        ],
+        [
+          "app",
+          204,
+          205
+        ],
+        [
+          "const",
+          "MeasureTheory.Measure.restrict",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          207,
+          2
+        ],
+        [
+          "const",
+          "MeasureTheory.MeasureSpace.toMeasurableSpace",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          209,
+          2
+        ],
+        [
+          "const",
+          "Real.measureSpace",
+          []
+        ],
+        [
+          "app",
+          210,
+          211
+        ],
+        [
+          "app",
+          208,
+          212
+        ],
+        [
+          "const",
+          "MeasureTheory.MeasureSpace.volume",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          214,
+          2
+        ],
+        [
+          "app",
+          215,
+          211
+        ],
+        [
+          "app",
+          213,
+          216
+        ],
+        [
+          "const",
+          "Set.Ioi",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          218,
+          2
+        ],
+        [
+          "const",
+          "Real.instPreorder",
+          []
+        ],
+        [
+          "app",
+          219,
+          220
+        ],
+        [
+          "app",
+          221,
+          86
+        ],
+        [
+          "app",
+          217,
+          222
+        ],
+        [
+          "const",
+          "MeasureTheory.Measure.withDensity",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          224,
+          2
+        ],
+        [
+          "app",
+          225,
+          205
+        ],
+        [
+          "app",
+          226,
+          75
+        ],
+        [
+          "const",
+          "ENNReal.ofReal",
+          []
+        ],
+        [
+          "app",
+          228,
+          75
+        ],
+        [
+          "lam",
+          "r",
+          "Lean.BinderInfo.default",
+          2,
+          229
+        ],
+        [
+          "app",
+          227,
+          230
+        ],
+        [
+          "forall",
+          "a._@._internal._hyg.0",
+          "Lean.BinderInfo.default",
+          90,
+          2
+        ],
+        [
+          "const",
+          "ENNReal.toReal",
+          []
+        ],
+        [
+          "const",
+          "MeasureTheory.eLpNorm",
+          [
+            "Lean.Level.zero",
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          234,
+          2
+        ],
+        [
+          "app",
+          235,
+          2
+        ],
+        [
+          "const",
+          "ContinuousENorm.toENorm",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          237,
+          2
+        ],
+        [
+          "const",
+          "SeminormedAddGroup.toPseudoMetricSpace",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          239,
+          2
+        ],
+        [
+          "const",
+          "SeminormedAddCommGroup.toSeminormedAddGroup",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          241,
+          2
+        ],
+        [
+          "const",
+          "NonUnitalSeminormedRing.toSeminormedAddCommGroup",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          243,
+          2
+        ],
+        [
+          "const",
+          "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          245,
+          2
+        ],
+        [
+          "const",
+          "SeminormedCommRing.toNonUnitalSeminormedCommRing",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          247,
+          2
+        ],
+        [
+          "const",
+          "NormedCommRing.toSeminormedCommRing",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          249,
+          2
+        ],
+        [
+          "const",
+          "Real.normedCommRing",
+          []
+        ],
+        [
+          "app",
+          250,
+          251
+        ],
+        [
+          "app",
+          248,
+          252
+        ],
+        [
+          "app",
+          246,
+          253
+        ],
+        [
+          "app",
+          244,
+          254
+        ],
+        [
+          "app",
+          242,
+          255
+        ],
+        [
+          "app",
+          240,
+          256
+        ],
+        [
+          "app",
+          57,
+          257
+        ],
+        [
+          "app",
+          55,
+          258
+        ],
+        [
+          "app",
+          238,
+          259
+        ],
+        [
+          "const",
+          "ESeminormedAddMonoid.toContinuousENorm",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          261,
+          2
+        ],
+        [
+          "app",
+          262,
+          259
+        ],
+        [
+          "const",
+          "SeminormedAddGroup.toESeminormedAddMonoid",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          264,
+          2
+        ],
+        [
+          "app",
+          265,
+          256
+        ],
+        [
+          "app",
+          263,
+          266
+        ],
+        [
+          "app",
+          260,
+          267
+        ],
+        [
+          "app",
+          236,
+          268
+        ],
+        [
+          "app",
+          269,
+          60
+        ],
+        [
+          "app",
+          270,
+          205
+        ],
+        [
+          "app",
+          271,
+          75
+        ],
+        [
+          "const",
+          "ENNReal",
+          []
+        ],
+        [
+          "app",
+          78,
+          273
+        ],
+        [
+          "app",
+          274,
+          163
+        ],
+        [
+          "app",
+          181,
+          273
+        ],
+        [
+          "app",
+          276,
+          163
+        ],
+        [
+          "const",
+          "AddMonoidWithOne.toNatCast",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          278,
+          273
+        ],
+        [
+          "const",
+          "AddCommMonoidWithOne.toAddMonoidWithOne",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          280,
+          273
+        ],
+        [
+          "const",
+          "ENNReal.instAddCommMonoidWithOne",
+          []
+        ],
+        [
+          "app",
+          281,
+          282
+        ],
+        [
+          "app",
+          279,
+          283
+        ],
+        [
+          "app",
+          277,
+          284
+        ],
+        [
+          "const",
+          "BRKWorkspace.target._proof_2",
+          []
+        ],
+        [
+          "app",
+          285,
+          286
+        ],
+        [
+          "app",
+          275,
+          287
+        ],
+        [
+          "app",
+          272,
+          288
+        ],
+        [
+          "app",
+          289,
+          130
+        ],
+        [
+          "app",
+          233,
+          290
+        ],
+        [
+          "lam",
+          "f",
+          "Lean.BinderInfo.default",
+          90,
+          291
+        ],
+        [
+          "app",
+          159,
+          75
+        ],
+        [
+          "app",
+          293,
+          167
+        ],
+        [
+          "lam",
+          "x",
+          "Lean.BinderInfo.default",
+          2,
+          294
+        ],
+        [
+          "const",
+          "And",
+          []
+        ],
+        [
+          "const",
+          "MeasureTheory.IntegrableOn",
+          [
+            "Lean.Level.zero",
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          297,
+          2
+        ],
+        [
+          "app",
+          298,
+          2
+        ],
+        [
+          "app",
+          299,
+          205
+        ],
+        [
+          "app",
+          300,
+          60
+        ],
+        [
+          "app",
+          262,
+          60
+        ],
+        [
+          "app",
+          302,
+          266
+        ],
+        [
+          "app",
+          301,
+          303
+        ],
+        [
+          "app",
+          142,
+          75
+        ],
+        [
+          "app",
+          193,
+          75
+        ],
+        [
+          "app",
+          130,
+          306
+        ],
+        [
+          "app",
+          305,
+          307
+        ],
+        [
+          "lam",
+          "r",
+          "Lean.BinderInfo.default",
+          2,
+          308
+        ],
+        [
+          "app",
+          304,
+          309
+        ],
+        [
+          "app",
+          310,
+          222
+        ],
+        [
+          "app",
+          311,
+          216
+        ],
+        [
+          "app",
+          296,
+          312
+        ],
+        [
+          "app",
+          170,
+          75
+        ],
+        [
+          "app",
+          130,
+          314
+        ],
+        [
+          "app",
+          305,
+          315
+        ],
+        [
+          "lam",
+          "r",
+          "Lean.BinderInfo.default",
+          2,
+          316
+        ],
+        [
+          "app",
+          304,
+          317
+        ],
+        [
+          "app",
+          318,
+          222
+        ],
+        [
+          "app",
+          319,
+          216
+        ],
+        [
+          "app",
+          296,
+          320
+        ],
+        [
+          "app",
+          197,
+          75
+        ],
+        [
+          "app",
+          130,
+          322
+        ],
+        [
+          "app",
+          305,
+          323
+        ],
+        [
+          "lam",
+          "r",
+          "Lean.BinderInfo.default",
+          2,
+          324
+        ],
+        [
+          "app",
+          304,
+          325
+        ],
+        [
+          "app",
+          326,
+          222
+        ],
+        [
+          "app",
+          327,
+          216
+        ],
+        [
+          "app",
+          296,
+          328
+        ],
+        [
+          "const",
+          "MeasureTheory.MemLp",
+          [
+            "Lean.Level.zero",
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          330,
+          2
+        ],
+        [
+          "app",
+          331,
+          2
+        ],
+        [
+          "app",
+          332,
+          205
+        ],
+        [
+          "app",
+          333,
+          268
+        ],
+        [
+          "app",
+          334,
+          60
+        ],
+        [
+          "app",
+          335,
+          160
+        ],
+        [
+          "app",
+          336,
+          288
+        ],
+        [
+          "app",
+          337,
+          91
+        ],
+        [
+          "app",
+          296,
+          338
+        ],
+        [
+          "app",
+          335,
+          193
+        ],
+        [
+          "app",
+          340,
+          288
+        ],
+        [
+          "app",
+          341,
+          91
+        ],
+        [
+          "app",
+          296,
+          342
+        ],
+        [
+          "app",
+          335,
+          170
+        ],
+        [
+          "app",
+          344,
+          288
+        ],
+        [
+          "app",
+          345,
+          91
+        ],
+        [
+          "app",
+          296,
+          346
+        ],
+        [
+          "const",
+          "MeasureTheory.integral",
+          [
+            "Lean.Level.zero",
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          348,
+          2
+        ],
+        [
+          "app",
+          349,
+          2
+        ],
+        [
+          "app",
+          350,
+          5
+        ],
+        [
+          "app",
+          351,
+          19
+        ],
+        [
+          "app",
+          352,
+          212
+        ],
+        [
+          "app",
+          353,
+          223
+        ],
+        [
+          "app",
+          354,
+          309
+        ],
+        [
+          "app",
+          24,
+          355
+        ],
+        [
+          "app",
+          354,
+          317
+        ],
+        [
+          "app",
+          128,
+          357
+        ],
+        [
+          "nat",
+          "8"
+        ],
+        [
+          "app",
+          79,
+          359
+        ],
+        [
+          "app",
+          182,
+          359
+        ],
+        [
+          "app",
+          361,
+          184
+        ],
+        [
+          "const",
+          "BRKWorkspace.target._proof_3",
+          []
+        ],
+        [
+          "app",
+          362,
+          363
+        ],
+        [
+          "app",
+          360,
+          364
+        ],
+        [
+          "app",
+          142,
+          365
+        ],
+        [
+          "app",
+          354,
+          325
+        ],
+        [
+          "app",
+          366,
+          367
+        ],
+        [
+          "app",
+          358,
+          368
+        ],
+        [
+          "app",
+          128,
+          369
+        ],
+        [
+          "app",
+          79,
+          163
+        ],
+        [
+          "app",
+          182,
+          163
+        ],
+        [
+          "app",
+          372,
+          184
+        ],
+        [
+          "app",
+          373,
+          286
+        ],
+        [
+          "app",
+          371,
+          374
+        ],
+        [
+          "app",
+          142,
+          375
+        ],
+        [
+          "bvar",
+          9
+        ],
+        [
+          "app",
+          159,
+          377
+        ],
+        [
+          "app",
+          378,
+          167
+        ],
+        [
+          "app",
+          376,
+          379
+        ],
+        [
+          "app",
+          142,
+          380
+        ],
+        [
+          "bvar",
+          11
+        ],
+        [
+          "app",
+          74,
+          382
+        ],
+        [
+          "app",
+          383,
+          86
+        ],
+        [
+          "app",
+          75,
+          384
+        ],
+        [
+          "app",
+          381,
+          385
+        ],
+        [
+          "app",
+          370,
+          386
+        ],
+        [
+          "app",
+          356,
+          387
+        ],
+        [
+          "app",
+          296,
+          388
+        ],
+        [
+          "app",
+          130,
+          160
+        ],
+        [
+          "app",
+          159,
+          390
+        ],
+        [
+          "app",
+          391,
+          167
+        ],
+        [
+          "app",
+          24,
+          392
+        ],
+        [
+          "app",
+          130,
+          193
+        ],
+        [
+          "app",
+          159,
+          394
+        ],
+        [
+          "app",
+          395,
+          167
+        ],
+        [
+          "app",
+          128,
+          396
+        ],
+        [
+          "app",
+          130,
+          170
+        ],
+        [
+          "app",
+          159,
+          398
+        ],
+        [
+          "app",
+          399,
+          167
+        ],
+        [
+          "app",
+          366,
+          400
+        ],
+        [
+          "app",
+          397,
+          401
+        ],
+        [
+          "app",
+          128,
+          402
+        ],
+        [
+          "app",
+          403,
+          386
+        ],
+        [
+          "app",
+          393,
+          404
+        ],
+        [
+          "app",
+          296,
+          405
+        ],
+        [
+          "const",
+          "LE.le",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          407,
+          2
+        ],
+        [
+          "const",
+          "Real.instLE",
+          []
+        ],
+        [
+          "app",
+          408,
+          409
+        ],
+        [
+          "app",
+          410,
+          401
+        ],
+        [
+          "app",
+          411,
+          392
+        ],
+        [
+          "app",
+          296,
+          412
+        ],
+        [
+          "app",
+          410,
+          398
+        ],
+        [
+          "app",
+          106,
+          390
+        ],
+        [
+          "const",
+          "Real.sqrt",
+          []
+        ],
+        [
+          "app",
+          416,
+          365
+        ],
+        [
+          "app",
+          415,
+          417
+        ],
+        [
+          "app",
+          414,
+          418
+        ],
+        [
+          "app",
+          296,
+          419
+        ],
+        [
+          "app",
+          410,
+          386
+        ],
+        [
+          "app",
+          421,
+          392
+        ],
+        [
+          "app",
+          296,
+          422
+        ],
+        [
+          "const",
+          "abs",
+          [
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          424,
+          2
+        ],
+        [
+          "const",
+          "Real.lattice",
+          []
+        ],
+        [
+          "app",
+          425,
+          426
+        ],
+        [
+          "const",
+          "Real.instAddGroup",
+          []
+        ],
+        [
+          "app",
+          427,
+          428
+        ],
+        [
+          "app",
+          142,
+          377
+        ],
+        [
+          "app",
+          430,
+          384
+        ],
+        [
+          "app",
+          429,
+          431
+        ],
+        [
+          "app",
+          410,
+          432
+        ],
+        [
+          "app",
+          416,
+          375
+        ],
+        [
+          "app",
+          415,
+          434
+        ],
+        [
+          "app",
+          433,
+          435
+        ],
+        [
+          "app",
+          423,
+          436
+        ],
+        [
+          "app",
+          420,
+          437
+        ],
+        [
+          "app",
+          413,
+          438
+        ],
+        [
+          "app",
+          406,
+          439
+        ],
+        [
+          "app",
+          389,
+          440
+        ],
+        [
+          "app",
+          347,
+          441
+        ],
+        [
+          "app",
+          343,
+          442
+        ],
+        [
+          "app",
+          339,
+          443
+        ],
+        [
+          "app",
+          329,
+          444
+        ],
+        [
+          "app",
+          321,
+          445
+        ],
+        [
+          "app",
+          313,
+          446
+        ],
+        [
+          "let",
+          "sq",
+          90,
+          295,
+          447,
+          true
+        ],
+        [
+          "let",
+          "n2",
+          232,
+          292,
+          448,
+          true
+        ],
+        [
+          "let",
+          "radial",
+          206,
+          231,
+          449,
+          true
+        ],
+        [
+          "let",
+          "m0",
+          206,
+          223,
+          450,
+          true
+        ],
+        [
+          "let",
+          "L",
+          90,
+          202,
+          451,
+          true
+        ],
+        [
+          "let",
+          "A",
+          90,
+          175,
+          452,
+          true
+        ],
+        [
+          "let",
+          "G",
+          90,
+          110,
+          453,
+          true
+        ],
+        [
+          "let",
+          "a",
+          90,
+          94,
+          454,
+          true
+        ],
+        [
+          "let",
+          "p",
+          90,
+          93,
+          455,
+          true
+        ],
+        [
+          "forall",
+          "k",
+          "Lean.BinderInfo.default",
+          2,
+          456
+        ],
+        [
+          "forall",
+          "a._@._internal._hyg.0",
+          "Lean.BinderInfo.default",
+          89,
+          457
+        ],
+        [
+          "forall",
+          "v",
+          "Lean.BinderInfo.default",
+          22,
+          458
+        ]
+      ],
+      "owned_definitions": [
+        {
+          "name": "BRKWorkspace.target",
+          "value_root": 459
+        },
+        {
+          "name": "M2Targets.goal0",
+          "value_root": 0
+        }
+      ],
+      "root": 0,
+      "status": "goal-kernel-checked"
+    },
+    "attempt_id": "attempt_61975ea10b74433b868a73386fca0492",
+    "consumer_binding_status": "not-established",
+    "context_cache_reused": false,
+    "cumulative_limits_enforced": false,
+    "debt_settlement": false,
+    "diagnostics": [],
+    "diagnostics_authority": "compiler stdout is untrusted diagnostic text; process exit/kernel inspection determine status",
+    "execution_mode": "continuous-research",
+    "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+    "gateway_policy": "m5-linux-container-frozen-workspace-v1",
+    "generated_source_sha256": "8a59ad23db07ded073f0bfddeae696ff7bc01fae19284e48abc1e00e446461fb",
+    "goal_module_sanitized": true,
+    "goal_sanitization_basis": "kernel reconstruction from bounded pure expression JSON; untrusted module parsing occurs only in extractor",
+    "is_mathematical_counterexample": false,
+    "isolation": "fresh Linux container per stage; readonly SDK and frozen imports; network disabled; cgroup memory/CPU and seccomp single-process restrictions; trusted wait4 measurements",
+    "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "mathematical_certificate": false,
+    "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "measured_completed_stage_user_cpu_seconds": 31.242874,
+    "measured_user_cpu_seconds": 31.242874,
+    "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+    "model_tokens": null,
+    "package_binding": {
+      "mode": "prepare",
+      "revision_hash": null,
+      "target_digest": "4989b0fbf438b343b784d3d7b9c56be11ee354500ac183a9d10c4a0986cfc50c",
+      "underlying_package": null,
+      "workspace_id": "ws_b7082e4f49cb4729b671c8a8fa450c9b"
+    },
+    "parent_cpu_seconds": null,
+    "policy": "m5-workspace-prepare",
+    "prepared_context": {
+      "directory": "/local/brk/data/artifacts/attempt_61975ea10b74433b868a73386fca0492/frozen",
+      "files": {
+        "FrozenBase.lean": "394eb67bc16c0029ba3692ec3fe8da3e6b42f2fea93cd52cdf4e0010aee30fa0",
+        "FrozenBase.olean": "3e7eb4fb1240df9029f81556d605a56cb0d3fe05c96db9444af960c747cecd6a",
+        "Statements.lean": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b",
+        "Statements.olean": "4a878947ba5667e486884d027fad68810fe3d93cdd1ba3f1f6c9d06d1c828180"
+      }
+    },
+    "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e",
+    "stages": [
+      {
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "run": {
+          "child_attestation": {
+            "CapEff": "0000000000000000",
+            "Gid": "11134\t11134\t11134\t11134",
+            "NSpid": "7",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Uid": "55164\t55164\t55164\t55164"
+          },
+          "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+          "container_security": {
+            "child_capabilities": "none",
+            "cpus": 2,
+            "memory_mb": 8192,
+            "network": "none",
+            "no_new_privileges": true,
+            "pids_including_threads": 128,
+            "rootfs_readonly": true,
+            "untrusted_processes": 1
+          },
+          "cpu_limit_basis": "process total CPU (user plus kernel)",
+          "exit_code": 0,
+          "isolated_stage": "frozen-base-build",
+          "isolation": "linux-docker-seccomp-v1",
+          "kernel_cpu_seconds": 1.9705439999999999,
+          "measurement_complete": true,
+          "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+          "peak_memory_bytes": 4354433024,
+          "resource_limited": false,
+          "timed_out": false,
+          "user_cpu_seconds": 3.739237,
+          "wall_seconds": 5.6889936870429665,
+          "watchdog_violation": null
+        },
+        "stage": "frozen-base-build"
+      },
+      {
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "run": {
+          "child_attestation": {
+            "CapEff": "0000000000000000",
+            "Gid": "11134\t11134\t11134\t11134",
+            "NSpid": "7",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Uid": "55164\t55164\t55164\t55164"
+          },
+          "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+          "container_security": {
+            "child_capabilities": "none",
+            "cpus": 2,
+            "memory_mb": 8192,
+            "network": "none",
+            "no_new_privileges": true,
+            "pids_including_threads": 128,
+            "rootfs_readonly": true,
+            "untrusted_processes": 1
+          },
+          "cpu_limit_basis": "process total CPU (user plus kernel)",
+          "exit_code": 0,
+          "isolated_stage": "goal-data-extract-untrusted",
+          "isolation": "linux-docker-seccomp-v1",
+          "kernel_cpu_seconds": 0.6949949999999999,
+          "measurement_complete": true,
+          "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+          "peak_memory_bytes": 1690918912,
+          "resource_limited": false,
+          "timed_out": false,
+          "user_cpu_seconds": 3.507022,
+          "wall_seconds": 3.388831029064022,
+          "watchdog_violation": null
+        },
+        "stage": "goal-data-extract-untrusted"
+      },
+      {
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "run": {
+          "child_attestation": {
+            "CapEff": "0000000000000000",
+            "Gid": "11134\t11134\t11134\t11134",
+            "NSpid": "7",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Uid": "55164\t55164\t55164\t55164"
+          },
+          "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+          "container_security": {
+            "child_capabilities": "none",
+            "cpus": 2,
+            "memory_mb": 8192,
+            "network": "none",
+            "no_new_privileges": true,
+            "pids_including_threads": 128,
+            "rootfs_readonly": true,
+            "untrusted_processes": 1
+          },
+          "cpu_limit_basis": "process total CPU (user plus kernel)",
+          "exit_code": 0,
+          "isolated_stage": "kernel-goal-data-check",
+          "isolation": "linux-docker-seccomp-v1",
+          "kernel_cpu_seconds": 5.226133,
+          "measurement_complete": true,
+          "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+          "peak_memory_bytes": 6283419648,
+          "resource_limited": false,
+          "timed_out": false,
+          "user_cpu_seconds": 10.964181,
+          "wall_seconds": 15.361177840968594,
+          "watchdog_violation": null
+        },
+        "stage": "kernel-goal-data-check"
+      },
+      {
+        "log_sha256": "c9ed26b0a4327d94df6399fa275faa9837c630d43f9626d4a0320724d5b3918f",
+        "run": {
+          "child_attestation": {
+            "CapEff": "0000000000000000",
+            "Gid": "11134\t11134\t11134\t11134",
+            "NSpid": "7",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Uid": "55164\t55164\t55164\t55164"
+          },
+          "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+          "container_security": {
+            "child_capabilities": "none",
+            "cpus": 2,
+            "memory_mb": 8192,
+            "network": "none",
+            "no_new_privileges": true,
+            "pids_including_threads": 128,
+            "rootfs_readonly": true,
+            "untrusted_processes": 1
+          },
+          "cpu_limit_basis": "process total CPU (user plus kernel)",
+          "exit_code": 0,
+          "isolated_stage": "frozen-base-check",
+          "isolation": "linux-docker-seccomp-v1",
+          "kernel_cpu_seconds": 4.059046,
+          "measurement_complete": true,
+          "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+          "peak_memory_bytes": 3877167104,
+          "resource_limited": false,
+          "timed_out": false,
+          "user_cpu_seconds": 2.338234,
+          "wall_seconds": 6.4384948529768735,
+          "watchdog_violation": null
+        },
+        "stage": "frozen-base-check"
+      },
+      {
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "run": {
+          "child_attestation": {
+            "CapEff": "0000000000000000",
+            "Gid": "11134\t11134\t11134\t11134",
+            "NSpid": "7",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Uid": "55164\t55164\t55164\t55164"
+          },
+          "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+          "container_security": {
+            "child_capabilities": "none",
+            "cpus": 2,
+            "memory_mb": 8192,
+            "network": "none",
+            "no_new_privileges": true,
+            "pids_including_threads": 128,
+            "rootfs_readonly": true,
+            "untrusted_processes": 1
+          },
+          "cpu_limit_basis": "process total CPU (user plus kernel)",
+          "exit_code": 0,
+          "isolated_stage": "frozen-statements-build",
+          "isolation": "linux-docker-seccomp-v1",
+          "kernel_cpu_seconds": 1.6748020000000001,
+          "measurement_complete": true,
+          "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+          "peak_memory_bytes": 4340613120,
+          "resource_limited": false,
+          "timed_out": false,
+          "user_cpu_seconds": 2.869948,
+          "wall_seconds": 4.557718495023437,
+          "watchdog_violation": null
+        },
+        "stage": "frozen-statements-build"
+      },
+      {
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "run": {
+          "child_attestation": {
+            "CapEff": "0000000000000000",
+            "Gid": "11134\t11134\t11134\t11134",
+            "NSpid": "7",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Uid": "55164\t55164\t55164\t55164"
+          },
+          "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+          "container_security": {
+            "child_capabilities": "none",
+            "cpus": 2,
+            "memory_mb": 8192,
+            "network": "none",
+            "no_new_privileges": true,
+            "pids_including_threads": 128,
+            "rootfs_readonly": true,
+            "untrusted_processes": 1
+          },
+          "cpu_limit_basis": "process total CPU (user plus kernel)",
+          "exit_code": 0,
+          "isolated_stage": "independent-goal-inspect",
+          "isolation": "linux-docker-seccomp-v1",
+          "kernel_cpu_seconds": 4.361468,
+          "measurement_complete": true,
+          "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+          "peak_memory_bytes": 6251106304,
+          "resource_limited": false,
+          "timed_out": false,
+          "user_cpu_seconds": 7.8242519999999995,
+          "wall_seconds": 12.001291409949772,
+          "watchdog_violation": null
+        },
+        "stage": "independent-goal-inspect"
+      }
+    ],
+    "verification_wall_seconds": 63.86406275304034,
+    "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+  },
+  "binding": {
+    "budget_version": "analytic-budget-binding-not-established",
+    "context_version": "intuition-dev-01",
+    "package_binding": {
+      "mode": "prepare",
+      "revision_hash": null,
+      "target_digest": "4989b0fbf438b343b784d3d7b9c56be11ee354500ac183a9d10c4a0986cfc50c",
+      "underlying_package": null,
+      "workspace_id": "ws_b7082e4f49cb4729b671c8a8fa450c9b"
+    },
+    "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+  },
+  "debt_settlement": false,
+  "validity": {
+    "proof_record": "not-accepted",
+    "policy_recognition": "same-policy",
+    "package_and_target_current": true,
+    "context_current": true,
+    "evidence_integrity": false,
+    "consumer_binding": "not-established"
+  },
+  "verification_backend": "m5-linux"
+}
