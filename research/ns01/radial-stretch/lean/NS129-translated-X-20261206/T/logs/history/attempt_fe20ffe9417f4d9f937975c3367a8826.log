@@ -1,0 +1,816 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/data/artifacts/attempt_fe20ffe9417f4d9f937975c3367a8826/Candidate.lean:216:56: error: unsolved goals
+case fst.fst
+HG :
+  have q := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  have Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z;
+  ∀ (rho : ℝ → ℝ),
+    ContDiff ℝ (↑⊤) rho →
+      Function.Even rho →
+        (∀ (r : ℝ), |r| ≤ 1 → rho r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → rho r = 0) →
+            have y := fun r z => rho r * Y r z;
+            have U := fun r z => -deriv (y r) z;
+            have V := fun r z => deriv (U r) z;
+            have P := fun r z => deriv (fun t => U t z) r;
+            have br := fun r z => r * U r z;
+            have bz := fun r z => 2 * y r z + r * deriv (fun t => y t z) r;
+            have Omega := fun r z =>
+              if r = 0 then 0
+              else
+                -(deriv (fun t => deriv (fun s => y s z) t) r + 3 / r * deriv (fun t => y t z) r +
+                    deriv (deriv (y r)) z);
+            have Oz := fun r z => deriv (Omega r) z;
+            have a := 1 / 4;
+            have b := 1 / 2;
+            ∀ (chi : ℝ → ℝ),
+              ContDiff ℝ (↑⊤) chi →
+                Function.Even chi →
+                  (∀ (r : ℝ), |r| ≤ a → chi r = 1) →
+                    (∀ (r : ℝ), b ≤ |r| → chi r = 0) →
+                      have Rad := fun x y => √(x ^ 2 + y ^ 2);
+                      have Fc := fun F x => F (Rad x.1.1 x.1.2) x.2;
+                      have Oc := fun x => Omega (Rad x.1.1 x.1.2) x.2;
+                      have Cart := fun F x =>
+                        ((-x.1.1 * deriv (y (Rad x.1.1 x.1.2)) x.2 - x.1.2 * Fc F x,
+                            -x.1.2 * deriv (y (Rad x.1.1 x.1.2)) x.2 + x.1.1 * Fc F x),
+                          2 * y (Rad x.1.1 x.1.2) x.2 + Rad x.1.1 x.1.2 * deriv (fun r => y r x.2) (Rad x.1.1 x.1.2));
+                      have u1 := fun F a b z => (Cart F ((a, b), z)).1.1;
+                      have u2 := fun F a b z => (Cart F ((a, b), z)).1.2;
+                      have u3 := fun F a b z => (Cart F ((a, b), z)).2;
+                      have curl1 := fun F a b z => deriv (fun t => u3 F a t z) b - deriv (u2 F a b) z;
+                      have curl2 := fun F a b z => deriv (u1 F a b) z - deriv (fun t => u3 F t b z) a;
+                      have curl3 := fun F a b z => deriv (fun t => u2 F t b z) a - deriv (fun t => u1 F a t z) b;
+                      have Geo := fun F =>
+                        (∃ su, ∀ (x : (ℝ × ℝ) × ℝ), su x = Cart F x) ∧
+                          (∃ so, ∀ (x : (ℝ × ℝ) × ℝ), so x = Oc x) ∧
+                            (∀ (a b z : ℝ),
+                                deriv (fun t => u1 F t b z) a + deriv (fun t => u2 F a t z) b + deriv (u3 F a b) z =
+                                  0) ∧
+                              (∀ (a b z : ℝ),
+                                  0 < Rad a b →
+                                    (a * curl2 F a b z - b * curl1 F a b z) / Rad a b ^ 2 = Oc ((a, b), z)) ∧
+                                tsupport (Fc F) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2} ∧
+                                  tsupport Oc ⊆ {x | 1 ≤ Rad x.1.1 x.1.2 ∧ Rad x.1.1 x.1.2 ≤ 2} ∧
+                                    (∀ (z : ℝ),
+                                        Oc ((0, 0), z) = 0 ∧
+                                          curl1 F 0 0 z = 0 ∧ curl2 F 0 0 z = 0 ∧ curl3 F 0 0 z = 2 * F 0 z) ∧
+                                      (∀ (a b z theta : ℝ),
+                                          Cart F
+                                              ((a * Real.cos theta - b * Real.sin theta,
+                                                  a * Real.sin theta + b * Real.cos theta),
+                                                z) =
+                                            (((Cart F ((a, b), z)).1.1 * Real.cos theta -
+                                                  (Cart F ((a, b), z)).1.2 * Real.sin theta,
+                                                (Cart F ((a, b), z)).1.1 * Real.sin theta +
+                                                  (Cart F ((a, b), z)).1.2 * Real.cos theta),
+                                              (Cart F ((a, b), z)).2)) ∧
+                                        ∀ (r z : ℝ), 0 ≤ r → Cart F ((r, 0), z) = ((br r z, r * F r z), bz r z);
+                      have FS := fun d gamma s r z =>
+                        gamma *
+                          (chi r / (r ^ 2 + d ^ 2) * Real.exp (-(z / (d ^ 4)⁻¹) ^ 2) +
+                            s * (-(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) * (-2 * z * Real.exp (-z ^ 2)));
+                      ∀ (d : ℝ),
+                        0 < d →
+                          d ≤ 1 / 4 →
+                            ∀ (gamma s : ℝ), Geo (FS d gamma s) ∧ ∀ (r z : ℝ), 0 ≤ r → r < 1 ∨ 2 < r → Omega r z = 0
+q : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z
+rho : ℝ → ℝ
+hrho : ContDiff ℝ (↑⊤) rho
+rhoEven : Function.Even rho
+rhoInner : ∀ (r : ℝ), |r| ≤ 1 → rho r = 1
+rhoOuter : ∀ (r : ℝ), 2 ≤ |r| → rho r = 0
+y : ℝ → ℝ → ℝ := fun r z => rho r * Y r z
+U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z
+V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z
+P : ℝ → ℝ → ℝ := fun r z => deriv (fun t => U t z) r
+br : ℝ → ℝ → ℝ := fun r z => r * U r z
+bz : ℝ → ℝ → ℝ := fun r z => 2 * y r z + r * deriv (fun t => y t z) r
+Omega : ℝ → ℝ → ℝ :=
+  fun r z =>
+    if r = 0 then 0
+    else -(deriv (fun t => deriv (fun s => y s z) t) r + 3 / r * deriv (fun t => y t z) r + deriv (deriv (y r)) z)
+Oz : ℝ → ℝ → ℝ := fun r z => deriv (Omega r) z
+a✝ : ℝ := 1 / 4
+b✝ : ℝ := 1 / 2
+chi : ℝ → ℝ
+hchi : ContDiff ℝ (↑⊤) chi
+chiEven : Function.Even chi
+chiInner : ∀ (r : ℝ), |r| ≤ 1 / 4 → chi r = 1
+chiOuter : ∀ (r : ℝ), 1 / 2 ≤ |r| → chi r = 0
+Rad : ℝ → ℝ → ℝ := fun x y => √(x ^ 2 + y ^ 2)
+Fc : (ℝ → ℝ → ℝ) → (ℝ × ℝ) × ℝ → ℝ := fun F x => F (Rad x.1.1 x.1.2) x.2
+Oc : (ℝ × ℝ) × ℝ → ℝ := fun x => Omega (Rad x.1.1 x.1.2) x.2
+Cart : (ℝ → ℝ → ℝ) → (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ :=
+  fun F x =>
+    ((-x.1.1 * deriv (y (Rad x.1.1 x.1.2)) x.2 - x.1.2 * Fc F x,
+        -x.1.2 * deriv (y (Rad x.1.1 x.1.2)) x.2 + x.1.1 * Fc F x),
+      2 * y (Rad x.1.1 x.1.2) x.2 + Rad x.1.1 x.1.2 * deriv (fun r => y r x.2) (Rad x.1.1 x.1.2))
+u1 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => (Cart F ((a, b), z)).1.1
+u2 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => (Cart F ((a, b), z)).1.2
+u3 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => (Cart F ((a, b), z)).2
+curl1 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => deriv (fun t => u3 F a t z) b - deriv (u2 F a b) z
+curl2 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => deriv (u1 F a b) z - deriv (fun t => u3 F t b z) a
+curl3 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => deriv (fun t => u2 F t b z) a - deriv (fun t => u1 F a t z) b
+Geo : (ℝ → ℝ → ℝ) → Prop :=
+  fun F =>
+    (∃ su, ∀ (x : (ℝ × ℝ) × ℝ), su x = Cart F x) ∧
+      (∃ so, ∀ (x : (ℝ × ℝ) × ℝ), so x = Oc x) ∧
+        (∀ (a b z : ℝ), deriv (fun t => u1 F t b z) a + deriv (fun t => u2 F a t z) b + deriv (u3 F a b) z = 0) ∧
+          (∀ (a b z : ℝ), 0 < Rad a b → (a * curl2 F a b z - b * curl1 F a b z) / Rad a b ^ 2 = Oc ((a, b), z)) ∧
+            tsupport (Fc F) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2} ∧
+              tsupport Oc ⊆ {x | 1 ≤ Rad x.1.1 x.1.2 ∧ Rad x.1.1 x.1.2 ≤ 2} ∧
+                (∀ (z : ℝ), Oc ((0, 0), z) = 0 ∧ curl1 F 0 0 z = 0 ∧ curl2 F 0 0 z = 0 ∧ curl3 F 0 0 z = 2 * F 0 z) ∧
+                  (∀ (a b z theta : ℝ),
+                      Cart F ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+                        (((Cart F ((a, b), z)).1.1 * Real.cos theta - (Cart F ((a, b), z)).1.2 * Real.sin theta,
+                            (Cart F ((a, b), z)).1.1 * Real.sin theta + (Cart F ((a, b), z)).1.2 * Real.cos theta),
+                          (Cart F ((a, b), z)).2)) ∧
+                    ∀ (r z : ℝ), 0 ≤ r → Cart F ((r, 0), z) = ((br r z, r * F r z), bz r z)
+FS : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+  fun d gamma s r z =>
+    gamma *
+      (chi r / (r ^ 2 + d ^ 2) * Real.exp (-(z / (d ^ 4)⁻¹) ^ 2) +
+        s * (-(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) * (-2 * z * Real.exp (-z ^ 2)))
+Tau : ℝ → (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun L F r z => F r (z - L)
+F : ℝ → ℝ → ℝ
+L : ℝ
+E : Type := (ℝ × ℝ) × ℝ
+Z : ℝ → ℝ → ℝ := fun x x_1 => 0
+sf : SchwartzMap ((ℝ × ℝ) × ℝ) ((ℝ × ℝ) × ℝ)
+ef : ∀ (x : (ℝ × ℝ) × ℝ), sf x = Cart F x
+so : SchwartzMap ((ℝ × ℝ) × ℝ) ℝ
+eo : ∀ (x : (ℝ × ℝ) × ℝ), so x = Oc x
+divF : ∀ (a b z : ℝ), deriv (fun t => u1 F t b z) a + deriv (fun t => u2 F a t z) b + deriv (u3 F a b) z = 0
+recF : ∀ (a b z : ℝ), 0 < Rad a b → (a * curl2 F a b z - b * curl1 F a b z) / Rad a b ^ 2 = Oc ((a, b), z)
+suppF : tsupport (Fc F) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2}
+suppO : tsupport Oc ⊆ {x | 1 ≤ Rad x.1.1 x.1.2 ∧ Rad x.1.1 x.1.2 ≤ 2}
+axisF : ∀ (z : ℝ), Oc ((0, 0), z) = 0 ∧ curl1 F 0 0 z = 0 ∧ curl2 F 0 0 z = 0 ∧ curl3 F 0 0 z = 2 * F 0 z
+rotF :
+  ∀ (a b z theta : ℝ),
+    Cart F ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+      (((Cart F ((a, b), z)).1.1 * Real.cos theta - (Cart F ((a, b), z)).1.2 * Real.sin theta,
+          (Cart F ((a, b), z)).1.1 * Real.sin theta + (Cart F ((a, b), z)).1.2 * Real.cos theta),
+        (Cart F ((a, b), z)).2)
+coordF : ∀ (r z : ℝ), 0 ≤ r → Cart F ((r, 0), z) = ((br r z, r * F r z), bz r z)
+sz : SchwartzMap ((ℝ × ℝ) × ℝ) ((ℝ × ℝ) × ℝ)
+ez : ∀ (x : (ℝ × ℝ) × ℝ), sz x = Cart Z x
+oz : ∃ so, ∀ (x : (ℝ × ℝ) × ℝ), so x = Oc x
+divZ : ∀ (a b z : ℝ), deriv (fun t => u1 Z t b z) a + deriv (fun t => u2 Z a t z) b + deriv (u3 Z a b) z = 0
+recZ : ∀ (a b z : ℝ), 0 < Rad a b → (a * curl2 Z a b z - b * curl1 Z a b z) / Rad a b ^ 2 = Oc ((a, b), z)
+suppZ : tsupport (Fc Z) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2}
+suppOZ : tsupport Oc ⊆ {x | 1 ≤ Rad x.1.1 x.1.2 ∧ Rad x.1.1 x.1.2 ≤ 2}
+axisZ : ∀ (z : ℝ), Oc ((0, 0), z) = 0 ∧ curl1 Z 0 0 z = 0 ∧ curl2 Z 0 0 z = 0 ∧ curl3 Z 0 0 z = 2 * Z 0 z
+rotZ :
+  ∀ (a b z theta : ℝ),
+    Cart Z ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+      (((Cart Z ((a, b), z)).1.1 * Real.cos theta - (Cart Z ((a, b), z)).1.2 * Real.sin theta,
+          (Cart Z ((a, b), z)).1.1 * Real.sin theta + (Cart Z ((a, b), z)).1.2 * Real.cos theta),
+        (Cart Z ((a, b), z)).2)
+coordZ : ∀ (r z : ℝ), 0 ≤ r → Cart Z ((r, 0), z) = ((br r z, r * Z r z), bz r z)
+S : E → E := fun x => ((x.1.1, x.1.2), x.2 - L)
+c : E := ((0, 0), L)
+se : S = fun x => x - c
+ht : Function.HasTemperateGrowth S
+hu : ∃ k C, ∀ (x : E), ‖x‖ ≤ C * (1 + ‖S x‖) ^ k
+sh : SchwartzMap E E →L[ℝ] SchwartzMap E E := SchwartzMap.compCLM ℝ ht hu
+su : SchwartzMap E E := sz + sh (sf - sz)
+he : Cart (Tau L F) = fun x => Cart Z x + Cart F (S x) - Cart Z (S x)
+esu : ∀ (x : E), su x = Cart (Tau L F) x
+df : Differentiable ℝ (Cart F)
+dz : Differentiable ℝ (Cart Z)
+v : Fin 3 → (ℝ → ℝ → ℝ) → E → ℝ := fun j H x => ![u1 H x.1.1 x.1.2 x.2, u2 H x.1.1 x.1.2 x.2, u3 H x.1.1 x.1.2 x.2] j
+dv : ∀ (j : Fin 3) (H : ℝ → ℝ → ℝ), Differentiable ℝ (Cart H) → Differentiable ℝ (v j H)
+hv : ∀ (j : Fin 3) (x : E), v j (Tau L F) x = v j Z x + v j F (S x) - v j Z (S x)
+PX :
+  ∀ (f g h : E → ℝ),
+    Differentiable ℝ f →
+      Differentiable ℝ g →
+        Differentiable ℝ h →
+          ∀ (a b z : ℝ),
+            deriv (fun t => f ((t, b), z) + g ((t, b), z - L) - h ((t, b), z - L)) a =
+              deriv (fun t => f ((t, b), z)) a + deriv (fun t => g ((t, b), z - L)) a -
+                deriv (fun t => h ((t, b), z - L)) a
+PY :
+  ∀ (f g h : E → ℝ),
+    Differentiable ℝ f →
+      Differentiable ℝ g →
+        Differentiable ℝ h →
+          ∀ (a b z : ℝ),
+            deriv (fun t => f ((a, t), z) + g ((a, t), z - L) - h ((a, t), z - L)) b =
+              deriv (fun t => f ((a, t), z)) b + deriv (fun t => g ((a, t), z - L)) b -
+                deriv (fun t => h ((a, t), z - L)) b
+PZ :
+  ∀ (f g h : E → ℝ),
+    Differentiable ℝ f →
+      Differentiable ℝ g →
+        Differentiable ℝ h →
+          ∀ (a b z : ℝ),
+            deriv (fun t => f ((a, b), t) + g ((a, b), t - L) - h ((a, b), t - L)) z =
+              deriv (fun t => f ((a, b), t)) z + deriv (fun t => g ((a, b), t)) (z - L) -
+                deriv (fun t => h ((a, b), t)) (z - L)
+Xj :
+  ∀ (j : Fin 3) (a b z : ℝ),
+    deriv (fun t => v j (Tau L F) ((t, b), z)) a =
+      deriv (fun t => v j Z ((t, b), z)) a + deriv (fun t => v j F ((t, b), z - L)) a -
+        deriv (fun t => v j Z ((t, b), z - L)) a
+Yj :
+  ∀ (j : Fin 3) (a b z : ℝ),
+    deriv (fun t => v j (Tau L F) ((a, t), z)) b =
+      deriv (fun t => v j Z ((a, t), z)) b + deriv (fun t => v j F ((a, t), z - L)) b -
+        deriv (fun t => v j Z ((a, t), z - L)) b
+Zj :
+  ∀ (j : Fin 3) (a b z : ℝ),
+    deriv (fun t => v j (Tau L F) ((a, b), t)) z =
+      deriv (fun t => v j Z ((a, b), t)) z + deriv (fun t => v j F ((a, b), t)) (z - L) -
+        deriv (fun t => v j Z ((a, b), t)) (z - L)
+v0 : ∀ (H : ℝ → ℝ → ℝ) (x : E), v 0 H x = u1 H x.1.1 x.1.2 x.2
+v1 : ∀ (H : ℝ → ℝ → ℝ) (x : E), v 1 H x = u2 H x.1.1 x.1.2 x.2
+v2 : ∀ (H : ℝ → ℝ → ℝ) (x : E), v 2 H x = u3 H x.1.1 x.1.2 x.2
+dd :
+  ∀ (a b z : ℝ),
+    deriv (fun t => u1 (Tau L F) t b z) a + deriv (fun t => u2 (Tau L F) a t z) b + deriv (u3 (Tau L F) a b) z = 0
+hc1 : ∀ (a b z : ℝ), curl1 (Tau L F) a b z = curl1 Z a b z + curl1 F a b (z - L) - curl1 Z a b (z - L)
+hc2 : ∀ (a b z : ℝ), curl2 (Tau L F) a b z = curl2 Z a b z + curl2 F a b (z - L) - curl2 Z a b (z - L)
+hc3 : ∀ (a b z : ℝ), curl3 (Tau L F) a b z = curl3 Z a b z + curl3 F a b (z - L) - curl3 Z a b (z - L)
+recovery :
+  ∀ (a b z : ℝ), 0 < Rad a b → (a * curl2 (Tau L F) a b z - b * curl1 (Tau L F) a b z) / Rad a b ^ 2 = Oc ((a, b), z)
+suppTau : tsupport (Fc (Tau L F)) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2}
+axZ : ∀ (z : ℝ), curl1 Z 0 0 z = 0 ∧ curl2 Z 0 0 z = 0 ∧ curl3 Z 0 0 z = 0
+axes :
+  ∀ (z : ℝ),
+    Oc ((0, 0), z) = 0 ∧ curl1 (Tau L F) 0 0 z = 0 ∧ curl2 (Tau L F) 0 0 z = 0 ∧ curl3 (Tau L F) 0 0 z = 2 * Tau L F 0 z
+Rot : ℝ → E → E := fun t x => ((x.1.1 * Real.cos t - x.1.2 * Real.sin t, x.1.1 * Real.sin t + x.1.2 * Real.cos t), x.2)
+rF : ∀ (x : E) (t : ℝ), Cart F (Rot t x) = Rot t (Cart F x)
+rZ : ∀ (x : E) (t : ℝ), Cart Z (Rot t x) = Rot t (Cart Z x)
+a b z t : ℝ
+x : E := ((a, b), z)
+⊢ ((((Cart Z x).1.1 * Real.cos t - (Cart Z x).1.2 * Real.sin t,
+                (Cart Z x).1.1 * Real.sin t + Real.cos t * (Cart Z x).1.2),
+              (Cart Z x).2) +
+            ((Real.cos t * (Cart F (S x)).1.1 - Real.sin t * (Cart F (S x)).1.2,
+                Real.cos t * (Cart F (S x)).1.2 + Real.sin t * (Cart F (S x)).1.1),
+              (Cart F (S x)).2) -
+          ((Real.cos t * (Cart Z (S x)).1.1 - Real.sin t * (Cart Z (S x)).1.2,
+              Real.cos t * (Cart Z (S x)).1.2 + Real.sin t * (Cart Z (S x)).1.1),
+            (Cart Z (S x)).2)).1.1 =
+    (Cart Z x).1.1 * Real.cos t + Real.cos t * (Cart F (S x)).1.1 - Real.cos t * (Cart Z (S x)).1.1 -
+          (Cart Z x).1.2 * Real.sin t -
+        Real.sin t * (Cart F (S x)).1.2 +
+      Real.sin t * (Cart Z (S x)).1.2
+
+case fst.snd
+HG :
+  have q := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  have Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z;
+  ∀ (rho : ℝ → ℝ),
+    ContDiff ℝ (↑⊤) rho →
+      Function.Even rho →
+        (∀ (r : ℝ), |r| ≤ 1 → rho r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → rho r = 0) →
+            have y := fun r z => rho r * Y r z;
+            have U := fun r z => -deriv (y r) z;
+            have V := fun r z => deriv (U r) z;
+            have P := fun r z => deriv (fun t => U t z) r;
+            have br := fun r z => r * U r z;
+            have bz := fun r z => 2 * y r z + r * deriv (fun t => y t z) r;
+            have Omega := fun r z =>
+              if r = 0 then 0
+              else
+                -(deriv (fun t => deriv (fun s => y s z) t) r + 3 / r * deriv (fun t => y t z) r +
+                    deriv (deriv (y r)) z);
+            have Oz := fun r z => deriv (Omega r) z;
+            have a := 1 / 4;
+            have b := 1 / 2;
+            ∀ (chi : ℝ → ℝ),
+              ContDiff ℝ (↑⊤) chi →
+                Function.Even chi →
+                  (∀ (r : ℝ), |r| ≤ a → chi r = 1) →
+                    (∀ (r : ℝ), b ≤ |r| → chi r = 0) →
+                      have Rad := fun x y => √(x ^ 2 + y ^ 2);
+                      have Fc := fun F x => F (Rad x.1.1 x.1.2) x.2;
+                      have Oc := fun x => Omega (Rad x.1.1 x.1.2) x.2;
+                      have Cart := fun F x =>
+                        ((-x.1.1 * deriv (y (Rad x.1.1 x.1.2)) x.2 - x.1.2 * Fc F x,
+                            -x.1.2 * deriv (y (Rad x.1.1 x.1.2)) x.2 + x.1.1 * Fc F x),
+                          2 * y (Rad x.1.1 x.1.2) x.2 + Rad x.1.1 x.1.2 * deriv (fun r => y r x.2) (Rad x.1.1 x.1.2));
+                      have u1 := fun F a b z => (Cart F ((a, b), z)).1.1;
+                      have u2 := fun F a b z => (Cart F ((a, b), z)).1.2;
+                      have u3 := fun F a b z => (Cart F ((a, b), z)).2;
+                      have curl1 := fun F a b z => deriv (fun t => u3 F a t z) b - deriv (u2 F a b) z;
+                      have curl2 := fun F a b z => deriv (u1 F a b) z - deriv (fun t => u3 F t b z) a;
+                      have curl3 := fun F a b z => deriv (fun t => u2 F t b z) a - deriv (fun t => u1 F a t z) b;
+                      have Geo := fun F =>
+                        (∃ su, ∀ (x : (ℝ × ℝ) × ℝ), su x = Cart F x) ∧
+                          (∃ so, ∀ (x : (ℝ × ℝ) × ℝ), so x = Oc x) ∧
+                            (∀ (a b z : ℝ),
+                                deriv (fun t => u1 F t b z) a + deriv (fun t => u2 F a t z) b + deriv (u3 F a b) z =
+                                  0) ∧
+                              (∀ (a b z : ℝ),
+                                  0 < Rad a b →
+                                    (a * curl2 F a b z - b * curl1 F a b z) / Rad a b ^ 2 = Oc ((a, b), z)) ∧
+                                tsupport (Fc F) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2} ∧
+                                  tsupport Oc ⊆ {x | 1 ≤ Rad x.1.1 x.1.2 ∧ Rad x.1.1 x.1.2 ≤ 2} ∧
+                                    (∀ (z : ℝ),
+                                        Oc ((0, 0), z) = 0 ∧
+                                          curl1 F 0 0 z = 0 ∧ curl2 F 0 0 z = 0 ∧ curl3 F 0 0 z = 2 * F 0 z) ∧
+                                      (∀ (a b z theta : ℝ),
+                                          Cart F
+                                              ((a * Real.cos theta - b * Real.sin theta,
+                                                  a * Real.sin theta + b * Real.cos theta),
+                                                z) =
+                                            (((Cart F ((a, b), z)).1.1 * Real.cos theta -
+                                                  (Cart F ((a, b), z)).1.2 * Real.sin theta,
+                                                (Cart F ((a, b), z)).1.1 * Real.sin theta +
+                                                  (Cart F ((a, b), z)).1.2 * Real.cos theta),
+                                              (Cart F ((a, b), z)).2)) ∧
+                                        ∀ (r z : ℝ), 0 ≤ r → Cart F ((r, 0), z) = ((br r z, r * F r z), bz r z);
+                      have FS := fun d gamma s r z =>
+                        gamma *
+                          (chi r / (r ^ 2 + d ^ 2) * Real.exp (-(z / (d ^ 4)⁻¹) ^ 2) +
+                            s * (-(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) * (-2 * z * Real.exp (-z ^ 2)));
+                      ∀ (d : ℝ),
+                        0 < d →
+                          d ≤ 1 / 4 →
+                            ∀ (gamma s : ℝ), Geo (FS d gamma s) ∧ ∀ (r z : ℝ), 0 ≤ r → r < 1 ∨ 2 < r → Omega r z = 0
+q : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z
+rho : ℝ → ℝ
+hrho : ContDiff ℝ (↑⊤) rho
+rhoEven : Function.Even rho
+rhoInner : ∀ (r : ℝ), |r| ≤ 1 → rho r = 1
+rhoOuter : ∀ (r : ℝ), 2 ≤ |r| → rho r = 0
+y : ℝ → ℝ → ℝ := fun r z => rho r * Y r z
+U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z
+V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z
+P : ℝ → ℝ → ℝ := fun r z => deriv (fun t => U t z) r
+br : ℝ → ℝ → ℝ := fun r z => r * U r z
+bz : ℝ → ℝ → ℝ := fun r z => 2 * y r z + r * deriv (fun t => y t z) r
+Omega : ℝ → ℝ → ℝ :=
+  fun r z =>
+    if r = 0 then 0
+    else -(deriv (fun t => deriv (fun s => y s z) t) r + 3 / r * deriv (fun t => y t z) r + deriv (deriv (y r)) z)
+Oz : ℝ → ℝ → ℝ := fun r z => deriv (Omega r) z
+a✝ : ℝ := 1 / 4
+b✝ : ℝ := 1 / 2
+chi : ℝ → ℝ
+hchi : ContDiff ℝ (↑⊤) chi
+chiEven : Function.Even chi
+chiInner : ∀ (r : ℝ), |r| ≤ 1 / 4 → chi r = 1
+chiOuter : ∀ (r : ℝ), 1 / 2 ≤ |r| → chi r = 0
+Rad : ℝ → ℝ → ℝ := fun x y => √(x ^ 2 + y ^ 2)
+Fc : (ℝ → ℝ → ℝ) → (ℝ × ℝ) × ℝ → ℝ := fun F x => F (Rad x.1.1 x.1.2) x.2
+Oc : (ℝ × ℝ) × ℝ → ℝ := fun x => Omega (Rad x.1.1 x.1.2) x.2
+Cart : (ℝ → ℝ → ℝ) → (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ :=
+  fun F x =>
+    ((-x.1.1 * deriv (y (Rad x.1.1 x.1.2)) x.2 - x.1.2 * Fc F x,
+        -x.1.2 * deriv (y (Rad x.1.1 x.1.2)) x.2 + x.1.1 * Fc F x),
+      2 * y (Rad x.1.1 x.1.2) x.2 + Rad x.1.1 x.1.2 * deriv (fun r => y r x.2) (Rad x.1.1 x.1.2))
+u1 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => (Cart F ((a, b), z)).1.1
+u2 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => (Cart F ((a, b), z)).1.2
+u3 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => (Cart F ((a, b), z)).2
+curl1 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => deriv (fun t => u3 F a t z) b - deriv (u2 F a b) z
+curl2 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => deriv (u1 F a b) z - deriv (fun t => u3 F t b z) a
+curl3 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => deriv (fun t => u2 F t b z) a - deriv (fun t => u1 F a t z) b
+Geo : (ℝ → ℝ → ℝ) → Prop :=
+  fun F =>
+    (∃ su, ∀ (x : (ℝ × ℝ) × ℝ), su x = Cart F x) ∧
+      (∃ so, ∀ (x : (ℝ × ℝ) × ℝ), so x = Oc x) ∧
+        (∀ (a b z : ℝ), deriv (fun t => u1 F t b z) a + deriv (fun t => u2 F a t z) b + deriv (u3 F a b) z = 0) ∧
+          (∀ (a b z : ℝ), 0 < Rad a b → (a * curl2 F a b z - b * curl1 F a b z) / Rad a b ^ 2 = Oc ((a, b), z)) ∧
+            tsupport (Fc F) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2} ∧
+              tsupport Oc ⊆ {x | 1 ≤ Rad x.1.1 x.1.2 ∧ Rad x.1.1 x.1.2 ≤ 2} ∧
+                (∀ (z : ℝ), Oc ((0, 0), z) = 0 ∧ curl1 F 0 0 z = 0 ∧ curl2 F 0 0 z = 0 ∧ curl3 F 0 0 z = 2 * F 0 z) ∧
+                  (∀ (a b z theta : ℝ),
+                      Cart F ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+                        (((Cart F ((a, b), z)).1.1 * Real.cos theta - (Cart F ((a, b), z)).1.2 * Real.sin theta,
+                            (Cart F ((a, b), z)).1.1 * Real.sin theta + (Cart F ((a, b), z)).1.2 * Real.cos theta),
+                          (Cart F ((a, b), z)).2)) ∧
+                    ∀ (r z : ℝ), 0 ≤ r → Cart F ((r, 0), z) = ((br r z, r * F r z), bz r z)
+FS : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+  fun d gamma s r z =>
+    gamma *
+      (chi r / (r ^ 2 + d ^ 2) * Real.exp (-(z / (d ^ 4)⁻¹) ^ 2) +
+        s * (-(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) * (-2 * z * Real.exp (-z ^ 2)))
+Tau : ℝ → (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun L F r z => F r (z - L)
+F : ℝ → ℝ → ℝ
+L : ℝ
+E : Type := (ℝ × ℝ) × ℝ
+Z : ℝ → ℝ → ℝ := fun x x_1 => 0
+sf : SchwartzMap ((ℝ × ℝ) × ℝ) ((ℝ × ℝ) × ℝ)
+ef : ∀ (x : (ℝ × ℝ) × ℝ), sf x = Cart F x
+so : SchwartzMap ((ℝ × ℝ) × ℝ) ℝ
+eo : ∀ (x : (ℝ × ℝ) × ℝ), so x = Oc x
+divF : ∀ (a b z : ℝ), deriv (fun t => u1 F t b z) a + deriv (fun t => u2 F a t z) b + deriv (u3 F a b) z = 0
+recF : ∀ (a b z : ℝ), 0 < Rad a b → (a * curl2 F a b z - b * curl1 F a b z) / Rad a b ^ 2 = Oc ((a, b), z)
+suppF : tsupport (Fc F) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2}
+suppO : tsupport Oc ⊆ {x | 1 ≤ Rad x.1.1 x.1.2 ∧ Rad x.1.1 x.1.2 ≤ 2}
+axisF : ∀ (z : ℝ), Oc ((0, 0), z) = 0 ∧ curl1 F 0 0 z = 0 ∧ curl2 F 0 0 z = 0 ∧ curl3 F 0 0 z = 2 * F 0 z
+rotF :
+  ∀ (a b z theta : ℝ),
+    Cart F ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+      (((Cart F ((a, b), z)).1.1 * Real.cos theta - (Cart F ((a, b), z)).1.2 * Real.sin theta,
+          (Cart F ((a, b), z)).1.1 * Real.sin theta + (Cart F ((a, b), z)).1.2 * Real.cos theta),
+        (Cart F ((a, b), z)).2)
+coordF : ∀ (r z : ℝ), 0 ≤ r → Cart F ((r, 0), z) = ((br r z, r * F r z), bz r z)
+sz : SchwartzMap ((ℝ × ℝ) × ℝ) ((ℝ × ℝ) × ℝ)
+ez : ∀ (x : (ℝ × ℝ) × ℝ), sz x = Cart Z x
+oz : ∃ so, ∀ (x : (ℝ × ℝ) × ℝ), so x = Oc x
+divZ : ∀ (a b z : ℝ), deriv (fun t => u1 Z t b z) a + deriv (fun t => u2 Z a t z) b + deriv (u3 Z a b) z = 0
+recZ : ∀ (a b z : ℝ), 0 < Rad a b → (a * curl2 Z a b z - b * curl1 Z a b z) / Rad a b ^ 2 = Oc ((a, b), z)
+suppZ : tsupport (Fc Z) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2}
+suppOZ : tsupport Oc ⊆ {x | 1 ≤ Rad x.1.1 x.1.2 ∧ Rad x.1.1 x.1.2 ≤ 2}
+axisZ : ∀ (z : ℝ), Oc ((0, 0), z) = 0 ∧ curl1 Z 0 0 z = 0 ∧ curl2 Z 0 0 z = 0 ∧ curl3 Z 0 0 z = 2 * Z 0 z
+rotZ :
+  ∀ (a b z theta : ℝ),
+    Cart Z ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+      (((Cart Z ((a, b), z)).1.1 * Real.cos theta - (Cart Z ((a, b), z)).1.2 * Real.sin theta,
+          (Cart Z ((a, b), z)).1.1 * Real.sin theta + (Cart Z ((a, b), z)).1.2 * Real.cos theta),
+        (Cart Z ((a, b), z)).2)
+coordZ : ∀ (r z : ℝ), 0 ≤ r → Cart Z ((r, 0), z) = ((br r z, r * Z r z), bz r z)
+S : E → E := fun x => ((x.1.1, x.1.2), x.2 - L)
+c : E := ((0, 0), L)
+se : S = fun x => x - c
+ht : Function.HasTemperateGrowth S
+hu : ∃ k C, ∀ (x : E), ‖x‖ ≤ C * (1 + ‖S x‖) ^ k
+sh : SchwartzMap E E →L[ℝ] SchwartzMap E E := SchwartzMap.compCLM ℝ ht hu
+su : SchwartzMap E E := sz + sh (sf - sz)
+he : Cart (Tau L F) = fun x => Cart Z x + Cart F (S x) - Cart Z (S x)
+esu : ∀ (x : E), su x = Cart (Tau L F) x
+df : Differentiable ℝ (Cart F)
+dz : Differentiable ℝ (Cart Z)
+v : Fin 3 → (ℝ → ℝ → ℝ) → E → ℝ := fun j H x => ![u1 H x.1.1 x.1.2 x.2, u2 H x.1.1 x.1.2 x.2, u3 H x.1.1 x.1.2 x.2] j
+dv : ∀ (j : Fin 3) (H : ℝ → ℝ → ℝ), Differentiable ℝ (Cart H) → Differentiable ℝ (v j H)
+hv : ∀ (j : Fin 3) (x : E), v j (Tau L F) x = v j Z x + v j F (S x) - v j Z (S x)
+PX :
+  ∀ (f g h : E → ℝ),
+    Differentiable ℝ f →
+      Differentiable ℝ g →
+        Differentiable ℝ h →
+          ∀ (a b z : ℝ),
+            deriv (fun t => f ((t, b), z) + g ((t, b), z - L) - h ((t, b), z - L)) a =
+              deriv (fun t => f ((t, b), z)) a + deriv (fun t => g ((t, b), z - L)) a -
+                deriv (fun t => h ((t, b), z - L)) a
+PY :
+  ∀ (f g h : E → ℝ),
+    Differentiable ℝ f →
+      Differentiable ℝ g →
+        Differentiable ℝ h →
+          ∀ (a b z : ℝ),
+            deriv (fun t => f ((a, t), z) + g ((a, t), z - L) - h ((a, t), z - L)) b =
+              deriv (fun t => f ((a, t), z)) b + deriv (fun t => g ((a, t), z - L)) b -
+                deriv (fun t => h ((a, t), z - L)) b
+PZ :
+  ∀ (f g h : E → ℝ),
+    Differentiable ℝ f →
+      Differentiable ℝ g →
+        Differentiable ℝ h →
+          ∀ (a b z : ℝ),
+            deriv (fun t => f ((a, b), t) + g ((a, b), t - L) - h ((a, b), t - L)) z =
+              deriv (fun t => f ((a, b), t)) z + deriv (fun t => g ((a, b), t)) (z - L) -
+                deriv (fun t => h ((a, b), t)) (z - L)
+Xj :
+  ∀ (j : Fin 3) (a b z : ℝ),
+    deriv (fun t => v j (Tau L F) ((t, b), z)) a =
+      deriv (fun t => v j Z ((t, b), z)) a + deriv (fun t => v j F ((t, b), z - L)) a -
+        deriv (fun t => v j Z ((t, b), z - L)) a
+Yj :
+  ∀ (j : Fin 3) (a b z : ℝ),
+    deriv (fun t => v j (Tau L F) ((a, t), z)) b =
+      deriv (fun t => v j Z ((a, t), z)) b + deriv (fun t => v j F ((a, t), z - L)) b -
+        deriv (fun t => v j Z ((a, t), z - L)) b
+Zj :
+  ∀ (j : Fin 3) (a b z : ℝ),
+    deriv (fun t => v j (Tau L F) ((a, b), t)) z =
+      deriv (fun t => v j Z ((a, b), t)) z + deriv (fun t => v j F ((a, b), t)) (z - L) -
+        deriv (fun t => v j Z ((a, b), t)) (z - L)
+v0 : ∀ (H : ℝ → ℝ → ℝ) (x : E), v 0 H x = u1 H x.1.1 x.1.2 x.2
+v1 : ∀ (H : ℝ → ℝ → ℝ) (x : E), v 1 H x = u2 H x.1.1 x.1.2 x.2
+v2 : ∀ (H : ℝ → ℝ → ℝ) (x : E), v 2 H x = u3 H x.1.1 x.1.2 x.2
+dd :
+  ∀ (a b z : ℝ),
+    deriv (fun t => u1 (Tau L F) t b z) a + deriv (fun t => u2 (Tau L F) a t z) b + deriv (u3 (Tau L F) a b) z = 0
+hc1 : ∀ (a b z : ℝ), curl1 (Tau L F) a b z = curl1 Z a b z + curl1 F a b (z - L) - curl1 Z a b (z - L)
+hc2 : ∀ (a b z : ℝ), curl2 (Tau L F) a b z = curl2 Z a b z + curl2 F a b (z - L) - curl2 Z a b (z - L)
+hc3 : ∀ (a b z : ℝ), curl3 (Tau L F) a b z = curl3 Z a b z + curl3 F a b (z - L) - curl3 Z a b (z - L)
+recovery :
+  ∀ (a b z : ℝ), 0 < Rad a b → (a * curl2 (Tau L F) a b z - b * curl1 (Tau L F) a b z) / Rad a b ^ 2 = Oc ((a, b), z)
+suppTau : tsupport (Fc (Tau L F)) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2}
+axZ : ∀ (z : ℝ), curl1 Z 0 0 z = 0 ∧ curl2 Z 0 0 z = 0 ∧ curl3 Z 0 0 z = 0
+axes :
+  ∀ (z : ℝ),
+    Oc ((0, 0), z) = 0 ∧ curl1 (Tau L F) 0 0 z = 0 ∧ curl2 (Tau L F) 0 0 z = 0 ∧ curl3 (Tau L F) 0 0 z = 2 * Tau L F 0 z
+Rot : ℝ → E → E := fun t x => ((x.1.1 * Real.cos t - x.1.2 * Real.sin t, x.1.1 * Real.sin t + x.1.2 * Real.cos t), x.2)
+rF : ∀ (x : E) (t : ℝ), Cart F (Rot t x) = Rot t (Cart F x)
+rZ : ∀ (x : E) (t : ℝ), Cart Z (Rot t x) = Rot t (Cart Z x)
+a b z t : ℝ
+x : E := ((a, b), z)
+⊢ ((((Cart Z x).1.1 * Real.cos t - (Cart Z x).1.2 * Real.sin t,
+                (Cart Z x).1.1 * Real.sin t + Real.cos t * (Cart Z x).1.2),
+              (Cart Z x).2) +
+            ((Real.cos t * (Cart F (S x)).1.1 - Real.sin t * (Cart F (S x)).1.2,
+                Real.cos t * (Cart F (S x)).1.2 + Real.sin t * (Cart F (S x)).1.1),
+              (Cart F (S x)).2) -
+          ((Real.cos t * (Cart Z (S x)).1.1 - Real.sin t * (Cart Z (S x)).1.2,
+              Real.cos t * (Cart Z (S x)).1.2 + Real.sin t * (Cart Z (S x)).1.1),
+            (Cart Z (S x)).2)).1.2 =
+    (Cart Z x).1.1 * Real.sin t + Real.cos t * (Cart Z x).1.2 + Real.cos t * (Cart F (S x)).1.2 -
+          Real.cos t * (Cart Z (S x)).1.2 +
+        Real.sin t * (Cart F (S x)).1.1 -
+      Real.sin t * (Cart Z (S x)).1.1
+
+case snd
+HG :
+  have q := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re;
+  have Y := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z;
+  ∀ (rho : ℝ → ℝ),
+    ContDiff ℝ (↑⊤) rho →
+      Function.Even rho →
+        (∀ (r : ℝ), |r| ≤ 1 → rho r = 1) →
+          (∀ (r : ℝ), 2 ≤ |r| → rho r = 0) →
+            have y := fun r z => rho r * Y r z;
+            have U := fun r z => -deriv (y r) z;
+            have V := fun r z => deriv (U r) z;
+            have P := fun r z => deriv (fun t => U t z) r;
+            have br := fun r z => r * U r z;
+            have bz := fun r z => 2 * y r z + r * deriv (fun t => y t z) r;
+            have Omega := fun r z =>
+              if r = 0 then 0
+              else
+                -(deriv (fun t => deriv (fun s => y s z) t) r + 3 / r * deriv (fun t => y t z) r +
+                    deriv (deriv (y r)) z);
+            have Oz := fun r z => deriv (Omega r) z;
+            have a := 1 / 4;
+            have b := 1 / 2;
+            ∀ (chi : ℝ → ℝ),
+              ContDiff ℝ (↑⊤) chi →
+                Function.Even chi →
+                  (∀ (r : ℝ), |r| ≤ a → chi r = 1) →
+                    (∀ (r : ℝ), b ≤ |r| → chi r = 0) →
+                      have Rad := fun x y => √(x ^ 2 + y ^ 2);
+                      have Fc := fun F x => F (Rad x.1.1 x.1.2) x.2;
+                      have Oc := fun x => Omega (Rad x.1.1 x.1.2) x.2;
+                      have Cart := fun F x =>
+                        ((-x.1.1 * deriv (y (Rad x.1.1 x.1.2)) x.2 - x.1.2 * Fc F x,
+                            -x.1.2 * deriv (y (Rad x.1.1 x.1.2)) x.2 + x.1.1 * Fc F x),
+                          2 * y (Rad x.1.1 x.1.2) x.2 + Rad x.1.1 x.1.2 * deriv (fun r => y r x.2) (Rad x.1.1 x.1.2));
+                      have u1 := fun F a b z => (Cart F ((a, b), z)).1.1;
+                      have u2 := fun F a b z => (Cart F ((a, b), z)).1.2;
+                      have u3 := fun F a b z => (Cart F ((a, b), z)).2;
+                      have curl1 := fun F a b z => deriv (fun t => u3 F a t z) b - deriv (u2 F a b) z;
+                      have curl2 := fun F a b z => deriv (u1 F a b) z - deriv (fun t => u3 F t b z) a;
+                      have curl3 := fun F a b z => deriv (fun t => u2 F t b z) a - deriv (fun t => u1 F a t z) b;
+                      have Geo := fun F =>
+                        (∃ su, ∀ (x : (ℝ × ℝ) × ℝ), su x = Cart F x) ∧
+                          (∃ so, ∀ (x : (ℝ × ℝ) × ℝ), so x = Oc x) ∧
+                            (∀ (a b z : ℝ),
+                                deriv (fun t => u1 F t b z) a + deriv (fun t => u2 F a t z) b + deriv (u3 F a b) z =
+                                  0) ∧
+                              (∀ (a b z : ℝ),
+                                  0 < Rad a b →
+                                    (a * curl2 F a b z - b * curl1 F a b z) / Rad a b ^ 2 = Oc ((a, b), z)) ∧
+                                tsupport (Fc F) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2} ∧
+                                  tsupport Oc ⊆ {x | 1 ≤ Rad x.1.1 x.1.2 ∧ Rad x.1.1 x.1.2 ≤ 2} ∧
+                                    (∀ (z : ℝ),
+                                        Oc ((0, 0), z) = 0 ∧
+                                          curl1 F 0 0 z = 0 ∧ curl2 F 0 0 z = 0 ∧ curl3 F 0 0 z = 2 * F 0 z) ∧
+                                      (∀ (a b z theta : ℝ),
+                                          Cart F
+                                              ((a * Real.cos theta - b * Real.sin theta,
+                                                  a * Real.sin theta + b * Real.cos theta),
+                                                z) =
+                                            (((Cart F ((a, b), z)).1.1 * Real.cos theta -
+                                                  (Cart F ((a, b), z)).1.2 * Real.sin theta,
+                                                (Cart F ((a, b), z)).1.1 * Real.sin theta +
+                                                  (Cart F ((a, b), z)).1.2 * Real.cos theta),
+                                              (Cart F ((a, b), z)).2)) ∧
+                                        ∀ (r z : ℝ), 0 ≤ r → Cart F ((r, 0), z) = ((br r z, r * F r z), bz r z);
+                      have FS := fun d gamma s r z =>
+                        gamma *
+                          (chi r / (r ^ 2 + d ^ 2) * Real.exp (-(z / (d ^ 4)⁻¹) ^ 2) +
+                            s * (-(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) * (-2 * z * Real.exp (-z ^ 2)));
+                      ∀ (d : ℝ),
+                        0 < d →
+                          d ≤ 1 / 4 →
+                            ∀ (gamma s : ℝ), Geo (FS d gamma s) ∧ ∀ (r z : ℝ), 0 ≤ r → r < 1 ∨ 2 < r → Omega r z = 0
+q : ℝ → ℝ → ℝ := fun s z => (Complex.exp ((↑s + ↑z * Complex.I) ^ 2)).re
+Y : ℝ → ℝ → ℝ := fun r z => 2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.sin θ ^ 2 * q (r * Real.cos θ) z
+rho : ℝ → ℝ
+hrho : ContDiff ℝ (↑⊤) rho
+rhoEven : Function.Even rho
+rhoInner : ∀ (r : ℝ), |r| ≤ 1 → rho r = 1
+rhoOuter : ∀ (r : ℝ), 2 ≤ |r| → rho r = 0
+y : ℝ → ℝ → ℝ := fun r z => rho r * Y r z
+U : ℝ → ℝ → ℝ := fun r z => -deriv (y r) z
+V : ℝ → ℝ → ℝ := fun r z => deriv (U r) z
+P : ℝ → ℝ → ℝ := fun r z => deriv (fun t => U t z) r
+br : ℝ → ℝ → ℝ := fun r z => r * U r z
+bz : ℝ → ℝ → ℝ := fun r z => 2 * y r z + r * deriv (fun t => y t z) r
+Omega : ℝ → ℝ → ℝ :=
+  fun r z =>
+    if r = 0 then 0
+    else -(deriv (fun t => deriv (fun s => y s z) t) r + 3 / r * deriv (fun t => y t z) r + deriv (deriv (y r)) z)
+Oz : ℝ → ℝ → ℝ := fun r z => deriv (Omega r) z
+a✝ : ℝ := 1 / 4
+b✝ : ℝ := 1 / 2
+chi : ℝ → ℝ
+hchi : ContDiff ℝ (↑⊤) chi
+chiEven : Function.Even chi
+chiInner : ∀ (r : ℝ), |r| ≤ 1 / 4 → chi r = 1
+chiOuter : ∀ (r : ℝ), 1 / 2 ≤ |r| → chi r = 0
+Rad : ℝ → ℝ → ℝ := fun x y => √(x ^ 2 + y ^ 2)
+Fc : (ℝ → ℝ → ℝ) → (ℝ × ℝ) × ℝ → ℝ := fun F x => F (Rad x.1.1 x.1.2) x.2
+Oc : (ℝ × ℝ) × ℝ → ℝ := fun x => Omega (Rad x.1.1 x.1.2) x.2
+Cart : (ℝ → ℝ → ℝ) → (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ :=
+  fun F x =>
+    ((-x.1.1 * deriv (y (Rad x.1.1 x.1.2)) x.2 - x.1.2 * Fc F x,
+        -x.1.2 * deriv (y (Rad x.1.1 x.1.2)) x.2 + x.1.1 * Fc F x),
+      2 * y (Rad x.1.1 x.1.2) x.2 + Rad x.1.1 x.1.2 * deriv (fun r => y r x.2) (Rad x.1.1 x.1.2))
+u1 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => (Cart F ((a, b), z)).1.1
+u2 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => (Cart F ((a, b), z)).1.2
+u3 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => (Cart F ((a, b), z)).2
+curl1 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => deriv (fun t => u3 F a t z) b - deriv (u2 F a b) z
+curl2 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => deriv (u1 F a b) z - deriv (fun t => u3 F t b z) a
+curl3 : (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ := fun F a b z => deriv (fun t => u2 F t b z) a - deriv (fun t => u1 F a t z) b
+Geo : (ℝ → ℝ → ℝ) → Prop :=
+  fun F =>
+    (∃ su, ∀ (x : (ℝ × ℝ) × ℝ), su x = Cart F x) ∧
+      (∃ so, ∀ (x : (ℝ × ℝ) × ℝ), so x = Oc x) ∧
+        (∀ (a b z : ℝ), deriv (fun t => u1 F t b z) a + deriv (fun t => u2 F a t z) b + deriv (u3 F a b) z = 0) ∧
+          (∀ (a b z : ℝ), 0 < Rad a b → (a * curl2 F a b z - b * curl1 F a b z) / Rad a b ^ 2 = Oc ((a, b), z)) ∧
+            tsupport (Fc F) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2} ∧
+              tsupport Oc ⊆ {x | 1 ≤ Rad x.1.1 x.1.2 ∧ Rad x.1.1 x.1.2 ≤ 2} ∧
+                (∀ (z : ℝ), Oc ((0, 0), z) = 0 ∧ curl1 F 0 0 z = 0 ∧ curl2 F 0 0 z = 0 ∧ curl3 F 0 0 z = 2 * F 0 z) ∧
+                  (∀ (a b z theta : ℝ),
+                      Cart F ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+                        (((Cart F ((a, b), z)).1.1 * Real.cos theta - (Cart F ((a, b), z)).1.2 * Real.sin theta,
+                            (Cart F ((a, b), z)).1.1 * Real.sin theta + (Cart F ((a, b), z)).1.2 * Real.cos theta),
+                          (Cart F ((a, b), z)).2)) ∧
+                    ∀ (r z : ℝ), 0 ≤ r → Cart F ((r, 0), z) = ((br r z, r * F r z), bz r z)
+FS : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+  fun d gamma s r z =>
+    gamma *
+      (chi r / (r ^ 2 + d ^ 2) * Real.exp (-(z / (d ^ 4)⁻¹) ^ 2) +
+        s * (-(chi r * Real.log (r ^ 2 + d ^ 2)) / 2) * (-2 * z * Real.exp (-z ^ 2)))
+Tau : ℝ → (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ := fun L F r z => F r (z - L)
+F : ℝ → ℝ → ℝ
+L : ℝ
+E : Type := (ℝ × ℝ) × ℝ
+Z : ℝ → ℝ → ℝ := fun x x_1 => 0
+sf : SchwartzMap ((ℝ × ℝ) × ℝ) ((ℝ × ℝ) × ℝ)
+ef : ∀ (x : (ℝ × ℝ) × ℝ), sf x = Cart F x
+so : SchwartzMap ((ℝ × ℝ) × ℝ) ℝ
+eo : ∀ (x : (ℝ × ℝ) × ℝ), so x = Oc x
+divF : ∀ (a b z : ℝ), deriv (fun t => u1 F t b z) a + deriv (fun t => u2 F a t z) b + deriv (u3 F a b) z = 0
+recF : ∀ (a b z : ℝ), 0 < Rad a b → (a * curl2 F a b z - b * curl1 F a b z) / Rad a b ^ 2 = Oc ((a, b), z)
+suppF : tsupport (Fc F) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2}
+suppO : tsupport Oc ⊆ {x | 1 ≤ Rad x.1.1 x.1.2 ∧ Rad x.1.1 x.1.2 ≤ 2}
+axisF : ∀ (z : ℝ), Oc ((0, 0), z) = 0 ∧ curl1 F 0 0 z = 0 ∧ curl2 F 0 0 z = 0 ∧ curl3 F 0 0 z = 2 * F 0 z
+rotF :
+  ∀ (a b z theta : ℝ),
+    Cart F ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+      (((Cart F ((a, b), z)).1.1 * Real.cos theta - (Cart F ((a, b), z)).1.2 * Real.sin theta,
+          (Cart F ((a, b), z)).1.1 * Real.sin theta + (Cart F ((a, b), z)).1.2 * Real.cos theta),
+        (Cart F ((a, b), z)).2)
+coordF : ∀ (r z : ℝ), 0 ≤ r → Cart F ((r, 0), z) = ((br r z, r * F r z), bz r z)
+sz : SchwartzMap ((ℝ × ℝ) × ℝ) ((ℝ × ℝ) × ℝ)
+ez : ∀ (x : (ℝ × ℝ) × ℝ), sz x = Cart Z x
+oz : ∃ so, ∀ (x : (ℝ × ℝ) × ℝ), so x = Oc x
+divZ : ∀ (a b z : ℝ), deriv (fun t => u1 Z t b z) a + deriv (fun t => u2 Z a t z) b + deriv (u3 Z a b) z = 0
+recZ : ∀ (a b z : ℝ), 0 < Rad a b → (a * curl2 Z a b z - b * curl1 Z a b z) / Rad a b ^ 2 = Oc ((a, b), z)
+suppZ : tsupport (Fc Z) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2}
+suppOZ : tsupport Oc ⊆ {x | 1 ≤ Rad x.1.1 x.1.2 ∧ Rad x.1.1 x.1.2 ≤ 2}
+axisZ : ∀ (z : ℝ), Oc ((0, 0), z) = 0 ∧ curl1 Z 0 0 z = 0 ∧ curl2 Z 0 0 z = 0 ∧ curl3 Z 0 0 z = 2 * Z 0 z
+rotZ :
+  ∀ (a b z theta : ℝ),
+    Cart Z ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+      (((Cart Z ((a, b), z)).1.1 * Real.cos theta - (Cart Z ((a, b), z)).1.2 * Real.sin theta,
+          (Cart Z ((a, b), z)).1.1 * Real.sin theta + (Cart Z ((a, b), z)).1.2 * Real.cos theta),
+        (Cart Z ((a, b), z)).2)
+coordZ : ∀ (r z : ℝ), 0 ≤ r → Cart Z ((r, 0), z) = ((br r z, r * Z r z), bz r z)
+S : E → E := fun x => ((x.1.1, x.1.2), x.2 - L)
+c : E := ((0, 0), L)
+se : S = fun x => x - c
+ht : Function.HasTemperateGrowth S
+hu : ∃ k C, ∀ (x : E), ‖x‖ ≤ C * (1 + ‖S x‖) ^ k
+sh : SchwartzMap E E →L[ℝ] SchwartzMap E E := SchwartzMap.compCLM ℝ ht hu
+su : SchwartzMap E E := sz + sh (sf - sz)
+he : Cart (Tau L F) = fun x => Cart Z x + Cart F (S x) - Cart Z (S x)
+esu : ∀ (x : E), su x = Cart (Tau L F) x
+df : Differentiable ℝ (Cart F)
+dz : Differentiable ℝ (Cart Z)
+v : Fin 3 → (ℝ → ℝ → ℝ) → E → ℝ := fun j H x => ![u1 H x.1.1 x.1.2 x.2, u2 H x.1.1 x.1.2 x.2, u3 H x.1.1 x.1.2 x.2] j
+dv : ∀ (j : Fin 3) (H : ℝ → ℝ → ℝ), Differentiable ℝ (Cart H) → Differentiable ℝ (v j H)
+hv : ∀ (j : Fin 3) (x : E), v j (Tau L F) x = v j Z x + v j F (S x) - v j Z (S x)
+PX :
+  ∀ (f g h : E → ℝ),
+    Differentiable ℝ f →
+      Differentiable ℝ g →
+        Differentiable ℝ h →
+          ∀ (a b z : ℝ),
+            deriv (fun t => f ((t, b), z) + g ((t, b), z - L) - h ((t, b), z - L)) a =
+              deriv (fun t => f ((t, b), z)) a + deriv (fun t => g ((t, b), z - L)) a -
+                deriv (fun t => h ((t, b), z - L)) a
+PY :
+  ∀ (f g h : E → ℝ),
+    Differentiable ℝ f →
+      Differentiable ℝ g →
+        Differentiable ℝ h →
+          ∀ (a b z : ℝ),
+            deriv (fun t => f ((a, t), z) + g ((a, t), z - L) - h ((a, t), z - L)) b =
+              deriv (fun t => f ((a, t), z)) b + deriv (fun t => g ((a, t), z - L)) b -
+                deriv (fun t => h ((a, t), z - L)) b
+PZ :
+  ∀ (f g h : E → ℝ),
+    Differentiable ℝ f →
+      Differentiable ℝ g →
+        Differentiable ℝ h →
+          ∀ (a b z : ℝ),
+            deriv (fun t => f ((a, b), t) + g ((a, b), t - L) - h ((a, b), t - L)) z =
+              deriv (fun t => f ((a, b), t)) z + deriv (fun t => g ((a, b), t)) (z - L) -
+                deriv (fun t => h ((a, b), t)) (z - L)
+Xj :
+  ∀ (j : Fin 3) (a b z : ℝ),
+    deriv (fun t => v j (Tau L F) ((t, b), z)) a =
+      deriv (fun t => v j Z ((t, b), z)) a + deriv (fun t => v j F ((t, b), z - L)) a -
+        deriv (fun t => v j Z ((t, b), z - L)) a
+Yj :
+  ∀ (j : Fin 3) (a b z : ℝ),
+    deriv (fun t => v j (Tau L F) ((a, t), z)) b =
+      deriv (fun t => v j Z ((a, t), z)) b + deriv (fun t => v j F ((a, t), z - L)) b -
+        deriv (fun t => v j Z ((a, t), z - L)) b
+Zj :
+  ∀ (j : Fin 3) (a b z : ℝ),
+    deriv (fun t => v j (Tau L F) ((a, b), t)) z =
+      deriv (fun t => v j Z ((a, b), t)) z + deriv (fun t => v j F ((a, b), t)) (z - L) -
+        deriv (fun t => v j Z ((a, b), t)) (z - L)
+v0 : ∀ (H : ℝ → ℝ → ℝ) (x : E), v 0 H x = u1 H x.1.1 x.1.2 x.2
+v1 : ∀ (H : ℝ → ℝ → ℝ) (x : E), v 1 H x = u2 H x.1.1 x.1.2 x.2
+v2 : ∀ (H : ℝ → ℝ → ℝ) (x : E), v 2 H x = u3 H x.1.1 x.1.2 x.2
+dd :
+  ∀ (a b z : ℝ),
+    deriv (fun t => u1 (Tau L F) t b z) a + deriv (fun t => u2 (Tau L F) a t z) b + deriv (u3 (Tau L F) a b) z = 0
+hc1 : ∀ (a b z : ℝ), curl1 (Tau L F) a b z = curl1 Z a b z + curl1 F a b (z - L) - curl1 Z a b (z - L)
+hc2 : ∀ (a b z : ℝ), curl2 (Tau L F) a b z = curl2 Z a b z + curl2 F a b (z - L) - curl2 Z a b (z - L)
+hc3 : ∀ (a b z : ℝ), curl3 (Tau L F) a b z = curl3 Z a b z + curl3 F a b (z - L) - curl3 Z a b (z - L)
+recovery :
+  ∀ (a b z : ℝ), 0 < Rad a b → (a * curl2 (Tau L F) a b z - b * curl1 (Tau L F) a b z) / Rad a b ^ 2 = Oc ((a, b), z)
+suppTau : tsupport (Fc (Tau L F)) ⊆ {x | Rad x.1.1 x.1.2 ≤ 1 / 2}
+axZ : ∀ (z : ℝ), curl1 Z 0 0 z = 0 ∧ curl2 Z 0 0 z = 0 ∧ curl3 Z 0 0 z = 0
+axes :
+  ∀ (z : ℝ),
+    Oc ((0, 0), z) = 0 ∧ curl1 (Tau L F) 0 0 z = 0 ∧ curl2 (Tau L F) 0 0 z = 0 ∧ curl3 (Tau L F) 0 0 z = 2 * Tau L F 0 z
+Rot : ℝ → E → E := fun t x => ((x.1.1 * Real.cos t - x.1.2 * Real.sin t, x.1.1 * Real.sin t + x.1.2 * Real.cos t), x.2)
+rF : ∀ (x : E) (t : ℝ), Cart F (Rot t x) = Rot t (Cart F x)
+rZ : ∀ (x : E) (t : ℝ), Cart Z (Rot t x) = Rot t (Cart Z x)
+a b z t : ℝ
+x : E := ((a, b), z)
+⊢ ((((Cart Z x).1.1 * Real.cos t - (Cart Z x).1.2 * Real.sin t,
+              (Cart Z x).1.1 * Real.sin t + Real.cos t * (Cart Z x).1.2),
+            (Cart Z x).2) +
+          ((Real.cos t * (Cart F (S x)).1.1 - Real.sin t * (Cart F (S x)).1.2,
+              Real.cos t * (Cart F (S x)).1.2 + Real.sin t * (Cart F (S x)).1.1),
+            (Cart F (S x)).2) -
+        ((Real.cos t * (Cart Z (S x)).1.1 - Real.sin t * (Cart Z (S x)).1.2,
+            Real.cos t * (Cart Z (S x)).1.2 + Real.sin t * (Cart Z (S x)).1.1),
+          (Cart Z (S x)).2)).2 =
+    (Cart Z x).2 + (Cart F (S x)).2 - (Cart Z (S x)).2
+/local/brk/data/artifacts/attempt_fe20ffe9417f4d9f937975c3367a8826/Candidate.lean:162:16: warning: This simp argument is unused:
+  v0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [v1, v2] at h1 h2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_fe20ffe9417f4d9f937975c3367a8826/Candidate.lean:168:19: warning: This simp argument is unused:
+  v1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [v0, v2] at h1 h2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_fe20ffe9417f4d9f937975c3367a8826/Candidate.lean:174:22: warning: This simp argument is unused:
+  v2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [v0, v1] at h1 h2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
