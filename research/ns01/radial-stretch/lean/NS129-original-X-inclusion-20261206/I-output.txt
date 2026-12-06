@@ -1,0 +1,44 @@
+(∀ eps K : ℝ,
+ (Set.range (PX eps K) ⊆ Set.range (fun u : XP eps K => PiP u.val)) ∧
+ (Set.range (PQX eps K) ⊆ Set.range (fun u : XP eps K => PiQP u.val)) ∧
+ ∃ inc : IX eps K → IP eps K, ∃ incQ : IQX eps K → IQP eps K,
+  (∀ x, (inc x).val=x.val) ∧ (∀ x,(incQ x).val=x.val) ∧
+  Function.Injective inc ∧ Function.Injective incQ ∧
+  (∀ G : IP eps K → ℝ,∀ x : IX eps K,(G ∘ inc) x=G (inc x)) ∧
+  (∀ G : IQP eps K → ℝ,∀ x : IQX eps K,(G ∘ incQ) x=G (incQ x))) ∧
+ ((0<csharp ∧ 1<K0 ∧
+∀ eps : ℝ,0<eps → eps≤1 → ∀ K : ℝ,K0≤K →
+let S : ℝ := (2/3)*Real.log K-Cs
+let d : ℝ := Real.exp (-S)
+let gamma : ℝ := c0*eps
+let Fp : ℝ → ℝ → ℝ := FS d gamma 1
+let Fm : ℝ → ℝ → ℝ := FS d gamma (-1)
+(∀ s : ℝ,(s=1 ∨ s=-1) → Valid (FS d gamma s) ∧ Geo (FS d gamma s) ∧ Budget eps K (FS d gamma s) ∧
+ csharp*Real.sqrt (Real.log K)≤s*C eps (FS d gamma s)) ∧
+∃ xp xm : XC eps K,
+ xp.val=Fp ∧ xm.val=Fm ∧
+ ReadX eps K xp=ReadX eps K xm ∧ ReadQX eps K xp=ReadQX eps K xm ∧
+ C eps xm.val= -C eps xp.val ∧ 0<C eps xp.val ∧
+ (∀ G : IX eps K → ℝ,csharp*Real.sqrt (Real.log K)≤
+  max (|C eps xp.val-G (ReadX eps K xp)|) (|C eps xm.val-G (ReadX eps K xm)|)) ∧
+ (∀ G : IQX eps K → ℝ,csharp*Real.sqrt (Real.log K)≤
+  max (|C eps xp.val-G (ReadQX eps K xp)|) (|C eps xm.val-G (ReadQX eps K xm)|))
+) → (0<csharp ∧ 1<K0 ∧
+∀ eps : ℝ,0<eps → eps≤1 → ∀ K : ℝ,K0≤K →
+∃ u0 : XC eps K,0<C eps u0.val ∧ csharp*Real.sqrt (Real.log K)≤C eps u0.val ∧
+ ∃ L0 : ℝ,∀ L : ℝ,L0≤L → ∃ uL : XC eps K,
+ uL.val=Tau L u0.val ∧ ReadX eps K uL=ReadX eps K u0 ∧
+ |C eps uL.val| < |C eps u0.val| /2 ∧
+ (∀ G : IX eps K → ℝ,(csharp/4)*Real.sqrt (Real.log K)≤
+  max (abs (abs (C eps u0.val)-G (ReadX eps K u0))) (abs (abs (C eps uL.val)-G (ReadX eps K uL))))
+) →
+ 0<csharp ∧ 1<K0 ∧ ∀ eps : ℝ,0<eps → eps≤1 → ∀ K : ℝ,K0≤K →
+ (∃ up um : XP eps K,ReadP eps K up=ReadP eps K um ∧ ReadQP eps K up=ReadQP eps K um ∧
+  CP eps um.val= -CP eps up.val ∧ 0<CP eps up.val ∧
+  (∀ G : IP eps K → ℝ,csharp*Real.sqrt (Real.log K)≤
+   max (|CP eps up.val-G (ReadP eps K up)|) (|CP eps um.val-G (ReadP eps K um)|)) ∧
+  (∀ G : IQP eps K → ℝ,csharp*Real.sqrt (Real.log K)≤
+   max (|CP eps up.val-G (ReadQP eps K up)|) (|CP eps um.val-G (ReadQP eps K um)|))) ∧
+ (∃ up uq : XP eps K,ReadP eps K up=ReadP eps K uq ∧
+  (∀ G : IP eps K → ℝ,(csharp/4)*Real.sqrt (Real.log K)≤
+   max (abs (abs (CP eps up.val)-G (ReadP eps K up))) (abs (abs (CP eps uq.val)-G (ReadP eps K uq))))))

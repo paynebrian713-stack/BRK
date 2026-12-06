@@ -1,0 +1,24 @@
+/local/brk/data/artifacts/attempt_eb3f74af37944565b09c33b540c01e1b/Candidate.lean:186:5: error: 'change' tactic failed, pattern
+  curl3 (↑v) 0 0 z / 2 = ↑v 0 z
+is not definitionally equal to target
+  FP (Cart ↑v) 0 z = ↑v 0 z
+/local/brk/data/artifacts/attempt_eb3f74af37944565b09c33b540c01e1b/Candidate.lean:189:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/data/artifacts/attempt_eb3f74af37944565b09c33b540c01e1b/Candidate.lean:199:9: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/data/artifacts/attempt_eb3f74af37944565b09c33b540c01e1b/Candidate.lean:204:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/data/artifacts/attempt_eb3f74af37944565b09c33b540c01e1b/Candidate.lean:226:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
