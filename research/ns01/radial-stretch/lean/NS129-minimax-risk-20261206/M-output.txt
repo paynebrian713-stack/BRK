@@ -1,0 +1,16 @@
+0<csharp ∧ 1<K0 ∧
+∀ eps : ℝ,0<eps → eps≤1 → ∀ K : ℝ,K0≤K →
+let f : XP eps K → ℝ := fun u => CP eps u.val
+let p : XP eps K → IP eps K := ReadP eps K
+let q : XP eps K → IQP eps K := ReadQP eps K
+let ell : ℝ := csharp*Real.sqrt (Real.log K)
+Nonempty (XP eps K) ∧
+ ENNReal.ofReal ell≤MM f p ∧
+ ENNReal.ofReal (ell/4)≤MM (fun u => |f u|) p ∧
+ ENNReal.ofReal ell≤MM f q ∧
+ (∀ B : ℝ,0≤B → (∀ u : XP eps K,|f u|≤B) →
+   MM f p≤ENNReal.ofReal B ∧ MM (fun u => |f u|) p≤ENNReal.ofReal B ∧ MM f q≤ENNReal.ofReal B ∧
+   MM f p≠⊤ ∧ MM (fun u => |f u|) p≠⊤ ∧ MM f q≠⊤ ∧
+   ENNReal.ofReal (RM f p B)=MM f p ∧ ENNReal.ofReal (RM (fun u => |f u|) p B)=MM (fun u => |f u|) p ∧ ENNReal.ofReal (RM f q B)=MM f q ∧
+   ell≤RM f p B ∧ ell/4≤RM (fun u => |f u|) p B ∧ ell≤RM f q B ∧
+   RM f p B≤B ∧ RM (fun u => |f u|) p B≤B ∧ RM f q B≤B)

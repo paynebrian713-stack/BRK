@@ -1,0 +1,8 @@
+0<csharp ∧ 1<K0 ∧
+∀ eps : ℝ,0<eps → eps≤1 → ∀ K : ℝ,K0≤K →
+∃ u0 : XC eps K,0<C eps u0.val ∧ csharp*Real.sqrt (Real.log K)≤C eps u0.val ∧
+ ∃ L0 : ℝ,∀ L : ℝ,L0≤L → ∃ uL : XC eps K,
+ uL.val=Tau L u0.val ∧ ReadX eps K uL=ReadX eps K u0 ∧
+ |C eps uL.val| < |C eps u0.val| /2 ∧
+ (∀ G : IX eps K → ℝ,(csharp/4)*Real.sqrt (Real.log K)≤
+  max (abs (abs (C eps u0.val)-G (ReadX eps K u0))) (abs (abs (C eps uL.val)-G (ReadX eps K uL))))

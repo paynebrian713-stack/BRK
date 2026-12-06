@@ -1,0 +1,8 @@
+(∀ ell : ℝ,∀ x0 x1 : X,
+ (∀ G : Y → ℝ,ell≤max (|f x0-G (read x0)|) (|f x1-G (read x1)|)) → ENNReal.ofReal ell≤mm) ∧
+(∀ B : ℝ,0≤B → (∀ x : X,|f x|≤B) →
+ (∀ G : Y → ℝ,(∀ y : Y,|clip B (G y)|≤B) ∧ (∀ x : X,|f x-clip B (G (read x))|≤|f x-G (read x)|)) ∧
+ mm=(⨅ G : Pred B,risk G.val) ∧
+ mm≤ENNReal.ofReal B ∧ mm≠⊤ ∧ 0≤rm B ∧ rm B≤B ∧
+ ENNReal.ofReal (rm B)=mm ∧ mm.toReal=rm B ∧
+ (∀ ell : ℝ,ENNReal.ofReal ell≤mm → ell≤rm B))

@@ -1,0 +1,73 @@
+/local/brk/data/artifacts/attempt_ecbd5a291f374cf796f32a7dd55da353/Candidate.lean:5:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_ecbd5a291f374cf796f32a7dd55da353/Candidate.lean:17:48: error: Application type mismatch: The argument
+  le_iSup ?m.143 x0
+has type
+  ?m.143 x0 ≤ iSup ?m.143
+but is expected to have type
+  ENNReal.ofReal |f x0 - G (read x0)| ≤ risk G
+in the application
+  LE.le.trans (ENNReal.ofReal_le_ofReal h0) (le_iSup ?m.143 x0)
+/local/brk/data/artifacts/attempt_ecbd5a291f374cf796f32a7dd55da353/Candidate.lean:18:48: error: Application type mismatch: The argument
+  le_iSup ?m.155 x1
+has type
+  ?m.155 x1 ≤ iSup ?m.155
+but is expected to have type
+  ENNReal.ofReal |f x1 - G (read x1)| ≤ risk G
+in the application
+  LE.le.trans (ENNReal.ofReal_le_ofReal h1) (le_iSup ?m.155 x1)
+/local/brk/data/artifacts/attempt_ecbd5a291f374cf796f32a7dd55da353/Candidate.lean:64:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/data/artifacts/attempt_ecbd5a291f374cf796f32a7dd55da353/Candidate.lean:101:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  rm B
+in the target expression
+  ell ≤ (fun B => ⨅ G, ⨆ x, |f x - ↑G (read x)|) B
+
+case right
+X Y : Type
+hn : Nonempty X
+f : X → ℝ
+read : X → Y
+this✝ : Nonempty X := hn
+risk : (Y → ℝ) → ENNReal := fun G => ⨆ x, ENNReal.ofReal |f x - G (read x)|
+mm : ENNReal := ⨅ G, risk G
+clip : ℝ → ℝ → ℝ := fun B g => max (-B) (min B g)
+Pred : ℝ → Type := fun B => { G // ∀ (y : Y), |G y| ≤ B }
+rm : ℝ → ℝ := fun B => ⨅ G, ⨆ x, |f x - ↑G (read x)|
+B : ℝ
+hB : 0 ≤ B
+hf : ∀ (x : X), |f x| ≤ B
+scalar : ∀ (a g : ℝ), |a| ≤ B → |clip B g| ≤ B ∧ |a - clip B g| ≤ |a - g|
+clp : ∀ (G : Y → ℝ), (∀ (y : Y), |clip B (G y)| ≤ B) ∧ ∀ (x : X), |f x - clip B (G (read x))| ≤ |f x - G (read x)|
+rc : ∀ (G : Y → ℝ), (risk fun y => clip B (G y)) ≤ risk G
+eqb : mm = ⨅ G, risk ↑G
+upper : mm ≤ ENNReal.ofReal B
+finite : mm ≠ ⊤
+Z : Pred B := ⟨fun x => 0, ⋯⟩
+this : Nonempty (Pred B) := Nonempty.intro Z
+rr : (Y → ℝ) → ℝ := fun G => ⨆ x, |f x - G (read x)|
+eb : ∀ (G : Pred B) (x : X), |f x - ↑G (read x)| ≤ 2 * B
+rbd : ∀ (G : Pred B), BddAbove (Set.range fun x => |f x - ↑G (read x)|)
+rn : ∀ (G : Pred B), 0 ≤ rr ↑G
+rf : ∀ (G : Pred B), risk ↑G ≠ ⊤
+tr : ∀ (G : Pred B), (risk ↑G).toReal = rr ↑G
+ore : ∀ (G : Pred B), ENNReal.ofReal (rr ↑G) = risk ↑G
+rmnon : 0 ≤ rm B
+re : ENNReal.ofReal (rm B) = mm
+rupper : rm B ≤ B
+tre : mm.toReal = rm B
+ell : ℝ
+h : ENNReal.ofReal ell ≤ ⨅ G, (fun G => ⨆ x, ENNReal.ofReal |f x - G (read x)|) G
+⊢ ell ≤ (fun B => ⨅ G, ⨆ x, |f x - ↑G (read x)|) B
