@@ -1,0 +1,9 @@
+{
+  "kind": "lean_goal",
+  "imports": [
+    "Mathlib.Analysis.Distribution.SchwartzSpace.Fourier",
+    "Mathlib.MeasureTheory.Function.L2Space",
+    "Mathlib.Tactic"
+  ],
+  "term": "∀ f : SchwartzMap ℝ ℂ,\nlet p : SchwartzMap ℝ ℂ := SchwartzMap.derivCLM ℝ ℂ f\nlet fh : SchwartzMap ℝ ℂ := SchwartzMap.fourierTransformCLM ℂ f\nlet ph : SchwartzMap ℝ ℂ := SchwartzMap.fourierTransformCLM ℂ p\nlet M : ℝ → ℂ := fun xi => ((2*Real.pi*xi:ℝ):ℂ)*fh xi\nlet n2 : (ℝ → ℂ) → ℝ := fun g => (MeasureTheory.eLpNorm g 2 MeasureTheory.volume).toReal\n(∀ xi : ℝ,ph xi=Complex.I*M xi) ∧\nMeasureTheory.MemLp M 2 MeasureTheory.volume ∧\nMeasureTheory.Integrable (fun xi : ℝ => ‖M xi‖^2) ∧\nMeasureTheory.Integrable (fun xi : ℝ => ‖ph xi‖^2) ∧\n(∫ xi : ℝ,‖ph xi‖^2)=(∫ z : ℝ,‖deriv f z‖^2) ∧\n(∫ xi : ℝ,‖M xi‖^2)=(∫ z : ℝ,‖deriv f z‖^2) ∧\n(∫ xi : ℝ,‖fh xi‖^2)=(∫ z : ℝ,‖f z‖^2) ∧\nn2 M=n2 p ∧ n2 fh=n2 f\n"
+}

@@ -1,0 +1,1434 @@
+{
+  "proof_tasks": [
+    {
+      "id": "lean_21dacbde75fb44eb94386e862a4a6901",
+      "task_id": "lean_21dacbde75fb44eb94386e862a4a6901",
+      "research": "NS_INTERACTION_DEV_V01",
+      "request": "NS129-source-trace-T-v1-explore",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+      "state": "resource-limit",
+      "current": false,
+      "current_attempt": "attempt_cd95acf70a424e5d83a7ea6f9ee0e031",
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "05f03e91681479023f3109a5428ed96aaf1f44a9f95f170ddea3d8d61c9aeeeb",
+        "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b"
+      },
+      "statement": "BRKWorkspace.candidate : BRKWorkspace.target (actual goal frozen by kernel inspection)",
+      "source_preview": "import FrozenBase\nnamespace BRKWorkspace\ntheorem candidate : BRKWorkspace.target := by\n  have fullS : (∀ U : SchwartzMap (ℝ×ℝ) ℂ,(∀ z : ℝ,fderiv ℝ U (0,z) (1,0)=0) →\n  let R1 : ℝ×ℝ → ℂ := fun x => fderiv ℝ U x (1,0)\n  let R2 : ℝ×ℝ → ℂ := fun x => fderiv ℝ R1 x (1,0)\n  let Z1 : ℝ×ℝ → ℂ := fun x => fderiv ℝ U x (0,1)\n  let Z2 : ℝ×ℝ → ℂ := fun x => fderiv ℝ Z1 x (0,1)\n  let Q : ℝ×ℝ → ℂ := fun x => if x.1=0 then R2 x else R1 x/(x.1:ℂ)\n  let HP : ℝ×ℝ → ℂ := fun x => R2 x+3*Q x+Z2 x\n  let m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))\n  let radial : MeasureTheory.Measure ℝ := m0.withDensity (fun r => ENNReal.ofReal r)\n  let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\n  ∃ H : ℝ → SchwartzMap ℝ ℂ,\n  let HS : ℝ×ℝ → ℂ := fun x => SchwartzMap.fourierTransformCLM ℂ (H x.1) x.2\n  let n2 : (ℝ×ℝ → ℂ) → ℝ := fun g => (MeasureTheory.eLpNorm g 2 mu).toReal\n  (∀ r z : ℝ,H r z=HP (r,z)) ∧\n  ContDiff ℝ (↑(⊤:ℕ∞)) HP ∧ Measurable HP ∧\n  MeasureTheory.MemLp HP 2 mu ∧ MeasureTheory.Integrable (fun x : ℝ×ℝ => ‖HP x‖^2) mu ∧\n  Continuous HS ∧ Measurable HS ∧ MeasureTheory.MemLp HS 2 mu ∧\n  MeasureTheory.Integrable (fun x : ℝ×ℝ => ‖HS x‖^2) mu ∧\n  (∫ x : ℝ×ℝ,‖HS x‖^2 ∂mu)=(∫ x : ℝ×ℝ,‖HP x‖^2 ∂mu) ∧ n2 HS=n2 HP ∧\n  (∀ z : ℝ,HP (0,z)=4*R2 (0,z)+Z2 (0,z)) ∧\n  (∀ r : ℝ,0<r → ∀ z : ℝ,HP (r,z)=R2 (r,z)+3*(R1 (r,z)/(r:ℂ))+Z2 (r,z)) ∧\n  (∀ r z : ℝ,Z2 (r,z)=deriv (deriv (fun w : ℝ => U (r,w))) z)\n  ) := by\n   have fullW : (∀ g : ℝ×ℝ → ℂ,Continuous g →\n   (∀ k : ℕ,∃ C : ℝ,0≤C ∧ ∀ x : ℝ×ℝ,‖x‖^k*‖g x‖≤C) →\n   let m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))\n   let radial : MeasureTheory.Measure ℝ := m0.withDensity (fun r => ENNReal.ofReal r)\n   let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\n   MeasureTheory.MemLp g 2 mu\n   ) := by\n    intro g c rr\n    dsimp only\n    let m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))\n    let radial : MeasureTheory.Measure ℝ := m0",
+      "complete_evidence": "get_lean_attempts then read_lean_artifact",
+      "result": {
+        "acceptance_committed": false,
+        "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+        "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+        "actual_axiom_dependencies": null,
+        "attempt_id": "attempt_cd95acf70a424e5d83a7ea6f9ee0e031",
+        "consumer_binding_status": "not-established",
+        "context_cache_reused": true,
+        "cumulative_limits_enforced": false,
+        "debt_settlement": false,
+        "diagnostics": [],
+        "diagnostics_authority": "compiler stdout is untrusted diagnostic text; process exit/kernel inspection determine status",
+        "execution_mode": "continuous-research",
+        "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+        "gateway_policy": "m5-linux-container-frozen-workspace-v1",
+        "generated_source_sha256": "9576932ab3bd40a27bb8f8efe0cfa28b27c8f5ff6a8ec7d83b1b6c833b96df43",
+        "is_mathematical_counterexample": false,
+        "isolation": "fresh Linux container per stage; readonly SDK and frozen imports; network disabled; cgroup memory/CPU and seccomp single-process restrictions; trusted wait4 measurements",
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "measured_completed_stage_user_cpu_seconds": 57.476218,
+        "measured_user_cpu_seconds": 57.476218,
+        "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+        "model_tokens": null,
+        "package_binding": {
+          "mode": "explore",
+          "revision_hash": "05f03e91681479023f3109a5428ed96aaf1f44a9f95f170ddea3d8d61c9aeeeb",
+          "target_digest": "4ed92a02f5905b8e4764eef515f149f74e0b914b48d3b9256b3635beceb8ce35",
+          "underlying_package": null,
+          "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b"
+        },
+        "parent_cpu_seconds": null,
+        "policy": "m5-workspace-explore",
+        "reason": "stage failed: candidate-build",
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e",
+        "stages": [
+          {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": -9,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 2.946139,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4637700096,
+              "resource_limited": true,
+              "timed_out": false,
+              "user_cpu_seconds": 57.476218,
+              "wall_seconds": 60.33867010008544,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          }
+        ],
+        "verification_wall_seconds": 62.877233860082924,
+        "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+      },
+      "binding": {
+        "budget_version": "analytic-budget-binding-not-established",
+        "context_version": "intuition-dev-01",
+        "package_binding": {
+          "mode": "explore",
+          "revision_hash": "05f03e91681479023f3109a5428ed96aaf1f44a9f95f170ddea3d8d61c9aeeeb",
+          "target_digest": "4ed92a02f5905b8e4764eef515f149f74e0b914b48d3b9256b3635beceb8ce35",
+          "underlying_package": null,
+          "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b"
+        },
+        "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+      },
+      "debt_settlement": false,
+      "validity": {
+        "proof_record": "not-accepted",
+        "policy_recognition": "same-policy",
+        "package_and_target_current": true,
+        "context_current": true,
+        "evidence_integrity": false,
+        "consumer_binding": "not-established"
+      },
+      "verification_backend": "m5-linux"
+    },
+    {
+      "id": "lean_f5955551895840149c958b6348a1e719",
+      "task_id": "lean_f5955551895840149c958b6348a1e719",
+      "research": "NS_INTERACTION_DEV_V01",
+      "request": "NS129-source-trace-T-v2-explore",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+      "state": "resource-limit",
+      "current": false,
+      "current_attempt": "attempt_a0e0d289fbcf42809b077814c91a4ce8",
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "73c630b783abbacbe82dd23bfe4d2c916d45bbbaae03f45f1398b630278f80d3",
+        "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b"
+      },
+      "statement": "BRKWorkspace.candidate : BRKWorkspace.target (actual goal frozen by kernel inspection)",
+      "source_preview": "import FrozenBase\nnamespace BRKWorkspace\ntheorem candidate : BRKWorkspace.target := by\n  have fullS : (∀ U : SchwartzMap (ℝ×ℝ) ℂ,(∀ z : ℝ,fderiv ℝ U (0,z) (1,0)=0) →\n  let R1 : ℝ×ℝ → ℂ := fun x => fderiv ℝ U x (1,0)\n  let R2 : ℝ×ℝ → ℂ := fun x => fderiv ℝ R1 x (1,0)\n  let Z1 : ℝ×ℝ → ℂ := fun x => fderiv ℝ U x (0,1)\n  let Z2 : ℝ×ℝ → ℂ := fun x => fderiv ℝ Z1 x (0,1)\n  let Q : ℝ×ℝ → ℂ := fun x => if x.1=0 then R2 x else R1 x/(x.1:ℂ)\n  let HP : ℝ×ℝ → ℂ := fun x => R2 x+3*Q x+Z2 x\n  let m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))\n  let radial : MeasureTheory.Measure ℝ := m0.withDensity (fun r => ENNReal.ofReal r)\n  let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\n  ∃ H : ℝ → SchwartzMap ℝ ℂ,\n  let HS : ℝ×ℝ → ℂ := fun x => SchwartzMap.fourierTransformCLM ℂ (H x.1) x.2\n  let n2 : (ℝ×ℝ → ℂ) → ℝ := fun g => (MeasureTheory.eLpNorm g 2 mu).toReal\n  (∀ r z : ℝ,H r z=HP (r,z)) ∧\n  ContDiff ℝ (↑(⊤:ℕ∞)) HP ∧ Measurable HP ∧\n  MeasureTheory.MemLp HP 2 mu ∧ MeasureTheory.Integrable (fun x : ℝ×ℝ => ‖HP x‖^2) mu ∧\n  Continuous HS ∧ Measurable HS ∧ MeasureTheory.MemLp HS 2 mu ∧\n  MeasureTheory.Integrable (fun x : ℝ×ℝ => ‖HS x‖^2) mu ∧\n  (∫ x : ℝ×ℝ,‖HS x‖^2 ∂mu)=(∫ x : ℝ×ℝ,‖HP x‖^2 ∂mu) ∧ n2 HS=n2 HP ∧\n  (∀ z : ℝ,HP (0,z)=4*R2 (0,z)+Z2 (0,z)) ∧\n  (∀ r : ℝ,0<r → ∀ z : ℝ,HP (r,z)=R2 (r,z)+3*(R1 (r,z)/(r:ℂ))+Z2 (r,z)) ∧\n  (∀ r z : ℝ,Z2 (r,z)=deriv (deriv (fun w : ℝ => U (r,w))) z)\n  ) := by\n   have fullW : (∀ g : ℝ×ℝ → ℂ,Continuous g →\n   (∀ k : ℕ,∃ C : ℝ,0≤C ∧ ∀ x : ℝ×ℝ,‖x‖^k*‖g x‖≤C) →\n   let m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))\n   let radial : MeasureTheory.Measure ℝ := m0.withDensity (fun r => ENNReal.ofReal r)\n   let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume\n   MeasureTheory.MemLp g 2 mu\n   ) := by\n    intro g c rr\n    dsimp only\n    let m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))\n    let radial : MeasureTheory.Measure ℝ := m0",
+      "complete_evidence": "get_lean_attempts then read_lean_artifact",
+      "result": {
+        "acceptance_committed": false,
+        "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+        "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+        "actual_axiom_dependencies": null,
+        "attempt_id": "attempt_a0e0d289fbcf42809b077814c91a4ce8",
+        "consumer_binding_status": "not-established",
+        "context_cache_reused": true,
+        "cumulative_limits_enforced": false,
+        "debt_settlement": false,
+        "diagnostics": [],
+        "diagnostics_authority": "compiler stdout is untrusted diagnostic text; process exit/kernel inspection determine status",
+        "execution_mode": "continuous-research",
+        "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+        "gateway_policy": "m5-linux-container-frozen-workspace-v1",
+        "generated_source_sha256": "bb72c14e84ca8605412d7ae8f3e60f5d17e1744301f8926a5d2eecea40a6e9a4",
+        "is_mathematical_counterexample": false,
+        "isolation": "fresh Linux container per stage; readonly SDK and frozen imports; network disabled; cgroup memory/CPU and seccomp single-process restrictions; trusted wait4 measurements",
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "measured_completed_stage_user_cpu_seconds": 57.471157,
+        "measured_user_cpu_seconds": 57.471157,
+        "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+        "model_tokens": null,
+        "package_binding": {
+          "mode": "explore",
+          "revision_hash": "73c630b783abbacbe82dd23bfe4d2c916d45bbbaae03f45f1398b630278f80d3",
+          "target_digest": "4ed92a02f5905b8e4764eef515f149f74e0b914b48d3b9256b3635beceb8ce35",
+          "underlying_package": null,
+          "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b"
+        },
+        "parent_cpu_seconds": null,
+        "policy": "m5-workspace-explore",
+        "reason": "stage failed: candidate-build",
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e",
+        "stages": [
+          {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": -9,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 3.063688,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4629848064,
+              "resource_limited": true,
+              "timed_out": false,
+              "user_cpu_seconds": 57.471157,
+              "wall_seconds": 60.465225174091756,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          }
+        ],
+        "verification_wall_seconds": 63.01449450396467,
+        "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+      },
+      "binding": {
+        "budget_version": "analytic-budget-binding-not-established",
+        "context_version": "intuition-dev-01",
+        "package_binding": {
+          "mode": "explore",
+          "revision_hash": "73c630b783abbacbe82dd23bfe4d2c916d45bbbaae03f45f1398b630278f80d3",
+          "target_digest": "4ed92a02f5905b8e4764eef515f149f74e0b914b48d3b9256b3635beceb8ce35",
+          "underlying_package": null,
+          "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b"
+        },
+        "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+      },
+      "debt_settlement": false,
+      "validity": {
+        "proof_record": "not-accepted",
+        "policy_recognition": "same-policy",
+        "package_and_target_current": true,
+        "context_current": true,
+        "evidence_integrity": false,
+        "consumer_binding": "not-established"
+      },
+      "verification_backend": "m5-linux"
+    },
+    {
+      "id": "lean_929d01c0735c467199bf3805715d7184",
+      "task_id": "lean_929d01c0735c467199bf3805715d7184",
+      "research": "NS_INTERACTION_DEV_V01",
+      "request": "NS129-source-trace-T-v3-explore",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+      "state": "unverified",
+      "current": false,
+      "current_attempt": "attempt_52d0584885a5457589a70c85f6bd87c5",
+      "candidate": {
+        "kind": "workspace_revision",
+        "mode": "explore",
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "revision_hash": "4a7a682d2301903f91a85267e585b313f27f3583fd5b2726101146e5e5e81190",
+        "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b"
+      },
+      "statement": "BRKWorkspace.candidate : BRKWorkspace.target (actual goal frozen by kernel inspection)",
+      "source_preview": "import FrozenBase\nnamespace BRKWorkspace\ntheorem candidate : BRKWorkspace.target := by\n  have fullR : (∀ v : SchwartzMap ℝ ℂ,deriv v 0=0 → ∀ k : ℝ,\n  let L : ℝ → ℂ := fun r => deriv (deriv v) r+3*(deriv v r/(r:ℂ))-((k^2:ℝ):ℂ)*v r\n  let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\n  MeasureTheory.MemLp L 2 radial ∧\n  ∀ x : ℝ,0≤x → 3*k^2*‖v x‖^2≤(MeasureTheory.eLpNorm L 2 radial).toReal^2\n  ) := by\n   have REAL : (∀ v : SchwartzMap ℝ ℝ,deriv v 0=0 → ∀ k : ℝ,\n   let L : ℝ → ℝ := fun r => deriv (deriv v) r+3*(deriv v r/r)-k^2*v r\n   let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\n   MeasureTheory.MemLp L 2 radial ∧\n   ∀ x : ℝ,0≤x → 3*k^2*(v x)^2≤(MeasureTheory.eLpNorm L 2 radial).toReal^2\n   ) := by\n    intro v axis k\n    let p : ℝ → ℝ := deriv v\n    let a : ℝ → ℝ := deriv p\n    let G : ℝ → ℝ := fun r => p r/r\n    let A : ℝ → ℝ := fun r => a r+G r-k^2*v r\n    let L : ℝ → ℝ := fun r => a r+3*G r-k^2*v r\n    let m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))\n    let radial : MeasureTheory.Measure ℝ := m0.withDensity (fun r => ENNReal.ofReal r)\n    let n2 : (ℝ → ℝ) → ℝ := fun f => (MeasureTheory.eLpNorm f 2 radial).toReal\n    let vp : SchwartzMap ℝ ℝ := SchwartzMap.derivCLM ℝ ℝ v\n    let va : SchwartzMap ℝ ℝ := SchwartzMap.derivCLM ℝ ℝ vp\n    have vpv (r : ℝ) : vp r=p r := rfl\n    have vav (r : ℝ) : va r=a r := rfl\n    have pv0 : p 0=0 := axis\n    have cp : Continuous p := vp.continuous\n    have ca : Continuous a := va.continuous\n    have mg : Measurable G := cp.measurable.div measurable_id\n    have ma : Measurable A := (ca.measurable.add mg).sub (v.continuous.measurable.const_mul _)\n    have ml : Measurable L := (ca.measurable.add (mg.const_mul _)).sub (v.continuous.measurable.const_mul _)\n    have aePos : ∀ᵐ r : ℝ ∂m0,0<r := MeasureTheory.ae_restrict_mem measurableSet_Ioi\n    have pro",
+      "complete_evidence": "get_lean_attempts then read_lean_artifact",
+      "result": {
+        "acceptance_committed": false,
+        "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+        "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+        "actual_axiom_dependencies": null,
+        "attempt_id": "attempt_52d0584885a5457589a70c85f6bd87c5",
+        "consumer_binding_status": "not-established",
+        "context_cache_reused": true,
+        "cumulative_limits_enforced": false,
+        "debt_settlement": false,
+        "diagnostics": [
+          {
+            "column": 10,
+            "file": "Candidate.lean",
+            "line": 406,
+            "message": "Application type mismatch: The argument",
+            "severity": "error"
+          },
+          {
+            "column": 2,
+            "file": "Candidate.lean",
+            "line": 407,
+            "message": "diagnostic after R only; deliberately incomplete",
+            "severity": "error"
+          },
+          {
+            "column": 13,
+            "file": "Candidate.lean",
+            "line": 121,
+            "message": "This simp argument is unused:",
+            "severity": "warning"
+          },
+          {
+            "column": 80,
+            "file": "Candidate.lean",
+            "line": 140,
+            "message": "This simp argument is unused:",
+            "severity": "warning"
+          },
+          {
+            "column": 15,
+            "file": "Candidate.lean",
+            "line": 378,
+            "message": "This simp argument is unused:",
+            "severity": "warning"
+          }
+        ],
+        "diagnostics_authority": "compiler stdout is untrusted diagnostic text; process exit/kernel inspection determine status",
+        "execution_mode": "continuous-research",
+        "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+        "gateway_policy": "m5-linux-container-frozen-workspace-v1",
+        "generated_source_sha256": "51ae0309561507d3c415854d7483711419c97ef4e4821751efb337a5f267c59a",
+        "is_mathematical_counterexample": false,
+        "isolation": "fresh Linux container per stage; readonly SDK and frozen imports; network disabled; cgroup memory/CPU and seccomp single-process restrictions; trusted wait4 measurements",
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "measured_completed_stage_user_cpu_seconds": 31.340226,
+        "measured_user_cpu_seconds": 31.340226,
+        "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+        "model_tokens": null,
+        "package_binding": {
+          "mode": "explore",
+          "revision_hash": "4a7a682d2301903f91a85267e585b313f27f3583fd5b2726101146e5e5e81190",
+          "target_digest": "4ed92a02f5905b8e4764eef515f149f74e0b914b48d3b9256b3635beceb8ce35",
+          "underlying_package": null,
+          "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b"
+        },
+        "parent_cpu_seconds": null,
+        "policy": "m5-workspace-explore",
+        "reason": "stage failed: candidate-build",
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e",
+        "stages": [
+          {
+            "log_sha256": "9bcef84e71a09a8e1c7fb53977d88a1b37e3c4cdd18afcfde3c097e9c0ffd353",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 1,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 2.087282,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4548894720,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 31.340226,
+              "wall_seconds": 33.32656640000641,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          }
+        ],
+        "verification_wall_seconds": 35.90450702200178,
+        "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+      },
+      "binding": {
+        "budget_version": "analytic-budget-binding-not-established",
+        "context_version": "intuition-dev-01",
+        "package_binding": {
+          "mode": "explore",
+          "revision_hash": "4a7a682d2301903f91a85267e585b313f27f3583fd5b2726101146e5e5e81190",
+          "target_digest": "4ed92a02f5905b8e4764eef515f149f74e0b914b48d3b9256b3635beceb8ce35",
+          "underlying_package": null,
+          "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b"
+        },
+        "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+      },
+      "debt_settlement": false,
+      "validity": {
+        "proof_record": "not-accepted",
+        "policy_recognition": "same-policy",
+        "package_and_target_current": true,
+        "context_current": true,
+        "evidence_integrity": false,
+        "consumer_binding": "not-established"
+      },
+      "verification_backend": "m5-linux"
+    }
+  ],
+  "source_log_records": [
+    {
+      "version": 1,
+      "task_id": "lean_21dacbde75fb44eb94386e862a4a6901",
+      "revision": "05f03e91681479023f3109a5428ed96aaf1f44a9f95f170ddea3d8d61c9aeeeb",
+      "state": "resource-limit",
+      "diagnostic_only": false,
+      "source_path": "history/05f03e91681479023f3109a5428ed96aaf1f44a9f95f170ddea3d8d61c9aeeeb.txt",
+      "source_sha256": "1dd29b860c47a19aa57a3df80e2a134a51ce09825eb3cc404a045b24e55d8452",
+      "log_path": "history/attempt_cd95acf70a424e5d83a7ea6f9ee0e031.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "is_mathematical_counterexample": false
+    },
+    {
+      "version": 2,
+      "task_id": "lean_f5955551895840149c958b6348a1e719",
+      "revision": "73c630b783abbacbe82dd23bfe4d2c916d45bbbaae03f45f1398b630278f80d3",
+      "state": "resource-limit",
+      "diagnostic_only": true,
+      "source_path": "history/73c630b783abbacbe82dd23bfe4d2c916d45bbbaae03f45f1398b630278f80d3.txt",
+      "source_sha256": "28a6625550d593da867f80ee1ff41496575335147a15f2547efa9d24c8ad7f0f",
+      "log_path": "history/attempt_a0e0d289fbcf42809b077814c91a4ce8.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "is_mathematical_counterexample": false
+    },
+    {
+      "version": 3,
+      "task_id": "lean_929d01c0735c467199bf3805715d7184",
+      "revision": "4a7a682d2301903f91a85267e585b313f27f3583fd5b2726101146e5e5e81190",
+      "state": "unverified",
+      "diagnostic_only": true,
+      "source_path": "history/4a7a682d2301903f91a85267e585b313f27f3583fd5b2726101146e5e5e81190.txt",
+      "source_sha256": "6da91cef968f757472dec793c8e1b68f70b4fe46d61c78369799742bd8739989",
+      "log_path": "history/attempt_52d0584885a5457589a70c85f6bd87c5.log",
+      "log_sha256": "9bcef84e71a09a8e1c7fb53977d88a1b37e3c4cdd18afcfde3c097e9c0ffd353",
+      "is_mathematical_counterexample": false
+    }
+  ],
+  "all_confirmed_attempts": [
+    {
+      "id": "attempt_cd95acf70a424e5d83a7ea6f9ee0e031",
+      "ordinal": 1,
+      "state": "resource-limit",
+      "started": 1796559921.7273276,
+      "lease_until": 1796560003.392037,
+      "ended": 1796559984.7899525,
+      "reserved_wall": 240,
+      "reserved_cpu": 180,
+      "charged_wall": 63.09208677907009,
+      "charged_cpu": 57.476218,
+      "measurement_complete": 1,
+      "result_summary": {
+        "reason": "stage failed: candidate-build",
+        "acceptance_committed": false,
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e"
+      },
+      "stages": [
+        {
+          "sequence": 1,
+          "name": "candidate-build",
+          "state": "finished",
+          "started": 1796559921.9051971,
+          "record": {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": -9,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 2.946139,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4637700096,
+              "resource_limited": true,
+              "timed_out": false,
+              "user_cpu_seconds": 57.476218,
+              "wall_seconds": 60.33867010008544,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_1d965968fa1e18faad25e97057a036a8",
+          "size_bytes": 62184,
+          "sha256": "86b5370f9c73642bdfc491f9adb604c8649206bc5b20b0f1c9c838d795e5a663",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 66380,
+          "sha256": "9576932ab3bd40a27bb8f8efe0cfa28b27c8f5ff6a8ec7d83b1b6c833b96df43",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_4a2c2110ddc5c2da94f831f0dab23cd4",
+          "size_bytes": 3272,
+          "sha256": "9bd1d39dd326c8fad23c1a8336bde3a16ce5b0bbe4946bf2bc0d12e07a7faa9e",
+          "chunk_bytes": 65536,
+          "label": "verification-result.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_78e369f2dec738a598fd1d251d24ecd8",
+          "size_bytes": 1657,
+          "sha256": "7e33b124a58a61cecfe47fa6c3769150e3f184c23c7919f9572838462acd4c0b",
+          "chunk_bytes": 65536,
+          "label": "progress.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 5191,
+          "sha256": "22b55957b1dbdbd0d264ec758591f43afd8e52a78251a615cc6f4ac0ad1485da",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_a4bde701bf05df1d5b05976ec2cddbd9",
+          "size_bytes": 3168,
+          "sha256": "4a878947ba5667e486884d027fad68810fe3d93cdd1ba3f1f6c9d06d1c828180",
+          "chunk_bytes": 65536,
+          "label": "Statements.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_b0fe4e3829842d1f27fa923a8c8d6bb8",
+          "size_bytes": 443,
+          "sha256": "7a905e97ac845a75d1a19895e188a2ad11821ce310e06ea7e8f4b1a165852b91",
+          "chunk_bytes": 65536,
+          "label": "complete.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_df9551fd455034c1deb59d62c2db6752",
+          "size_bytes": 2422,
+          "sha256": "26fd7c77f17d28597d156583b7c5915e59692ad90f43932c899d25a314d0407e",
+          "chunk_bytes": 65536,
+          "label": "receipt.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_fe9505fc95016257fb54cb61b316cf10",
+          "size_bytes": 70,
+          "sha256": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b",
+          "chunk_bytes": 65536,
+          "label": "Statements.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "id": "attempt_a0e0d289fbcf42809b077814c91a4ce8",
+      "ordinal": 1,
+      "state": "resource-limit",
+      "started": 1796560058.9573514,
+      "lease_until": 1796560140.897077,
+      "ended": 1796560122.15398,
+      "reserved_wall": 240,
+      "reserved_cpu": 180,
+      "charged_wall": 63.21972413395997,
+      "charged_cpu": 57.471157,
+      "measurement_complete": 1,
+      "result_summary": {
+        "reason": "stage failed: candidate-build",
+        "acceptance_committed": false,
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e"
+      },
+      "stages": [
+        {
+          "sequence": 1,
+          "name": "candidate-build",
+          "state": "finished",
+          "started": 1796560059.131226,
+          "record": {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": -9,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 3.063688,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4629848064,
+              "resource_limited": true,
+              "timed_out": false,
+              "user_cpu_seconds": 57.471157,
+              "wall_seconds": 60.465225174091756,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_1d965968fa1e18faad25e97057a036a8",
+          "size_bytes": 62184,
+          "sha256": "86b5370f9c73642bdfc491f9adb604c8649206bc5b20b0f1c9c838d795e5a663",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 57554,
+          "sha256": "bb72c14e84ca8605412d7ae8f3e60f5d17e1744301f8926a5d2eecea40a6e9a4",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_4a2c2110ddc5c2da94f831f0dab23cd4",
+          "size_bytes": 3272,
+          "sha256": "b98c4361e77e6e77729e0939db25f3a7c728ca0fc57aa69462ab65141f784321",
+          "chunk_bytes": 65536,
+          "label": "verification-result.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_78e369f2dec738a598fd1d251d24ecd8",
+          "size_bytes": 1658,
+          "sha256": "dafe399983f3fa38060f2c2ae5c348810f611160c1a55609fd76138499cbe172",
+          "chunk_bytes": 65536,
+          "label": "progress.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 5191,
+          "sha256": "22b55957b1dbdbd0d264ec758591f43afd8e52a78251a615cc6f4ac0ad1485da",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_a4bde701bf05df1d5b05976ec2cddbd9",
+          "size_bytes": 3168,
+          "sha256": "4a878947ba5667e486884d027fad68810fe3d93cdd1ba3f1f6c9d06d1c828180",
+          "chunk_bytes": 65536,
+          "label": "Statements.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_b0fe4e3829842d1f27fa923a8c8d6bb8",
+          "size_bytes": 443,
+          "sha256": "7a905e97ac845a75d1a19895e188a2ad11821ce310e06ea7e8f4b1a165852b91",
+          "chunk_bytes": 65536,
+          "label": "complete.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_df9551fd455034c1deb59d62c2db6752",
+          "size_bytes": 2422,
+          "sha256": "904d87336bbb485fab1bb9bea573159254b472bee679188ee59f3c60f42ff52a",
+          "chunk_bytes": 65536,
+          "label": "receipt.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_fe9505fc95016257fb54cb61b316cf10",
+          "size_bytes": 70,
+          "sha256": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b",
+          "chunk_bytes": 65536,
+          "label": "Statements.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "id": "attempt_52d0584885a5457589a70c85f6bd87c5",
+      "ordinal": 1,
+      "state": "unverified",
+      "started": 1796560263.0649068,
+      "lease_until": 1796560318.0868385,
+      "ended": 1796560299.162911,
+      "reserved_wall": 240,
+      "reserved_cpu": 180,
+      "charged_wall": 36.12531669798773,
+      "charged_cpu": 31.340226,
+      "measurement_complete": 1,
+      "result_summary": {
+        "reason": "stage failed: candidate-build",
+        "acceptance_committed": false,
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e"
+      },
+      "stages": [
+        {
+          "sequence": 1,
+          "name": "candidate-build",
+          "state": "finished",
+          "started": 1796560263.2478356,
+          "record": {
+            "log_sha256": "9bcef84e71a09a8e1c7fb53977d88a1b37e3c4cdd18afcfde3c097e9c0ffd353",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "compiler_execution_policy": {
+                "command_option": "-DmaxHeartbeats=2000000",
+                "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                "max_heartbeats": 2000000,
+                "os_limits_delegated_unchanged": true
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 1,
+              "isolated_stage": "candidate-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 2.087282,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4548894720,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 31.340226,
+              "wall_seconds": 33.32656640000641,
+              "watchdog_violation": null
+            },
+            "stage": "candidate-build"
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_1d965968fa1e18faad25e97057a036a8",
+          "size_bytes": 62184,
+          "sha256": "86b5370f9c73642bdfc491f9adb604c8649206bc5b20b0f1c9c838d795e5a663",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+          "size_bytes": 1958,
+          "sha256": "9bcef84e71a09a8e1c7fb53977d88a1b37e3c4cdd18afcfde3c097e9c0ffd353",
+          "chunk_bytes": 65536,
+          "label": "candidate-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 24480,
+          "sha256": "51ae0309561507d3c415854d7483711419c97ef4e4821751efb337a5f267c59a",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_4a2c2110ddc5c2da94f831f0dab23cd4",
+          "size_bytes": 3850,
+          "sha256": "32caa668d656ab67eae15f1f5eb1b323ea1500d6ecee7100b47a2a9094f2fe44",
+          "chunk_bytes": 65536,
+          "label": "verification-result.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_78e369f2dec738a598fd1d251d24ecd8",
+          "size_bytes": 1657,
+          "sha256": "0563c3697b666ae88b8faff81d366d70294c899ce2737e6f5c24d17b4518d789",
+          "chunk_bytes": 65536,
+          "label": "progress.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 5191,
+          "sha256": "22b55957b1dbdbd0d264ec758591f43afd8e52a78251a615cc6f4ac0ad1485da",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_a4bde701bf05df1d5b05976ec2cddbd9",
+          "size_bytes": 3168,
+          "sha256": "4a878947ba5667e486884d027fad68810fe3d93cdd1ba3f1f6c9d06d1c828180",
+          "chunk_bytes": 65536,
+          "label": "Statements.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_b0fe4e3829842d1f27fa923a8c8d6bb8",
+          "size_bytes": 443,
+          "sha256": "7a905e97ac845a75d1a19895e188a2ad11821ce310e06ea7e8f4b1a165852b91",
+          "chunk_bytes": 65536,
+          "label": "complete.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_df9551fd455034c1deb59d62c2db6752",
+          "size_bytes": 3004,
+          "sha256": "66864e31552a17beb56c41b2a356ddf2a43118c54c8ba1061382c7f731dee0a2",
+          "chunk_bytes": 65536,
+          "label": "receipt.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_fe9505fc95016257fb54cb61b316cf10",
+          "size_bytes": 70,
+          "sha256": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b",
+          "chunk_bytes": 65536,
+          "label": "Statements.lean",
+          "encoding": "base64"
+        }
+      ]
+    },
+    {
+      "id": "attempt_7fcf18fff82d473899e66848297800f3",
+      "ordinal": 1,
+      "state": "goal-prepared",
+      "started": 1796559791.3213196,
+      "lease_until": 1796559880.1458724,
+      "ended": 1796559860.512421,
+      "reserved_wall": 240,
+      "reserved_cpu": 180,
+      "charged_wall": 69.2163443149766,
+      "charged_cpu": 36.345418,
+      "measurement_complete": 1,
+      "result_summary": {
+        "acceptance_committed": false,
+        "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e"
+      },
+      "stages": [
+        {
+          "sequence": 1,
+          "name": "frozen-base-build",
+          "state": "finished",
+          "started": 1796559791.419759,
+          "record": {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "frozen-base-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 1.9542929999999998,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4410064896,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 3.930545,
+              "wall_seconds": 5.846375572029501,
+              "watchdog_violation": null
+            },
+            "stage": "frozen-base-build"
+          }
+        },
+        {
+          "sequence": 2,
+          "name": "goal-data-extract-untrusted",
+          "state": "finished",
+          "started": 1796559799.9354672,
+          "record": {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "goal-data-extract-untrusted",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 0.895239,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 1689735168,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 3.5247539999999997,
+              "wall_seconds": 3.671110818046145,
+              "watchdog_violation": null
+            },
+            "stage": "goal-data-extract-untrusted"
+          }
+        },
+        {
+          "sequence": 3,
+          "name": "kernel-goal-data-check",
+          "state": "finished",
+          "started": 1796559806.2930098,
+          "record": {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "kernel-goal-data-check",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 5.126236,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 6361313280,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 13.183464,
+              "wall_seconds": 17.56735156592913,
+              "watchdog_violation": null
+            },
+            "stage": "kernel-goal-data-check"
+          }
+        },
+        {
+          "sequence": 4,
+          "name": "frozen-base-check",
+          "state": "finished",
+          "started": 1796559826.4245894,
+          "record": {
+            "log_sha256": "c9ed26b0a4327d94df6399fa275faa9837c630d43f9626d4a0320724d5b3918f",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "frozen-base-check",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.148846,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 3928137728,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.3155419999999998,
+              "wall_seconds": 6.49995371804107,
+              "watchdog_violation": null
+            },
+            "stage": "frozen-base-check"
+          }
+        },
+        {
+          "sequence": 5,
+          "name": "frozen-statements-build",
+          "state": "finished",
+          "started": 1796559835.7094996,
+          "record": {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "frozen-statements-build",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 1.492121,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 4393619456,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 2.980245,
+              "wall_seconds": 4.4713842330966145,
+              "watchdog_violation": null
+            },
+            "stage": "frozen-statements-build"
+          }
+        },
+        {
+          "sequence": 6,
+          "name": "independent-goal-inspect",
+          "state": "finished",
+          "started": 1796559842.8412325,
+          "record": {
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run": {
+              "child_attestation": {
+                "CapEff": "0000000000000000",
+                "Gid": "11134\t11134\t11134\t11134",
+                "NSpid": "7",
+                "NoNewPrivs": "1",
+                "Seccomp": "2",
+                "Uid": "55164\t55164\t55164\t55164"
+              },
+              "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+              "container_security": {
+                "child_capabilities": "none",
+                "cpus": 2,
+                "memory_mb": 8192,
+                "network": "none",
+                "no_new_privileges": true,
+                "pids_including_threads": 128,
+                "rootfs_readonly": true,
+                "untrusted_processes": 1
+              },
+              "cpu_limit_basis": "process total CPU (user plus kernel)",
+              "exit_code": 0,
+              "isolated_stage": "independent-goal-inspect",
+              "isolation": "linux-docker-seccomp-v1",
+              "kernel_cpu_seconds": 4.695136,
+              "measurement_complete": true,
+              "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+              "peak_memory_bytes": 6323941376,
+              "resource_limited": false,
+              "timed_out": false,
+              "user_cpu_seconds": 10.410868,
+              "wall_seconds": 14.938801752985455,
+              "watchdog_violation": null
+            },
+            "stage": "independent-goal-inspect"
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_00d7d912baf42725ce0a42ae4163bf34",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "goal-data-extract-untrusted.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_135d601070ecba910f491584eff5222c",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "frozen-statements-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_18b4d45c1c6b334341bd0db2dc0158f2",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "independent-goal-inspect.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_1af27eefeaf01232362373a1e379bcb8",
+          "size_bytes": 23699,
+          "sha256": "41ddfc1145641947f743293098a7d7bb656b743ea738b09cf6aee8e82978a290",
+          "chunk_bytes": 65536,
+          "label": "verified-goal.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_1d965968fa1e18faad25e97057a036a8",
+          "size_bytes": 62184,
+          "sha256": "86b5370f9c73642bdfc491f9adb604c8649206bc5b20b0f1c9c838d795e5a663",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_2094d7ad8701501cf8e184adff8e3abf",
+          "size_bytes": 24414,
+          "sha256": "e5db78963ac167598060f012beeac0349463f658bc08ae74b966d1ba99c58706",
+          "chunk_bytes": 65536,
+          "label": "kernel-goal.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+          "size_bytes": 45,
+          "sha256": "8a59ad23db07ded073f0bfddeae696ff7bc01fae19284e48abc1e00e446461fb",
+          "chunk_bytes": 65536,
+          "label": "Candidate.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_355f1bc9bb8ea2e2fe474093d89a3152",
+          "size_bytes": 23686,
+          "sha256": "af3e69fb1dfbae032452ab5d324a47ec835f1659c18d84613a63ea50b7a71198",
+          "chunk_bytes": 65536,
+          "label": "inspected-goal.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_46dbba62fd6eb526d78d7a6d1866091a",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "frozen-base-build.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_4a2c2110ddc5c2da94f831f0dab23cd4",
+          "size_bytes": 35084,
+          "sha256": "f62f8c97dd3b10712ab4919c8b8ba9f3983031251bb7ede0bcdb9394b3707822",
+          "chunk_bytes": 65536,
+          "label": "verification-result.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_6db54da2074c340d71cba98cc913426a",
+          "size_bytes": 118,
+          "sha256": "90df737d47b1cbeeec178b0fcd22525648f040863165fe3dcc7000d60945dad3",
+          "chunk_bytes": 65536,
+          "label": "kernel-goal-request.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_6eec6b14bff421cf03231f4dae7db72a",
+          "size_bytes": 142,
+          "sha256": "2842fb63916a8f496bdf084863677f22cbac52ba5d21ae43a17c43389ed69a8c",
+          "chunk_bytes": 65536,
+          "label": "extract-goal-request.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_78e369f2dec738a598fd1d251d24ecd8",
+          "size_bytes": 8413,
+          "sha256": "769be0730ab9f23aeb7c6b8cfed60f5d94f9ed61e0578ef2fbfce02e8be2f438",
+          "chunk_bytes": 65536,
+          "label": "progress.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_8118f53638d03cb926522e1185ba99e1",
+          "size_bytes": 66848,
+          "sha256": "b1fc2c6f1debee2742e5d65a33583dd4ecb57b19cceeeb5b473dffe8064bf9c6",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_821d2e148a90fc024358d77fbae87acf",
+          "size_bytes": 5191,
+          "sha256": "22b55957b1dbdbd0d264ec758591f43afd8e52a78251a615cc6f4ac0ad1485da",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+          "size_bytes": 5191,
+          "sha256": "22b55957b1dbdbd0d264ec758591f43afd8e52a78251a615cc6f4ac0ad1485da",
+          "chunk_bytes": 65536,
+          "label": "FrozenBase.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_a3434f9ff79bddb547fc3c5d3e4420fc",
+          "size_bytes": 16238,
+          "sha256": "e99b824066c092151f859f27bfcbae0699fbe463fb5ea71ed8061e3d0f4d4281",
+          "chunk_bytes": 65536,
+          "label": "extract-goal.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_a4bde701bf05df1d5b05976ec2cddbd9",
+          "size_bytes": 3168,
+          "sha256": "4a878947ba5667e486884d027fad68810fe3d93cdd1ba3f1f6c9d06d1c828180",
+          "chunk_bytes": 65536,
+          "label": "Statements.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_a62867ef3f927273832d7766b3051830",
+          "size_bytes": 6958,
+          "sha256": "0db9e0cc1b391f5d936dccbdf18b18c831a0be6a79d547e9b5bcc6146bbb8552",
+          "chunk_bytes": 65536,
+          "label": "inspect-goal.lean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_b0fe4e3829842d1f27fa923a8c8d6bb8",
+          "size_bytes": 443,
+          "sha256": "7a905e97ac845a75d1a19895e188a2ad11821ce310e06ea7e8f4b1a165852b91",
+          "chunk_bytes": 65536,
+          "label": "complete.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_c306188861134481f7e96d2e7cf959eb",
+          "size_bytes": 62184,
+          "sha256": "86b5370f9c73642bdfc491f9adb604c8649206bc5b20b0f1c9c838d795e5a663",
+          "chunk_bytes": 65536,
+          "label": "verified-goal.json.olean",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_dc41105ec38d6066fab20b78894a088a",
+          "size_bytes": 26339,
+          "sha256": "7aecddbc8533a9ddfc076379c9ad5029cfe0380e19184afef295a68bbcf97028",
+          "chunk_bytes": 65536,
+          "label": "raw-goal-data.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_df9551fd455034c1deb59d62c2db6752",
+          "size_bytes": 34300,
+          "sha256": "ab149fd9e22e4b0c8c81150601aaf4be4af793170b0ee392dfee5f0e97dd1045",
+          "chunk_bytes": 65536,
+          "label": "receipt.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_e54f8517bd160057aa9549403e4c64b0",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "chunk_bytes": 65536,
+          "label": "kernel-goal-data-check.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_e65cacc07aa5048676a8a8445d438355",
+          "size_bytes": 247,
+          "sha256": "9f2a7b1f4038b7a6fde1a15fda47fea0d38960fbb8ac048e9523c21c31d48529",
+          "chunk_bytes": 65536,
+          "label": "inspect-request.json",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_e878c78be5cc0d749d389849e3b17df7",
+          "size_bytes": 21,
+          "sha256": "c9ed26b0a4327d94df6399fa275faa9837c630d43f9626d4a0320724d5b3918f",
+          "chunk_bytes": 65536,
+          "label": "frozen-base-check.log",
+          "encoding": "base64"
+        },
+        {
+          "artifact_id": "artifact_fe9505fc95016257fb54cb61b316cf10",
+          "size_bytes": 70,
+          "sha256": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b",
+          "chunk_bytes": 65536,
+          "label": "Statements.lean",
+          "encoding": "base64"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "preparation": 1,
+    "explore_confirmed": 3,
+    "formal": 0,
+    "diagnostic_explore_confirmed": 2,
+    "resource_limit": 2
+  },
+  "measured_completed_user_cpu_seconds": 182.63301899999996,
+  "charged_cpu_seconds": 182.633019,
+  "unknown_attempts": [],
+  "model_tokens": null,
+  "parent_cpu_seconds": null,
+  "limits_unchanged": true,
+  "host_lean_execution": false,
+  "unknown_save_is_not_an_accepted_proof": true,
+  "measurement_scope": "All four confirmed attempts of this objective, including two resource limits and one failed diagnostic. Network/SSH checks, source-save overhead, model and parent costs unmeasured; all predecessor attempts excluded."
+}

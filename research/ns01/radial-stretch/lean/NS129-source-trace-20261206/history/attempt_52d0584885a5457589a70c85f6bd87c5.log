@@ -1,0 +1,40 @@
+/local/brk/data/artifacts/attempt_52d0584885a5457589a70c85f6bd87c5/Candidate.lean:406:10: error: Application type mismatch: The argument
+  mL
+has type
+  MeasureTheory.MemLp L 2 radial
+but is expected to have type
+  MeasureTheory.MemLp (fun r => deriv (deriv ⇑v) r + 3 * (deriv (⇑v) r / ↑r) - ↑(k ^ 2) * v r) 2
+    ((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r)
+in the application
+  And.intro mL
+/local/brk/data/artifacts/attempt_52d0584885a5457589a70c85f6bd87c5/Candidate.lean:407:2: error: diagnostic after R only; deliberately incomplete
+fullR :
+  ∀ (v : SchwartzMap ℝ ℂ),
+    deriv (⇑v) 0 = 0 →
+      ∀ (k : ℝ),
+        let L := fun r => deriv (deriv ⇑v) r + 3 * (deriv (⇑v) r / ↑r) - ↑(k ^ 2) * v r;
+        let radial := (MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r;
+        MeasureTheory.MemLp L 2 radial ∧
+          ∀ (x : ℝ), 0 ≤ x → 3 * k ^ 2 * ‖v x‖ ^ 2 ≤ (MeasureTheory.eLpNorm L 2 radial).toReal ^ 2
+⊢ target
+/local/brk/data/artifacts/attempt_52d0584885a5457589a70c85f6bd87c5/Candidate.lean:121:13: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.norm_eq_abs, hr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_52d0584885a5457589a70c85f6bd87c5/Candidate.lean:140:80: warning: This simp argument is unused:
+  H
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/data/artifacts/attempt_52d0584885a5457589a70c85f6bd87c5/Candidate.lean:378:15: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr, Real.norm_eq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
