@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "repository": "paynebrian713-stack/BRK",
+  "handoff_base": "0a1472f3243d21681fca61da6b78576a9a5396b3",
+  "arithmetic_input": "analytic envelope; no numerical covariance fit",
+  "records": [
+    {
+      "id": "original-u1",
+      "ref": "2716e35578275e54f11cb1f017955781fa450bf5",
+      "path": "research/bl01/u1-two-window-finite-memory-20261202.md",
+      "git_blob_sha": "63f762ecaf4594a2e93871a81b4765aa164e9c65",
+      "url": "https://github.com/paynebrian713-stack/BRK/blob/2716e35578275e54f11cb1f017955781fa450bf5/research/bl01/u1-two-window-finite-memory-20261202.md",
+      "actual_read": true,
+      "use": "fixed Gaussian/Weyl model, actual Kraus response, bump and thermal kernel",
+      "evidence": "analytic source assumptions; not formalized by this audit"
+    },
+    {
+      "id": "same-law-risk",
+      "ref": "48c88c51f533e3c9511b5215f611ac5a46f89f1c",
+      "path": "research/bl01/u1-full-observed-history-risk-20261206.md",
+      "git_blob_sha": "729ad53247ffa3c246048f7a88f8be2aa5f7cc05",
+      "url": "https://github.com/paynebrian713-stack/BRK/blob/48c88c51f533e3c9511b5215f611ac5a46f89f1c/research/bl01/u1-full-observed-history-risk-20261206.md",
+      "actual_read": true,
+      "use": "actual finite response tail, same-law full/suffix risk, two-bit reference budget and Cauchy witness",
+      "evidence": "manual source derivation, not new Lean acceptance"
+    },
+    {
+      "id": "analytic-envelope",
+      "ref": "b86919db000ffdad577ce440c961411a4e0aaf3d",
+      "path": "research/bl01/u1-directional-phase-moment-horizon-20261206.md",
+      "git_blob_sha": "b5788c5cbd359a4a9bbf2087e7d090e5bc50bf4c",
+      "url": "https://github.com/paynebrian713-stack/BRK/blob/b86919db000ffdad577ce440c961411a4e0aaf3d/research/bl01/u1-directional-phase-moment-horizon-20261206.md",
+      "actual_read": true,
+      "use": "section 2 absolute covariance envelope only; use original physical negative signs, not deinterlaced labels",
+      "evidence": "analytic source assumptions"
+    },
+    {
+      "id": "slot-resources",
+      "ref": "625ee6bca101131592dded56c2eba847245f4718",
+      "path": "research/bl01/u1-rolling-two-bit-20261202.md",
+      "git_blob_sha": "b98930a6eb72ebb4b6d23edd4d02687ee8f9bcb3",
+      "url": "https://github.com/paynebrian713-stack/BRK/blob/625ee6bca101131592dded56c2eba847245f4718/research/bl01/u1-rolling-two-bit-20261202.md",
+      "actual_read": true,
+      "use": "report before reset; two persistent slots and disposal/initialization accounted separately",
+      "evidence": "manual resource protocol; no physical work/heat measurement"
+    },
+    {
+      "id": "earlier-scalar-note",
+      "ref": "977937dbfe1ddd7a1f5027ba88890989172026f4",
+      "path": "research/bl01/u1-independent-score-20261202.md",
+      "git_blob_sha": "8c672af20f61814b18da84dbd19935ea0a0243b5",
+      "url": "https://github.com/paynebrian713-stack/BRK/blob/977937dbfe1ddd7a1f5027ba88890989172026f4/research/bl01/u1-independent-score-20261202.md",
+      "actual_read": true,
+      "use": "read for evidence-level comparison; numerical covariance NOT used",
+      "evidence": "not an input to current arithmetic"
+    },
+    {
+      "id": "earlier-scalar-code",
+      "ref": "977937dbfe1ddd7a1f5027ba88890989172026f4",
+      "path": "research/bl01/bound_u1_scalar_covariance.py",
+      "git_blob_sha": "14ad7a0a9f838b5b6375ed407b4419c6445fd0b2",
+      "url": "https://github.com/paynebrian713-stack/BRK/blob/977937dbfe1ddd7a1f5027ba88890989172026f4/research/bl01/bound_u1_scalar_covariance.py",
+      "actual_read": true,
+      "use": "read, not rerun and not imported",
+      "evidence": "not an input to current arithmetic"
+    },
+    {
+      "id": "earlier-scalar-result",
+      "ref": "977937dbfe1ddd7a1f5027ba88890989172026f4",
+      "path": "research/bl01/u1-scalar-covariance-bounds-20261202.json",
+      "git_blob_sha": "03db136fb632afd2afb3e9e77a2c74e4f28ccaa5",
+      "url": "https://github.com/paynebrian713-stack/BRK/blob/977937dbfe1ddd7a1f5027ba88890989172026f4/research/bl01/u1-scalar-covariance-bounds-20261202.json",
+      "actual_read": true,
+      "use": "read, not used for any covariance endpoint",
+      "evidence": "not an input to current arithmetic"
+    }
+  ],
+  "related_open_review": {
+    "pr": 276,
+    "head": "18ca2a3065a1cd3a8d319ecb9fff02a845caedda",
+    "read_scope": "PR metadata/body and changed filename list only; not full paper",
+    "input_used": false
+  }
+}

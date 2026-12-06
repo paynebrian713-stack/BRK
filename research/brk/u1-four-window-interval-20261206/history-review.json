@@ -1,0 +1,42 @@
+{
+  "classification": "retrospective exploratory interval audit, not preregistered prediction",
+  "versions": [
+    {
+      "code": "u1_interval_audit.v1.py",
+      "result": "interval-results.v1.json",
+      "numerical_checks": 55,
+      "scope_decision": "retained probability/risk precursor"
+    },
+    {
+      "code": "u1_interval_audit.v2.py",
+      "result": "interval-results.v2.json",
+      "numerical_checks": 64,
+      "scope_decision": "NOT ADOPTED for frozen consumer",
+      "reason": "allowed scoring-window degree changes, changing target instrument; numerical passed=true is not acceptance"
+    },
+    {
+      "code": "u1_interval_audit.v3.py",
+      "result": "interval-results.v3.json",
+      "numerical_checks": 66,
+      "scope_decision": "NOT ADOPTED for frozen consumer",
+      "reason": "same scoring-consumer scope issue; retains negative controls"
+    },
+    {
+      "code": "u1_interval_audit.py",
+      "result": "interval-results.json",
+      "numerical_checks": 67,
+      "scope_decision": "conditional four-window numerical enclosure adopted for audit only",
+      "switch_family": "32 causal acquisition policies at windows 0,1,2, scoring window3 fixed N24",
+      "physical_control_family": "proposal with explicit realizability assumption, not production authorization"
+    }
+  ],
+  "evidence": "stdlib Fraction outward intervals plus manual source and scope review; no new Lean task",
+  "remaining": [
+    "source Gaussian/Weyl and analytic assumptions not newly formalized",
+    "causal coupling and bounded-loss derivation manual",
+    "no physical work/heat or complete controller cost",
+    "no all-round or directional pulse coverage",
+    "no independent measured efficiency gain"
+  ],
+  "failed_candidates_preserved": true
+}

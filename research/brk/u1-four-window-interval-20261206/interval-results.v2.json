@@ -1,0 +1,629 @@
+{
+  "scope": "four windows, t=3,m=2, original nonfeedback U1 beta=2pi nu=1/2 N=24",
+  "evidence": "exact rational outward interval calculation conditional on source physical representation and analytic kernel facts; not Lean acceptance",
+  "checks": [
+    {
+      "name": "exp0",
+      "passed": true
+    },
+    {
+      "name": "e-between-5over2-and-3",
+      "passed": true
+    },
+    {
+      "name": "exp4over3-below4",
+      "passed": true
+    },
+    {
+      "name": "exp2-above7",
+      "passed": true
+    },
+    {
+      "name": "source-beta-kernel-1",
+      "passed": true
+    },
+    {
+      "name": "source-beta-kernel-2",
+      "passed": true
+    },
+    {
+      "name": "source-beta-kernel-3",
+      "passed": true
+    },
+    {
+      "name": "source-analytic-rho1-below1over16",
+      "passed": true
+    },
+    {
+      "name": "simple-variance-upper-below1",
+      "passed": true
+    },
+    {
+      "name": "response-is-actual-N24-tail",
+      "passed": true
+    },
+    {
+      "name": "all-covariance-boxes-negative",
+      "passed": true
+    },
+    {
+      "name": "covariance-envelope-positive-definite",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-mass:(-1, -1, -1, -1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-mass:(-1, -1, -1, 1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-mass:(-1, -1, 1, -1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-mass:(-1, -1, 1, 1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-mass:(-1, 1, -1, -1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-mass:(-1, 1, -1, 1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-mass:(-1, 1, 1, -1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-mass:(-1, 1, 1, 1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-mass:(1, -1, -1, -1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-mass:(1, -1, -1, 1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-mass:(1, -1, 1, -1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-mass:(1, -1, 1, 1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-mass:(1, 1, -1, -1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-mass:(1, 1, -1, 1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-mass:(1, 1, 1, -1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-mass:(1, 1, 1, 1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-prefix:(-1, -1, -1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-prefix:(-1, -1, 1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-prefix:(-1, 1, -1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-prefix:(-1, 1, 1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-prefix:(1, -1, -1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-prefix:(1, -1, 1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-prefix:(1, 1, -1)",
+      "passed": true
+    },
+    {
+      "name": "positive-actual-prefix:(1, 1, 1)",
+      "passed": true
+    },
+    {
+      "name": "actual-full-report-in-range:(-1, -1, -1)",
+      "passed": true
+    },
+    {
+      "name": "actual-full-report-in-range:(-1, -1, 1)",
+      "passed": true
+    },
+    {
+      "name": "actual-full-report-in-range:(-1, 1, -1)",
+      "passed": true
+    },
+    {
+      "name": "actual-full-report-in-range:(-1, 1, 1)",
+      "passed": true
+    },
+    {
+      "name": "actual-full-report-in-range:(1, -1, -1)",
+      "passed": true
+    },
+    {
+      "name": "actual-full-report-in-range:(1, -1, 1)",
+      "passed": true
+    },
+    {
+      "name": "actual-full-report-in-range:(1, 1, -1)",
+      "passed": true
+    },
+    {
+      "name": "actual-full-report-in-range:(1, 1, 1)",
+      "passed": true
+    },
+    {
+      "name": "actual-suffix-report-in-range:(-1, -1)",
+      "passed": true
+    },
+    {
+      "name": "actual-suffix-report-in-range:(-1, 1)",
+      "passed": true
+    },
+    {
+      "name": "actual-suffix-report-in-range:(1, -1)",
+      "passed": true
+    },
+    {
+      "name": "actual-suffix-report-in-range:(1, 1)",
+      "passed": true
+    },
+    {
+      "name": "joint-normalization-enclosed",
+      "passed": true
+    },
+    {
+      "name": "risk-nonnegative",
+      "passed": true
+    },
+    {
+      "name": "all-actual-pair-moments-strictly-negative",
+      "passed": true
+    },
+    {
+      "name": "strict-risk-lower-positive",
+      "passed": true
+    },
+    {
+      "name": "risk-enclosure-compatible-with-witness",
+      "passed": true
+    },
+    {
+      "name": "finite-U1-risk-below-source-budget",
+      "passed": true
+    },
+    {
+      "name": "finite-U1-mean-difference-below-source-budget",
+      "passed": true
+    },
+    {
+      "name": "finite-rational-report-in-range",
+      "passed": true
+    },
+    {
+      "name": "fixed-report-includes-calibration-payment",
+      "passed": true
+    },
+    {
+      "name": "fixed-report-preserves-original-extra-risk-budget",
+      "passed": true
+    },
+    {
+      "name": "128-explicit-causal-rule-schedules",
+      "passed": true
+    },
+    {
+      "name": "switch-family-actually-nontrivial",
+      "passed": true
+    },
+    {
+      "name": "combined-switch-and-calibration-budget",
+      "passed": true
+    },
+    {
+      "name": "skipping-measurement-outside-uniform-error-contract",
+      "passed": true
+    },
+    {
+      "name": "zero-coupling-all-fair-masses",
+      "passed": true
+    },
+    {
+      "name": "zero-coupling-zero-risk",
+      "passed": true
+    }
+  ],
+  "covariance_boxes": {
+    "1": {
+      "lower": "-1/16",
+      "upper": "-24615333255276219868589019634821195/340282366920938463463374607431768211456",
+      "display_lower_float_not_authority": -0.0625,
+      "display_upper_float_not_authority": -7.233796296296296e-05
+    },
+    "2": {
+      "lower": "-3038235418936950566637273280640787603/340282366920938463463374607431768211456",
+      "upper": "-2735037028364024429843224403869021/340282366920938463463374607431768211456",
+      "display_lower_float_not_authority": -0.008928571428571428,
+      "display_upper_float_not_authority": -8.037551440329219e-06
+    },
+    "3": {
+      "lower": "-108508407819176805951331188594313843/85070591730234615865843651857942052864",
+      "upper": "-75973250787889567495645122329695/85070591730234615865843651857942052864",
+      "display_lower_float_not_authority": -0.0012755102040816326,
+      "display_upper_float_not_authority": -8.930612711476909e-07
+    }
+  },
+  "response_tail": "1/1688849860263936",
+  "packet": {
+    "pair_moments": {
+      "1": {
+        "lower": "-1957256284032359085462998387686837053/340282366920938463463374607431768211456",
+        "upper": "-2263868762322859546706720479987053/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": -0.0057518592624786515,
+        "display_upper_float_not_authority": -6.652912352783913e-06
+      },
+      "2": {
+        "lower": "-139714899822107624869138266759764487/170141183460469231731687303715884105728",
+        "upper": "-251540973195660602221200395513359/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": -0.0008211703773329467,
+        "display_upper_float_not_authority": -7.392124824795988e-07
+      },
+      "3": {
+        "lower": "-9979505813767002558036146898122359/85070591730234615865843651857942052864",
+        "upper": "-6987249210585683177886345105347/85070591730234615865843651857942052864",
+        "display_lower_float_not_authority": -0.00011730852708081287,
+        "display_upper_float_not_authority": -8.213471974830959e-08
+      }
+    },
+    "fourth_moment": {
+      "lower": "-73757985246584376130917103670009407/85070591730234615865843651857942052864",
+      "upper": "37623054851450985399959028761255015/42535295865117307932921825928971026432",
+      "display_lower_float_not_authority": -0.0008670209498539357,
+      "display_upper_float_not_authority": 0.0008845137687711538
+    },
+    "joint": {
+      "(-1, -1, -1, -1)": {
+        "lower": "20844799281581971887047077887462257205/340282366920938463463374607431768211456",
+        "upper": "21286001795157491818999812847140427645/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": 0.06125735949881021,
+        "display_upper_float_not_authority": 0.06255393715450176
+      },
+      "(-1, -1, -1, 1)": {
+        "lower": "21126509634193208677340290522460734729/340282366920938463463374607431768211456",
+        "upper": "21288440813526096632411482107097546967/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": 0.06208523181896687,
+        "display_upper_float_not_authority": 0.06256110478528637
+      },
+      "(-1, -1, 1, -1)": {
+        "lower": "21246483020477131901843093583410354309/340282366920938463463374607431768211456",
+        "upper": "21408414199810019856914285168047166547/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": 0.0624378019135313,
+        "display_upper_float_not_authority": 0.0629136748798508
+      },
+      "(-1, -1, 1, 1)": {
+        "lower": "21126913107928937533582818410973299055/340282366920938463463374607431768211456",
+        "upper": "21323741569595702937296016912250613245/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": 0.06208641752170951,
+        "display_upper_float_not_authority": 0.06266484438363532
+      },
+      "(-1, 1, -1, -1)": {
+        "lower": "21246483020477131901843093583410354309/340282366920938463463374607431768211456",
+        "upper": "21408414199810019856914285168047166547/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": 0.0624378019135313,
+        "display_upper_float_not_authority": 0.0629136748798508
+      },
+      "(-1, 1, -1, 1)": {
+        "lower": "21214705933496719148796701103554343651/340282366920938463463374607431768211456",
+        "upper": "21655908447072239080749436063232514091/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": 0.06234441744795364,
+        "display_upper_float_not_authority": 0.06364099510364518
+      },
+      "(-1, 1, 1, -1)": {
+        "lower": "21246886494212860758085621471922918635/340282366920938463463374607431768211456",
+        "upper": "21443714955879626161798819973200232825/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": 0.062438987616273936,
+        "display_upper_float_not_authority": 0.06301741447819975
+      },
+      "(-1, 1, 1, 1)": {
+        "lower": "21126509634193208677340290522460734729/340282366920938463463374607431768211456",
+        "upper": "21288440813526096632411482107097546967/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": 0.06208523181896687,
+        "display_upper_float_not_authority": 0.06256110478528637
+      },
+      "(1, -1, -1, -1)": {
+        "lower": "21126509634193208677340290522460734729/340282366920938463463374607431768211456",
+        "upper": "21288440813526096632411482107097546967/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": 0.06208523181896687,
+        "display_upper_float_not_authority": 0.06256110478528637
+      },
+      "(1, -1, -1, 1)": {
+        "lower": "21246886494212860758085621471922918635/340282366920938463463374607431768211456",
+        "upper": "21443714955879626161798819973200232825/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": 0.062438987616273936,
+        "display_upper_float_not_authority": 0.06301741447819975
+      },
+      "(1, -1, 1, -1)": {
+        "lower": "21214705933496719148796701103554343651/340282366920938463463374607431768211456",
+        "upper": "21655908447072239080749436063232514091/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": 0.06234441744795364,
+        "display_upper_float_not_authority": 0.06364099510364518
+      },
+      "(1, -1, 1, 1)": {
+        "lower": "21246483020477131901843093583410354309/340282366920938463463374607431768211456",
+        "upper": "21408414199810019856914285168047166547/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": 0.0624378019135313,
+        "display_upper_float_not_authority": 0.0629136748798508
+      },
+      "(1, 1, -1, -1)": {
+        "lower": "21126913107928937533582818410973299055/340282366920938463463374607431768211456",
+        "upper": "21323741569595702937296016912250613245/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": 0.06208641752170951,
+        "display_upper_float_not_authority": 0.06266484438363532
+      },
+      "(1, 1, -1, 1)": {
+        "lower": "21246483020477131901843093583410354309/340282366920938463463374607431768211456",
+        "upper": "21408414199810019856914285168047166547/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": 0.0624378019135313,
+        "display_upper_float_not_authority": 0.0629136748798508
+      },
+      "(1, 1, 1, -1)": {
+        "lower": "21126509634193208677340290522460734729/340282366920938463463374607431768211456",
+        "upper": "21288440813526096632411482107097546967/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": 0.06208523181896687,
+        "display_upper_float_not_authority": 0.06256110478528637
+      },
+      "(1, 1, 1, 1)": {
+        "lower": "20844799281581971887047077887462257205/340282366920938463463374607431768211456",
+        "upper": "21286001795157491818999812847140427645/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": 0.06125735949881021,
+        "display_upper_float_not_authority": 0.06255393715450176
+      }
+    },
+    "prefixes": {
+      "(-1, -1, -1)": {
+        "lower": "42011053069153691255338791765359376047/340282366920938463463374607431768211456",
+        "upper": "42534698455305077760459871598801590499/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": 0.12345938888721372,
+        "display_upper_float_not_authority": 0.1249982443703515
+      },
+      "(-1, -1, 1)": {
+        "lower": "42290953255830202862257567120619609351/340282366920938463463374607431768211456",
+        "upper": "10703649660495397341844661738515455951/85070591730234615865843651857942052864",
+        "display_lower_float_not_authority": 0.12428194160779457,
+        "display_upper_float_not_authority": 0.12582079709093236
+      },
+      "(-1, 1, -1)": {
+        "lower": "42500933107352361741591218042401082073/340282366920938463463374607431768211456",
+        "upper": "21512289246751874123356148937921648263/170141183460469231731687303715884105728",
+        "display_lower_float_not_authority": 0.12489901693092158,
+        "display_upper_float_not_authority": 0.12643787241405935
+      },
+      "(-1, 1, 1)": {
+        "lower": "42290953255830202862257567120619609351/340282366920938463463374607431768211456",
+        "upper": "10703649660495397341844661738515455951/85070591730234615865843651857942052864",
+        "display_lower_float_not_authority": 0.12428194160779457,
+        "display_upper_float_not_authority": 0.12582079709093236
+      },
+      "(1, -1, -1)": {
+        "lower": "42290953255830202862257567120619609351/340282366920938463463374607431768211456",
+        "upper": "10703649660495397341844661738515455951/85070591730234615865843651857942052864",
+        "display_lower_float_not_authority": 0.12428194160779457,
+        "display_upper_float_not_authority": 0.12582079709093236
+      },
+      "(1, -1, 1)": {
+        "lower": "42500933107352361741591218042401082073/340282366920938463463374607431768211456",
+        "upper": "21512289246751874123356148937921648263/170141183460469231731687303715884105728",
+        "display_lower_float_not_authority": 0.12489901693092158,
+        "display_upper_float_not_authority": 0.12643787241405935
+      },
+      "(1, 1, -1)": {
+        "lower": "42290953255830202862257567120619609351/340282366920938463463374607431768211456",
+        "upper": "10703649660495397341844661738515455951/85070591730234615865843651857942052864",
+        "display_lower_float_not_authority": 0.12428194160779457,
+        "display_upper_float_not_authority": 0.12582079709093236
+      },
+      "(1, 1, 1)": {
+        "lower": "42011053069153691255338791765359376047/340282366920938463463374607431768211456",
+        "upper": "42534698455305077760459871598801590499/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": 0.12345938888721372,
+        "display_upper_float_not_authority": 0.1249982443703515
+      }
+    },
+    "full_reports": {
+      "(-1, -1, -1)": {
+        "lower": "-302165233006182871218275978928384839/340282366920938463463374607431768211456",
+        "upper": "2603726690105457528979422624285193337/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": -0.0008879838110341704,
+        "display_upper_float_not_authority": 0.007651665038260445
+      },
+      "(-1, -1, 1)": {
+        "lower": "-2265020068397671791859923738715970473/340282366920938463463374607431768211456",
+        "upper": "310819689969043820328760716202775349/170141183460469231731687303715884105728",
+        "display_lower_float_not_authority": -0.0066562957372514366,
+        "display_upper_float_not_authority": 0.0018268339484147293
+      },
+      "(-1, 1, -1)": {
+        "lower": "-286316266197995761349627179971892307/170141183460469231731687303715884105728",
+        "upper": "1149882551916297547597132024200368407/170141183460469231731687303715884105728",
+        "display_lower_float_not_authority": -0.0016828157673213714,
+        "display_upper_float_not_authority": 0.006758402219433617
+      },
+      "(-1, 1, 1)": {
+        "lower": "-638076050274956748421171987730525299/85070591730234615865843651857942052864",
+        "upper": "334355247235932438832757220199419975/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": -0.007500547924932096,
+        "display_upper_float_not_authority": 0.0009825817607340697
+      },
+      "(1, -1, -1)": {
+        "lower": "-334355247235932438832757220199419975/340282366920938463463374607431768211456",
+        "upper": "638076050274956748421171987730525299/85070591730234615865843651857942052864",
+        "display_lower_float_not_authority": -0.0009825817607340697,
+        "display_upper_float_not_authority": 0.007500547924932096
+      },
+      "(1, -1, 1)": {
+        "lower": "-1149882551916297547597132024200368407/170141183460469231731687303715884105728",
+        "upper": "286316266197995761349627179971892307/170141183460469231731687303715884105728",
+        "display_lower_float_not_authority": -0.006758402219433617,
+        "display_upper_float_not_authority": 0.0016828157673213714
+      },
+      "(1, 1, -1)": {
+        "lower": "-310819689969043820328760716202775349/170141183460469231731687303715884105728",
+        "upper": "2265020068397671791859923738715970473/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": -0.0018268339484147293,
+        "display_upper_float_not_authority": 0.0066562957372514366
+      },
+      "(1, 1, 1)": {
+        "lower": "-2603726690105457528979422624285193337/340282366920938463463374607431768211456",
+        "upper": "302165233006182871218275978928384839/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": -0.007651665038260445,
+        "display_upper_float_not_authority": 0.0008879838110341704
+      }
+    },
+    "suffix_reports": {
+      "(-1, -1)": {
+        "lower": "2515426470430357794694037218246077/340282366920938463463374607431768211456",
+        "upper": "2249625613599264485104010204523596665/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": 7.392174014749329e-06,
+        "display_upper_float_not_authority": 0.006611055500627644
+      },
+      "(-1, 1)": {
+        "lower": "-489247930841188188904635888273088085/85070591730234615865843651857942052864",
+        "upper": "277164086933514682137354750905920471/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": -0.0057510817885530995,
+        "display_upper_float_not_authority": 0.0008145120461029098
+      },
+      "(1, -1)": {
+        "lower": "-277164086933514682137354750905920471/340282366920938463463374607431768211456",
+        "upper": "489247930841188188904635888273088085/85070591730234615865843651857942052864",
+        "display_lower_float_not_authority": -0.0008145120461029098,
+        "display_upper_float_not_authority": 0.0057510817885530995
+      },
+      "(1, 1)": {
+        "lower": "-2249625613599264485104010204523596665/340282366920938463463374607431768211456",
+        "upper": "-2515426470430357794694037218246077/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": -0.006611055500627644,
+        "display_upper_float_not_authority": -7.392174014749329e-06
+      }
+    },
+    "report_differences": {
+      "(-1, -1, -1)": {
+        "lower": "-306472773968268853728741595649648439/340282366920938463463374607431768211456",
+        "upper": "86928886278329330202540831935843/83076749736557242056487941267521536",
+        "display_lower_float_not_authority": -0.0009006425362013396,
+        "display_upper_float_not_authority": 0.0010463684069729198
+      },
+      "(-1, -1, 1)": {
+        "lower": "-309732984812532992027937771656688757/340282366920938463463374607431768211456",
+        "upper": "173222575373736948232662207815590479/170141183460469231731687303715884105728",
+        "display_lower_float_not_authority": -0.0009102234347761448,
+        "display_upper_float_not_authority": 0.0010181107939335784
+      },
+      "(-1, 1, -1)": {
+        "lower": "-308202719912273667892444309906895091/340282366920938463463374607431768211456",
+        "upper": "172366752971781944010653778256739463/170141183460469231731687303715884105728",
+        "display_lower_float_not_authority": -0.0009057263904123536,
+        "display_upper_float_not_authority": 0.0010130807219395522
+      },
+      "(-1, 1, 1)": {
+        "lower": "-304444401939715418872216711579767913/340282366920938463463374607431768211456",
+        "upper": "353704151275249823052601193656648289/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": -0.0008946816865490133,
+        "display_upper_float_not_authority": 0.00103944307921612
+      },
+      "(1, -1, -1)": {
+        "lower": "-353704151275249823052601193656648289/340282366920938463463374607431768211456",
+        "upper": "304444401939715418872216711579767913/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": -0.00103944307921612,
+        "display_upper_float_not_authority": 0.0008946816865490133
+      },
+      "(1, -1, 1)": {
+        "lower": "-172366752971781944010653778256739463/170141183460469231731687303715884105728",
+        "upper": "308202719912273667892444309906895091/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": -0.0010130807219395522,
+        "display_upper_float_not_authority": 0.0009057263904123536
+      },
+      "(1, 1, -1)": {
+        "lower": "-173222575373736948232662207815590479/170141183460469231731687303715884105728",
+        "upper": "309732984812532992027937771656688757/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": -0.0010181107939335784,
+        "display_upper_float_not_authority": 0.0009102234347761448
+      },
+      "(1, 1, 1)": {
+        "lower": "-86928886278329330202540831935843/83076749736557242056487941267521536",
+        "upper": "306472773968268853728741595649648439/340282366920938463463374607431768211456",
+        "display_lower_float_not_authority": -0.0010463684069729198,
+        "display_upper_float_not_authority": 0.0009006425362013396
+      }
+    },
+    "risk_gap": {
+      "lower": "0",
+      "upper": "181366348593866963863859010409227/170141183460469231731687303715884105728",
+      "display_lower_float_not_authority": 0.0,
+      "display_upper_float_not_authority": 1.0659755910067817e-06
+    }
+  },
+  "strict_risk_lower_from_analytic_witness": "48821651530830252744336333399105433215961668940610584527990409/7237005577332262213973186563042994240829374041602535252466099000494570602496",
+  "risk_upper_from_source_all_round_bound": "1/72900",
+  "interval_upper_below_source_bound": true,
+  "candidate_fixed_table": {
+    "(-1, -1)": "1735/524288",
+    "(-1, 1)": "-647/262144",
+    "(1, -1)": "647/262144",
+    "(1, 1)": "-1735/524288"
+  },
+  "table_fractional_bits": 20,
+  "calibration_risk_upper": "1262395960355732194786240952021153175851838851384561800333862307185991049/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+  "fixed_report_excess_upper": "1385827501114390334687899070942644337906708340120939516936524364045000073/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+  "admissible_switch_family": {
+    "degrees": [
+      24,
+      25
+    ],
+    "selector_information": "clock and newest retained visible result only",
+    "four_window_policy_count": 128,
+    "response_error_upper": "5/6755399441055744",
+    "full_path_TV_upper": "5/3377699720527872",
+    "risk_regret_payment": "5/422212465065984",
+    "combined_excess_risk_upper": "4157482507456932397366712318215355970113501282819658214893522750506522779/347376267711948586270712955026063723559809953996921692118372752023739388919808",
+    "basis": "manual causal coupling and bounded-loss proof, not enumeration of actual quantum risk under all policies",
+    "physical_control_availability": "explicit hypothesis, not hardware acceptance"
+  },
+  "passed": true,
+  "debt_settlement": false,
+  "physical_work": null,
+  "physical_heat": null,
+  "new_Lean_acceptance": false,
+  "actual_cost": {
+    "wall_seconds": 0.6461781,
+    "cpu_seconds": 0.640625,
+    "cpu_timer_delta": 0.640625,
+    "model_tokens": null,
+    "external_model_API_calls": 0
+  }
+}
