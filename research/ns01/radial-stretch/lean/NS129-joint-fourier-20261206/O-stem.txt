@@ -1,0 +1,11 @@
+∀ U : SchwartzMap (ℝ×ℝ) ℂ,
+let R1 : ℝ×ℝ → ℂ := fun x => fderiv ℝ U x (1,0)
+let R2 : ℝ×ℝ → ℂ := fun x => fderiv ℝ R1 x (1,0)
+∃ (rows q H : ℝ → SchwartzMap ℝ ℂ),
+(∀ r z : ℝ,rows r z=U (r,z)) ∧
+(∀ r xi : ℝ,q xi r=SchwartzMap.fourierTransformCLM ℂ (rows r) xi) ∧
+(∀ r z : ℝ,H r z=R2 (r,z)+(3/(r:ℂ))*R1 (r,z)+deriv (deriv (rows r)) z) ∧
+(∀ r : ℝ,0<r → ∀ xi : ℝ,
+ SchwartzMap.fourierTransformCLM ℂ (H r) xi=
+ deriv (deriv (q xi)) r+3*(deriv (q xi) r/(r:ℂ))-(((2*Real.pi*xi)^2:ℝ):ℂ)*q xi r) ∧
+((∀ z : ℝ,R1 (0,z)=0) → ∀ xi : ℝ,deriv (q xi) 0=0)

@@ -1,0 +1,16 @@
+/local/brk/data/artifacts/attempt_ab85f1dab5ea43388db2a5f80c879c3d/Candidate.lean:58:5: error: Type mismatch: After simplification, term
+  HasDerivAt.const_smul (↑(Real.fourierChar (-inner ℝ z xi))) (drow G s z)
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.instNormedAddCommGroup.toAddCommGroup
+    instInnerProductSpaceRealComplex.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (↑(Real.fourierChar (-inner ℝ z xi)) • fun s => G (s, z)) (↑(Real.fourierChar (-inner ℝ z xi)) * (D G) (s, z)) s
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.instNormedAddCommGroup.toAddCommGroup
+    instInnerProductSpaceRealComplex.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun x => ↑(Real.fourierChar (-inner ℝ z xi)) * G (x, z)) (↑(Real.fourierChar (-inner ℝ z xi)) * (D G) (s, z)) s
+/local/brk/data/artifacts/attempt_ab85f1dab5ea43388db2a5f80c879c3d/Candidate.lean:92:3: error: Type mismatch: After simplification, term
+  h
+ has type
+  Function.HasTemperateGrowth ((fun x => (r, 0)) + ⇑(ContinuousLinearMap.inr ℝ ℝ ℝ))
+but is expected to have type
+  Function.HasTemperateGrowth fun z => (r, z)

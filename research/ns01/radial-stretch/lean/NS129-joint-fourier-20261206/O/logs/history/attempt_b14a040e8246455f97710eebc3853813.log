@@ -1,0 +1,62 @@
+/local/brk/data/artifacts/attempt_b14a040e8246455f97710eebc3853813/Candidate.lean:165:3: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq ℂ (FourierTransform.fourier (deriv ⇑f) xi) (2 * ↑Real.pi * Complex.I * ↑xi * FourierTransform.fourier (⇑f) xi)
+but is expected to have type
+  @Eq ℂ (FourierTransform.fourier (⇑((SchwartzMap.derivCLM ℝ ℂ) f)) xi)
+    (2 * ↑Real.pi * Complex.I * ↑xi * FourierTransform.fourier (⇑f) xi)
+/local/brk/data/artifacts/attempt_b14a040e8246455f97710eebc3853813/Candidate.lean:169:7: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Complex.I * Complex.I
+in the target expression
+  2 * ↑Real.pi * Complex.I * ↑xi * (2 * ↑Real.pi * Complex.I * ↑xi * (q xi) r) = -(2 * ↑Real.pi * ↑xi) ^ 2 * (q xi) r
+
+fullJ :
+  ∀ (U : SchwartzMap (ℝ × ℝ) ℂ),
+    let R1 := fun x => (fderiv ℝ (⇑U) x) (1, 0);
+    let R2 := fun x => (fderiv ℝ R1 x) (1, 0);
+    ∃ rows q,
+      (∀ (r z : ℝ), (rows r) z = U (r, z)) ∧
+        (∀ (r xi : ℝ), (q xi) r = ((SchwartzMap.fourierTransformCLM ℂ) (rows r)) xi) ∧
+          (∀ (xi r : ℝ), deriv (⇑(q xi)) r = ∫ (z : ℝ), Real.fourierChar (-inner ℝ z xi) • R1 (r, z)) ∧
+            (∀ (xi r : ℝ), deriv (deriv ⇑(q xi)) r = ∫ (z : ℝ), Real.fourierChar (-inner ℝ z xi) • R2 (r, z)) ∧
+              ((∀ (z : ℝ), R1 (0, z) = 0) → ∀ (xi : ℝ), deriv (⇑(q xi)) 0 = 0)
+U : SchwartzMap (ℝ × ℝ) ℂ
+rows q : ℝ → SchwartzMap ℝ ℂ
+hrows : ∀ (r z : ℝ), (rows r) z = U (r, z)
+hq : ∀ (r xi : ℝ), (q xi) r = ((SchwartzMap.fourierTransformCLM ℂ) (rows r)) xi
+hqr :
+  ∀ (xi r : ℝ),
+    deriv (⇑(q xi)) r = ∫ (z : ℝ), Real.fourierChar (-inner ℝ z xi) • (fun x => (fderiv ℝ (⇑U) x) (1, 0)) (r, z)
+hqrr :
+  ∀ (xi r : ℝ),
+    deriv (deriv ⇑(q xi)) r =
+      ∫ (z : ℝ),
+        Real.fourierChar (-inner ℝ z xi) • (fun x => (fderiv ℝ (fun x => (fderiv ℝ (⇑U) x) (1, 0)) x) (1, 0)) (r, z)
+haxis : (∀ (z : ℝ), (fun x => (fderiv ℝ (⇑U) x) (1, 0)) (0, z) = 0) → ∀ (xi : ℝ), deriv (⇑(q xi)) 0 = 0
+D : SchwartzMap (ℝ × ℝ) ℂ → SchwartzMap (ℝ × ℝ) ℂ :=
+  fun G => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℂ (1, 0)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℂ) G)
+sliceGrowth : ∀ (r : ℝ), Function.HasTemperateGrowth fun z => (r, z)
+sliceBound : ∀ (r : ℝ), ∃ k C, ∀ (z : ℝ), ‖z‖ ≤ C * (1 + ‖(r, z)‖) ^ k
+sl : SchwartzMap (ℝ × ℝ) ℂ → ℝ → SchwartzMap ℝ ℂ := fun G r => (SchwartzMap.compCLM ℝ ⋯ ⋯) G
+p : ℝ → SchwartzMap ℝ ℂ := fun r => (SchwartzMap.derivCLM ℝ ℂ) (rows r)
+pp : ℝ → SchwartzMap ℝ ℂ := fun r => (SchwartzMap.derivCLM ℝ ℂ) (p r)
+H : ℝ → SchwartzMap ℝ ℂ := fun r => sl (D (D U)) r + (3 / ↑r) • sl (D U) r + pp r
+FT : SchwartzMap ℝ ℂ → SchwartzMap ℝ ℂ := ⇑(SchwartzMap.fourierTransformCLM ℂ)
+ft1 : ∀ (r xi : ℝ), (FT (sl (D U) r)) xi = deriv (⇑(q xi)) r
+ft2 : ∀ (r xi : ℝ), (FT (sl (D (D U)) r)) xi = deriv (deriv ⇑(q xi)) r
+first :
+  ∀ (f : SchwartzMap ℝ ℂ) (xi : ℝ), (FT ((SchwartzMap.derivCLM ℝ ℂ) f)) xi = 2 * ↑Real.pi * Complex.I * ↑xi * (FT f) xi
+r xi : ℝ
+⊢ 2 * ↑Real.pi * Complex.I * ↑xi * (2 * ↑Real.pi * Complex.I * ↑xi * (q xi) r) = -(2 * ↑Real.pi * ↑xi) ^ 2 * (q xi) r
+/local/brk/data/artifacts/attempt_b14a040e8246455f97710eebc3853813/Candidate.lean:178:15: warning: `SchwartzMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  S̵c̵h̵w̵a̵r̵t̵z̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+/local/brk/data/artifacts/attempt_b14a040e8246455f97710eebc3853813/Candidate.lean:178:37: warning: `SchwartzMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  S̵c̵h̵w̵a̵r̵t̵z̵M̵a̵p̵.̵smul_apply

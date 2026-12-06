@@ -1,0 +1,51 @@
+intro U
+dsimp only
+obtain ⟨rows,q,hrows,hq,hqr,hqrr,haxis⟩ := fullJ U
+let D : SchwartzMap (ℝ×ℝ) ℂ → SchwartzMap (ℝ×ℝ) ℂ := fun G =>
+ SchwartzMap.evalCLM ℝ (ℝ×ℝ) ℂ (1,0) (SchwartzMap.fderivCLM ℝ (ℝ×ℝ) ℂ G)
+have sliceGrowth (r : ℝ) : (fun z : ℝ => (r,z)).HasTemperateGrowth := by
+ have h := (Function.HasTemperateGrowth.const (E:=ℝ) (r,(0:ℝ))).add
+  (ContinuousLinearMap.inr ℝ ℝ ℝ).hasTemperateGrowth
+ have he : ((fun _ : ℝ => (r,(0:ℝ)))+(ContinuousLinearMap.inr ℝ ℝ ℝ : ℝ → ℝ×ℝ))=(fun z : ℝ => (r,z)) := by
+  funext z;simp
+ rw [he] at h
+ exact h
+have sliceBound (r : ℝ) : ∃ (k : ℕ) (C : ℝ),∀ z : ℝ,‖z‖≤C*(1+‖(r,z)‖)^k := by
+ refine ⟨1,1,?_⟩
+ intro z
+ simp only [one_mul,pow_one,Prod.norm_def]
+ exact (le_max_right ‖r‖ ‖z‖).trans (by linarith)
+let sl : SchwartzMap (ℝ×ℝ) ℂ → ℝ → SchwartzMap ℝ ℂ := fun G r => SchwartzMap.compCLM ℝ (sliceGrowth r) (sliceBound r) G
+let p : ℝ → SchwartzMap ℝ ℂ := fun r => SchwartzMap.derivCLM ℝ ℂ (rows r)
+let pp : ℝ → SchwartzMap ℝ ℂ := fun r => SchwartzMap.derivCLM ℝ ℂ (p r)
+let H : ℝ → SchwartzMap ℝ ℂ := fun r => sl (D (D U)) r+(3/(r:ℂ)) • sl (D U) r+pp r
+let FT : SchwartzMap ℝ ℂ → SchwartzMap ℝ ℂ := SchwartzMap.fourierTransformCLM ℂ
+have ft1 (r xi : ℝ) : FT (sl (D U) r) xi=deriv (q xi) r := by
+ rw [hqr]
+ simp only [FT,SchwartzMap.fourierTransformCLM_apply,SchwartzMap.fourier_coe,Real.fourier_eq]
+ rfl
+have ft2 (r xi : ℝ) : FT (sl (D (D U)) r) xi=deriv (deriv (q xi)) r := by
+ rw [hqrr]
+ simp only [FT,SchwartzMap.fourierTransformCLM_apply,SchwartzMap.fourier_coe,Real.fourier_eq]
+ rfl
+have first (f : SchwartzMap ℝ ℂ) (xi : ℝ) :
+ FT (SchwartzMap.derivCLM ℝ ℂ f) xi=(2*(Real.pi:ℂ)*Complex.I*(xi:ℂ))*FT f xi := by
+ have pFun : ((SchwartzMap.derivCLM ℝ ℂ f) : ℝ → ℂ)=deriv f := rfl
+ have h := congrFun (Real.fourier_deriv f.integrable f.differentiable (SchwartzMap.derivCLM ℝ ℂ f).integrable) xi
+ rw [←pFun] at h
+ simpa only [FT,SchwartzMap.fourierTransformCLM_apply,SchwartzMap.fourier_coe,smul_eq_mul] using h
+have second (r xi : ℝ) : FT (pp r) xi=-(((2*Real.pi*xi)^2:ℝ):ℂ)*q xi r := by
+ rw [first,first,←hq]
+ push_cast
+ calc
+  _=Complex.I^2*(2*(Real.pi:ℂ)*(xi:ℂ))^2*q xi r := by ring
+  _=_ := by rw [Complex.I_sq];ring
+refine ⟨rows,q,H,hrows,hq,?_,?_,haxis⟩
+· intro r z;rfl
+· intro r hr xi
+  change FT (H r) xi=_
+  have hh : FT (H r)=FT (sl (D (D U)) r)+(3/(r:ℂ)) • FT (sl (D U) r)+FT (pp r) := by
+   simp only [H,FT,map_add,map_smul]
+  rw [hh]
+  simp only [add_apply,smul_apply,smul_eq_mul,ft1,ft2,second]
+  ring

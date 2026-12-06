@@ -1,0 +1,14 @@
+/local/brk/data/artifacts/attempt_d7dbf0aa0d8a46e791ca55c6dd8651a5/Candidate.lean:58:5: error: Type mismatch: After simplification, term
+  HasDerivAt.const_smul (↑(Real.fourierChar (-inner ℝ z xi))) (drow G s z)
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.instNormedAddCommGroup.toAddCommGroup
+    instInnerProductSpaceRealComplex.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (↑(Real.fourierChar (-inner ℝ z xi)) • fun s => G (s, z)) (↑(Real.fourierChar (-inner ℝ z xi)) * (D G) (s, z)) s
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.instNormedAddCommGroup.toAddCommGroup
+    instInnerProductSpaceRealComplex.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun x => ↑(Real.fourierChar (-inner ℝ z xi)) * G (x, z)) (↑(Real.fourierChar (-inner ℝ z xi)) * (D G) (s, z)) s
+/local/brk/data/artifacts/attempt_d7dbf0aa0d8a46e791ca55c6dd8651a5/Candidate.lean:89:75: error: `fun_prop` was unable to prove `Function.HasTemperateGrowth fun z => (r, z)`
+
+Issues:
+  No theorems found for `Prod.mk` in order to prove `Function.HasTemperateGrowth fun z => (r, z)`

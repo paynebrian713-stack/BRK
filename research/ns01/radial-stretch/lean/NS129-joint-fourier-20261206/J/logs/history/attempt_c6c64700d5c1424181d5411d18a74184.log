@@ -1,0 +1,18 @@
+/local/brk/data/artifacts/attempt_c6c64700d5c1424181d5411d18a74184/Candidate.lean:12:42: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integrable_pow_neg_integrablePower`
+/local/brk/data/artifacts/attempt_c6c64700d5c1424181d5411d18a74184/Candidate.lean:17:4: error: Type mismatch: After simplification, term
+  SchwartzMap.one_add_le_sup_seminorm_apply le_rfl le_rfl G (r, z)
+ has type
+  (1 + ‖(r, z)‖) ^ (k + N) * ‖(⇑(continuousMultilinearCurryFin0 ℝ (ℝ × ℝ) ℂ).symm ∘ ⇑G) (r, z)‖ ≤
+    2 ^ (k + N) * ((Finset.Iic (k + N, 0)).sup fun m => SchwartzMap.seminorm ℝ m.1 m.2) G
+but is expected to have type
+  (1 + ‖(r, z)‖) ^ (k + N) * ‖G (r, z)‖ ≤
+    2 ^ (k + N) * ((Finset.Iic (k + N, 0)).sup fun m => SchwartzMap.seminorm ℝ m.1 m.2) G
+/local/brk/data/artifacts/attempt_c6c64700d5c1424181d5411d18a74184/Candidate.lean:19:44: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (ℝ × ℕ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/local/brk/data/artifacts/attempt_c6c64700d5c1424181d5411d18a74184/Candidate.lean:19:26: error: failed to prove positivity/nonnegativity/nonzeroness
+/local/brk/data/artifacts/attempt_c6c64700d5c1424181d5411d18a74184/Candidate.lean:48:14: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.hasDerivAt_integral_of_dominated_loc_of_deriv_le`
+/local/brk/data/artifacts/attempt_c6c64700d5c1424181d5411d18a74184/Candidate.lean:67:52: error: type expected, got
+  (ContDiff ℝ : WithTop ℕ∞ → (?m.704 → ?m.707) → Prop)
+/local/brk/data/artifacts/attempt_c6c64700d5c1424181d5411d18a74184/Candidate.lean:67:63: error: expected token
