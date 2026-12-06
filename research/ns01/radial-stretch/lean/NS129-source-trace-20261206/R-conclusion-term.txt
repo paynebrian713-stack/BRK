@@ -1,0 +1,5 @@
+∀ v : SchwartzMap ℝ ℂ,deriv v 0=0 → ∀ k : ℝ,
+let L : ℝ → ℂ := fun r => deriv (deriv v) r+3*(deriv v r/(r:ℂ))-((k^2:ℝ):ℂ)*v r
+let radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)
+MeasureTheory.MemLp L 2 radial →
+∀ x : ℝ,0≤x → 3*k^2*‖v x‖^2≤(MeasureTheory.eLpNorm L 2 radial).toReal^2

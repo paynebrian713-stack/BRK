@@ -1,0 +1,8 @@
+∀ f : SchwartzMap ℝ ℂ,
+let p : SchwartzMap ℝ ℂ := SchwartzMap.derivCLM ℝ ℂ f
+let fh : SchwartzMap ℝ ℂ := SchwartzMap.fourierTransformCLM ℂ f
+let ph : SchwartzMap ℝ ℂ := SchwartzMap.fourierTransformCLM ℂ p
+let M : ℝ → ℂ := fun xi => ((2*Real.pi*xi:ℝ):ℂ)*fh xi
+(∀ xi : ℝ,ph xi=Complex.I*M xi) ∧
+MeasureTheory.Integrable (fun xi : ℝ => ‖ph xi‖^2) ∧
+(∫ xi : ℝ,‖ph xi‖^2)=(∫ z : ℝ,‖deriv f z‖^2)

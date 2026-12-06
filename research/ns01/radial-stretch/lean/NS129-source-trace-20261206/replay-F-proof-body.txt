@@ -1,0 +1,22 @@
+intro f
+let p : SchwartzMap ℝ ℂ := SchwartzMap.derivCLM ℝ ℂ f
+let fh : SchwartzMap ℝ ℂ := SchwartzMap.fourierTransformCLM ℂ f
+let ph : SchwartzMap ℝ ℂ := SchwartzMap.fourierTransformCLM ℂ p
+let M : ℝ → ℂ := fun xi => ((2*Real.pi*xi:ℝ):ℂ)*fh xi
+let n2 : (ℝ → ℂ) → ℝ := fun g => (MeasureTheory.eLpNorm g 2 MeasureTheory.volume).toReal
+have fd (xi : ℝ) : ph xi=(2*(Real.pi:ℂ)*Complex.I*(xi:ℂ))*fh xi := by
+ have pFun : (p : ℝ → ℂ)=deriv f := rfl
+ have hh := congrFun (Real.fourier_deriv f.integrable f.differentiable p.integrable) xi
+ rw [←pFun] at hh
+ simpa only [ph,fh,SchwartzMap.fourierTransformCLM_apply,SchwartzMap.fourier_coe,smul_eq_mul] using hh
+have point (xi : ℝ) : ph xi=Complex.I*M xi := by
+ rw [fd]
+ dsimp only [M]
+ push_cast
+ ring
+have iph : MeasureTheory.Integrable (fun xi : ℝ => ‖ph xi‖^2) :=
+ (MeasureTheory.memLp_two_iff_integrable_sq_norm ph.continuous.aestronglyMeasurable).1 (ph.memLp 2)
+have normPoint (xi : ℝ) : ‖ph xi‖^2=‖M xi‖^2 := by rw [point];simp [norm_mul]
+have ep : (∫ xi : ℝ,‖ph xi‖^2)=(∫ z : ℝ,‖deriv f z‖^2) :=
+ SchwartzMap.integral_norm_sq_fourier p
+exact ⟨point,iph,ep⟩

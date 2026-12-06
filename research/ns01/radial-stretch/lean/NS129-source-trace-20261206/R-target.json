@@ -1,0 +1,13 @@
+{
+  "kind": "lean_goal",
+  "imports": [
+    "Mathlib.Analysis.Distribution.SchwartzSpace.Deriv",
+    "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+    "Mathlib.MeasureTheory.Function.L2Space",
+    "Mathlib.Analysis.Calculus.Deriv.Mul",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.Complex.Trigonometric",
+    "Mathlib.Tactic"
+  ],
+  "term": "∀ v : SchwartzMap ℝ ℂ,deriv v 0=0 → ∀ k : ℝ,\nlet L : ℝ → ℂ := fun r => deriv (deriv v) r+3*(deriv v r/(r:ℂ))-((k^2:ℝ):ℂ)*v r\nlet radial : MeasureTheory.Measure ℝ := (MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))).withDensity (fun r => ENNReal.ofReal r)\nMeasureTheory.MemLp L 2 radial →\n∀ x : ℝ,0≤x → 3*k^2*‖v x‖^2≤(MeasureTheory.eLpNorm L 2 radial).toReal^2\n"
+}

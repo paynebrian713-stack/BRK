@@ -1,0 +1,131 @@
+classical
+intro U ha
+dsimp only
+let R1 : ℝ×ℝ → ℂ := fun x => fderiv ℝ U x (1,0)
+let R2 : ℝ×ℝ → ℂ := fun x => fderiv ℝ R1 x (1,0)
+let Z1 : ℝ×ℝ → ℂ := fun x => fderiv ℝ U x (0,1)
+let Z2 : ℝ×ℝ → ℂ := fun x => fderiv ℝ Z1 x (0,1)
+let Q : ℝ×ℝ → ℂ := fun x => if x.1=0 then R2 x else R1 x/(x.1:ℂ)
+let HP : ℝ×ℝ → ℂ := fun x => R2 x+3*Q x+Z2 x
+let m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))
+let radial : MeasureTheory.Measure ℝ := m0.withDensity (fun r => ENNReal.ofReal r)
+let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume
+obtain ⟨H,hrow,sm,measP,memP,intP,cs,measS,memS,intS,intEq,normEq,haxis,hpos,zz⟩ := fullS U ha
+obtain ⟨rows,q,H0,rowsEq,qEq,h0row,h0op,qAxisCond⟩ := fullO U
+have qAxis : ∀ xi : ℝ,deriv (q xi) 0=0 := qAxisCond ha
+let HS : ℝ×ℝ → ℂ := fun x => SchwartzMap.fourierTransformCLM ℂ (H x.1) x.2
+let L : ℝ → ℝ → ℂ := fun xi r => deriv (deriv (q xi)) r+3*(deriv (q xi) r/(r:ℂ))-(((2*Real.pi*xi)^2:ℝ):ℂ)*q xi r
+let omega : ℝ → ℝ := fun xi => 2*Real.pi*xi
+let V : ℝ → ℝ → ℂ := fun r z => deriv (rows r) z
+let n2 : (ℝ×ℝ → ℂ) → ℝ := fun g => (MeasureTheory.eLpNorm g 2 mu).toReal
+let nz : (ℝ → ℂ) → ℝ := fun g => (MeasureTheory.eLpNorm g 2 MeasureTheory.volume).toReal
+have vEq (r z : ℝ) : V r z=Z1 (r,z) := by
+ have rf : (rows r : ℝ → ℂ)=(fun w : ℝ => U (r,w)) := funext (rowsEq r)
+ have hp : HasDerivAt (fun w : ℝ => (r,w)) (0,1) z :=
+  (hasDerivAt_const z r).prodMk (hasDerivAt_id z)
+ have hd := U.differentiableAt.hasFDerivAt.comp_hasDerivAt z hp
+ exact (congrArg (fun f : ℝ → ℂ => deriv f z) rf).trans hd.deriv
+have axial (r z : ℝ) : deriv (deriv (rows r)) z=Z2 (r,z) := by
+ have rf : (rows r : ℝ → ℂ)=(fun w : ℝ => U (r,w)) := funext (rowsEq r)
+ exact (congrArg (fun f : ℝ → ℂ => deriv (deriv f) z) rf).trans (zz r z).symm
+have rowSame (r : ℝ) (hr : 0<r) : H r=H0 r := by
+ apply DFunLike.ext
+ intro z
+ calc
+  _=HP (r,z) := hrow r z
+  _=R2 (r,z)+3*(R1 (r,z)/(r:ℂ))+Z2 (r,z) := hpos r hr z
+  _=H0 r z := by rw [h0row,axial];ring
+have opEq (r : ℝ) (hr : 0<r) (xi : ℝ) : HS (r,xi)=L xi r := by
+ change SchwartzMap.fourierTransformCLM ℂ (H r) xi=L xi r
+ rw [rowSame r hr]
+ exact h0op r hr xi
+have pos0 : ∀ᵐ r : ℝ ∂m0,0<r := MeasureTheory.ae_restrict_mem measurableSet_Ioi
+have pos : ∀ᵐ r : ℝ ∂radial,0<r :=
+ (MeasureTheory.withDensity_absolutelyContinuous m0 (fun r => ENNReal.ofReal r)).ae_le pos0
+have normSq {alpha : Type} [MeasurableSpace alpha] (nu : MeasureTheory.Measure alpha)
+ (g : alpha → ℂ) (hg : MeasureTheory.MemLp g 2 nu) :
+ (MeasureTheory.eLpNorm g 2 nu).toReal^2=∫ x : alpha,‖g x‖^2 ∂nu := by
+ rw [←MeasureTheory.Lp.norm_toLp g hg]
+ calc
+  ‖hg.toLp g‖^2=inner ℝ (hg.toLp g) (hg.toLp g) := (real_inner_self_eq_norm_sq _).symm
+  _=_ := by
+   rw [MeasureTheory.L2.inner_def]
+   apply MeasureTheory.integral_congr_ae
+   filter_upwards [hg.coeFn_toLp] with x hx
+   simp only [hx,real_inner_self_eq_norm_sq]
+have trace : ∀ r : ℝ,0≤r → MeasureTheory.MemLp (V r) 2 MeasureTheory.volume ∧
+ 3*nz (V r)^2≤n2 HP^2 ∧ nz (V r)≤n2 HP/Real.sqrt 3 ∧ nz (V r)≤n2 HP/Real.sqrt 2 := by
+ intro r hr
+ let pR : SchwartzMap ℝ ℂ := SchwartzMap.derivCLM ℝ ℂ (rows r)
+ let phR : SchwartzMap ℝ ℂ := SchwartzMap.fourierTransformCLM ℂ pR
+ obtain ⟨point,iph,ep⟩ := fullF (rows r)
+ have memV : MeasureTheory.MemLp (V r) 2 MeasureTheory.volume := pR.memLp 2 MeasureTheory.volume
+ have specRows : ∀ᵐ xi : ℝ,MeasureTheory.Integrable (fun s : ℝ => ‖HS (s,xi)‖^2) radial :=
+  MeasureTheory.Integrable.prod_left_ae
+   (μ:=radial) (ν:=(MeasureTheory.volume : MeasureTheory.Measure ℝ))
+   (f:=fun x : ℝ×ℝ => ‖HS x‖^2) intS
+ have per : ∀ᵐ xi : ℝ,3*‖phR xi‖^2≤∫ s : ℝ,‖HS (s,xi)‖^2 ∂radial := by
+  filter_upwards [specRows] with xi hxi
+  have same : L xi=ᵐ[radial] (fun s : ℝ => HS (s,xi)) := by
+   filter_upwards [pos] with s hsp
+   exact (opEq s hsp xi).symm
+  have ch : Continuous (fun s : ℝ => HS (s,xi)) := cs.comp (continuous_id.prodMk continuous_const)
+  have mh : MeasureTheory.MemLp (fun s : ℝ => HS (s,xi)) 2 radial :=
+   (MeasureTheory.memLp_two_iff_integrable_sq_norm ch.measurable.aestronglyMeasurable).2 hxi
+  have mLc : MeasureTheory.MemLp (L xi) 2 radial := mh.congr same.symm
+  have hs : 3*(omega xi)^2*‖q xi r‖^2≤(MeasureTheory.eLpNorm (L xi) 2 radial).toReal^2 :=
+   fullR (q xi) (qAxis xi) (omega xi) mLc r hr
+  have normEL : (MeasureTheory.eLpNorm (L xi) 2 radial).toReal^2=∫ s : ℝ,‖HS (s,xi)‖^2 ∂radial :=
+   (normSq radial (L xi) mLc).trans (MeasureTheory.integral_congr_ae
+    (same.fun_comp (fun v : ℂ => ‖v‖^2)))
+  have pn : ‖phR xi‖^2=(omega xi)^2*‖q xi r‖^2 := by
+   rw [show phR xi=Complex.I*(((omega xi:ℝ):ℂ)*SchwartzMap.fourierTransformCLM ℂ (rows r) xi) from point xi]
+   rw [←qEq r xi]
+   simp [norm_mul,mul_pow,Complex.norm_real,Real.norm_eq_abs,sq_abs]
+  calc
+   _=3*((omega xi)^2*‖q xi r‖^2) := congrArg (fun v : ℝ => 3*v) pn
+   _=3*(omega xi)^2*‖q xi r‖^2 := by ring
+   _≤_ := hs.trans_eq normEL
+ have iX : MeasureTheory.Integrable (fun xi : ℝ => ∫ s : ℝ,‖HS (s,xi)‖^2 ∂radial) :=
+  MeasureTheory.Integrable.integral_prod_right
+   (μ:=radial) (ν:=(MeasureTheory.volume : MeasureTheory.Measure ℝ))
+   (f:=fun x : ℝ×ℝ => ‖HS x‖^2) intS
+ have tot : (∫ xi : ℝ,(∫ s : ℝ,‖HS (s,xi)‖^2 ∂radial))=n2 HP^2 :=
+  (MeasureTheory.integral_prod_symm (fun x : ℝ×ℝ => ‖HS x‖^2) intS).symm.trans
+   (intEq.trans (normSq mu HP memP).symm)
+ have combined : 3*(∫ xi : ℝ,‖phR xi‖^2)≤n2 HP^2 := by
+  have hh := MeasureTheory.integral_mono_ae (iph.const_mul 3) iX per
+  rw [MeasureTheory.integral_const_mul,tot] at hh
+  exact hh
+ have sq3 : 3*nz (V r)^2≤n2 HP^2 := by
+  change 3*(MeasureTheory.eLpNorm (V r) 2 MeasureTheory.volume).toReal^2≤_
+  rw [normSq MeasureTheory.volume (V r) memV]
+  rw [←ep]
+  exact combined
+ have hnV : 0≤nz (V r) := ENNReal.toReal_nonneg
+ have hnH : 0≤n2 HP := ENNReal.toReal_nonneg
+ have root3 : (Real.sqrt (3:ℝ))^2=3 := Real.sq_sqrt (by norm_num)
+ have root2 : (Real.sqrt (2:ℝ))^2=2 := Real.sq_sqrt (by norm_num)
+ have h3 : 0<Real.sqrt (3:ℝ) := Real.sqrt_pos.2 (by norm_num)
+ have h2 : 0<Real.sqrt (2:ℝ) := Real.sqrt_pos.2 (by norm_num)
+ have b3 : nz (V r)≤n2 HP/Real.sqrt 3 := by
+  apply (le_div_iff₀ h3).2
+  apply (sq_le_sq₀ (mul_nonneg hnV h3.le) hnH).1
+  rw [mul_pow,root3]
+  nlinarith only [sq3]
+ have sq2 : 2*nz (V r)^2≤n2 HP^2 := by nlinarith only [sq3,sq_nonneg (nz (V r))]
+ have b2 : nz (V r)≤n2 HP/Real.sqrt 2 := by
+  apply (le_div_iff₀ h2).2
+  apply (sq_le_sq₀ (mul_nonneg hnV h2.le) hnH).1
+  rw [mul_pow,root2]
+  nlinarith only [sq2]
+ exact ⟨memV,sq3,b3,b2⟩
+have actualTrace : ∀ r : ℝ,0≤r →
+ MeasureTheory.MemLp (fun z : ℝ => Z1 (r,z)) 2 MeasureTheory.volume ∧
+ 3*nz (fun z : ℝ => Z1 (r,z))^2≤n2 HP^2 ∧
+ nz (fun z : ℝ => Z1 (r,z))≤n2 HP/Real.sqrt 3 ∧ nz (fun z : ℝ => Z1 (r,z))≤n2 HP/Real.sqrt 2 := by
+ intro r hr
+ have ev : V r=(fun z : ℝ => Z1 (r,z)) := funext (vEq r)
+ rw [←ev]
+ exact trace r hr
+exact ⟨rows,q,H,hrow,sm,measP,memP,intP,cs,measS,memS,intS,intEq,normEq,haxis,hpos,zz,rowsEq,qEq,qAxis,opEq,vEq,actualTrace⟩

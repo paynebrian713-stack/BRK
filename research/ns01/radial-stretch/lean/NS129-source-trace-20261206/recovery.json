@@ -1,0 +1,28 @@
+{
+  "research_id": "NS_INTERACTION_DEV_V01",
+  "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b",
+  "preparation_task_id": "lean_52a4cbe8a72943688f503a89ba03121b",
+  "target_sha256": "215c14ff15b65c09e52fdb00bd3650de460e927f8ab99bd83633535dd8f15ff1",
+  "last_confirmed_revision": "4a7a682d2301903f91a85267e585b313f27f3583fd5b2726101146e5e5e81190",
+  "last_confirmed_task_id": "lean_929d01c0735c467199bf3805715d7184",
+  "save_request_id": "NS129-source-trace-T-v4-save",
+  "save_expected_parent": "4a7a682d2301903f91a85267e585b313f27f3583fd5b2726101146e5e5e81190",
+  "save_source_path": "uncertain-save-source.txt",
+  "save_source_sha256": "44d4c5648b2654b4c0bbd0fcd144fa3e142a136decfdcd7b9738aaf90d10875b",
+  "save_response": "UNAVAILABLE/connection timeout",
+  "save_effect": null,
+  "read_recovery": [
+    "get_lean_workspace timed out",
+    "find_lean_tasks for v4 explore timed out",
+    "later get_lean_workspace returned Session terminated"
+  ],
+  "subsequent_client_run_response_received": false,
+  "existing_deployment_readonly_connect_check": "DNS resolution failed; no redeployment or service mutation performed",
+  "next_action": [
+    "Restore BRK connection without changing verifier/SDK/limits",
+    "Read workspace and exact CAS revision; recover v4 save by original request before any mutation",
+    "Compare uncertain saved source with local T candidate; local corrected source has not been run",
+    "Save a new revision using the actual current expected_parent and a fresh request ID; run Explore and Formal under original limits",
+    "Fetch all actual attempts/artifacts and refresh contract/head/current evidence before upgrading scope"
+  ]
+}
