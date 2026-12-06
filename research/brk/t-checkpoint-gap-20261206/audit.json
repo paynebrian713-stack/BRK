@@ -1,0 +1,254 @@
+{
+  "classification": "retrospective operational observations; no new mathematical or Formal acceptance",
+  "repository_input": "d474cd3750c35d33caaccca4261da6c86e196839",
+  "export_created_utc": "2026-12-06T14:59:47.391549+00:00",
+  "authorization": {
+    "date": "2026-12-06 Asia/Shanghai",
+    "source": "Explicit user reply in this chat",
+    "approved_action": "Restore BRK verification service under the prepared plan",
+    "max_new_nodes": 1,
+    "lease_hours": 4,
+    "disk_increment_budget_GiB": 20,
+    "backup_first_read_only": true,
+    "sdk_and_verifier_limits_unchanged": true,
+    "automatic_extension_authorized": false,
+    "unrelated_experiment_changes_authorized": false
+  },
+  "recovery_node": {
+    "experiment_id": "1260283e-cb69-49f2-a6ad-46dcaa3dbc79",
+    "name": "brk-tfix-1206",
+    "allocation_http_status": 201,
+    "allocation_posts": 1,
+    "expires_utc": "2026-12-06T18:01:51Z",
+    "expires_Asia_Shanghai": "2026-12-07T02:01:51+08:00",
+    "latest_node_observation_utc": "2026-12-06T14:59:03.577410+00:00",
+    "latest_observed_node_state": {
+      "urn": "urn:publicid:IDN+emulab.net+authority+cm",
+      "client_id": "node0",
+      "hostname": "<notyet>",
+      "ipv4": "<notyet>",
+      "status": "created",
+      "state": "stopped",
+      "rawstate": "PXEWAIT",
+      "startup_status": null
+    },
+    "normal_start_last_response": {
+      "error": "Experiment is busy, cannot lock it. Please try again later\n",
+      "errors": null,
+      "code": 400
+    },
+    "ssh_authenticated": false,
+    "node_preflight_executed": false
+  },
+  "checkpoint": {
+    "name": "snapshot-20261206T123013Z",
+    "manifest_sha256": "deb12d42f8573b6391275c4eaa384408d4ca2e7ae0f2691b5fe2a6a230c3c0ac",
+    "snapshot_label_is_not_cross_database_transaction_time": true,
+    "source_read_only": true,
+    "databases": {
+      "research.sqlite3": {
+        "sha256": "35c409efcffb756786c3884572ebf07f6e6459ee51fb05875b39d55991d67fff",
+        "size": 425984,
+        "integrity_check": "ok",
+        "counts_match": true
+      },
+      "tasks.db": {
+        "sha256": "4f767c88f8079665b80f8f8e08d50dd13246421d4d88ee3da47a1bc81e903f16",
+        "size": 87953408,
+        "integrity_check": "ok",
+        "counts_match": true
+      },
+      "legacy.sqlite3": {
+        "sha256": "ccd3f21ebf9e8207d105e913d841f366cf7d986ba7e99d3551281709825ef2dc",
+        "size": 237568,
+        "integrity_check": "ok",
+        "counts_match": true
+      }
+    },
+    "artifacts": {
+      "checked_at": "2026-12-06T14:43:16Z",
+      "read_only": true,
+      "artifact_entries": 12881,
+      "declared_total_bytes": 1378960759,
+      "verified_count": 12881,
+      "verified_bytes": 1378960759,
+      "failures": [],
+      "complete": true,
+      "time_budget_seconds": 150,
+      "elapsed_seconds": 132.77361215651035
+    },
+    "database_artifact_manifest_binding_mismatches": 0,
+    "database_table_counts": {
+      "research.sqlite3": {
+        "research": 3,
+        "candidates": 22,
+        "jobs": 3,
+        "transport_certificates": 0,
+        "transport_revocations": 0,
+        "intuition_events": 56,
+        "router_state": 10,
+        "router_actions": 10,
+        "router_receipts": 0,
+        "router_costs": 10
+      },
+      "tasks.db": {
+        "m5_workspaces": 134,
+        "m5_revisions": 613,
+        "tasks": 0,
+        "m3_meta": 6,
+        "m3_budgets": 2,
+        "m3_tasks": 893,
+        "sqlite_sequence": 1,
+        "m3_declarations": 946,
+        "m3_attempts": 902,
+        "m3_stages": 2011,
+        "m3_retries": 9,
+        "m3_artifacts": 12841
+      },
+      "legacy.sqlite3": {
+        "tasks": 10
+      }
+    }
+  },
+  "frozen_T": {
+    "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b",
+    "research_id": "NS_INTERACTION_DEV_V01",
+    "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+    "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+    "target_term_sha256": "215c14ff15b65c09e52fdb00bd3650de460e927f8ab99bd83633535dd8f15ff1",
+    "target_term_bytes": 2214,
+    "imports_count": 8,
+    "archived_target_equals_published_target": true,
+    "archived_latest_revision": "73c630b783abbacbe82dd23bfe4d2c916d45bbbaae03f45f1398b630278f80d3",
+    "archived_tasks": [
+      {
+        "id": "lean_52a4cbe8a72943688f503a89ba03121b",
+        "research": "NS_INTERACTION_DEV_V01",
+        "request": "m5p_bedaf9ceea7c405785b0fd680506ab3b",
+        "state": "goal-prepared",
+        "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+        "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+        "current_attempt": "attempt_7fcf18fff82d473899e66848297800f3",
+        "present": true,
+        "attempts": [
+          {
+            "id": "attempt_7fcf18fff82d473899e66848297800f3",
+            "ordinal": 1,
+            "state": "goal-prepared",
+            "started": 1796559791.3213196,
+            "ended": 1796559860.512421,
+            "charged_wall": 69.2163443149766,
+            "charged_cpu": 36.345418,
+            "measurement_complete": 1
+          }
+        ]
+      },
+      {
+        "id": "lean_21dacbde75fb44eb94386e862a4a6901",
+        "research": "NS_INTERACTION_DEV_V01",
+        "request": "NS129-source-trace-T-v1-explore",
+        "state": "resource-limit",
+        "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+        "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+        "current_attempt": "attempt_cd95acf70a424e5d83a7ea6f9ee0e031",
+        "present": true,
+        "attempts": [
+          {
+            "id": "attempt_cd95acf70a424e5d83a7ea6f9ee0e031",
+            "ordinal": 1,
+            "state": "resource-limit",
+            "started": 1796559921.7273276,
+            "ended": 1796559984.7899525,
+            "charged_wall": 63.09208677907009,
+            "charged_cpu": 57.476218,
+            "measurement_complete": 1
+          }
+        ]
+      },
+      {
+        "id": "lean_f5955551895840149c958b6348a1e719",
+        "research": "NS_INTERACTION_DEV_V01",
+        "request": "NS129-source-trace-T-v2-explore",
+        "state": "resource-limit",
+        "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+        "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+        "current_attempt": "attempt_a0e0d289fbcf42809b077814c91a4ce8",
+        "present": true,
+        "attempts": [
+          {
+            "id": "attempt_a0e0d289fbcf42809b077814c91a4ce8",
+            "ordinal": 1,
+            "state": "resource-limit",
+            "started": 1796560058.9573514,
+            "ended": 1796560122.15398,
+            "charged_wall": 63.21972413395997,
+            "charged_cpu": 57.471157,
+            "measurement_complete": 1
+          }
+        ]
+      },
+      {
+        "id": "lean_929d01c0735c467199bf3805715d7184",
+        "present": false
+      }
+    ],
+    "latest_candidate_sha256": "8a83cb87a8a813764c3daba4910b18e05709a986051c129f7ab78e15019cae12",
+    "latest_candidate_bytes": 62421,
+    "latest_candidate_saved_or_executed_this_turn": false
+  },
+  "known_missing_T_tail": {
+    "revision_hash": "4a7a682d2301903f91a85267e585b313f27f3583fd5b2726101146e5e5e81190",
+    "revision_parent": "73c630b783abbacbe82dd23bfe4d2c916d45bbbaae03f45f1398b630278f80d3",
+    "revision_request_id": "NS129-source-trace-T-v3-save",
+    "revision_created_unix": 1796560260.156286,
+    "revision_content_address_recomputed": true,
+    "source_sha256": "6da91cef968f757472dec793c8e1b68f70b4fe46d61c78369799742bd8739989",
+    "task_id": "lean_929d01c0735c467199bf3805715d7184",
+    "task_request_id": "NS129-source-trace-T-v3-explore",
+    "task_state_at_client_acquisition": "unverified",
+    "attempt_id": "attempt_52d0584885a5457589a70c85f6bd87c5",
+    "charged_wall_seconds": 36.12531669798773,
+    "charged_cpu_seconds": 31.340226,
+    "measurement_complete": true,
+    "present_in_checkpoint": false,
+    "present_in_client_export": true,
+    "client_export_sha256": "abaf5f3c57308d2c481802014b8d4c304c55ca23c408982edb6158134ee86467",
+    "client_currentness_is_historical": true
+  },
+  "unknown_v4_save": {
+    "request_id": "NS129-source-trace-T-v4-save",
+    "expected_parent": "4a7a682d2301903f91a85267e585b313f27f3583fd5b2726101146e5e5e81190",
+    "submitted_source_sha256": "44d4c5648b2654b4c0bbd0fcd144fa3e142a136decfdcd7b9738aaf90d10875b",
+    "conditional_content_address_if_committed": "3c81675dd3070e6ef54fc86bf0646baeeb7ccd9c18b1c9d6e4661a98ce7e4037",
+    "presence_in_checkpoint": false,
+    "effect_after_checkpoint": "unknown; absence in this earlier checkpoint does not settle the timed-out save",
+    "proof_attempt_inferred": false
+  },
+  "usage": {
+    "T_in_checkpoint_cpu_seconds": "151.292793",
+    "T_known_missing_cpu_seconds": "31.340226",
+    "T_total_confirmed_cpu_seconds": "182.633019",
+    "T_total_confirmed_attempts": 4,
+    "T_formal_attempts": 0,
+    "snapshot_research_recorded_usage": {
+      "attempts": 861,
+      "charged_wall": 39909.8744929997,
+      "charged_cpu": 28083.010987,
+      "incomplete_measurements": 1
+    },
+    "snapshot_research_recorded_usage_is_complete": false,
+    "later_global_tail_completeness": "unknown",
+    "usage_reset_performed": false
+  },
+  "outcome": {
+    "backup_byte_integrity_passed": true,
+    "full_latest_production_history_recovered": false,
+    "production_cutover": false,
+    "runtime_or_sdk_changed": false,
+    "new_Lean_execution": false,
+    "new_Formal_acceptance": false,
+    "debt_payment_count": 0,
+    "third_party_support_message_sent": false,
+    "status": "production restoration held for missing tail and node provisioning; support draft awaits separate message authorization"
+  }
+}
