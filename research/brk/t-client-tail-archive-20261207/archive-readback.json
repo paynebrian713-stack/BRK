@@ -1,0 +1,153 @@
+{
+  "classification": "retrospective private client archive and separate readback; no production recovery acceptance",
+  "source_commit": "29da3cb6b75b6aac0ed024be790dbb41d39e03fa",
+  "archive_id": "T-client-tail-20261207-b09c748643d786e23718",
+  "copy": {
+    "checked_at": "2026-12-06T17:50:29Z",
+    "already_present": false,
+    "old_LATEST_unchanged": true,
+    "server_ledger_written": false,
+    "new_Lean_execution": false,
+    "operator_wall_seconds": 4.125
+  },
+  "readback": {
+    "verified_at_utc": "2026-12-06T17:52:03Z",
+    "archive_id": "T-client-tail-20261207-b09c748643d786e23718",
+    "inventory_sha256": "ebcc5bb90e8a48f813c7c2f73864e01a550b39dd13131f8c7903aeb7dff347f1",
+    "files": [
+      {
+        "name": "T-diagnostic-v4.txt",
+        "bytes": 21357,
+        "sha256": "44d4c5648b2654b4c0bbd0fcd144fa3e142a136decfdcd7b9738aaf90d10875b"
+      },
+      {
+        "name": "T-execution-v3.json",
+        "bytes": 40044,
+        "sha256": "abaf5f3c57308d2c481802014b8d4c304c55ca23c408982edb6158134ee86467"
+      },
+      {
+        "name": "T-proof-body.txt",
+        "bytes": 62421,
+        "sha256": "8a83cb87a8a813764c3daba4910b18e05709a986051c129f7ab78e15019cae12"
+      },
+      {
+        "name": "T-stem.txt",
+        "bytes": 2214,
+        "sha256": "215c14ff15b65c09e52fdb00bd3650de460e927f8ab99bd83633535dd8f15ff1"
+      },
+      {
+        "name": "T-target.json",
+        "bytes": 2705,
+        "sha256": "409fb8c16290d1b49d1fd24f432181189fdc9360831f23c79747e4bdfc532d3a"
+      }
+    ],
+    "total_file_bytes": 128741,
+    "content_address_and_known_cpu_match": true,
+    "original_LATEST_and_manifest_unchanged": true,
+    "verification_read_only": true,
+    "server_history_imported": false,
+    "current_acceptance_established": false,
+    "new_Lean_execution": false,
+    "operator_wall_seconds": 3.3440000000009604
+  },
+  "platform_observations": [
+    {
+      "kind": "old",
+      "checked_at": "2026-12-06T17:52:00.561Z",
+      "http_status": 404,
+      "read_only": true,
+      "error": "No such experiment"
+    },
+    {
+      "kind": "recovery",
+      "checked_at": "2026-12-06T17:52:03.587Z",
+      "http_status": 200,
+      "read_only": true,
+      "id": "1260283e-cb69-49f2-a6ad-46dcaa3dbc79",
+      "name": "brk-tfix-1206",
+      "status": "failed",
+      "started_at": "2026-12-06T14:01:59Z",
+      "expires_at": "2026-12-06T18:01:51Z"
+    },
+    {
+      "kind": "node",
+      "checked_at": "2026-12-06T17:52:00.574Z",
+      "http_status": 200,
+      "read_only": true,
+      "status": "created",
+      "state": "stopped",
+      "rawstate": "PXEWAIT",
+      "hostname": "<notyet>",
+      "ipv4": "<notyet>"
+    },
+    {
+      "kind": "active",
+      "checked_at": "2026-12-06T17:52:01.206Z",
+      "http_status": 200,
+      "read_only": true,
+      "returned": 2,
+      "matching_BRK": [
+        {
+          "id": "1260283e-cb69-49f2-a6ad-46dcaa3dbc79",
+          "name": "brk-tfix-1206",
+          "status": "failed",
+          "expires_at": "2026-12-06T18:01:51Z",
+          "creator": "lvtao"
+        }
+      ]
+    }
+  ],
+  "normal_controls": [
+    {
+      "operation": "start",
+      "attempted_at_utc": "2026-12-06T17:40:43.731Z",
+      "response_observed_utc_unix": 1796578848.3542092,
+      "http_status": 200,
+      "node_state_in_response": {
+        "urn": "urn:publicid:IDN+emulab.net+authority+cm",
+        "client_id": "node0",
+        "hostname": "<notyet>",
+        "ipv4": "<notyet>",
+        "status": "created",
+        "state": "stopped",
+        "rawstate": "PXEWAIT",
+        "startup_status": null
+      },
+      "new_allocation": false,
+      "lease_extended": false
+    },
+    {
+      "operation": "reboot",
+      "attempted_at_utc": "2026-12-06T17:45:37.134Z",
+      "response_observed_utc_unix": 1796579141.8677516,
+      "http_status": 200,
+      "node_state_in_response": {
+        "urn": "urn:publicid:IDN+emulab.net+authority+cm",
+        "client_id": "node0",
+        "hostname": "<notyet>",
+        "ipv4": "<notyet>",
+        "status": "created",
+        "state": "stopped",
+        "rawstate": "PXEWAIT",
+        "startup_status": null
+      },
+      "new_allocation": false,
+      "lease_extended": false
+    }
+  ],
+  "BRK_refresh": {
+    "state": "unavailable",
+    "transport_http_status": 429,
+    "current_head_confirmed": false
+  },
+  "known_T_cpu_seconds": "182.633019",
+  "known_v3_cpu_seconds": "31.340226",
+  "unknown_global_tail_preserved": true,
+  "SDK_or_verifier_modified": false,
+  "new_Lean_execution": false,
+  "new_Formal_acceptance": false,
+  "production_cutover": false,
+  "production_debt_payment_count": 0,
+  "third_party_message_sent": false,
+  "operator_CPU_seconds": null
+}
