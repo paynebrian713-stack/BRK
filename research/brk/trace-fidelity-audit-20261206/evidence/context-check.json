@@ -1,0 +1,587 @@
+{
+  "scope": "raw state snapshots and eight-field comparisons; accepted independent task is not root settlement",
+  "NS": {
+    "before": {
+      "research_id": "NS_INTERACTION_DEV_V01",
+      "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "revision": 1,
+      "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported",
+      "target": "consumer-control",
+      "external_assumptions": [],
+      "debts": [
+        {
+          "goal": "ActualConsumerInteractionEstimate",
+          "history": false,
+          "name": "consumer-control",
+          "recoveries": [],
+          "status": "not-individually-certified"
+        },
+        {
+          "goal": "CommutatorControl",
+          "history": false,
+          "name": "commutator",
+          "recoveries": [],
+          "status": "not-individually-certified"
+        },
+        {
+          "goal": "NonDuplicatedJointPayment",
+          "history": false,
+          "name": "joint-budget",
+          "recoveries": [],
+          "status": "not-individually-certified"
+        },
+        {
+          "goal": "UniformScaleBound",
+          "history": false,
+          "name": "scale-uniformity",
+          "recoveries": [],
+          "status": "not-individually-certified"
+        },
+        {
+          "goal": "TypedAnalyticCertificateBinding",
+          "history": false,
+          "name": "formal-binding",
+          "recoveries": [],
+          "status": "not-individually-certified"
+        }
+      ],
+      "consumers": [],
+      "payments": [],
+      "budget": {},
+      "verified_results": [],
+      "candidate_count": 19,
+      "source_record": "contract",
+      "verified_results_limit": 20,
+      "compression_audit": "not-formally-verified",
+      "excluded_routes": [],
+      "excluded_routes_note": "failed proof attempts are not mathematical counterexamples"
+    },
+    "after": {
+      "research_id": "NS_INTERACTION_DEV_V01",
+      "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+      "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+      "revision": 1,
+      "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported",
+      "target": "consumer-control",
+      "external_assumptions": [],
+      "debts": [
+        {
+          "goal": "ActualConsumerInteractionEstimate",
+          "history": false,
+          "name": "consumer-control",
+          "recoveries": [],
+          "status": "not-individually-certified"
+        },
+        {
+          "goal": "CommutatorControl",
+          "history": false,
+          "name": "commutator",
+          "recoveries": [],
+          "status": "not-individually-certified"
+        },
+        {
+          "goal": "NonDuplicatedJointPayment",
+          "history": false,
+          "name": "joint-budget",
+          "recoveries": [],
+          "status": "not-individually-certified"
+        },
+        {
+          "goal": "UniformScaleBound",
+          "history": false,
+          "name": "scale-uniformity",
+          "recoveries": [],
+          "status": "not-individually-certified"
+        },
+        {
+          "goal": "TypedAnalyticCertificateBinding",
+          "history": false,
+          "name": "formal-binding",
+          "recoveries": [],
+          "status": "not-individually-certified"
+        }
+      ],
+      "consumers": [],
+      "payments": [],
+      "budget": {},
+      "verified_results": [],
+      "candidate_count": 19,
+      "source_record": "contract",
+      "verified_results_limit": 20,
+      "compression_audit": "not-formally-verified",
+      "excluded_routes": [],
+      "excluded_routes_note": "failed proof attempts are not mathematical counterexamples"
+    },
+    "checks": [
+      {
+        "field": "contract",
+        "unchanged": true
+      },
+      {
+        "field": "head",
+        "unchanged": true
+      },
+      {
+        "field": "revision",
+        "unchanged": true
+      },
+      {
+        "field": "candidate_count",
+        "unchanged": true
+      },
+      {
+        "field": "consumers",
+        "unchanged": true
+      },
+      {
+        "field": "budget",
+        "unchanged": true
+      },
+      {
+        "field": "debts",
+        "unchanged": true
+      },
+      {
+        "field": "payments",
+        "unchanged": true
+      }
+    ]
+  },
+  "DEMO": {
+    "before": {
+      "research_id": "BRK_DEMO",
+      "contract": "22bdb0c0c45fff10924c29806bd7116b016ca04283954a573006ffbd25154b13",
+      "head": "89540a03f48f598790723948ee87f99b74792cb4e273a236edf7b67951a109ce",
+      "revision": 2,
+      "scope": "Finite model only; no NS theorem asserted",
+      "target": "root",
+      "external_assumptions": [],
+      "debts": [
+        {
+          "goal": [
+            "imp",
+            "P",
+            "P"
+          ],
+          "history": true,
+          "name": "root",
+          "recoveries": [
+            0
+          ],
+          "status": "settled-relative-to-contract"
+        }
+      ],
+      "consumers": [
+        {
+          "cap": 2,
+          "mode": "upper",
+          "name": "finite weighted consumer",
+          "rows": [
+            {
+              "projection": 0,
+              "response": 1
+            },
+            {
+              "projection": 0,
+              "response": 2
+            }
+          ]
+        }
+      ],
+      "payments": [
+        {
+          "consumer": "root",
+          "demand": {
+            "payment": "1/2"
+          },
+          "name": "root-consumer"
+        }
+      ],
+      "budget": {
+        "payment": "1"
+      },
+      "verified_results": [
+        {
+          "job_id": 3,
+          "receipt": {
+            "actual_axiom_dependencies": {
+              "acceptedCheck": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "research_result": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            },
+            "axiom_policy": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "checked_statement": {
+              "declaration": "research_result",
+              "goal": [
+                "imp",
+                "P",
+                "P"
+              ],
+              "semantics": "all propositional valuations satisfying disclosed external assumptions"
+            },
+            "contract": "22bdb0c0c45fff10924c29806bd7116b016ca04283954a573006ffbd25154b13",
+            "external": [],
+            "formal_scope": "finite propositional, fixed consumer tables, finite history, additive payment slots",
+            "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+            "ledger": "d8c96c8e7e8f6d54c339c12e20b334b7f9264b2dcbcd3c2da99791b3f4e36d36",
+            "policy": "data-only-explicit-payments-v2",
+            "proof_dependencies": {
+              "basis": "declared references and assumptions; not minimized proof-term dependencies",
+              "steps": [
+                {
+                  "evidence": "identity",
+                  "refs": []
+                }
+              ]
+            },
+            "revision": 2,
+            "settlement_components": {
+              "authorized_context": "frozen-and-disclosed",
+              "finite_consumers": "lean-verified-for-required-consumers",
+              "finite_history": "lean-verified-if-required",
+              "finite_payments": "lean-verified",
+              "general_compression_fidelity": "not-established",
+              "infinite_history": "not-established",
+              "mathematical_proof": "lean-verified",
+              "original_object_coverage": "not-established"
+            },
+            "source": "c075efc1b50d5a8f60d2de2b75e01143714deb5d0431cd6547ef321f34d85516",
+            "status": "settled-relative-to-frozen-contract",
+            "witness": "e6a8230d4558d83ab25d17d3bf3b03e166ac318a5345191dc96e7a5d9767f967"
+          }
+        },
+        {
+          "job_id": 2,
+          "receipt": {
+            "actual_axiom_dependencies": {
+              "acceptedCheck": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "research_result": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            },
+            "axiom_policy": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "checked_statement": {
+              "declaration": "research_result",
+              "goal": [
+                "imp",
+                "P",
+                "P"
+              ],
+              "semantics": "all propositional valuations satisfying disclosed external assumptions"
+            },
+            "contract": "22bdb0c0c45fff10924c29806bd7116b016ca04283954a573006ffbd25154b13",
+            "external": [],
+            "formal_scope": "finite propositional, fixed consumer tables, finite history, additive payment slots",
+            "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+            "ledger": "d8c96c8e7e8f6d54c339c12e20b334b7f9264b2dcbcd3c2da99791b3f4e36d36",
+            "policy": "data-only-explicit-payments-v2",
+            "proof_dependencies": {
+              "basis": "declared references and assumptions; not minimized proof-term dependencies",
+              "steps": [
+                {
+                  "evidence": "identity",
+                  "refs": []
+                }
+              ]
+            },
+            "revision": 2,
+            "settlement_components": {
+              "authorized_context": "frozen-and-disclosed",
+              "finite_consumers": "lean-verified-for-required-consumers",
+              "finite_history": "lean-verified-if-required",
+              "finite_payments": "lean-verified",
+              "general_compression_fidelity": "not-established",
+              "infinite_history": "not-established",
+              "mathematical_proof": "lean-verified",
+              "original_object_coverage": "not-established"
+            },
+            "source": "c075efc1b50d5a8f60d2de2b75e01143714deb5d0431cd6547ef321f34d85516",
+            "status": "settled-relative-to-frozen-contract",
+            "witness": "e6a8230d4558d83ab25d17d3bf3b03e166ac318a5345191dc96e7a5d9767f967"
+          }
+        },
+        {
+          "job_id": 1,
+          "receipt": {
+            "axiom_policy": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "contract": "22bdb0c0c45fff10924c29806bd7116b016ca04283954a573006ffbd25154b13",
+            "external": [],
+            "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+            "ledger": "d8c96c8e7e8f6d54c339c12e20b334b7f9264b2dcbcd3c2da99791b3f4e36d36",
+            "policy": "data-only-explicit-payments-v2",
+            "revision": 2,
+            "source": "c075efc1b50d5a8f60d2de2b75e01143714deb5d0431cd6547ef321f34d85516",
+            "status": "settled-relative-to-frozen-contract",
+            "witness": "e6a8230d4558d83ab25d17d3bf3b03e166ac318a5345191dc96e7a5d9767f967"
+          }
+        }
+      ],
+      "candidate_count": 2,
+      "source_record": "contract",
+      "verified_results_limit": 20,
+      "compression_audit": "not-formally-verified",
+      "excluded_routes": [],
+      "excluded_routes_note": "failed proof attempts are not mathematical counterexamples"
+    },
+    "after": {
+      "research_id": "BRK_DEMO",
+      "contract": "22bdb0c0c45fff10924c29806bd7116b016ca04283954a573006ffbd25154b13",
+      "head": "89540a03f48f598790723948ee87f99b74792cb4e273a236edf7b67951a109ce",
+      "revision": 2,
+      "scope": "Finite model only; no NS theorem asserted",
+      "target": "root",
+      "external_assumptions": [],
+      "debts": [
+        {
+          "goal": [
+            "imp",
+            "P",
+            "P"
+          ],
+          "history": true,
+          "name": "root",
+          "recoveries": [
+            0
+          ],
+          "status": "settled-relative-to-contract"
+        }
+      ],
+      "consumers": [
+        {
+          "cap": 2,
+          "mode": "upper",
+          "name": "finite weighted consumer",
+          "rows": [
+            {
+              "projection": 0,
+              "response": 1
+            },
+            {
+              "projection": 0,
+              "response": 2
+            }
+          ]
+        }
+      ],
+      "payments": [
+        {
+          "consumer": "root",
+          "demand": {
+            "payment": "1/2"
+          },
+          "name": "root-consumer"
+        }
+      ],
+      "budget": {
+        "payment": "1"
+      },
+      "verified_results": [
+        {
+          "job_id": 3,
+          "receipt": {
+            "actual_axiom_dependencies": {
+              "acceptedCheck": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "research_result": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            },
+            "axiom_policy": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "checked_statement": {
+              "declaration": "research_result",
+              "goal": [
+                "imp",
+                "P",
+                "P"
+              ],
+              "semantics": "all propositional valuations satisfying disclosed external assumptions"
+            },
+            "contract": "22bdb0c0c45fff10924c29806bd7116b016ca04283954a573006ffbd25154b13",
+            "external": [],
+            "formal_scope": "finite propositional, fixed consumer tables, finite history, additive payment slots",
+            "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+            "ledger": "d8c96c8e7e8f6d54c339c12e20b334b7f9264b2dcbcd3c2da99791b3f4e36d36",
+            "policy": "data-only-explicit-payments-v2",
+            "proof_dependencies": {
+              "basis": "declared references and assumptions; not minimized proof-term dependencies",
+              "steps": [
+                {
+                  "evidence": "identity",
+                  "refs": []
+                }
+              ]
+            },
+            "revision": 2,
+            "settlement_components": {
+              "authorized_context": "frozen-and-disclosed",
+              "finite_consumers": "lean-verified-for-required-consumers",
+              "finite_history": "lean-verified-if-required",
+              "finite_payments": "lean-verified",
+              "general_compression_fidelity": "not-established",
+              "infinite_history": "not-established",
+              "mathematical_proof": "lean-verified",
+              "original_object_coverage": "not-established"
+            },
+            "source": "c075efc1b50d5a8f60d2de2b75e01143714deb5d0431cd6547ef321f34d85516",
+            "status": "settled-relative-to-frozen-contract",
+            "witness": "e6a8230d4558d83ab25d17d3bf3b03e166ac318a5345191dc96e7a5d9767f967"
+          }
+        },
+        {
+          "job_id": 2,
+          "receipt": {
+            "actual_axiom_dependencies": {
+              "acceptedCheck": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "research_result": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ]
+            },
+            "axiom_policy": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "checked_statement": {
+              "declaration": "research_result",
+              "goal": [
+                "imp",
+                "P",
+                "P"
+              ],
+              "semantics": "all propositional valuations satisfying disclosed external assumptions"
+            },
+            "contract": "22bdb0c0c45fff10924c29806bd7116b016ca04283954a573006ffbd25154b13",
+            "external": [],
+            "formal_scope": "finite propositional, fixed consumer tables, finite history, additive payment slots",
+            "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+            "ledger": "d8c96c8e7e8f6d54c339c12e20b334b7f9264b2dcbcd3c2da99791b3f4e36d36",
+            "policy": "data-only-explicit-payments-v2",
+            "proof_dependencies": {
+              "basis": "declared references and assumptions; not minimized proof-term dependencies",
+              "steps": [
+                {
+                  "evidence": "identity",
+                  "refs": []
+                }
+              ]
+            },
+            "revision": 2,
+            "settlement_components": {
+              "authorized_context": "frozen-and-disclosed",
+              "finite_consumers": "lean-verified-for-required-consumers",
+              "finite_history": "lean-verified-if-required",
+              "finite_payments": "lean-verified",
+              "general_compression_fidelity": "not-established",
+              "infinite_history": "not-established",
+              "mathematical_proof": "lean-verified",
+              "original_object_coverage": "not-established"
+            },
+            "source": "c075efc1b50d5a8f60d2de2b75e01143714deb5d0431cd6547ef321f34d85516",
+            "status": "settled-relative-to-frozen-contract",
+            "witness": "e6a8230d4558d83ab25d17d3bf3b03e166ac318a5345191dc96e7a5d9767f967"
+          }
+        },
+        {
+          "job_id": 1,
+          "receipt": {
+            "axiom_policy": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "contract": "22bdb0c0c45fff10924c29806bd7116b016ca04283954a573006ffbd25154b13",
+            "external": [],
+            "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+            "ledger": "d8c96c8e7e8f6d54c339c12e20b334b7f9264b2dcbcd3c2da99791b3f4e36d36",
+            "policy": "data-only-explicit-payments-v2",
+            "revision": 2,
+            "source": "c075efc1b50d5a8f60d2de2b75e01143714deb5d0431cd6547ef321f34d85516",
+            "status": "settled-relative-to-frozen-contract",
+            "witness": "e6a8230d4558d83ab25d17d3bf3b03e166ac318a5345191dc96e7a5d9767f967"
+          }
+        }
+      ],
+      "candidate_count": 2,
+      "source_record": "contract",
+      "verified_results_limit": 20,
+      "compression_audit": "not-formally-verified",
+      "excluded_routes": [],
+      "excluded_routes_note": "failed proof attempts are not mathematical counterexamples"
+    },
+    "checks": [
+      {
+        "field": "contract",
+        "unchanged": true
+      },
+      {
+        "field": "head",
+        "unchanged": true
+      },
+      {
+        "field": "revision",
+        "unchanged": true
+      },
+      {
+        "field": "candidate_count",
+        "unchanged": true
+      },
+      {
+        "field": "consumers",
+        "unchanged": true
+      },
+      {
+        "field": "budget",
+        "unchanged": true
+      },
+      {
+        "field": "debts",
+        "unchanged": true
+      },
+      {
+        "field": "payments",
+        "unchanged": true
+      }
+    ]
+  }
+}

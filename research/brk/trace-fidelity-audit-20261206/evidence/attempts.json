@@ -1,0 +1,1128 @@
+{
+  "prepare": {
+    "task_id": "lean_4be5de35f1e444c28d0a6a0b0187f78e",
+    "attempts": [
+      {
+        "id": "attempt_fee8fb1ad5014412ac5247d0a7f0c6d8",
+        "ordinal": 1,
+        "state": "goal-prepared",
+        "started": 1796526991.738235,
+        "lease_until": 1796527053.42247,
+        "ended": 1796527034.654211,
+        "reserved_wall": 240,
+        "reserved_cpu": 180,
+        "charged_wall": 42.93467287905514,
+        "charged_cpu": 17.79726,
+        "measurement_complete": 1,
+        "result_summary": {
+          "acceptance_committed": false,
+          "research_applicability_identity": "faf24732f5ec356dfebab5e6f5fdfbc46de57f92754180524f7c5aa2c3ca8e25"
+        },
+        "stages": [
+          {
+            "sequence": 1,
+            "name": "frozen-base-build",
+            "state": "finished",
+            "started": 1796526991.8221917,
+            "record": {
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "run": {
+                "child_attestation": {
+                  "CapEff": "0000000000000000",
+                  "Gid": "11134\t11134\t11134\t11134",
+                  "NSpid": "7",
+                  "NoNewPrivs": "1",
+                  "Seccomp": "2",
+                  "Uid": "55164\t55164\t55164\t55164"
+                },
+                "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+                "container_security": {
+                  "child_capabilities": "none",
+                  "cpus": 2,
+                  "memory_mb": 8192,
+                  "network": "none",
+                  "no_new_privileges": true,
+                  "pids_including_threads": 128,
+                  "rootfs_readonly": true,
+                  "untrusted_processes": 1
+                },
+                "cpu_limit_basis": "process total CPU (user plus kernel)",
+                "exit_code": 0,
+                "isolated_stage": "frozen-base-build",
+                "isolation": "linux-docker-seccomp-v1",
+                "kernel_cpu_seconds": 0.6381009999999999,
+                "measurement_complete": true,
+                "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+                "peak_memory_bytes": 1653514240,
+                "resource_limited": false,
+                "timed_out": false,
+                "user_cpu_seconds": 1.239312,
+                "wall_seconds": 1.8793084849603474,
+                "watchdog_violation": null
+              },
+              "stage": "frozen-base-build"
+            }
+          },
+          {
+            "sequence": 2,
+            "name": "goal-data-extract-untrusted",
+            "state": "finished",
+            "started": 1796526996.4562635,
+            "record": {
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "run": {
+                "child_attestation": {
+                  "CapEff": "0000000000000000",
+                  "Gid": "11134\t11134\t11134\t11134",
+                  "NSpid": "7",
+                  "NoNewPrivs": "1",
+                  "Seccomp": "2",
+                  "Uid": "55164\t55164\t55164\t55164"
+                },
+                "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+                "container_security": {
+                  "child_capabilities": "none",
+                  "cpus": 2,
+                  "memory_mb": 8192,
+                  "network": "none",
+                  "no_new_privileges": true,
+                  "pids_including_threads": 128,
+                  "rootfs_readonly": true,
+                  "untrusted_processes": 1
+                },
+                "cpu_limit_basis": "process total CPU (user plus kernel)",
+                "exit_code": 0,
+                "isolated_stage": "goal-data-extract-untrusted",
+                "isolation": "linux-docker-seccomp-v1",
+                "kernel_cpu_seconds": 0.793607,
+                "measurement_complete": true,
+                "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+                "peak_memory_bytes": 1688399872,
+                "resource_limited": false,
+                "timed_out": false,
+                "user_cpu_seconds": 3.6227739999999997,
+                "wall_seconds": 3.5489890889730304,
+                "watchdog_violation": null
+              },
+              "stage": "goal-data-extract-untrusted"
+            }
+          },
+          {
+            "sequence": 3,
+            "name": "kernel-goal-data-check",
+            "state": "finished",
+            "started": 1796527002.710007,
+            "record": {
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "run": {
+                "child_attestation": {
+                  "CapEff": "0000000000000000",
+                  "Gid": "11134\t11134\t11134\t11134",
+                  "NSpid": "7",
+                  "NoNewPrivs": "1",
+                  "Seccomp": "2",
+                  "Uid": "55164\t55164\t55164\t55164"
+                },
+                "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+                "container_security": {
+                  "child_capabilities": "none",
+                  "cpus": 2,
+                  "memory_mb": 8192,
+                  "network": "none",
+                  "no_new_privileges": true,
+                  "pids_including_threads": 128,
+                  "rootfs_readonly": true,
+                  "untrusted_processes": 1
+                },
+                "cpu_limit_basis": "process total CPU (user plus kernel)",
+                "exit_code": 0,
+                "isolated_stage": "kernel-goal-data-check",
+                "isolation": "linux-docker-seccomp-v1",
+                "kernel_cpu_seconds": 3.990976,
+                "measurement_complete": true,
+                "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+                "peak_memory_bytes": 3805200384,
+                "resource_limited": false,
+                "timed_out": false,
+                "user_cpu_seconds": 6.595266,
+                "wall_seconds": 9.612201939919032,
+                "watchdog_violation": null
+              },
+              "stage": "kernel-goal-data-check"
+            }
+          },
+          {
+            "sequence": 4,
+            "name": "frozen-base-check",
+            "state": "finished",
+            "started": 1796527014.92722,
+            "record": {
+              "log_sha256": "c9ed26b0a4327d94df6399fa275faa9837c630d43f9626d4a0320724d5b3918f",
+              "run": {
+                "child_attestation": {
+                  "CapEff": "0000000000000000",
+                  "Gid": "11134\t11134\t11134\t11134",
+                  "NSpid": "7",
+                  "NoNewPrivs": "1",
+                  "Seccomp": "2",
+                  "Uid": "55164\t55164\t55164\t55164"
+                },
+                "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+                "container_security": {
+                  "child_capabilities": "none",
+                  "cpus": 2,
+                  "memory_mb": 8192,
+                  "network": "none",
+                  "no_new_privileges": true,
+                  "pids_including_threads": 128,
+                  "rootfs_readonly": true,
+                  "untrusted_processes": 1
+                },
+                "cpu_limit_basis": "process total CPU (user plus kernel)",
+                "exit_code": 0,
+                "isolated_stage": "frozen-base-check",
+                "isolation": "linux-docker-seccomp-v1",
+                "kernel_cpu_seconds": 0.9431149999999999,
+                "measurement_complete": true,
+                "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+                "peak_memory_bytes": 1418256384,
+                "resource_limited": false,
+                "timed_out": false,
+                "user_cpu_seconds": 0.6864439999999999,
+                "wall_seconds": 1.6549454199848697,
+                "watchdog_violation": null
+              },
+              "stage": "frozen-base-check"
+            }
+          },
+          {
+            "sequence": 5,
+            "name": "frozen-statements-build",
+            "state": "finished",
+            "started": 1796527019.3529184,
+            "record": {
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "run": {
+                "child_attestation": {
+                  "CapEff": "0000000000000000",
+                  "Gid": "11134\t11134\t11134\t11134",
+                  "NSpid": "7",
+                  "NoNewPrivs": "1",
+                  "Seccomp": "2",
+                  "Uid": "55164\t55164\t55164\t55164"
+                },
+                "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+                "container_security": {
+                  "child_capabilities": "none",
+                  "cpus": 2,
+                  "memory_mb": 8192,
+                  "network": "none",
+                  "no_new_privileges": true,
+                  "pids_including_threads": 128,
+                  "rootfs_readonly": true,
+                  "untrusted_processes": 1
+                },
+                "cpu_limit_basis": "process total CPU (user plus kernel)",
+                "exit_code": 0,
+                "isolated_stage": "frozen-statements-build",
+                "isolation": "linux-docker-seccomp-v1",
+                "kernel_cpu_seconds": 0.784682,
+                "measurement_complete": true,
+                "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+                "peak_memory_bytes": 1644670976,
+                "resource_limited": false,
+                "timed_out": false,
+                "user_cpu_seconds": 1.197515,
+                "wall_seconds": 1.9999346289550886,
+                "watchdog_violation": null
+              },
+              "stage": "frozen-statements-build"
+            }
+          },
+          {
+            "sequence": 6,
+            "name": "independent-goal-inspect",
+            "state": "finished",
+            "started": 1796527024.1304226,
+            "record": {
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "run": {
+                "child_attestation": {
+                  "CapEff": "0000000000000000",
+                  "Gid": "11134\t11134\t11134\t11134",
+                  "NSpid": "7",
+                  "NoNewPrivs": "1",
+                  "Seccomp": "2",
+                  "Uid": "55164\t55164\t55164\t55164"
+                },
+                "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+                "container_security": {
+                  "child_capabilities": "none",
+                  "cpus": 2,
+                  "memory_mb": 8192,
+                  "network": "none",
+                  "no_new_privileges": true,
+                  "pids_including_threads": 128,
+                  "rootfs_readonly": true,
+                  "untrusted_processes": 1
+                },
+                "cpu_limit_basis": "process total CPU (user plus kernel)",
+                "exit_code": 0,
+                "isolated_stage": "independent-goal-inspect",
+                "isolation": "linux-docker-seccomp-v1",
+                "kernel_cpu_seconds": 3.586569,
+                "measurement_complete": true,
+                "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+                "peak_memory_bytes": 3770150912,
+                "resource_limited": false,
+                "timed_out": false,
+                "user_cpu_seconds": 4.455949,
+                "wall_seconds": 7.8029597470304,
+                "watchdog_violation": null
+              },
+              "stage": "independent-goal-inspect"
+            }
+          }
+        ],
+        "artifacts": [
+          {
+            "artifact_id": "artifact_00d7d912baf42725ce0a42ae4163bf34",
+            "size_bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "chunk_bytes": 65536,
+            "label": "goal-data-extract-untrusted.log",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_135d601070ecba910f491584eff5222c",
+            "size_bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "chunk_bytes": 65536,
+            "label": "frozen-statements-build.log",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_18b4d45c1c6b334341bd0db2dc0158f2",
+            "size_bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "chunk_bytes": 65536,
+            "label": "independent-goal-inspect.log",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_1af27eefeaf01232362373a1e379bcb8",
+            "size_bytes": 6037,
+            "sha256": "dea842e996abd5d0e05f0129e10315325ffe63002e199ffc4fef1bd97a47264c",
+            "chunk_bytes": 65536,
+            "label": "verified-goal.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_1d965968fa1e18faad25e97057a036a8",
+            "size_bytes": 10448,
+            "sha256": "edf2e4e3be62c3f54b531be778b749763c423bdf2db8363078a7ea0f1d334f8a",
+            "chunk_bytes": 65536,
+            "label": "FrozenBase.olean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_2094d7ad8701501cf8e184adff8e3abf",
+            "size_bytes": 24414,
+            "sha256": "e5db78963ac167598060f012beeac0349463f658bc08ae74b966d1ba99c58706",
+            "chunk_bytes": 65536,
+            "label": "kernel-goal.lean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+            "size_bytes": 45,
+            "sha256": "8a59ad23db07ded073f0bfddeae696ff7bc01fae19284e48abc1e00e446461fb",
+            "chunk_bytes": 65536,
+            "label": "Candidate.lean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_355f1bc9bb8ea2e2fe474093d89a3152",
+            "size_bytes": 6024,
+            "sha256": "9340c8470e7de6e1f94a697e91ec22977f089650f9039e91636e3a2a5ef6de23",
+            "chunk_bytes": 65536,
+            "label": "inspected-goal.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_46dbba62fd6eb526d78d7a6d1866091a",
+            "size_bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "chunk_bytes": 65536,
+            "label": "frozen-base-build.log",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_4a2c2110ddc5c2da94f831f0dab23cd4",
+            "size_bytes": 17430,
+            "sha256": "0e4cb20829f62e82146e077ec2e1a12e319ae3eeaacc1a41c680a308de63f163",
+            "chunk_bytes": 65536,
+            "label": "verification-result.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_6db54da2074c340d71cba98cc913426a",
+            "size_bytes": 118,
+            "sha256": "37b21ada9c5cbee58b5c0d3f59a06c0c18feb6d971b46494e4ca48b16eb55436",
+            "chunk_bytes": 65536,
+            "label": "kernel-goal-request.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_6eec6b14bff421cf03231f4dae7db72a",
+            "size_bytes": 142,
+            "sha256": "7d65f87d8298c257f062623befb0d6a146215c2a1348d783a9b1d3f5d9c77c4b",
+            "chunk_bytes": 65536,
+            "label": "extract-goal-request.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_78e369f2dec738a598fd1d251d24ecd8",
+            "size_bytes": 8422,
+            "sha256": "efcf945c592c9f4ec3fe8e0e03bb8a62f7f9d1e75f3ceaf46d6876a41f68517e",
+            "chunk_bytes": 65536,
+            "label": "progress.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_8118f53638d03cb926522e1185ba99e1",
+            "size_bytes": 13240,
+            "sha256": "1c1d37b0182653231e45eeb9c922dbd09dffef85ae5e32ecd91df22163d8dd5d",
+            "chunk_bytes": 65536,
+            "label": "FrozenBase.olean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_821d2e148a90fc024358d77fbae87acf",
+            "size_bytes": 2523,
+            "sha256": "46eb0e97f873872f6ad315669880bad0a54b1506d39032996ed581431003f51b",
+            "chunk_bytes": 65536,
+            "label": "FrozenBase.lean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+            "size_bytes": 2523,
+            "sha256": "46eb0e97f873872f6ad315669880bad0a54b1506d39032996ed581431003f51b",
+            "chunk_bytes": 65536,
+            "label": "FrozenBase.lean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_a3434f9ff79bddb547fc3c5d3e4420fc",
+            "size_bytes": 16238,
+            "sha256": "e99b824066c092151f859f27bfcbae0699fbe463fb5ea71ed8061e3d0f4d4281",
+            "chunk_bytes": 65536,
+            "label": "extract-goal.lean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_a4bde701bf05df1d5b05976ec2cddbd9",
+            "size_bytes": 2752,
+            "sha256": "8fead17c1755abe1d9647b780de85ac54a779643ba4f01e7a6a9d5f9eda2046c",
+            "chunk_bytes": 65536,
+            "label": "Statements.olean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_a62867ef3f927273832d7766b3051830",
+            "size_bytes": 6958,
+            "sha256": "0db9e0cc1b391f5d936dccbdf18b18c831a0be6a79d547e9b5bcc6146bbb8552",
+            "chunk_bytes": 65536,
+            "label": "inspect-goal.lean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_b0fe4e3829842d1f27fa923a8c8d6bb8",
+            "size_bytes": 443,
+            "sha256": "ea483fe9824da3bc250ad31609b9c14c5b011d10524fe97afc56f741e1b429f0",
+            "chunk_bytes": 65536,
+            "label": "complete.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_c306188861134481f7e96d2e7cf959eb",
+            "size_bytes": 10448,
+            "sha256": "edf2e4e3be62c3f54b531be778b749763c423bdf2db8363078a7ea0f1d334f8a",
+            "chunk_bytes": 65536,
+            "label": "verified-goal.json.olean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_dc41105ec38d6066fab20b78894a088a",
+            "size_bytes": 5337,
+            "sha256": "1e49610b5a355315f52be58cf1f9ed915ec01591fd561c704d4efa66cb9fb4fe",
+            "chunk_bytes": 65536,
+            "label": "raw-goal-data.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_df9551fd455034c1deb59d62c2db6752",
+            "size_bytes": 16646,
+            "sha256": "2d310fb3fa55b67dafcecaaa4477b6f4b96ee20e9467af72d77fcac4f6c4cb9b",
+            "chunk_bytes": 65536,
+            "label": "receipt.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_e54f8517bd160057aa9549403e4c64b0",
+            "size_bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "chunk_bytes": 65536,
+            "label": "kernel-goal-data-check.log",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_e65cacc07aa5048676a8a8445d438355",
+            "size_bytes": 247,
+            "sha256": "100ffe75109aecd4dc5eb7c098868842da324a1cad6f67e0a202cbd93f13825f",
+            "chunk_bytes": 65536,
+            "label": "inspect-request.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_e878c78be5cc0d749d389849e3b17df7",
+            "size_bytes": 21,
+            "sha256": "c9ed26b0a4327d94df6399fa275faa9837c630d43f9626d4a0320724d5b3918f",
+            "chunk_bytes": 65536,
+            "label": "frozen-base-check.log",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_fe9505fc95016257fb54cb61b316cf10",
+            "size_bytes": 70,
+            "sha256": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b",
+            "chunk_bytes": 65536,
+            "label": "Statements.lean",
+            "encoding": "base64"
+          }
+        ]
+      }
+    ],
+    "next_cursor": null,
+    "unknown_cost_rule": "incomplete measurement is charged at full reservation",
+    "debt_settlement": false
+  },
+  "explore": {
+    "task_id": "lean_890b4a6f8fea4dc197e2115b18cb5ec5",
+    "attempts": [
+      {
+        "id": "attempt_343a2e6aa6a84aa093c3311ade6f687b",
+        "ordinal": 1,
+        "state": "exploration-compiled",
+        "started": 1796527063.9418685,
+        "lease_until": 1796527088.0842896,
+        "ended": 1796527068.7341094,
+        "reserved_wall": 240,
+        "reserved_cpu": 180,
+        "charged_wall": 4.8073630389990285,
+        "charged_cpu": 1.183972,
+        "measurement_complete": 1,
+        "result_summary": {
+          "acceptance_committed": false,
+          "research_applicability_identity": "faf24732f5ec356dfebab5e6f5fdfbc46de57f92754180524f7c5aa2c3ca8e25"
+        },
+        "stages": [
+          {
+            "sequence": 1,
+            "name": "candidate-build",
+            "state": "finished",
+            "started": 1796527064.0412388,
+            "record": {
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "run": {
+                "child_attestation": {
+                  "CapEff": "0000000000000000",
+                  "Gid": "11134\t11134\t11134\t11134",
+                  "NSpid": "7",
+                  "NoNewPrivs": "1",
+                  "Seccomp": "2",
+                  "Uid": "55164\t55164\t55164\t55164"
+                },
+                "compiler_execution_policy": {
+                  "command_option": "-DmaxHeartbeats=2000000",
+                  "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                  "max_heartbeats": 2000000,
+                  "os_limits_delegated_unchanged": true
+                },
+                "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+                "container_security": {
+                  "child_capabilities": "none",
+                  "cpus": 2,
+                  "memory_mb": 8192,
+                  "network": "none",
+                  "no_new_privileges": true,
+                  "pids_including_threads": 128,
+                  "rootfs_readonly": true,
+                  "untrusted_processes": 1
+                },
+                "cpu_limit_basis": "process total CPU (user plus kernel)",
+                "exit_code": 0,
+                "isolated_stage": "candidate-build",
+                "isolation": "linux-docker-seccomp-v1",
+                "kernel_cpu_seconds": 0.8003049999999999,
+                "measurement_complete": true,
+                "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+                "peak_memory_bytes": 1651253248,
+                "resource_limited": false,
+                "timed_out": false,
+                "user_cpu_seconds": 1.183972,
+                "wall_seconds": 1.9975645799422637,
+                "watchdog_violation": null
+              },
+              "stage": "candidate-build"
+            }
+          }
+        ],
+        "artifacts": [
+          {
+            "artifact_id": "artifact_1d965968fa1e18faad25e97057a036a8",
+            "size_bytes": 10448,
+            "sha256": "edf2e4e3be62c3f54b531be778b749763c423bdf2db8363078a7ea0f1d334f8a",
+            "chunk_bytes": 65536,
+            "label": "FrozenBase.olean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+            "size_bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "chunk_bytes": 65536,
+            "label": "candidate-build.log",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+            "size_bytes": 822,
+            "sha256": "db8109ee46497302d3a504b256c2991ea6960d88618159cacd2a5d1ebfcc8da3",
+            "chunk_bytes": 65536,
+            "label": "Candidate.lean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_4a2c2110ddc5c2da94f831f0dab23cd4",
+            "size_bytes": 4132,
+            "sha256": "0c4cad4dd3a477f851c2a80509b5dd29bc6af5e2ab4bd4e1128611625868ebb5",
+            "chunk_bytes": 65536,
+            "label": "verification-result.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_78e369f2dec738a598fd1d251d24ecd8",
+            "size_bytes": 1667,
+            "sha256": "ce7dfdf252cfa0d8bafbe3f2082bebe8500960da0f61685b9d8a14dce430661f",
+            "chunk_bytes": 65536,
+            "label": "progress.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+            "size_bytes": 2523,
+            "sha256": "46eb0e97f873872f6ad315669880bad0a54b1506d39032996ed581431003f51b",
+            "chunk_bytes": 65536,
+            "label": "FrozenBase.lean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_a4bde701bf05df1d5b05976ec2cddbd9",
+            "size_bytes": 2752,
+            "sha256": "8fead17c1755abe1d9647b780de85ac54a779643ba4f01e7a6a9d5f9eda2046c",
+            "chunk_bytes": 65536,
+            "label": "Statements.olean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_b0fe4e3829842d1f27fa923a8c8d6bb8",
+            "size_bytes": 443,
+            "sha256": "ea483fe9824da3bc250ad31609b9c14c5b011d10524fe97afc56f741e1b429f0",
+            "chunk_bytes": 65536,
+            "label": "complete.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_dc8e7a72f597a11f511e4a2bfadaf211",
+            "size_bytes": 44280,
+            "sha256": "f37d45957493594913d7281768c4cbd1970730b257a998ce6f3a62c872f25024",
+            "chunk_bytes": 65536,
+            "label": "Candidate.olean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_df9551fd455034c1deb59d62c2db6752",
+            "size_bytes": 3286,
+            "sha256": "2414b0eb4c6dae14db2a73291e118c45d56bcfe1dbfb239391bc484ae487a443",
+            "chunk_bytes": 65536,
+            "label": "receipt.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_fe9505fc95016257fb54cb61b316cf10",
+            "size_bytes": 70,
+            "sha256": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b",
+            "chunk_bytes": 65536,
+            "label": "Statements.lean",
+            "encoding": "base64"
+          }
+        ]
+      }
+    ],
+    "next_cursor": null,
+    "unknown_cost_rule": "incomplete measurement is charged at full reservation",
+    "debt_settlement": false
+  },
+  "formal": {
+    "task_id": "lean_9ffc0bca2a804d2a9657fe9995a71957",
+    "attempts": [
+      {
+        "id": "attempt_c7a8482201d94987ab3833958cba774f",
+        "ordinal": 1,
+        "state": "verified-lemma",
+        "started": 1796527205.1333616,
+        "lease_until": 1796527254.753709,
+        "ended": 1796527235.739694,
+        "reserved_wall": 240,
+        "reserved_cpu": 180,
+        "charged_wall": 30.624777675024234,
+        "charged_cpu": 11.899190999999998,
+        "measurement_complete": 1,
+        "result_summary": {
+          "acceptance_committed": true,
+          "proposition_identity": "368d3027e2e02c45344ca0e5f2ef25be92e8d4f3ad8cae45fdf3d0afb76fa426",
+          "proof_build_identity": "b7430ee44190462bec57ce54e7f528398ac77e2d8d4943058540aafc3aed7ee8",
+          "acceptance_evidence_identity": "4333df103c1dadbd299ad68920cd516ee44711813f1c44256406ebe971c66445",
+          "research_applicability_identity": "faf24732f5ec356dfebab5e6f5fdfbc46de57f92754180524f7c5aa2c3ca8e25"
+        },
+        "stages": [
+          {
+            "sequence": 1,
+            "name": "candidate-build",
+            "state": "finished",
+            "started": 1796527205.248253,
+            "record": {
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "run": {
+                "child_attestation": {
+                  "CapEff": "0000000000000000",
+                  "Gid": "11134\t11134\t11134\t11134",
+                  "NSpid": "8",
+                  "NoNewPrivs": "1",
+                  "Seccomp": "2",
+                  "Uid": "55164\t55164\t55164\t55164"
+                },
+                "compiler_execution_policy": {
+                  "command_option": "-DmaxHeartbeats=2000000",
+                  "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+                  "max_heartbeats": 2000000,
+                  "os_limits_delegated_unchanged": true
+                },
+                "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+                "container_security": {
+                  "child_capabilities": "none",
+                  "cpus": 2,
+                  "memory_mb": 8192,
+                  "network": "none",
+                  "no_new_privileges": true,
+                  "pids_including_threads": 128,
+                  "rootfs_readonly": true,
+                  "untrusted_processes": 1
+                },
+                "cpu_limit_basis": "process total CPU (user plus kernel)",
+                "exit_code": 0,
+                "isolated_stage": "candidate-build",
+                "isolation": "linux-docker-seccomp-v1",
+                "kernel_cpu_seconds": 0.614194,
+                "measurement_complete": true,
+                "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+                "peak_memory_bytes": 1651650560,
+                "resource_limited": false,
+                "timed_out": false,
+                "user_cpu_seconds": 1.199379,
+                "wall_seconds": 1.8190592098981142,
+                "watchdog_violation": null
+              },
+              "stage": "candidate-build"
+            }
+          },
+          {
+            "sequence": 2,
+            "name": "candidate-kernel-recheck",
+            "state": "finished",
+            "started": 1796527209.7282484,
+            "record": {
+              "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+              "run": {
+                "child_attestation": {
+                  "CapEff": "0000000000000000",
+                  "Gid": "11134\t11134\t11134\t11134",
+                  "NSpid": "7",
+                  "NoNewPrivs": "1",
+                  "Seccomp": "2",
+                  "Uid": "55164\t55164\t55164\t55164"
+                },
+                "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+                "container_security": {
+                  "child_capabilities": "none",
+                  "cpus": 2,
+                  "memory_mb": 8192,
+                  "network": "none",
+                  "no_new_privileges": true,
+                  "pids_including_threads": 128,
+                  "rootfs_readonly": true,
+                  "untrusted_processes": 1
+                },
+                "cpu_limit_basis": "process total CPU (user plus kernel)",
+                "exit_code": 0,
+                "isolated_stage": "candidate-kernel-recheck",
+                "isolation": "linux-docker-seccomp-v1",
+                "kernel_cpu_seconds": 0.9930479999999999,
+                "measurement_complete": true,
+                "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+                "peak_memory_bytes": 1419759616,
+                "resource_limited": false,
+                "timed_out": false,
+                "user_cpu_seconds": 0.7671739999999999,
+                "wall_seconds": 1.7767086590174586,
+                "watchdog_violation": null
+              },
+              "stage": "candidate-kernel-recheck"
+            }
+          },
+          {
+            "sequence": 3,
+            "name": "candidate-data-extract-untrusted",
+            "state": "finished",
+            "started": 1796527214.2240157,
+            "record": {
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "run": {
+                "child_attestation": {
+                  "CapEff": "0000000000000000",
+                  "Gid": "11134\t11134\t11134\t11134",
+                  "NSpid": "7",
+                  "NoNewPrivs": "1",
+                  "Seccomp": "2",
+                  "Uid": "55164\t55164\t55164\t55164"
+                },
+                "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+                "container_security": {
+                  "child_capabilities": "none",
+                  "cpus": 2,
+                  "memory_mb": 8192,
+                  "network": "none",
+                  "no_new_privileges": true,
+                  "pids_including_threads": 128,
+                  "rootfs_readonly": true,
+                  "untrusted_processes": 1
+                },
+                "cpu_limit_basis": "process total CPU (user plus kernel)",
+                "exit_code": 0,
+                "isolated_stage": "candidate-data-extract-untrusted",
+                "isolation": "linux-docker-seccomp-v1",
+                "kernel_cpu_seconds": 0.6569269999999999,
+                "measurement_complete": true,
+                "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+                "peak_memory_bytes": 1690726400,
+                "resource_limited": false,
+                "timed_out": false,
+                "user_cpu_seconds": 3.359745,
+                "wall_seconds": 3.2829140019603074,
+                "watchdog_violation": null
+              },
+              "stage": "candidate-data-extract-untrusted"
+            }
+          },
+          {
+            "sequence": 4,
+            "name": "independent-environment-audit",
+            "state": "finished",
+            "started": 1796527220.1763003,
+            "record": {
+              "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+              "run": {
+                "child_attestation": {
+                  "CapEff": "0000000000000000",
+                  "Gid": "11134\t11134\t11134\t11134",
+                  "NSpid": "7",
+                  "NoNewPrivs": "1",
+                  "Seccomp": "2",
+                  "Uid": "55164\t55164\t55164\t55164"
+                },
+                "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+                "container_security": {
+                  "child_capabilities": "none",
+                  "cpus": 2,
+                  "memory_mb": 8192,
+                  "network": "none",
+                  "no_new_privileges": true,
+                  "pids_including_threads": 128,
+                  "rootfs_readonly": true,
+                  "untrusted_processes": 1
+                },
+                "cpu_limit_basis": "process total CPU (user plus kernel)",
+                "exit_code": 0,
+                "isolated_stage": "independent-environment-audit",
+                "isolation": "linux-docker-seccomp-v1",
+                "kernel_cpu_seconds": 3.387635,
+                "measurement_complete": true,
+                "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+                "peak_memory_bytes": 3806638080,
+                "resource_limited": false,
+                "timed_out": false,
+                "user_cpu_seconds": 5.877897,
+                "wall_seconds": 8.387830881983973,
+                "watchdog_violation": null
+              },
+              "stage": "independent-environment-audit"
+            }
+          },
+          {
+            "sequence": 5,
+            "name": "trusted-artifact-kernel-recheck",
+            "state": "finished",
+            "started": 1796527231.1371286,
+            "record": {
+              "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+              "run": {
+                "child_attestation": {
+                  "CapEff": "0000000000000000",
+                  "Gid": "11134\t11134\t11134\t11134",
+                  "NSpid": "7",
+                  "NoNewPrivs": "1",
+                  "Seccomp": "2",
+                  "Uid": "55164\t55164\t55164\t55164"
+                },
+                "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+                "container_security": {
+                  "child_capabilities": "none",
+                  "cpus": 2,
+                  "memory_mb": 8192,
+                  "network": "none",
+                  "no_new_privileges": true,
+                  "pids_including_threads": 128,
+                  "rootfs_readonly": true,
+                  "untrusted_processes": 1
+                },
+                "cpu_limit_basis": "process total CPU (user plus kernel)",
+                "exit_code": 0,
+                "isolated_stage": "trusted-artifact-kernel-recheck",
+                "isolation": "linux-docker-seccomp-v1",
+                "kernel_cpu_seconds": 0.9488979999999999,
+                "measurement_complete": true,
+                "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+                "peak_memory_bytes": 1419812864,
+                "resource_limited": false,
+                "timed_out": false,
+                "user_cpu_seconds": 0.694996,
+                "wall_seconds": 1.6548357070423663,
+                "watchdog_violation": null
+              },
+              "stage": "trusted-artifact-kernel-recheck"
+            }
+          }
+        ],
+        "artifacts": [
+          {
+            "artifact_id": "artifact_1d965968fa1e18faad25e97057a036a8",
+            "size_bytes": 10448,
+            "sha256": "edf2e4e3be62c3f54b531be778b749763c423bdf2db8363078a7ea0f1d334f8a",
+            "chunk_bytes": 65536,
+            "label": "FrozenBase.olean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_20832ce3892744687a375192157d7ce6",
+            "size_bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "chunk_bytes": 65536,
+            "label": "candidate-build.log",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_3100b0adeca1f16f466a15bcba4dad30",
+            "size_bytes": 822,
+            "sha256": "db8109ee46497302d3a504b256c2991ea6960d88618159cacd2a5d1ebfcc8da3",
+            "chunk_bytes": 65536,
+            "label": "Candidate.lean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_49c665f81d18d34ce0a53eba8096db81",
+            "size_bytes": 28,
+            "sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38",
+            "chunk_bytes": 65536,
+            "label": "trusted-artifact-kernel-recheck.log",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_4a2c2110ddc5c2da94f831f0dab23cd4",
+            "size_bytes": 12232,
+            "sha256": "fdbab26c8d973ee4ecb9e0e3f332d1207391f38de1ffb7856c472bf93ea9ce9a",
+            "chunk_bytes": 65536,
+            "label": "verification-result.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_78e369f2dec738a598fd1d251d24ecd8",
+            "size_bytes": 7344,
+            "sha256": "7dd86a47ff3fe096fc894e8ea084ae8a4a07949ccb86207c323940007e08dae9",
+            "chunk_bytes": 65536,
+            "label": "progress.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_8053b863897a65bde24f3f8731d386a6",
+            "size_bytes": 44280,
+            "sha256": "f37d45957493594913d7281768c4cbd1970730b257a998ce6f3a62c872f25024",
+            "chunk_bytes": 65536,
+            "label": "Candidate.olean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_89194247902b6ade437274408ee65742",
+            "size_bytes": 42008,
+            "sha256": "70b73fb110b552fc3a8a92c583c8995427f72c6e6e13139069c7eeb24cfcb56c",
+            "chunk_bytes": 65536,
+            "label": "VerifiedCandidate.olean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_8bc1cf69f34cd1e688b6fb285ab572e8",
+            "size_bytes": 12642,
+            "sha256": "4c096004eeee9e593f90a7e7fcd15ad078503af5fddc183889621a9123ae2411",
+            "chunk_bytes": 65536,
+            "label": "audit-948c94b3a66a4bfba11a6fdb020b5cc2.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_8f6b6be71fa4796a8cad57c7fb66a776",
+            "size_bytes": 150,
+            "sha256": "b3e6cff6248e75f047d9c7be53de3eb9541249d7b976fd6b8e00399ba29b65ba",
+            "chunk_bytes": 65536,
+            "label": "extract-proof-request.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_92ad8ba1500e69ac0508ea53b82c7c99",
+            "size_bytes": 16238,
+            "sha256": "e99b824066c092151f859f27bfcbae0699fbe463fb5ea71ed8061e3d0f4d4281",
+            "chunk_bytes": 65536,
+            "label": "extract-proof.lean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_9a461dffbb9a134133a62ded58b138c9",
+            "size_bytes": 2523,
+            "sha256": "46eb0e97f873872f6ad315669880bad0a54b1506d39032996ed581431003f51b",
+            "chunk_bytes": 65536,
+            "label": "FrozenBase.lean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_a08bbcdc26513326bd4d06a951c80d9b",
+            "size_bytes": 20447,
+            "sha256": "37d8737d44f120cbcc05d8c1bd79e4fc35fbb4836359e213ac3df17779162568",
+            "chunk_bytes": 65536,
+            "label": "untrusted-proof-data.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_a4bde701bf05df1d5b05976ec2cddbd9",
+            "size_bytes": 2752,
+            "sha256": "8fead17c1755abe1d9647b780de85ac54a779643ba4f01e7a6a9d5f9eda2046c",
+            "chunk_bytes": 65536,
+            "label": "Statements.olean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_afc740f10d2bbc5d48cc60d8c57bf713",
+            "size_bytes": 42008,
+            "sha256": "70b73fb110b552fc3a8a92c583c8995427f72c6e6e13139069c7eeb24cfcb56c",
+            "chunk_bytes": 65536,
+            "label": "audit-948c94b3a66a4bfba11a6fdb020b5cc2.json.olean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_b0fe4e3829842d1f27fa923a8c8d6bb8",
+            "size_bytes": 443,
+            "sha256": "ea483fe9824da3bc250ad31609b9c14c5b011d10524fe97afc56f741e1b429f0",
+            "chunk_bytes": 65536,
+            "label": "complete.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_c965ef3dca391ba8c78edce27e658563",
+            "size_bytes": 24414,
+            "sha256": "e5db78963ac167598060f012beeac0349463f658bc08ae74b966d1ba99c58706",
+            "chunk_bytes": 65536,
+            "label": "audit-948c94b3a66a4bfba11a6fdb020b5cc2.lean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_cbfd233366ac16145f2c7383409eacb3",
+            "size_bytes": 20,
+            "sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399",
+            "chunk_bytes": 65536,
+            "label": "candidate-kernel-recheck.log",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_d13e5501e3fdea867f31d5e69bf1c339",
+            "size_bytes": 57,
+            "sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc",
+            "chunk_bytes": 65536,
+            "label": "independent-environment-audit.log",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_dc8e7a72f597a11f511e4a2bfadaf211",
+            "size_bytes": 44280,
+            "sha256": "f37d45957493594913d7281768c4cbd1970730b257a998ce6f3a62c872f25024",
+            "chunk_bytes": 65536,
+            "label": "Candidate.olean",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_dd108ece2796a060d3262a01475e9574",
+            "size_bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "chunk_bytes": 65536,
+            "label": "candidate-data-extract-untrusted.log",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_df9551fd455034c1deb59d62c2db6752",
+            "size_bytes": 11669,
+            "sha256": "70f59a9e7ace25efb003c98afe0f50881f8c8d5e047b9e9b43894408b12652ef",
+            "chunk_bytes": 65536,
+            "label": "receipt.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_f1adf5d6099bd2169f38e2a65bfaba8f",
+            "size_bytes": 204,
+            "sha256": "cd66d97eb365b349d94223e49d586d408567d61a1c52022c94dae0483343f695",
+            "chunk_bytes": 65536,
+            "label": "audit-948c94b3a66a4bfba11a6fdb020b5cc2.request.json",
+            "encoding": "base64"
+          },
+          {
+            "artifact_id": "artifact_fe9505fc95016257fb54cb61b316cf10",
+            "size_bytes": 70,
+            "sha256": "8d160491dac3602cb53a46453d9554869e7b82b504833cd7334fcdc29623645b",
+            "chunk_bytes": 65536,
+            "label": "Statements.lean",
+            "encoding": "base64"
+          }
+        ]
+      }
+    ],
+    "next_cursor": null,
+    "unknown_cost_rule": "incomplete measurement is charged at full reservation",
+    "debt_settlement": false
+  }
+}
