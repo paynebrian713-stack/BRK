@@ -1,0 +1,7 @@
+∀ eps K : ℝ,∀ v : XC eps K,
+ (∀ r z : ℝ,0≤r → FP (Cart v.val) r z=v.val r z ∧ OP (Cart v.val) r z=Omega r z) ∧
+ (∀ r z : ℝ,0<r → UP (Cart v.val) r z=U r z ∧ PP (Cart v.val) r z=P r z ∧ VP (Cart v.val) r z=V r z) ∧
+ EP (Cart v.val)=energy v.val ∧ NP (Cart v.val)=N v.val ∧
+ TP (Cart v.val)=T v.val ∧ (∀ R : ℝ,QP R (Cart v.val)=Q R v.val) ∧
+ DP eps (Cart v.val)=D eps v.val ∧
+ ∃ u : XP eps K,u.val=Cart v.val ∧ PiP u.val=Pi v.val ∧ PiQP u.val=PiQ v.val ∧ CP eps u.val=C eps v.val

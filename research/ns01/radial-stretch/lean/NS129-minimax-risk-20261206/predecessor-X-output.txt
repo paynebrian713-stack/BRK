@@ -1,0 +1,17 @@
+0<csharp ∧ 1<K0 ∧
+∀ eps : ℝ,0<eps → eps≤1 → ∀ K : ℝ,K0≤K →
+let S : ℝ := (2/3)*Real.log K-Cs
+let d : ℝ := Real.exp (-S)
+let gamma : ℝ := c0*eps
+let Fp : ℝ → ℝ → ℝ := FS d gamma 1
+let Fm : ℝ → ℝ → ℝ := FS d gamma (-1)
+(∀ s : ℝ,(s=1 ∨ s=-1) → Valid (FS d gamma s) ∧ Geo (FS d gamma s) ∧ Budget eps K (FS d gamma s) ∧
+ csharp*Real.sqrt (Real.log K)≤s*C eps (FS d gamma s)) ∧
+∃ xp xm : XC eps K,
+ xp.val=Fp ∧ xm.val=Fm ∧
+ ReadX eps K xp=ReadX eps K xm ∧ ReadQX eps K xp=ReadQX eps K xm ∧
+ C eps xm.val= -C eps xp.val ∧ 0<C eps xp.val ∧
+ (∀ G : IX eps K → ℝ,csharp*Real.sqrt (Real.log K)≤
+  max (|C eps xp.val-G (ReadX eps K xp)|) (|C eps xm.val-G (ReadX eps K xm)|)) ∧
+ (∀ G : IQX eps K → ℝ,csharp*Real.sqrt (Real.log K)≤
+  max (|C eps xp.val-G (ReadQX eps K xp)|) (|C eps xm.val-G (ReadQX eps K xm)|))

@@ -1,0 +1,4 @@
+let Risk : {X Y : Type} → (X → ℝ) → (X → Y) → (Y → ℝ) → ENNReal := fun {_ _} f read G => ⨆ x,ENNReal.ofReal (|f x-G (read x)|)
+let MM : {X Y : Type} → (X → ℝ) → (X → Y) → ENNReal := fun {_ _} f read => ⨅ G,Risk f read G
+let PredB : (Y : Type) → ℝ → Type := fun Y B => {G : Y → ℝ // ∀ y,|G y|≤B}
+let RM : {X Y : Type} → (X → ℝ) → (X → Y) → ℝ → ℝ := fun {_ Y} f read B => ⨅ G : PredB Y B,⨆ x,|f x-G.val (read x)|

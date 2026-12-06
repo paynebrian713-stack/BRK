@@ -1,0 +1,6 @@
+∀ X Y : Type, Nonempty X → ∀ f : X → ℝ,∀ read : X → Y,
+let risk : (Y → ℝ) → ENNReal := fun G => ⨆ x : X,ENNReal.ofReal (|f x-G (read x)|)
+let mm : ENNReal := ⨅ G : Y → ℝ,risk G
+let clip : ℝ → ℝ → ℝ := fun B g => max (-B) (min B g)
+let Pred : ℝ → Type := fun B => {G : Y → ℝ // ∀ y,|G y|≤B}
+let rm : ℝ → ℝ := fun B => ⨅ G : Pred B,⨆ x : X,|f x-G.val (read x)|

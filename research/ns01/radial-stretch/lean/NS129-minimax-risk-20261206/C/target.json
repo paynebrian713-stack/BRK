@@ -1,0 +1,8 @@
+{
+  "kind": "lean_goal",
+  "imports": [
+    "Mathlib.Basic.ENNReal.Operations",
+    "Mathlib.Tactic"
+  ],
+  "term": "let X : Type := ℕ×Bool\nlet f : X → ℝ := fun x => if x.2 then 1 else -1\nlet read : X → ℕ := fun x => x.1\nlet risk : (ℕ → ℝ) → ENNReal := fun G => ⨆ x : X,ENNReal.ofReal (|f x-G (read x)|)\nlet raw : (ℕ → ℝ) → ℝ := fun G => ⨆ x : X,|f x-G (read x)|\nlet Gnat : ℕ → ℝ := fun n => (n:ℝ)\n(⨅ G : ℕ → ℝ,risk G)=1 ∧ (⨅ G : ℕ → ℝ,raw G)=0 ∧ risk Gnat=⊤ ∧ raw Gnat=0\n"
+}

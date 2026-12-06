@@ -1,0 +1,65 @@
+{
+  "scope": "independent exact symbolic identities and rational diagnostics; no input files or Lean invocation; finite models do not certify PDE fields",
+  "exact_identities": 12,
+  "identities": [
+    "left clipping original error minus clipped error",
+    "right clipping original error minus clipped error",
+    "inside clipping error unchanged",
+    "fiber midpoint equal endpoint errors",
+    "fiber midpoint radius",
+    "triangle decomposition for fiber diameter",
+    "signed pair diameter",
+    "signed pair minimax radius",
+    "absolute pair minimax radius",
+    "quarter threshold at q=L/2",
+    "original quarter coefficient unchanged",
+    "unbounded report negative-state error"
+  ],
+  "negative_controls": 12,
+  "controls": [
+    "clipping without a consumer bound increases error",
+    "negative B gives an empty report interval",
+    "inf sup cannot be swapped with sup inf",
+    "signed pair cannot prove absolute recovery loss",
+    "quarter argument does not imply a half bound",
+    "abs plus PiQ has no inherited bound",
+    "witness labels enable an inadmissible predictor",
+    "witness bounds do not bound a whole class",
+    "toReal top would reverse a finite positive lower bound",
+    "pointwise finite errors need not give finite supremum",
+    "uniformly bounded consumer can have unbounded predictor risk",
+    "naive real sup default is not mathematical infinity"
+  ],
+  "scalar_clipping_cases": 1407,
+  "finite_three_consumer_models": 9,
+  "rational_report_cases": 3033,
+  "unbounded_error_witnesses": [
+    {
+      "claimed_cap": 0,
+      "witness_n": 1,
+      "error": 2
+    },
+    {
+      "claimed_cap": 1,
+      "witness_n": 2,
+      "error": 3
+    },
+    {
+      "claimed_cap": 10,
+      "witness_n": 11,
+      "error": 12
+    },
+    {
+      "claimed_cap": 100,
+      "witness_n": 101,
+      "error": 102
+    },
+    {
+      "claimed_cap": 1000,
+      "witness_n": 1001,
+      "error": 1002
+    }
+  ],
+  "all_passed": true,
+  "naive_real_default_evidence": "separate closed Formal C; this script does not pretend finite samples prove unboundedness"
+}

@@ -1,0 +1,41 @@
+let Vec : Type := (ℝ×ℝ)×ℝ
+let Field : Type := Vec → Vec
+let c1 : Field → ℝ → ℝ → ℝ → ℝ := fun u a b z => (u ((a,b),z)).1.1
+let c2 : Field → ℝ → ℝ → ℝ → ℝ := fun u a b z => (u ((a,b),z)).1.2
+let c3 : Field → ℝ → ℝ → ℝ → ℝ := fun u a b z => (u ((a,b),z)).2
+let w2 : Field → ℝ → ℝ → ℝ → ℝ := fun u a b z => deriv (c1 u a b) z-deriv (fun t : ℝ => c3 u t b z) a
+let w3 : Field → ℝ → ℝ → ℝ → ℝ := fun u a b z => deriv (fun t : ℝ => c2 u t b z) a-deriv (fun t : ℝ => c1 u a t z) b
+let FP : Field → ℝ → ℝ → ℝ := fun u r z => if r=0 then w3 u 0 0 z/2 else c2 u r 0 z/r
+let UP : Field → ℝ → ℝ → ℝ := fun u r z => if r=0 then deriv (fun t : ℝ => c1 u t 0 z) 0 else c1 u r 0 z/r
+let OP : Field → ℝ → ℝ → ℝ := fun u r z => if r=0 then 0 else w2 u r 0 z/r
+let OPz : Field → ℝ → ℝ → ℝ := fun u r z => deriv (OP u r) z
+let PP : Field → ℝ → ℝ → ℝ := fun u r z => deriv (fun t : ℝ => UP u t z) r
+let VP : Field → ℝ → ℝ → ℝ := fun u r z => deriv (UP u r) z
+let EP : Field → ℝ := fun u => ∫ x : ℝ×ℝ, (c1 u x.1 0 x.2)^2+(c2 u x.1 0 x.2)^2+(c3 u x.1 0 x.2)^2 ∂mu
+let MP1 : Field → ℝ := fun u => (1+M (FP u))*Real.sqrt (EP u)
+let MP0 : Field → ℝ := fun u => (n2 (J (FP u))+n2 (OP u))*(MP1 u)^3
+let NP : Field → Fin 8 → ℝ := fun u =>
+ ![EP u,M (FP u),MP0 u,MP1 u,lam (FP u),n2 (jr (FP u)),n2 (jz (FP u)),n2 (OPz u)]
+let PiP : Field → Rec := fun u =>
+ (fun r => W (FP u) r.val,fun r z => OP u r.val z,fun r k => ‖FT (FP u) r.val k‖,NP u)
+let TP : Field → ℝ := fun u => ∫ x : ℝ×ℝ,
+ (c2 u x.1 0 x.2)*(jz (FP u) x.1 x.2*PP u x.1 x.2-jr (FP u) x.1 x.2*VP u x.1 x.2) ∂mu
+let QP : ℝ → Field → ℝ := fun radius u => ∫ x : ℝ×ℝ,
+ (if x.1<radius then ((c2 u x.1 0 x.2)*VP u x.1 x.2)^2 else 0) ∂mu
+let PiQP : Field → RecQ := fun u => (PiP u,fun radius => QP radius.val u)
+let DP : ℝ → Field → ℝ := fun eps u => eps*(n2 (jr (FP u))+n2 (jz (FP u)))*n2 (OPz u)
+let CP : ℝ → Field → ℝ := fun eps u => TP u/DP eps u
+let Phys : Field → Prop := fun u =>
+ (∃ su : SchwartzMap Vec Vec,∀ x,su x=u x) ∧
+ (∀ a b z : ℝ,deriv (fun t : ℝ => c1 u t b z) a+deriv (fun t : ℝ => c2 u a t z) b+deriv (c3 u a b) z=0) ∧
+ (∀ a b z theta : ℝ,u ((a*Real.cos theta-b*Real.sin theta,a*Real.sin theta+b*Real.cos theta),z)=
+  (((u ((a,b),z)).1.1*Real.cos theta-(u ((a,b),z)).1.2*Real.sin theta,
+    (u ((a,b),z)).1.1*Real.sin theta+(u ((a,b),z)).1.2*Real.cos theta),(u ((a,b),z)).2))
+let XP : ℝ → ℝ → Type := fun eps K => {u : Field // Phys u ∧
+ (tsupport (fun x : Vec => FP u (Rad x.1.1 x.1.2) x.2) ⊆ {x | Rad x.1.1 x.1.2≤(1/2:ℝ)}) ∧
+ (tsupport (fun x : Vec => OP u (Rad x.1.1 x.1.2) x.2) ⊆ {x | 1≤Rad x.1.1 x.1.2 ∧ Rad x.1.1 x.1.2≤2}) ∧
+ M (FP u)≤eps ∧ lam (FP u)≤eps*K ∧ 0<DP eps u}
+let IP : ℝ → ℝ → Type := fun eps K => {rec : Rec // rec ∈ Set.range (fun u : XP eps K => PiP u.val)}
+let IQP : ℝ → ℝ → Type := fun eps K => {rec : RecQ // rec ∈ Set.range (fun u : XP eps K => PiQP u.val)}
+let ReadP : (eps K : ℝ) → XP eps K → IP eps K := fun eps K u => ⟨PiP u.val,Set.mem_range_self u⟩
+let ReadQP : (eps K : ℝ) → XP eps K → IQP eps K := fun eps K u => ⟨PiQP u.val,Set.mem_range_self u⟩
