@@ -1,0 +1,13 @@
+[Unit]
+Description=BRK recovery branch ledger and evidence backup
+After=network-online.target
+RequiresMountsFor=/proj/NYU-NetSec
+
+[Service]
+Type=oneshot
+User=lvtao
+Group=NYU-NetSec
+Environment=BRK_DATA=/local/brk/experiments/platform-recovery-20261207/branch-data
+ExecStart=/local/brk/venv/bin/python /local/brk/ops/backup_recovery_branch.py
+UMask=0077
+TimeoutStartSec=900

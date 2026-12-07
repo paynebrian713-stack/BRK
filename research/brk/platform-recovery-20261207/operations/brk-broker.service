@@ -1,0 +1,26 @@
+[Unit]
+Description=BRK controlled recovery branch broker (historical gap preserved)
+After=docker.service network-online.target brk-sdk-warm.service
+Requires=docker.service brk-sdk-warm.service
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=lvtao
+Group=NYU-NetSec
+SupplementaryGroups=docker
+WorkingDirectory=/local/brk/src/brk_arch_m5_20261128
+Environment=BRK_DATA=/local/brk/experiments/platform-recovery-20261207/branch-data
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/local/brk/venv/bin/python /local/brk/ops/recovery_broker.py
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=300
+KillMode=process
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
