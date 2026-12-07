@@ -1,0 +1,189 @@
+{
+  "workspace_id": "ws_ddb92ecd50ec4f2e853c28cf46118d3f",
+  "research_id": "BRK_DEMO",
+  "head": "89540a03f48f598790723948ee87f99b74792cb4e273a236edf7b67951a109ce",
+  "context_current": true,
+  "target": {
+    "imports": [
+      "Lean"
+    ],
+    "kind": "lean_goal",
+    "term": "∀ n : Nat, (n, true) = (n, true)"
+  },
+  "preparation": {
+    "task_id": "lean_13d392c82bdc446c96c354ae245b7e3c",
+    "state": "goal-prepared",
+    "actual_goal": {
+      "actual_axioms": [],
+      "goal": "M2Targets.goal0",
+      "nodes": [
+        [
+          "const",
+          "BRKWorkspace.target",
+          []
+        ],
+        [
+          "const",
+          "Nat",
+          []
+        ],
+        [
+          "const",
+          "Eq",
+          [
+            "Lean.Level.succ (Lean.Level.zero)"
+          ]
+        ],
+        [
+          "const",
+          "Prod",
+          [
+            "Lean.Level.zero",
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          3,
+          1
+        ],
+        [
+          "const",
+          "Bool",
+          []
+        ],
+        [
+          "app",
+          4,
+          5
+        ],
+        [
+          "app",
+          2,
+          6
+        ],
+        [
+          "const",
+          "Prod.mk",
+          [
+            "Lean.Level.zero",
+            "Lean.Level.zero"
+          ]
+        ],
+        [
+          "app",
+          8,
+          1
+        ],
+        [
+          "app",
+          9,
+          5
+        ],
+        [
+          "bvar",
+          0
+        ],
+        [
+          "app",
+          10,
+          11
+        ],
+        [
+          "const",
+          "Bool.true",
+          []
+        ],
+        [
+          "app",
+          12,
+          13
+        ],
+        [
+          "app",
+          7,
+          14
+        ],
+        [
+          "app",
+          15,
+          14
+        ],
+        [
+          "forall",
+          "n",
+          "Lean.BinderInfo.default",
+          1,
+          16
+        ]
+      ],
+      "owned_definitions": [
+        {
+          "name": "BRKWorkspace.target",
+          "value_root": 17
+        },
+        {
+          "name": "M2Targets.goal0",
+          "value_root": 0
+        }
+      ],
+      "root": 0,
+      "status": "goal-kernel-checked"
+    }
+  },
+  "latest_revision": "9f445955990c6262938fb24d47c3711c3bed6162bc0be14cbc01d573f8684908",
+  "recent_revisions": [
+    {
+      "hash": "9f445955990c6262938fb24d47c3711c3bed6162bc0be14cbc01d573f8684908",
+      "parent": null,
+      "format": "proof_body",
+      "created": 1796628126.159098
+    }
+  ],
+  "target_authority": "sanitized kernel-checked declarations, not candidate text/stdout",
+  "consumer_binding": "not-established",
+  "debt_settlement": false,
+  "read_only": false,
+  "recovery": {
+    "mode": "recovery-branch",
+    "branch_id": "recovery-20261207-d689c165",
+    "request_prefix": "recovery-20261207-",
+    "history_complete": false,
+    "data_scope": "new-recovery-branch-only",
+    "snapshot": "snapshot-20261206T123013Z",
+    "snapshot_manifest_sha256": "deb12d42f8573b6391275c4eaa384408d4ca2e7ae0f2691b5fe2a6a230c3c0ac",
+    "baseline_workspaces": 134,
+    "baseline_tasks": 903,
+    "historical": false,
+    "original_service_history_restored": false,
+    "consequential_consumer_changes": "not-established",
+    "automatic_debt_settlement": false,
+    "lifetime_usage_complete": false,
+    "lifetime_charged_cpu": null,
+    "known_T_history_cpu_seconds": "182.633019",
+    "known_external_T_cpu_seconds": "31.340226",
+    "external_measurement_is_not_a_server_row": true,
+    "unknown_later_global_tail": true,
+    "old_measurement_incomplete": "retained in original ledger; not reset or completed",
+    "known_external_attempts": [
+      {
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b",
+        "task_id": "lean_929d01c0735c467199bf3805715d7184",
+        "attempt_id": "attempt_52d0584885a5457589a70c85f6bd87c5",
+        "state": "unverified",
+        "charged_cpu": "31.340226",
+        "measurement_complete": true,
+        "provenance": "historical client export; not server row"
+      }
+    ],
+    "unknown_requests": [
+      {
+        "request_id": "NS129-source-trace-T-v4-save",
+        "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b",
+        "expected_parent": "4a7a682d2301903f91a85267e585b313f27f3583fd5b2726101146e5e5e81190",
+        "effect": "unknown"
+      }
+    ]
+  }
+}

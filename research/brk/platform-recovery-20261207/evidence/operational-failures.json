@@ -1,0 +1,34 @@
+{
+  "history_preserved": true,
+  "mathematical_failures_inferred": false,
+  "attempts": [
+    {
+      "id": "recovery-tunnel-start-01",
+      "exit_code": 1,
+      "cause": "health HTTP text parsed as JSON; broker and tunnel were active",
+      "correction": "recovery-tunnel-health-02 HTTP200 plus actual connected cloud tools"
+    },
+    {
+      "id": "cloud-create-invalid-field-01",
+      "expected_rejection": true,
+      "cause": "goal is not accepted; actual schema requires term",
+      "correction": "new request recovery-20261207-cloud-create-02 used term; goal-prepared"
+    },
+    {
+      "id": "recovery-broker-start-01",
+      "exit_code": 1,
+      "cause": "dependent deploy started before second SCP completed",
+      "correction": "waited for upload then start-02 passed; no old Gateway run"
+    },
+    {
+      "id": "SDK bootstrap preparation byte digest",
+      "cause": "original preparation records normalized LF text, uploaded Python used CRLF",
+      "correction": "actual executed bytes measured separately; original retained"
+    },
+    {
+      "id": "earlier runtime/archive operator attempts",
+      "cause": "missing operator sys.path, CRLF shell generation, root-only report access, archive identity variable shadowing",
+      "correction": "new versioned attempts preserved; no verifier/Lean target or policy changes"
+    }
+  ]
+}

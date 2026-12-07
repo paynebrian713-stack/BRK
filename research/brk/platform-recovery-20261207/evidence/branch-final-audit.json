@@ -1,0 +1,75 @@
+{
+  "observed_at_utc": "2026-12-07T07:28:04Z",
+  "branch_id": "recovery-20261207-d689c165",
+  "history_complete": false,
+  "original_service_history_restored": false,
+  "protected_historical_rows_checked": 18473,
+  "old_rows_unchanged_at_audit": true,
+  "protection_scope": "MCP write gate plus startup/post-write audit; not SQLite immutability against trusted operator",
+  "original_global_LATEST_unchanged": true,
+  "backup": {
+    "snapshot": "snapshot-20261207T072710Z",
+    "manifest_sha256": "a6d49080bb946087226b86ad6ffe683097b136053a668e4e13728762715cb4b8",
+    "databases_hash_and_integrity_verified": 3,
+    "scope_metadata_hash_verified": 3,
+    "two_fresh_Formal_records_present": true,
+    "immutable_evidence_entries_in_manifest": 13016,
+    "all_evidence_bytes_reaudited_this_pass": false,
+    "credentials_included": false,
+    "scope": "branch ledgers and immutable evidence; SDK/source/context rebuilt from separate original deployment archives"
+  },
+  "services": {
+    "brk-broker.service": {
+      "is-active": "active",
+      "is-enabled": "enabled"
+    },
+    "brk-tunnel.service": {
+      "is-active": "active",
+      "is-enabled": "enabled"
+    },
+    "brk-recovery-backup.timer": {
+      "is-active": "active",
+      "is-enabled": "enabled"
+    },
+    "brk-sdk-warm.service": {
+      "is-active": "active",
+      "is-enabled": "enabled"
+    },
+    "brk-backup.timer": {
+      "is-active": "inactive",
+      "is-enabled": "not-found"
+    }
+  },
+  "disk_increment_bytes_from_admission": 11902185472,
+  "disk_budget_20GiB_respected": true,
+  "operational_source_bytes": {
+    "/local/brk/build/bootstrap-sdk-20261207.py": {
+      "sha256": "44a4e278156f5649c19d9f55d438949c8fffcec70385399db4a5185daf9d1ab3",
+      "bytes": 6732,
+      "CRLF_lines": 114
+    },
+    "/local/brk/ops/recovery_broker.py": {
+      "sha256": "b7668d28efd8785f253e5a1a1eaf595b077f64ebc6cebe20655938d0c0ac4af8",
+      "bytes": 26914,
+      "CRLF_lines": 0
+    },
+    "/local/brk/ops/backup_recovery_branch.py": {
+      "sha256": "6feece71c86c1226b5aa290d0eca4de0cb88d2a2f15eeaf839d44e5ab8555a16",
+      "bytes": 4622,
+      "CRLF_lines": 0
+    },
+    "/etc/systemd/system/brk-broker.service": {
+      "sha256": "eda45286e231e2e104fca25163b8175ffe26ee029564f17ce94967596dd490d9",
+      "bytes": 708,
+      "CRLF_lines": 0
+    },
+    "/etc/systemd/system/brk-tunnel.service": {
+      "sha256": "e8d34b8e313837cf21a7ea9660ef9023cf62ff30da3a26f865a7d901bd86f850",
+      "bytes": 663,
+      "CRLF_lines": 0
+    }
+  },
+  "pending_proof_jobs": [],
+  "new_NS_Formal": false,
+  "NS_debt_settlement": false
+}

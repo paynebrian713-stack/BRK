@@ -1,0 +1,15 @@
+enabled
+enabled
+enabled
+enabled
+Restart=on-failure
+RestartUSec=10s
+Id=brk-broker.service
+StartLimitIntervalUSec=5min
+StartLimitBurst=3
+
+Restart=on-failure
+RestartUSec=10s
+Id=brk-tunnel.service
+StartLimitIntervalUSec=5min
+StartLimitBurst=3
