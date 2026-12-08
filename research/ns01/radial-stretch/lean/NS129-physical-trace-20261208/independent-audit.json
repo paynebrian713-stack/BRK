@@ -1,0 +1,117 @@
+{
+  "method": "manual analytic composition audit plus exact SymPy checks; not an independent external review or a joint Lean reconstruction",
+  "source_checks": [
+    {
+      "name": "unchanged Cartesian inputs and physical definitions",
+      "passed": true,
+      "detail": "646ee54f73ea88af0c7419c752426d48e28a3230c18602a1b65cac311455526c"
+    },
+    {
+      "name": "no trace estimate or T premise in frozen PT target",
+      "passed": true,
+      "detail": "Only original Schwartz/rotation/div hypotheses; all complexification/L2/norm facts are outputs."
+    },
+    {
+      "name": "T takes exactly joint complex Schwartz and zero radial axis derivative",
+      "passed": true,
+      "detail": "∀ U : SchwartzMap (ℝ×ℝ) ℂ,(∀ z : ℝ,fderiv ℝ U (0,z) (1,0)=0) →"
+    },
+    {
+      "name": "T source definition let Q ",
+      "passed": true,
+      "detail": "let Q : ℝ×ℝ → ℂ := fun x => if x.1=0 then R2 x else R1 x/(x.1:ℂ)"
+    },
+    {
+      "name": "T source definition let HP ",
+      "passed": true,
+      "detail": "let HP : ℝ×ℝ → ℂ := fun x => R2 x+3*Q x+Z2 x"
+    },
+    {
+      "name": "T source definition let mu ",
+      "passed": true,
+      "detail": "let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume"
+    },
+    {
+      "name": "T contains original all nonnegative radius trace conclusions",
+      "passed": true,
+      "detail": "No frequency, radius, phase, Gaussian, separability or output norm assumption added."
+    },
+    {
+      "name": "physical and complex measures identical",
+      "passed": true,
+      "detail": "r dr dz; r>0; no angular 2*pi; axis carries no atom"
+    },
+    {
+      "name": "actual ENNReal norms matched before toReal",
+      "passed": true,
+      "detail": "Finite L2 statements pay toReal usage; equality is not inferred from default toReal infinity."
+    },
+    {
+      "name": "actual Cartesian divergence",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "same physical meridional quotient",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "physical transverse derivative",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "zero radial derivative on axis",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "cylindrical divergence sign",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "positive-radius original Omega_z equals classical source",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "classical axis factor four",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "axis mismatch is real, not just a possible notation problem",
+      "passed": true,
+      "detail": "(8*z**3 - 28*z)*exp(-z**2) versus old OPz(0,z)=0"
+    },
+    {
+      "name": "exact same-field row square integral",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "exact same-field source square integral",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "nonvacuous trace check including r=0",
+      "passed": true,
+      "detail": "source minus 3*row >= 55*sqrt(2)*sqrt(pi)/8 for every real radius"
+    },
+    {
+      "name": "NS physical scaling matches on both squares",
+      "passed": true,
+      "detail": "u_lambda=lambda*u(lambda*x): U_lambda=lambda^2 U; d_z U_lambda=lambda^3 d_z U; OPz_lambda=lambda^4 OPz; row dz gives lambda^5, weighted r dr dz gives lambda^5."
+    }
+  ],
+  "count": 21,
+  "C_target_sha256": "fd288e5c58fbae92cfb9fb188b1c753527c49d33e05888566d97574bc02c5ce8",
+  "T_target_sha256": "215c14ff15b65c09e52fdb00bd3650de460e927f8ab99bd83633535dd8f15ff1",
+  "PT_target_sha256": "9e730c7cae701e46982707203e9901e9ed7890a3932d3f6ff126dd12980a530c",
+  "trace_consequence": "C/PT provide one actual vc=ofReal(U), zero radial derivative, actual source HC, actual finite norm equality and same-row norm equality. Apply the current accepted universal T to that vc. Replace its two norms by the PT equalities. No new target-estimate assumption is used. This composition has not been reconstructed in one Lean module.",
+  "preserved": "static Schwartz instantaneous real axisymmetric divergence-free field; original 3 minimax consumers and quantifiers unchanged; no energy uniformity added; Xi signed Pc budget not paid",
+  "sympy_version": "1.14.0"
+}

@@ -1,0 +1,87 @@
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0d85250e753f405699138a67434bd397/Candidate.lean:72:13: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0d85250e753f405699138a67434bd397/Candidate.lean:116:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0d85250e753f405699138a67434bd397/Candidate.lean:205:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0d85250e753f405699138a67434bd397/Candidate.lean:205:32: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0d85250e753f405699138a67434bd397/Candidate.lean:263:11: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0d85250e753f405699138a67434bd397/Candidate.lean:326:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0d85250e753f405699138a67434bd397/Candidate.lean:372:33: error: Function expected at
+  u
+but this term has type
+  Type
+
+Note: Expected a function because this term is being applied to the argument
+  ((x.1, 0), x.2)
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0d85250e753f405699138a67434bd397/Candidate.lean:381:27: error: Function expected at
+  u
+but this term has type
+  Type
+
+Note: Expected a function because this term is being applied to the argument
+  ((x.1, 0), z)
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0d85250e753f405699138a67434bd397/Candidate.lean:382:27: error: Function expected at
+  u
+but this term has type
+  Type
+
+Note: Expected a function because this term is being applied to the argument
+  ((r, 0), x.2)
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0d85250e753f405699138a67434bd397/Candidate.lean:387:97: error: Application type mismatch: The argument
+  u
+has type
+  Type
+of sort `Type 1` but is expected to have type
+  (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ
+of sort `Type` in the application
+  fullB u
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0d85250e753f405699138a67434bd397/Candidate.lean:396:66: error: Function expected at
+  u
+but this term has type
+  Type
+
+Note: Expected a function because this term is being applied to the argument
+  x
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0d85250e753f405699138a67434bd397/Candidate.lean:429:11: error: Tactic `rcases` failed: `hs : u → u` is not an inductive datatype
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0d85250e753f405699138a67434bd397/Candidate.lean:588:2: error: `dsimp` made no progress
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0d85250e753f405699138a67434bd397/Candidate.lean:123:27: warning: This simp argument is unused:
+  Q
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0d85250e753f405699138a67434bd397/Candidate.lean:215:53: warning: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [neg_one_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0d85250e753f405699138a67434bd397/Candidate.lean:249:104: warning: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Real.cos_zero, Real.sin_zero, mul_one, mul_zero, dc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
