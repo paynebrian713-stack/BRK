@@ -1,0 +1,230 @@
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_9a8a00dfc82e40b6b199bf68574bdbf3/Candidate.lean:160:56: error: unexpected token 'have'; expected ')', ',' or ':'
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_9a8a00dfc82e40b6b199bf68574bdbf3/Candidate.lean:79:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_9a8a00dfc82e40b6b199bf68574bdbf3/Candidate.lean:96:9: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_9a8a00dfc82e40b6b199bf68574bdbf3/Candidate.lean:146:27: error: unsolved goals
+v : SchwartzMap (ℝ × ℝ) ℝ
+d : ℝ × ℝ → SchwartzMap (ℝ × ℝ) ℝ → SchwartzMap (ℝ × ℝ) ℝ :=
+  fun a F => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ a) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) F)
+vr : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) v
+vz : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) v
+vrr : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) vr
+vzz : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) vz
+R1 : ℝ × ℝ → ℝ := ⇑vr
+R2 : ℝ × ℝ → ℝ := ⇑vrr
+Z1 : ℝ × ℝ → ℝ := ⇑vz
+Z2 : ℝ × ℝ → ℝ := ⇑vzz
+Q : ℝ × ℝ → ℝ := fun x => if x.1 = 0 then R2 x else R1 x / x.1
+HP : ℝ × ℝ → ℝ := fun x => R2 x + 3 * Q x + Z2 x
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+radial : MeasureTheory.Measure ℝ := m0.withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+axis : ∀ (z : ℝ), ((SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (1, 0)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) v)) (0, z) = 0
+nrr :
+  MeasureTheory.MemLp
+    (⇑((SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (1, 0))
+        ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ)
+          ((SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (1, 0)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) v)))))
+    2 (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+nzz :
+  MeasureTheory.MemLp
+    (⇑((SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (0, 1))
+        ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ)
+          ((SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (0, 1)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) v)))))
+    2 (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+nQ :
+  MeasureTheory.MemLp
+    (fun x =>
+      if x.1 = 0 then
+        ((SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (1, 0))
+            ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ)
+              ((SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (1, 0)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) v))))
+          x
+      else ((SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (1, 0)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) v)) x / x.1)
+    2 (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+Qv : ℝ × ℝ → ℝ := Q
+vrEq : ⇑vr = R1
+vzEq : ⇑vz = Z1
+vrrEq : ⇑vrr = R2
+vzzEq : ⇑vzz = Z2
+qEq : Qv = Q
+vr0 : ∀ (z : ℝ), vr (0, z) = 0
+nHP : MeasureTheory.MemLp HP 2 mu
+nq : MeasureTheory.MemLp Qv 2 mu
+rowR : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), HasDerivAt (fun t => F (t, z)) ((d (1, 0) F) (r, z)) r
+rowZ : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), HasDerivAt (fun t => F (r, t)) ((d (0, 1) F) (r, z)) z
+evalSecond :
+  ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (a b x : ℝ × ℝ),
+    (fderiv ℝ (fun y => (fderiv ℝ (⇑F) y) a) x) b = ((fderiv ℝ (fderiv ℝ ⇑F) x) b) a
+mixed : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (x : ℝ × ℝ), (d (0, 1) (d (1, 0) F)) x = (d (1, 0) (d (0, 1) F)) x
+this : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal id
+posRad : ∀ᵐ (r : ℝ) ∂radial, 0 < r
+posMu : ∀ᵐ (x : ℝ × ℝ) ∂mu, 0 < x.1
+A : ℝ × ℝ → ℝ := fun x => R2 x + Q x + Z2 x
+QR : ℝ × ℝ → ℝ := fun x => R1 x / x.1
+V0 : ℝ → ℝ := fun z => Z1 (0, z)
+nu : MeasureTheory.Measure (ℝ × ℝ) := m0.prod MeasureTheory.volume
+aEq : A = fun x => vrr x + Qv x + vzz x
+nA : MeasureTheory.MemLp A 2 mu
+aeQR : Q =ᵐ[mu] QR
+nQR : MeasureTheory.MemLp QR 2 mu
+normQR : MeasureTheory.eLpNorm Q 2 mu = MeasureTheory.eLpNorm QR 2 mu
+posBase : ∀ᵐ (x : ℝ × ℝ) ∂nu, 0 < x.1
+baseDom : nu ≤ MeasureTheory.volume
+prodI : ∀ (F G : SchwartzMap (ℝ × ℝ) ℝ), MeasureTheory.Integrable (fun x => F x * G x) nu
+sliceR : ∀ (z : ℝ), Function.HasTemperateGrowth fun r => (r, z)
+sliceZ : ∀ (r : ℝ), Function.HasTemperateGrowth fun z => (r, z)
+boundR : ∀ (z : ℝ), ∃ k C, ∀ (r : ℝ), ‖r‖ ≤ C * (1 + ‖(r, z)‖) ^ k
+boundZ : ∀ (r : ℝ), ∃ k C, ∀ (z : ℝ), ‖z‖ ≤ C * (1 + ‖(r, z)‖) ^ k
+slR : SchwartzMap (ℝ × ℝ) ℝ → ℝ → SchwartzMap ℝ ℝ := fun F z => (SchwartzMap.compCLM ℝ ⋯ ⋯) F
+slZ : SchwartzMap (ℝ × ℝ) ℝ → ℝ → SchwartzMap ℝ ℝ := fun F r => (SchwartzMap.compCLM ℝ ⋯ ⋯) F
+rD : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (z r : ℝ), deriv (⇑(slR F z)) r = (d (1, 0) F) (r, z)
+zD : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), deriv (⇑(slZ F r)) z = (d (0, 1) F) (r, z)
+F : SchwartzMap (ℝ × ℝ) ℝ
+z : ℝ
+f : SchwartzMap ℝ ℝ := slR F z
+fp : SchwartzMap ℝ ℝ := (SchwartzMap.derivCLM ℝ ℝ) f
+feq : ∀ (r : ℝ), f r = F (r, z)
+fdeq : ∀ (r : ℝ), deriv (⇑f) r = (d (1, 0) F) (r, z)
+ip : MeasureTheory.Integrable (fun r => f r * deriv (⇑f) r) MeasureTheory.volume
+hd : ∀ (r : ℝ), HasDerivAt (fun t => f t ^ 2 / 2) (f r * deriv (⇑f) r) r
+lim : Filter.Tendsto (fun r => f r ^ 2 / 2) Filter.atTop (nhds 0)
+h : ∫ (x : ℝ) in Set.Ioi 0, f x * deriv (⇑f) x = 0 - f 0 ^ 2 / 2
+⊢ ∫ (r : ℝ) in Set.Ioi 0, f r * deriv (⇑f) r = -F (0, z) ^ 2 / 2
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_9a8a00dfc82e40b6b199bf68574bdbf3/Candidate.lean:147:9: error: No goals to be solved
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_9a8a00dfc82e40b6b199bf68574bdbf3/Candidate.lean:159:49: error: unsolved goals
+v : SchwartzMap (ℝ × ℝ) ℝ
+d : ℝ × ℝ → SchwartzMap (ℝ × ℝ) ℝ → SchwartzMap (ℝ × ℝ) ℝ :=
+  fun a F => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ a) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) F)
+vr : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) v
+vz : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) v
+vrr : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) vr
+vzz : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) vz
+R1 : ℝ × ℝ → ℝ := ⇑vr
+R2 : ℝ × ℝ → ℝ := ⇑vrr
+Z1 : ℝ × ℝ → ℝ := ⇑vz
+Z2 : ℝ × ℝ → ℝ := ⇑vzz
+Q : ℝ × ℝ → ℝ := fun x => if x.1 = 0 then R2 x else R1 x / x.1
+HP : ℝ × ℝ → ℝ := fun x => R2 x + 3 * Q x + Z2 x
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+radial : MeasureTheory.Measure ℝ := m0.withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+axis : ∀ (z : ℝ), ((SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (1, 0)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) v)) (0, z) = 0
+nrr :
+  MeasureTheory.MemLp
+    (⇑((SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (1, 0))
+        ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ)
+          ((SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (1, 0)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) v)))))
+    2 (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+nzz :
+  MeasureTheory.MemLp
+    (⇑((SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (0, 1))
+        ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ)
+          ((SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (0, 1)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) v)))))
+    2 (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+nQ :
+  MeasureTheory.MemLp
+    (fun x =>
+      if x.1 = 0 then
+        ((SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (1, 0))
+            ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ)
+              ((SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (1, 0)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) v))))
+          x
+      else ((SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (1, 0)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) v)) x / x.1)
+    2 (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+Qv : ℝ × ℝ → ℝ := Q
+vrEq : ⇑vr = R1
+vzEq : ⇑vz = Z1
+vrrEq : ⇑vrr = R2
+vzzEq : ⇑vzz = Z2
+qEq : Qv = Q
+vr0 : ∀ (z : ℝ), vr (0, z) = 0
+nHP : MeasureTheory.MemLp HP 2 mu
+nq : MeasureTheory.MemLp Qv 2 mu
+rowR : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), HasDerivAt (fun t => F (t, z)) ((d (1, 0) F) (r, z)) r
+rowZ : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), HasDerivAt (fun t => F (r, t)) ((d (0, 1) F) (r, z)) z
+evalSecond :
+  ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (a b x : ℝ × ℝ),
+    (fderiv ℝ (fun y => (fderiv ℝ (⇑F) y) a) x) b = ((fderiv ℝ (fderiv ℝ ⇑F) x) b) a
+mixed : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (x : ℝ × ℝ), (d (0, 1) (d (1, 0) F)) x = (d (1, 0) (d (0, 1) F)) x
+this : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal id
+posRad : ∀ᵐ (r : ℝ) ∂radial, 0 < r
+posMu : ∀ᵐ (x : ℝ × ℝ) ∂mu, 0 < x.1
+A : ℝ × ℝ → ℝ := fun x => R2 x + Q x + Z2 x
+QR : ℝ × ℝ → ℝ := fun x => R1 x / x.1
+V0 : ℝ → ℝ := fun z => Z1 (0, z)
+nu : MeasureTheory.Measure (ℝ × ℝ) := m0.prod MeasureTheory.volume
+aEq : A = fun x => vrr x + Qv x + vzz x
+nA : MeasureTheory.MemLp A 2 mu
+aeQR : Q =ᵐ[mu] QR
+nQR : MeasureTheory.MemLp QR 2 mu
+normQR : MeasureTheory.eLpNorm Q 2 mu = MeasureTheory.eLpNorm QR 2 mu
+posBase : ∀ᵐ (x : ℝ × ℝ) ∂nu, 0 < x.1
+baseDom : nu ≤ MeasureTheory.volume
+prodI : ∀ (F G : SchwartzMap (ℝ × ℝ) ℝ), MeasureTheory.Integrable (fun x => F x * G x) nu
+sliceR : ∀ (z : ℝ), Function.HasTemperateGrowth fun r => (r, z)
+sliceZ : ∀ (r : ℝ), Function.HasTemperateGrowth fun z => (r, z)
+boundR : ∀ (z : ℝ), ∃ k C, ∀ (r : ℝ), ‖r‖ ≤ C * (1 + ‖(r, z)‖) ^ k
+boundZ : ∀ (r : ℝ), ∃ k C, ∀ (z : ℝ), ‖z‖ ≤ C * (1 + ‖(r, z)‖) ^ k
+slR : SchwartzMap (ℝ × ℝ) ℝ → ℝ → SchwartzMap ℝ ℝ := fun F z => (SchwartzMap.compCLM ℝ ⋯ ⋯) F
+slZ : SchwartzMap (ℝ × ℝ) ℝ → ℝ → SchwartzMap ℝ ℝ := fun F r => (SchwartzMap.compCLM ℝ ⋯ ⋯) F
+rD : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (z r : ℝ), deriv (⇑(slR F z)) r = (d (1, 0) F) (r, z)
+zD : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), deriv (⇑(slZ F r)) z = (d (0, 1) F) (r, z)
+rFTC : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (z : ℝ), ∫ (r : ℝ) in Set.Ioi 0, F (r, z) * (d (1, 0) F) (r, z) = -F (0, z) ^ 2 / 2
+axisF : ⇑(slZ vz 0) = V0
+nV0 : MeasureTheory.MemLp V0 2 MeasureTheory.volume
+pR : MeasureTheory.Integrable (fun x => vr x * vrr x) nu
+pZ : MeasureTheory.Integrable (fun x => vr x * vzz x) nu
+pM : MeasureTheory.Integrable (fun x => vz x * (d (1, 0) vz) x) nu
+z : ℝ
+⊢ ∫ (r : ℝ) in Set.Ioi 0, vr (r, z) * vrr (r, z) = 0
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_9a8a00dfc82e40b6b199bf68574bdbf3/Candidate.lean:36:3: error: Cannot abstract term into auxiliary lemma because there are open goals.
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_9a8a00dfc82e40b6b199bf68574bdbf3/Candidate.lean:3:43: error: unsolved goals
+energyReal :
+  ∀ (v : SchwartzMap (ℝ × ℝ) ℝ),
+    let d := fun a F => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ a) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) F);
+    let vr := d (1, 0) v;
+    let vz := d (0, 1) v;
+    let vrr := d (1, 0) vr;
+    let vzz := d (0, 1) vz;
+    let R1 := ⇑vr;
+    let R2 := ⇑vrr;
+    let Z1 := ⇑vz;
+    let Z2 := ⇑vzz;
+    let Q := fun x => if x.1 = 0 then R2 x else R1 x / x.1;
+    let HP := fun x => R2 x + 3 * Q x + Z2 x;
+    let m0 := MeasureTheory.volume.restrict (Set.Ioi 0);
+    let radial := m0.withDensity fun r => ENNReal.ofReal r;
+    let mu := radial.prod MeasureTheory.volume;
+    (∀ (z : ℝ), vr (0, z) = 0) →
+      MeasureTheory.MemLp (⇑vrr) 2 mu →
+        MeasureTheory.MemLp (⇑vzz) 2 mu →
+          MeasureTheory.MemLp Q 2 mu →
+            let A := fun x => R2 x + Q x + Z2 x;
+            let QR := fun x => R1 x / x.1;
+            let V0 := fun z => Z1 (0, z);
+            MeasureTheory.MemLp Q 2 mu ∧
+              MeasureTheory.MemLp QR 2 mu ∧
+                MeasureTheory.MemLp A 2 mu ∧
+                  MeasureTheory.MemLp V0 2 MeasureTheory.volume ∧
+                    Q =ᵐ[mu] QR ∧
+                      MeasureTheory.eLpNorm Q 2 mu = MeasureTheory.eLpNorm QR 2 mu ∧
+                        MeasureTheory.Integrable (fun x => QR x ^ 2) mu ∧
+                          MeasureTheory.Integrable (fun x => A x ^ 2) mu ∧
+                            MeasureTheory.Integrable (fun z => V0 z ^ 2) MeasureTheory.volume ∧
+                              ∫ (x : ℝ × ℝ), HP x ^ 2 ∂mu =
+                                  ∫ (x : ℝ × ℝ), A x ^ 2 ∂mu + 8 * ∫ (x : ℝ × ℝ), QR x ^ 2 ∂mu +
+                                    2 * ∫ (z : ℝ), V0 z ^ 2 ∧
+                                8 * (MeasureTheory.eLpNorm QR 2 mu).toReal ^ 2 ≤
+                                    (MeasureTheory.eLpNorm HP 2 mu).toReal ^ 2 ∧
+                                  (MeasureTheory.eLpNorm QR 2 mu).toReal ≤ (MeasureTheory.eLpNorm HP 2 mu).toReal / √8
+⊢ target

@@ -1,0 +1,248 @@
+have energyReal : (∀ v : SchwartzMap (ℝ×ℝ) ℝ,
+let d : (ℝ×ℝ) → SchwartzMap (ℝ×ℝ) ℝ → SchwartzMap (ℝ×ℝ) ℝ := fun a F =>
+ SchwartzMap.evalCLM ℝ (ℝ×ℝ) ℝ a (SchwartzMap.fderivCLM ℝ (ℝ×ℝ) ℝ F)
+let vr := d (1,0) v
+let vz := d (0,1) v
+let vrr := d (1,0) vr
+let vzz := d (0,1) vz
+let R1 : ℝ×ℝ → ℝ := vr
+let R2 : ℝ×ℝ → ℝ := vrr
+let Z1 : ℝ×ℝ → ℝ := vz
+let Z2 : ℝ×ℝ → ℝ := vzz
+let Q : ℝ×ℝ → ℝ := fun x => if x.1=0 then R2 x else R1 x/x.1
+let HP : ℝ×ℝ → ℝ := fun x => R2 x+3*Q x+Z2 x
+let m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))
+let radial : MeasureTheory.Measure ℝ := m0.withDensity (fun r => ENNReal.ofReal r)
+let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume
+(∀ z : ℝ,vr (0,z)=0) →
+MeasureTheory.MemLp vrr 2 mu → MeasureTheory.MemLp vzz 2 mu → MeasureTheory.MemLp Q 2 mu →
+let A : ℝ×ℝ → ℝ := fun x => R2 x+Q x+Z2 x
+let QR : ℝ×ℝ → ℝ := fun x => R1 x/x.1
+let V0 : ℝ → ℝ := fun z => Z1 (0,z)
+MeasureTheory.MemLp Q 2 mu ∧ MeasureTheory.MemLp QR 2 mu ∧
+MeasureTheory.MemLp A 2 mu ∧ MeasureTheory.MemLp V0 2 MeasureTheory.volume ∧
+(Q=ᵐ[mu] QR) ∧ MeasureTheory.eLpNorm Q 2 mu=MeasureTheory.eLpNorm QR 2 mu ∧
+MeasureTheory.Integrable (fun x : ℝ×ℝ => (QR x)^2) mu ∧
+MeasureTheory.Integrable (fun x : ℝ×ℝ => (A x)^2) mu ∧
+MeasureTheory.Integrable (fun z : ℝ => (V0 z)^2) MeasureTheory.volume ∧
+(∫ x : ℝ×ℝ,(HP x)^2 ∂mu)=
+ (∫ x : ℝ×ℝ,(A x)^2 ∂mu)+8*(∫ x : ℝ×ℝ,(QR x)^2 ∂mu)+2*(∫ z : ℝ,(V0 z)^2) ∧
+8*(MeasureTheory.eLpNorm QR 2 mu).toReal^2≤(MeasureTheory.eLpNorm HP 2 mu).toReal^2 ∧
+(MeasureTheory.eLpNorm QR 2 mu).toReal≤(MeasureTheory.eLpNorm HP 2 mu).toReal/Real.sqrt 8
+) := by
+ as_aux_lemma =>
+  intro v
+  dsimp only
+  let d : (ℝ×ℝ) → SchwartzMap (ℝ×ℝ) ℝ → SchwartzMap (ℝ×ℝ) ℝ := fun a F =>
+   SchwartzMap.evalCLM ℝ (ℝ×ℝ) ℝ a (SchwartzMap.fderivCLM ℝ (ℝ×ℝ) ℝ F)
+  let vr := d (1,0) v
+  let vz := d (0,1) v
+  let vrr := d (1,0) vr
+  let vzz := d (0,1) vz
+  let R1 : ℝ×ℝ → ℝ := vr
+  let R2 : ℝ×ℝ → ℝ := vrr
+  let Z1 : ℝ×ℝ → ℝ := vz
+  let Z2 : ℝ×ℝ → ℝ := vzz
+  let Q : ℝ×ℝ → ℝ := fun x => if x.1=0 then R2 x else R1 x/x.1
+  let HP : ℝ×ℝ → ℝ := fun x => R2 x+3*Q x+Z2 x
+  let m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi (0:ℝ))
+  let radial : MeasureTheory.Measure ℝ := m0.withDensity (fun r => ENNReal.ofReal r)
+  let mu : MeasureTheory.Measure (ℝ×ℝ) := radial.prod MeasureTheory.volume
+  intro axis nrr nzz nQ
+  let Qv : ℝ×ℝ → ℝ := Q
+  have vrEq : (vr : ℝ×ℝ → ℝ)=R1 := rfl
+  have vzEq : (vz : ℝ×ℝ → ℝ)=Z1 := rfl
+  have vrrEq : (vrr : ℝ×ℝ → ℝ)=R2 := rfl
+  have vzzEq : (vzz : ℝ×ℝ → ℝ)=Z2 := rfl
+  have qEq : Qv=Q := rfl
+  have vr0 (z : ℝ) : vr (0,z)=0 := axis z
+  have nHP : MeasureTheory.MemLp HP 2 mu := (nrr.add (nQ.const_mul 3)).add nzz
+  have nq : MeasureTheory.MemLp Qv 2 mu := nQ
+  have rowR (F : SchwartzMap (ℝ×ℝ) ℝ) (r z : ℝ) : HasDerivAt (fun t : ℝ => F (t,z)) (d (1,0) F (r,z)) r :=
+   F.differentiableAt.hasFDerivAt.comp_hasDerivAt r ((hasDerivAt_id r).prodMk (hasDerivAt_const r z))
+  have rowZ (F : SchwartzMap (ℝ×ℝ) ℝ) (r z : ℝ) : HasDerivAt (fun t : ℝ => F (r,t)) (d (0,1) F (r,z)) z :=
+   F.differentiableAt.hasFDerivAt.comp_hasDerivAt z ((hasDerivAt_const z r).prodMk (hasDerivAt_id z))
+  have evalSecond (F : SchwartzMap (ℝ×ℝ) ℝ) (a b : ℝ×ℝ) (x : ℝ×ℝ) :
+   fderiv ℝ (fun y => fderiv ℝ F y a) x b=fderiv ℝ (fderiv ℝ F) x b a := by
+   have cd : DifferentiableAt ℝ (fderiv ℝ F) x := (SchwartzMap.fderivCLM ℝ (ℝ×ℝ) ℝ F).differentiableAt
+   rw [fderiv_clm_apply cd (differentiableAt_const a)]
+   simp
+  have mixed (F : SchwartzMap (ℝ×ℝ) ℝ) (x : ℝ×ℝ) : d (0,1) (d (1,0) F) x=d (1,0) (d (0,1) F) x := by
+   change fderiv ℝ (fun y => fderiv ℝ F y (1,0)) x (0,1)=fderiv ℝ (fun y => fderiv ℝ F y (0,1)) x (1,0)
+   rw [evalSecond,evalSecond]
+   exact second_derivative_symmetric_of_eventually_of_real
+    (Filter.Eventually.of_forall (fun y => F.hasFDerivAt y))
+    ((SchwartzMap.fderivCLM ℝ (ℝ×ℝ) ℝ F).hasFDerivAt x) (0,1) (1,0)
+  letI : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal (μ:=m0) id
+  have posRad : ∀ᵐ r : ℝ ∂radial,0<r :=
+   (MeasureTheory.withDensity_absolutelyContinuous m0 (fun r => ENNReal.ofReal r)).ae_le
+    (MeasureTheory.ae_restrict_mem measurableSet_Ioi)
+  have posMu : ∀ᵐ x : ℝ×ℝ ∂mu,0<x.1 := by
+   apply (MeasureTheory.Measure.ae_prod_iff_ae_ae (isOpen_lt continuous_const continuous_fst).measurableSet).2
+   filter_upwards [posRad] with r hr
+   exact Filter.Eventually.of_forall (fun _ : ℝ => hr)
+  let A : ℝ×ℝ → ℝ := fun x => R2 x+Q x+Z2 x
+  let QR : ℝ×ℝ → ℝ := fun x => R1 x/x.1
+  let V0 : ℝ → ℝ := fun z => Z1 (0,z)
+  let nu : MeasureTheory.Measure (ℝ×ℝ) := m0.prod MeasureTheory.volume
+  have aEq : A=(fun x : ℝ×ℝ => vrr x+Qv x+vzz x) := by
+   funext x
+   dsimp only [A]
+   rw [←congrFun vrrEq x,←congrFun vzzEq x,←qEq]
+  have nA : MeasureTheory.MemLp A 2 mu := by rw [aEq];exact (nrr.add nq).add nzz
+  have aeQR : Q=ᵐ[mu] QR := by
+   filter_upwards [posMu] with x hx
+   dsimp only [Q,QR]
+   rw [if_neg hx.ne']
+  have nQR : MeasureTheory.MemLp QR 2 mu := (MeasureTheory.memLp_congr_ae aeQR).1 nQ
+  have normQR : MeasureTheory.eLpNorm Q 2 mu=MeasureTheory.eLpNorm QR 2 mu := MeasureTheory.eLpNorm_congr_ae aeQR
+  have posBase : ∀ᵐ x : ℝ×ℝ ∂nu,0<x.1 := by
+   apply (MeasureTheory.Measure.ae_prod_iff_ae_ae (isOpen_lt continuous_const continuous_fst).measurableSet).2
+   filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioi] with r hr
+   exact Filter.Eventually.of_forall (fun _ : ℝ => hr)
+  have baseDom : nu≤(MeasureTheory.volume : MeasureTheory.Measure (ℝ×ℝ)) := by
+   change m0.prod MeasureTheory.volume≤(MeasureTheory.volume : MeasureTheory.Measure ℝ).prod MeasureTheory.volume
+   exact MeasureTheory.Measure.prod_mono MeasureTheory.Measure.restrict_le_self le_rfl
+  have prodI (F G : SchwartzMap (ℝ×ℝ) ℝ) : MeasureTheory.Integrable (fun x : ℝ×ℝ => F x*G x) nu :=
+   (SchwartzMap.pairing (ContinuousLinearMap.mul ℝ ℝ) F G).integrable.mono_measure baseDom
+  have sliceR (z : ℝ) : (fun r : ℝ => (r,z)).HasTemperateGrowth := by
+   have hh := (ContinuousLinearMap.inl ℝ ℝ ℝ).hasTemperateGrowth.add (Function.HasTemperateGrowth.const (E:=ℝ) ((0:ℝ),z))
+   have he : ((ContinuousLinearMap.inl ℝ ℝ ℝ : ℝ → ℝ×ℝ)+(fun _ : ℝ => ((0:ℝ),z)))=(fun r : ℝ => (r,z)) := by funext r;simp
+   rw [he] at hh;exact hh
+  have sliceZ (r : ℝ) : (fun z : ℝ => (r,z)).HasTemperateGrowth := by
+   have hh := (Function.HasTemperateGrowth.const (E:=ℝ) (r,(0:ℝ))).add (ContinuousLinearMap.inr ℝ ℝ ℝ).hasTemperateGrowth
+   have he : ((fun _ : ℝ => (r,(0:ℝ)))+(ContinuousLinearMap.inr ℝ ℝ ℝ : ℝ → ℝ×ℝ))=(fun z : ℝ => (r,z)) := by funext z;simp
+   rw [he] at hh;exact hh
+  have boundR (z : ℝ) : ∃ (k : ℕ) (C : ℝ),∀ r : ℝ,‖r‖≤C*(1+‖(r,z)‖)^k := by
+   refine ⟨1,1,?_⟩;intro r;simp only [one_mul,pow_one,Prod.norm_def]
+   exact (le_max_left ‖r‖ ‖z‖).trans (by linarith)
+  have boundZ (r : ℝ) : ∃ (k : ℕ) (C : ℝ),∀ z : ℝ,‖z‖≤C*(1+‖(r,z)‖)^k := by
+   refine ⟨1,1,?_⟩;intro z;simp only [one_mul,pow_one,Prod.norm_def]
+   exact (le_max_right ‖r‖ ‖z‖).trans (by linarith)
+  let slR : SchwartzMap (ℝ×ℝ) ℝ → ℝ → SchwartzMap ℝ ℝ := fun F z => SchwartzMap.compCLM ℝ (sliceR z) (boundR z) F
+  let slZ : SchwartzMap (ℝ×ℝ) ℝ → ℝ → SchwartzMap ℝ ℝ := fun F r => SchwartzMap.compCLM ℝ (sliceZ r) (boundZ r) F
+  have rD (F : SchwartzMap (ℝ×ℝ) ℝ) (z r : ℝ) : deriv (slR F z) r=d (1,0) F (r,z) := (rowR F r z).deriv
+  have zD (F : SchwartzMap (ℝ×ℝ) ℝ) (r z : ℝ) : deriv (slZ F r) z=d (0,1) F (r,z) := (rowZ F r z).deriv
+  have rFTC (F : SchwartzMap (ℝ×ℝ) ℝ) (z : ℝ) :
+   (∫ r in Set.Ioi (0:ℝ),F (r,z)*d (1,0) F (r,z))= -(F (0,z))^2/2 := by
+   let f : SchwartzMap ℝ ℝ := slR F z
+   let fp : SchwartzMap ℝ ℝ := SchwartzMap.derivCLM ℝ ℝ f
+   have ip : MeasureTheory.Integrable (fun r : ℝ => f r*deriv f r) :=
+    (SchwartzMap.pairing (ContinuousLinearMap.mul ℝ ℝ) f fp).integrable
+   have hd (r : ℝ) : HasDerivAt (fun t : ℝ => (f t)^2/2) (f r*deriv f r) r := by
+    convert! ((f.hasDerivAt r).pow 2).div_const 2 using 1 <;> norm_num <;> ring
+   have lim : Filter.Tendsto (fun r : ℝ => (f r)^2/2) Filter.atTop (nhds 0) := by
+    have hh := ((f.tendsto_cocompact.mono_left atTop_le_cocompact).pow 2).div_const 2
+    simpa only [zero_pow (by norm_num : (2:ℕ)≠0),zero_div] using hh
+   have h := MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto' (a:=(0:ℝ)) (fun r _ => hd r) ip.integrableOn lim
+   calc
+    _=(∫ r in Set.Ioi (0:ℝ),f r*deriv f r) := by
+     apply MeasureTheory.integral_congr_ae
+     exact Filter.Eventually.of_forall (fun r => by rw [rD];rfl)
+    _= -(F (0,z))^2/2 := by simpa only [zero_sub,neg_div] using h
+  have axisF : (slZ vz 0 : ℝ → ℝ)=V0 := by
+   funext z
+   exact congrFun vzEq (0,z)
+  have nV0 : MeasureTheory.MemLp V0 2 MeasureTheory.volume := by rw [←axisF];exact (slZ vz 0).memLp 2 MeasureTheory.volume
+  have pR := prodI vr vrr
+  have pZ := prodI vr vzz
+  have pM := prodI vz (d (1,0) vz)
+  have crossR : (∫ x : ℝ×ℝ,vr x*vrr x ∂nu)=0 := by
+   rw [MeasureTheory.integral_prod_symm _ pR]
+   apply MeasureTheory.integral_eq_zero_of_ae
+   exact Filter.Eventually.of_forall (fun z => by
+    have h := rFTC vr z
+    change (∫ r in Set.Ioi (0:ℝ),vr (r,z)*vrr (r,z))= -(vr (0,z))^2/2 at h
+    simpa only [vr0,zero_pow (by norm_num : (2:ℕ)≠0),neg_zero,zero_div] using h)
+  have zIBP (r : ℝ) : (∫ z : ℝ,vr (r,z)*vzz (r,z))= -(∫ z : ℝ,vz (r,z)*d (1,0) vz (r,z)) := by
+   have h := SchwartzMap.integral_mul_deriv_eq_neg_deriv_mul (slZ vr r) (slZ vz r)
+   have d1 : deriv (slZ vr r)=(fun z : ℝ => d (1,0) vz (r,z)) := by
+    funext z
+    exact (zD vr r z).trans (mixed v (r,z))
+   have d2 : deriv (slZ vz r)=(fun z : ℝ => vzz (r,z)) := funext (fun z => zD vz r z)
+   rw [d1,d2] at h
+   calc
+    _= -(∫ z : ℝ,d (1,0) vz (r,z)*vz (r,z)) := h
+    _=_ := congrArg Neg.neg (MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall (fun z => mul_comm _ _)))
+  have crossZ : (∫ x : ℝ×ℝ,vr x*vzz x ∂nu)=(1/2:ℝ)*(∫ z : ℝ,(V0 z)^2) := by
+   calc
+    _=(∫ r : ℝ,(∫ z : ℝ,vr (r,z)*vzz (r,z)) ∂m0) := MeasureTheory.integral_prod _ pZ
+    _=(∫ r : ℝ,-(∫ z : ℝ,vz (r,z)*d (1,0) vz (r,z)) ∂m0) := MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall zIBP)
+    _= -(∫ r : ℝ,(∫ z : ℝ,vz (r,z)*d (1,0) vz (r,z)) ∂m0) := MeasureTheory.integral_neg _
+    _= -(∫ x : ℝ×ℝ,vz x*d (1,0) vz x ∂nu) := congrArg Neg.neg (MeasureTheory.integral_prod _ pM).symm
+    _= -(∫ z : ℝ,(∫ r : ℝ,vz (r,z)*d (1,0) vz (r,z) ∂m0)) := congrArg Neg.neg (MeasureTheory.integral_prod_symm _ pM)
+    _= -(∫ z : ℝ,-(vz (0,z))^2/2) := congrArg Neg.neg (MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall (fun z => rFTC vz z)))
+    _=(1/2:ℝ)*(∫ z : ℝ,(vz (0,z))^2) := by rw [MeasureTheory.integral_div_const,MeasureTheory.integral_neg];ring
+    _=_ := by
+     congr 1
+     apply MeasureTheory.integral_congr_ae
+     exact Filter.Eventually.of_forall (fun z => congrArg (fun t : ℝ => t^2) (congrFun vzEq (0,z)))
+  have weightEq (F : ℝ×ℝ → ℝ) :
+   (fun x : ℝ×ℝ => (ENNReal.ofReal x.1).toReal • (F x)^2)=ᵐ[nu] (fun x => x.1*(F x)^2) := by
+   filter_upwards [posBase] with x hx
+   rw [ENNReal.toReal_ofReal hx.le,smul_eq_mul]
+  have wInt (F : ℝ×ℝ → ℝ) (hf : MeasureTheory.MemLp F 2 mu) : MeasureTheory.Integrable (fun x : ℝ×ℝ => x.1*(F x)^2) nu := by
+   have h := hf.integrable_sq
+   change MeasureTheory.Integrable (fun x : ℝ×ℝ => (F x)^2) ((m0.withDensity (fun r : ℝ => ENNReal.ofReal r)).prod MeasureTheory.volume) at h
+   rw [MeasureTheory.prod_withDensity_left (μ:=m0) (ν:=(MeasureTheory.volume : MeasureTheory.Measure ℝ)) (f:=fun r : ℝ => ENNReal.ofReal r) (by fun_prop)] at h
+   rw [MeasureTheory.integrable_withDensity_iff_integrable_smul' (μ:=nu) (f:=fun x : ℝ×ℝ => ENNReal.ofReal x.1) (by fun_prop) (Filter.Eventually.of_forall (fun x : ℝ×ℝ => ENNReal.ofReal_lt_top))] at h
+   exact h.congr (weightEq F)
+  have wEq (F : ℝ×ℝ → ℝ) : (∫ x : ℝ×ℝ,(F x)^2 ∂mu)=(∫ x : ℝ×ℝ,x.1*(F x)^2 ∂nu) := by
+   change (∫ x : ℝ×ℝ,(F x)^2 ∂((m0.withDensity (fun r : ℝ => ENNReal.ofReal r)).prod MeasureTheory.volume))=_
+   rw [MeasureTheory.prod_withDensity_left (μ:=m0) (ν:=(MeasureTheory.volume : MeasureTheory.Measure ℝ)) (f:=fun r : ℝ => ENNReal.ofReal r) (by fun_prop)]
+   rw [integral_withDensity_eq_integral_toReal_smul (μ:=nu) (by fun_prop) (Filter.Eventually.of_forall (fun x : ℝ×ℝ => ENNReal.ofReal_lt_top))]
+   exact MeasureTheory.integral_congr_ae (weightEq F)
+  have pointEnergy (x : ℝ×ℝ) (hx : 0<x.1) :
+   x.1*(HP x)^2=x.1*(A x)^2+8*(x.1*(Q x)^2)+4*(vr x*vrr x)+4*(vr x*vzz x) := by
+   dsimp only [HP,A,Q]
+   rw [if_neg hx.ne',←congrFun vrEq x,←congrFun vrrEq x,←congrFun vzzEq x]
+   field_simp [hx.ne'] <;> ring
+  have iQ := nQ.integrable_sq
+  have iQR := nQR.integrable_sq
+  have iA := nA.integrable_sq
+  have iV0 := nV0.integrable_sq
+  have wA := wInt A nA
+  have wQ := wInt Q nQ
+  have energy0 : (∫ x : ℝ×ℝ,(HP x)^2 ∂mu)=
+   (∫ x : ℝ×ℝ,(A x)^2 ∂mu)+8*(∫ x : ℝ×ℝ,(Q x)^2 ∂mu)+2*(∫ z : ℝ,(V0 z)^2) := by
+   rw [wEq HP,wEq A,wEq Q]
+   calc
+    _=(∫ x : ℝ×ℝ,x.1*(A x)^2+8*(x.1*(Q x)^2)+4*(vr x*vrr x)+4*(vr x*vzz x) ∂nu) := by
+     apply MeasureTheory.integral_congr_ae
+     filter_upwards [posBase] with x hx
+     exact pointEnergy x hx
+    _=(∫ x : ℝ×ℝ,x.1*(A x)^2 ∂nu)+8*(∫ x : ℝ×ℝ,x.1*(Q x)^2 ∂nu)+4*(∫ x : ℝ×ℝ,vr x*vrr x ∂nu)+4*(∫ x : ℝ×ℝ,vr x*vzz x ∂nu) := by
+     have s1 := MeasureTheory.integral_add ((wA.add (wQ.const_mul 8)).add (pR.const_mul 4)) (pZ.const_mul 4)
+     have s2 := MeasureTheory.integral_add (wA.add (wQ.const_mul 8)) (pR.const_mul 4)
+     have s3 := MeasureTheory.integral_add wA (wQ.const_mul 8)
+     simp only [Pi.add_apply,Pi.smul_apply,smul_eq_mul] at s1 s2 s3
+     rw [s1,s2,s3,MeasureTheory.integral_const_mul,MeasureTheory.integral_const_mul,MeasureTheory.integral_const_mul]
+    _=_ := by rw [crossR,crossZ];ring
+  have qInts : (∫ x : ℝ×ℝ,(Q x)^2 ∂mu)=(∫ x : ℝ×ℝ,(QR x)^2 ∂mu) :=
+   MeasureTheory.integral_congr_ae (aeQR.fun_comp (fun y : ℝ => y^2))
+  have energy : (∫ x : ℝ×ℝ,(HP x)^2 ∂mu)=
+   (∫ x : ℝ×ℝ,(A x)^2 ∂mu)+8*(∫ x : ℝ×ℝ,(QR x)^2 ∂mu)+2*(∫ z : ℝ,(V0 z)^2) := by
+   rw [←qInts];exact energy0
+  have normSq (F : ℝ×ℝ → ℝ) (hf : MeasureTheory.MemLp F 2 mu) :
+   (MeasureTheory.eLpNorm F 2 mu).toReal^2=(∫ x : ℝ×ℝ,(F x)^2 ∂mu) := by
+   rw [←MeasureTheory.Lp.norm_toLp F hf]
+   calc
+    ‖hf.toLp F‖^2=inner ℝ (hf.toLp F) (hf.toLp F) := (real_inner_self_eq_norm_sq _).symm
+    _=_ := by
+     rw [MeasureTheory.L2.inner_def]
+     apply MeasureTheory.integral_congr_ae
+     filter_upwards [hf.coeFn_toLp] with x hx
+     simp [hx,real_inner_self_eq_norm_sq,Real.norm_eq_abs]
+  have sq8 : 8*(MeasureTheory.eLpNorm QR 2 mu).toReal^2≤(MeasureTheory.eLpNorm HP 2 mu).toReal^2 := by
+   rw [normSq QR nQR,normSq HP nHP,energy]
+   have hA : 0≤(∫ x : ℝ×ℝ,(A x)^2 ∂mu) := MeasureTheory.integral_nonneg (fun x => sq_nonneg _)
+   have hV : 0≤(∫ z : ℝ,(V0 z)^2) := MeasureTheory.integral_nonneg (fun z => sq_nonneg _)
+   nlinarith only [hA,hV]
+  have sqrt8 : (MeasureTheory.eLpNorm QR 2 mu).toReal≤(MeasureTheory.eLpNorm HP 2 mu).toReal/Real.sqrt 8 := by
+   have h8 : 0<Real.sqrt (8:ℝ) := Real.sqrt_pos.2 (by norm_num)
+   apply (le_div_iff₀ h8).2
+   apply (sq_le_sq₀ (mul_nonneg ENNReal.toReal_nonneg h8.le) ENNReal.toReal_nonneg).1
+   rw [mul_pow,Real.sq_sqrt (by norm_num : (0:ℝ)≤8)]
+   nlinarith only [sq8]
+  exact ⟨nQ,nQR,nA,nV0,aeQR,normQR,iQR,iA,iV0,energy,sq8,sqrt8⟩
+all_goals sorry

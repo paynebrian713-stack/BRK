@@ -1,0 +1,376 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Shanghai",
+  "source_main": "4c1378a615bb2e6dfd4f0f55108961c19d824ceb",
+  "research_id": "NS_INTERACTION_DEV_V01",
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "workspace": "ws_a36aaa943d50492cb2ecb6e3ff8b1f53",
+  "target_term_bytes": 3065,
+  "target_term_sha256": "5b832a37c5db635e91f6fbc96293089c69ae523b499379d1052a4fa8d50065b6",
+  "imports": [
+    "Mathlib.Analysis.Distribution.SchwartzSpace.Fourier",
+    "Mathlib.Analysis.Calculus.ParametricIntegral",
+    "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+    "Mathlib.Tactic",
+    "Mathlib.MeasureTheory.Measure.WithDensity",
+    "Mathlib.MeasureTheory.Integral.Prod",
+    "Mathlib.Analysis.Calculus.FDeriv.Symmetric",
+    "Mathlib.Analysis.Calculus.FDeriv.CompCLM"
+  ],
+  "versions": [
+    {
+      "name": "RQ-v1",
+      "revision_hash": "050ce7ab9c19c8687f5fc1ea945816fa08531b684dbb66d2ed3a20d8bae2bdde",
+      "parent": null,
+      "source_path": "RQ-v1-proof-body.txt",
+      "source_bytes": 41498,
+      "source_sha256": "5c8e6d03189c07be37f1d48924900f712fdb1e032f21930531b5235f3729b32a",
+      "explore_task_id": "lean_891ef60c39214759a917bd64a655d624",
+      "diagnostic_only": false,
+      "formal_eligible": true
+    },
+    {
+      "name": "RQ-v2",
+      "revision_hash": "2c0d840d0085ea7cea9a5e67337105045e96f1a6ea58c29f10d63c7011775a73",
+      "parent": "050ce7ab9c19c8687f5fc1ea945816fa08531b684dbb66d2ed3a20d8bae2bdde",
+      "source_path": "RQ-v2-proof-body.txt",
+      "source_bytes": 48719,
+      "source_sha256": "623817cfc436a094637b5ccf1093ac740e41f79d09c95196e96178e4624f791b",
+      "explore_task_id": "lean_8d50d723882a41b594a7a696c47973f4",
+      "diagnostic_only": false,
+      "formal_eligible": true
+    },
+    {
+      "name": "RQ-v3",
+      "revision_hash": "e2679852abb804555c785d7f2d1844d473db925a55d35d3196107cffd9e5976d",
+      "parent": "2c0d840d0085ea7cea9a5e67337105045e96f1a6ea58c29f10d63c7011775a73",
+      "source_path": "RQ-v3-proof-body.txt",
+      "source_bytes": 16432,
+      "source_sha256": "af9494754b30d912289b7ef493dd79aa7275d76b156fa3609a79cd5bcd209c60",
+      "explore_task_id": "lean_4f6510b2e4e148498bb005e075fcae10",
+      "diagnostic_only": true,
+      "formal_eligible": false
+    },
+    {
+      "name": "RQ-v4",
+      "revision_hash": "9d9f42fe8579eb72f693826bcdbfecd0b3ac0ef822389b1dc7e072b29c0a46ad",
+      "parent": "e2679852abb804555c785d7f2d1844d473db925a55d35d3196107cffd9e5976d",
+      "source_path": "RQ-v4-proof-body.txt",
+      "source_bytes": 8214,
+      "source_sha256": "44fd8a0b2e6d0029a16be4bf2a8a37c13dc806348541800aeb308a6d032ec425",
+      "explore_task_id": "lean_2d3066e98b734007a076663c55da556a",
+      "diagnostic_only": true,
+      "formal_eligible": false
+    },
+    {
+      "name": "RQ-v5",
+      "revision_hash": "abf81a8d052e0d6ddb9db8fe01c717096d924c34deb254d5bd6e09b6ad785ab5",
+      "parent": "9d9f42fe8579eb72f693826bcdbfecd0b3ac0ef822389b1dc7e072b29c0a46ad",
+      "source_path": "RQ-v5-proof-body.txt",
+      "source_bytes": 9970,
+      "source_sha256": "2eda242e475a3e82c8719263c9e503ce91138c98784a33f996c1e78f92e31a29",
+      "explore_task_id": "lean_a7aaccd9da5347ed975784398f4cb396",
+      "diagnostic_only": true,
+      "formal_eligible": false
+    },
+    {
+      "name": "RQ-v6",
+      "revision_hash": "27eadb983a33c260f6dc87efea4dacecce3b714e0fb492becc964c2fcd4d060b",
+      "parent": "abf81a8d052e0d6ddb9db8fe01c717096d924c34deb254d5bd6e09b6ad785ab5",
+      "source_path": "RQ-v6-proof-body.txt",
+      "source_bytes": 13646,
+      "source_sha256": "4cad70c6429e71ee7240e9df67accf24a105370d76259a59b0f4f9e530cb620d",
+      "explore_task_id": "lean_7ce4bb163ad343158c044d25f1e8db8d",
+      "diagnostic_only": true,
+      "formal_eligible": false
+    },
+    {
+      "name": "RQ-v7",
+      "revision_hash": "1f9e13c0b09c6ca60b67eea210bd10c5d01a7189b8006d9ae41b3a9f8c41cfa7",
+      "parent": "27eadb983a33c260f6dc87efea4dacecce3b714e0fb492becc964c2fcd4d060b",
+      "source_path": "RQ-v7-proof-body.txt",
+      "source_bytes": 49345,
+      "source_sha256": "f1c50f014f15e9c9e7cca9b8bb9486ffbed88a698f8be11d56ce355a210aed32",
+      "explore_task_id": "lean_058586c307b34107bfcb8bb3c4bfff31",
+      "diagnostic_only": false,
+      "formal_eligible": true
+    },
+    {
+      "name": "RQ-v8",
+      "revision_hash": "82ca49509201fbcc3bbf804ada1c6b59cd6ca2d672ee4b3fe45e3ea51b675eb4",
+      "parent": "1f9e13c0b09c6ca60b67eea210bd10c5d01a7189b8006d9ae41b3a9f8c41cfa7",
+      "source_path": "RQ-v8-proof-body.txt",
+      "source_bytes": 49995,
+      "source_sha256": "79d1f4f0fcab41c6ad485e6c1e78f24ea002ea96f391e85beba583b3c9ce8ea4",
+      "explore_task_id": "lean_ddfbae8a1aa741b398875f1f1832d9a7",
+      "diagnostic_only": true,
+      "formal_eligible": false
+    },
+    {
+      "name": "RQ-v9",
+      "revision_hash": "762e323c3c1203ccb7a2749215cb50181be253817ac466d1da0bfc40b1472fef",
+      "parent": "82ca49509201fbcc3bbf804ada1c6b59cd6ca2d672ee4b3fe45e3ea51b675eb4",
+      "source_path": "RQ-v9-proof-body.txt",
+      "source_bytes": 10998,
+      "source_sha256": "2860d4c6120e0833ca0c4c3d924412d9f2b78687b926b3dc514615e8944a50c3",
+      "explore_task_id": "lean_448cb5a14e344eaea0929e2b410ad2bd",
+      "diagnostic_only": true,
+      "formal_eligible": false
+    },
+    {
+      "name": "RQ-v10",
+      "revision_hash": "42c58e5bff552de3d2bd90c427c2cc9f948ebb389f25b1a3fd4d832af25522c1",
+      "parent": "762e323c3c1203ccb7a2749215cb50181be253817ac466d1da0bfc40b1472fef",
+      "source_path": "RQ-v10-proof-body.txt",
+      "source_bytes": 12285,
+      "source_sha256": "7ceaa06efb35fae829c521216c65dab5d8a99f91cc002880499c9fd6b8712507",
+      "explore_task_id": "lean_80a21f2c302d4ea8968107430e0f8a2b",
+      "diagnostic_only": true,
+      "formal_eligible": false
+    },
+    {
+      "name": "RQ-v11",
+      "revision_hash": "639cda7272fc5006869066f2297189d1bb588ea90e164a10b03dd0d15a1a0818",
+      "parent": "42c58e5bff552de3d2bd90c427c2cc9f948ebb389f25b1a3fd4d832af25522c1",
+      "source_path": "RQ-v11-proof-body.txt",
+      "source_bytes": 13299,
+      "source_sha256": "73f2d7be3231e43e7c6f2d407db7323bfa2c40058fa0a165121c42af2f7d93ee",
+      "explore_task_id": "lean_782914f6020d46d3a9e4f1ae1f61845a",
+      "diagnostic_only": true,
+      "formal_eligible": false
+    },
+    {
+      "name": "RQ-v12",
+      "revision_hash": "ea9a0c2a6bba0b9dc2e2e3ece9d066b81be7b42116397a58202e37f039960d9b",
+      "parent": "639cda7272fc5006869066f2297189d1bb588ea90e164a10b03dd0d15a1a0818",
+      "source_path": "RQ-v12-proof-body.txt",
+      "source_bytes": 50359,
+      "source_sha256": "e78449c116c106bfc7de94c71f5a50895f032fe7d7965a82fa82be3ae3e03f8f",
+      "explore_task_id": "lean_8293b508ca8e4a179eae2e3189d3fd50",
+      "diagnostic_only": false,
+      "formal_eligible": true
+    }
+  ],
+  "tasks": [
+    {
+      "name": "preparation",
+      "id": "lean_5166e64741bd4363a7b88cc4fee47792",
+      "state": "goal-prepared",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "30.661726",
+      "measurement_complete": true,
+      "artifacts": 15
+    },
+    {
+      "name": "RQ-explore-v1",
+      "id": "lean_891ef60c39214759a917bd64a655d624",
+      "state": "resource-limit",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "57.800439",
+      "measurement_complete": true,
+      "artifacts": 1
+    },
+    {
+      "name": "RQ-explore-v2",
+      "id": "lean_8d50d723882a41b594a7a696c47973f4",
+      "state": "resource-limit",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "58.292280",
+      "measurement_complete": true,
+      "artifacts": 1
+    },
+    {
+      "name": "RQ-explore-v3",
+      "id": "lean_4f6510b2e4e148498bb005e075fcae10",
+      "state": "resource-limit",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "58.139616",
+      "measurement_complete": true,
+      "artifacts": 1
+    },
+    {
+      "name": "RQ-explore-v4",
+      "id": "lean_2d3066e98b734007a076663c55da556a",
+      "state": "unverified",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "5.381861",
+      "measurement_complete": true,
+      "artifacts": 1
+    },
+    {
+      "name": "RQ-explore-v5",
+      "id": "lean_a7aaccd9da5347ed975784398f4cb396",
+      "state": "unverified",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "6.591957",
+      "measurement_complete": true,
+      "artifacts": 1
+    },
+    {
+      "name": "RQ-explore-v6",
+      "id": "lean_7ce4bb163ad343158c044d25f1e8db8d",
+      "state": "unverified",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "6.410098",
+      "measurement_complete": true,
+      "artifacts": 1
+    },
+    {
+      "name": "RQ-explore-v7",
+      "id": "lean_058586c307b34107bfcb8bb3c4bfff31",
+      "state": "resource-limit",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "58.159439",
+      "measurement_complete": true,
+      "artifacts": 1
+    },
+    {
+      "name": "RQ-explore-v8",
+      "id": "lean_ddfbae8a1aa741b398875f1f1832d9a7",
+      "state": "resource-limit",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "58.165989",
+      "measurement_complete": true,
+      "artifacts": 1
+    },
+    {
+      "name": "RQ-explore-v9",
+      "id": "lean_448cb5a14e344eaea0929e2b410ad2bd",
+      "state": "exploration-compiled",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "6.760461",
+      "measurement_complete": true,
+      "artifacts": 1
+    },
+    {
+      "name": "RQ-explore-v10",
+      "id": "lean_80a21f2c302d4ea8968107430e0f8a2b",
+      "state": "resource-limit",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "57.994502",
+      "measurement_complete": true,
+      "artifacts": 1
+    },
+    {
+      "name": "RQ-explore-v11",
+      "id": "lean_782914f6020d46d3a9e4f1ae1f61845a",
+      "state": "exploration-compiled",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "7.429059",
+      "measurement_complete": true,
+      "artifacts": 1
+    },
+    {
+      "name": "RQ-explore-v12",
+      "id": "lean_8293b508ca8e4a179eae2e3189d3fd50",
+      "state": "exploration-compiled",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "24.464750",
+      "measurement_complete": true,
+      "artifacts": 1
+    },
+    {
+      "name": "RQ-formal-v12",
+      "id": "lean_e04b2207b2644a8380b9e722923e9f9c",
+      "state": "verified-lemma",
+      "current_at_readback": true,
+      "charged_user_cpu_seconds": "49.803746",
+      "measurement_complete": true,
+      "artifacts": 12
+    }
+  ],
+  "this_module_user_cpu_seconds": "486.055923",
+  "acceptance": {
+    "actual_axiom_dependencies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+    "package_binding": {
+      "mode": "formal",
+      "revision_hash": "ea9a0c2a6bba0b9dc2e2e3ece9d066b81be7b42116397a58202e37f039960d9b",
+      "target_digest": "8ff4de561be4cf9d6e39a26841e49fd358735fcb5f3d0d705d65ad9d5bf18ac9",
+      "underlying_package": null,
+      "workspace_id": "ws_a36aaa943d50492cb2ecb6e3ff8b1f53"
+    },
+    "proposition_identity": "374890e8e082efc1e68e67c5020f394a1d993dd39761f32f393da34a9879b62a",
+    "frozen_definition_identity": "fd397bf817b8629969d6c33d9818be38b76de8975522a7b6989e61af20a90c96",
+    "proof_build_identity": "4b5d14d5fc5788abd70d0dc7e023645aa7eb37ec0587c79c1c3066e41eca81da",
+    "acceptance_evidence_identity": "45cb322adbf1accc7770533623dd4b0bbd90a20ebe0afb703b94b2e7d086b596",
+    "target_bundle_digest": "8ff4de561be4cf9d6e39a26841e49fd358735fcb5f3d0d705d65ad9d5bf18ac9",
+    "generated_source_sha256": "d763efc25409a8582eefc57fd1da9135357cbe2cdf0dee5f7226ecc5c1037491",
+    "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+    "task_id": "lean_e04b2207b2644a8380b9e722923e9f9c",
+    "state": "verified-lemma",
+    "current_at_readback": true,
+    "evidence_dir": "evidence/RQ-formal-v12",
+    "five_stages_exit_zero": true
+  },
+  "predecessors": {
+    "C": {
+      "task_id": "lean_4d295b71d6064fdcb40afb8a6183ccd4",
+      "state": "verified-lemma",
+      "current_at_readback": true,
+      "target_bundle_digest": "14b0a104d46a7a44404a09b44ed5923e7e0626ba64ab7b2911dfb6ebc1b0d214",
+      "package_binding": {
+        "mode": "formal",
+        "revision_hash": "196efe486c5cd9202c543718bad6fec7311a51594a21ff391c17f265ffdff176",
+        "target_digest": "14b0a104d46a7a44404a09b44ed5923e7e0626ba64ab7b2911dfb6ebc1b0d214",
+        "underlying_package": null,
+        "workspace_id": "ws_9f4df3f3833f44dfbb70d39b52bff693"
+      }
+    },
+    "PT": {
+      "task_id": "lean_0542ffdfd11c473e89aab92ad77a43f1",
+      "state": "verified-lemma",
+      "current_at_readback": true,
+      "target_bundle_digest": "cc4cae62a453cd02ed212f0065f4951d5c29ebe2af6255e6f06686ff76bc04eb",
+      "package_binding": {
+        "mode": "formal",
+        "revision_hash": "786102c20ca399eddb2f19c044a4706f0a06fc7ee6a1126114a3de932e66447f",
+        "target_digest": "cc4cae62a453cd02ed212f0065f4951d5c29ebe2af6255e6f06686ff76bc04eb",
+        "underlying_package": null,
+        "workspace_id": "ws_504086e724ba4cc6b6282838baf70408"
+      }
+    }
+  },
+  "new_production_payments": 0,
+  "consumer_binding": "not-established",
+  "lifetime_cost": null,
+  "old_history": "incomplete and retained; previous measured charges not reset",
+  "execution_policy": {
+    "mode": "continuous-research",
+    "fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+    "cumulative_limits_enforced": false,
+    "unlimited_sentinel": null,
+    "lifetime_tasks": null,
+    "workspaces": null,
+    "revisions_per_workspace": null,
+    "active_queue": 16,
+    "worker_concurrency": 1,
+    "automatic_retries": false,
+    "usage_accounting": "retained; never reset"
+  },
+  "compiler_execution_policy": {
+    "mode": "candidate-command-heartbeats-v1",
+    "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+    "candidate_max_heartbeats": 2000000,
+    "applied_stage": "candidate-build",
+    "kernel_rechecks_modified": false,
+    "os_limits_modified": false,
+    "proof_verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+  },
+  "binary_artifacts": "hashes retained; not downloaded",
+  "cpu_precision": "six displayed decimals; raw stages retained",
+  "external_peer_review": false,
+  "physical_quotient_Lean_reconstruction": true,
+  "previous_trace_composition_single_module": false,
+  "physical_energy_evidence": "actual Cartesian field, C reproof, physical-space product integration by parts, explicit radial FTC and actual finite norms; no T/trace/Fourier estimate premise",
+  "remaining": [
+    "single-module actual-field trace reconstruction",
+    "original W log bound; full upper bound and three minimax chain",
+    "dynamic Xi/Pc/Hall"
+  ]
+}
