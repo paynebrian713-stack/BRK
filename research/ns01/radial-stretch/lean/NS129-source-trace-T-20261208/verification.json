@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Shanghai",
+  "source_main": "419229c19c6f97e72355acd67f2bed9afcef6ae8",
+  "research_id": "NS_INTERACTION_DEV_V01",
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "new_workspace": "ws_c44fc69d075b45bd84b00343995750c9",
+  "old_workspace": "ws_bedaf9ceea7c405785b0fd680506ab3b",
+  "target_identical_to_old_workspace": true,
+  "goal_term_utf8_bytes": 2214,
+  "goal_term_sha256": "215c14ff15b65c09e52fdb00bd3650de460e927f8ab99bd83633535dd8f15ff1",
+  "imports_identical": true,
+  "versions": [
+    {
+      "version": "v1",
+      "revision_hash": "842a1145f7d965a71595e7e625b2a25e503dfae06dccde35df0b088e05a1fe4e",
+      "parent": null,
+      "source_sha256": "8a83cb87a8a813764c3daba4910b18e05709a986051c129f7ab78e15019cae12",
+      "source_bytes": 62421,
+      "explore_task_id": "lean_9cf59e50f1484d1aa6d2b4f700de96dd"
+    },
+    {
+      "version": "v2",
+      "revision_hash": "f2b446147f65fe3755615acc3e7f86efb83acbdfc74e7d452d1c1212413ff0c9",
+      "parent": "842a1145f7d965a71595e7e625b2a25e503dfae06dccde35df0b088e05a1fe4e",
+      "source_sha256": "cdf32ec28282e74c1450332042b7dcac1a88e812f8e56edf7a3e567dd56eb92b",
+      "source_bytes": 62443,
+      "explore_task_id": "lean_3805c283ecc9444888fcfa11afe7ef72"
+    },
+    {
+      "version": "v3",
+      "revision_hash": "cc6a42fda848d6fe2a165e626d679605815bf5cfaff221c0463aab35bb5baf80",
+      "parent": "f2b446147f65fe3755615acc3e7f86efb83acbdfc74e7d452d1c1212413ff0c9",
+      "source_sha256": "9f09d4416c3a859da742cf938e11b3fae167b48e0fd9a5f6d719c6f5968cbe9f",
+      "source_bytes": 63392,
+      "explore_task_id": "lean_f29cfcc1513f44bc878e9c9fbfd9aec5"
+    }
+  ],
+  "tasks": [
+    {
+      "name": "preparation",
+      "id": "lean_4c86b81eacf9437fbdb0463c28279161",
+      "state": "goal-prepared",
+      "current_at_readback": false,
+      "charged_cpu_seconds": "35.340855",
+      "measurement_complete": true,
+      "artifact_files": 15
+    },
+    {
+      "name": "T-explore-v1",
+      "id": "lean_9cf59e50f1484d1aa6d2b4f700de96dd",
+      "state": "unverified",
+      "current_at_readback": false,
+      "charged_cpu_seconds": "56.854861",
+      "measurement_complete": true,
+      "artifact_files": 1
+    },
+    {
+      "name": "T-explore-v2",
+      "id": "lean_3805c283ecc9444888fcfa11afe7ef72",
+      "state": "resource-limit",
+      "current_at_readback": false,
+      "charged_cpu_seconds": "57.535784",
+      "measurement_complete": true,
+      "artifact_files": 1
+    },
+    {
+      "name": "T-explore-v3",
+      "id": "lean_f29cfcc1513f44bc878e9c9fbfd9aec5",
+      "state": "exploration-compiled",
+      "current_at_readback": false,
+      "charged_cpu_seconds": "50.936450",
+      "measurement_complete": true,
+      "artifact_files": 1
+    },
+    {
+      "name": "T-formal-v3",
+      "id": "lean_5302f32bb2ba456d977da889fc923ed3",
+      "state": "verified-lemma",
+      "current_at_readback": true,
+      "charged_cpu_seconds": "77.081255",
+      "measurement_complete": true,
+      "artifact_files": 12
+    }
+  ],
+  "this_branch_known_user_cpu_seconds": "277.749205",
+  "historical_T_known_user_cpu_seconds": "182.633019",
+  "lifetime_total_cpu": null,
+  "history_complete": false,
+  "old_v4_save_effect": "unknown",
+  "consumer_binding": "not-established",
+  "debt_settlement": false,
+  "proof_verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+  "execution_policy": {
+    "mode": "continuous-research",
+    "fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+    "cumulative_limits_enforced": false,
+    "unlimited_sentinel": null,
+    "lifetime_tasks": null,
+    "workspaces": null,
+    "revisions_per_workspace": null,
+    "active_queue": 16,
+    "worker_concurrency": 1,
+    "automatic_retries": false,
+    "usage_accounting": "retained; never reset"
+  },
+  "compiler_execution_policy": {
+    "mode": "candidate-command-heartbeats-v1",
+    "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+    "candidate_max_heartbeats": 2000000,
+    "applied_stage": "candidate-build",
+    "kernel_rechecks_modified": false,
+    "os_limits_modified": false,
+    "proof_verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+  },
+  "binary_artifacts": "Indexes retain hashes; .olean files are not downloaded or published.",
+  "cpu_display_precision": "six decimal places; raw stage and charged floats retained in attempts.json",
+  "external_peer_review": false,
+  "acceptance": {
+    "actual_axiom_dependencies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actual_axiom_dependencies_by_declaration": {
+      "BRKWorkspace.candidate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+    "package_binding": {
+      "mode": "formal",
+      "revision_hash": "cc6a42fda848d6fe2a165e626d679605815bf5cfaff221c0463aab35bb5baf80",
+      "target_digest": "6da9ff2dc5e4357f1b7c2732b1fcb765fb0544f8f677669ea885483e79145896",
+      "underlying_package": null,
+      "workspace_id": "ws_c44fc69d075b45bd84b00343995750c9"
+    },
+    "proposition_identity": "bfcf3041bb4510e206d740a7ae468b8f51db7c4e0bd75a7c48ae0747ac1f6af9",
+    "frozen_definition_identity": "b824abc365c2064effc8b1e60b3450314e0eb776db0cca6d9bf63f699d09a1c0",
+    "proof_build_identity": "f373f2bbf5371e7cc82f78ddad756c3bb50e7f1fc4b43dda4d7e00af0316c258",
+    "acceptance_evidence_identity": "d0e19c4debee6103a6a3bc43160023b4665260b7334455769994b3b82d29fb94",
+    "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e",
+    "pure_proof_data_sha256": "f3a28d5e0b8c7b95c79de310b1a05c3b6c918bae5ac47d639809f7e6d31abc4a",
+    "statement_audit_level": "actual Lean constants and frozen definition closure, wrapper theorem checked by kernel addDeclCore",
+    "leanchecker_scope": "candidate and frozen-base modules replayed against trusted installed imports; not a fresh recheck of all mathlib",
+    "proof_dependency_basis": "pure JSON expressions reconstructed and kernel checked in a fixed program; extraction is untrusted; not a minimized proof DAG",
+    "target_bundle_digest": "6da9ff2dc5e4357f1b7c2732b1fcb765fb0544f8f677669ea885483e79145896",
+    "dependency_manifest_sha256": "aa016d366e89243c89fa827b782e4b9996ddd51c04a1257ecf9b1c33b1b96a8b",
+    "task_id": "lean_5302f32bb2ba456d977da889fc923ed3",
+    "current_at_readback": true,
+    "state": "verified-lemma",
+    "five_stages_exit_zero": true
+  }
+}

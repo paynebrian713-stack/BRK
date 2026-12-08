@@ -1,0 +1,152 @@
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:63:5: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:138:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:182:13: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:340:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:189:26: warning: This simp argument is unused:
+  Q
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:611:14: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.norm_eq_abs, hr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:630:81: warning: This simp argument is unused:
+  H
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:845:65: warning: This simp argument is unused:
+  ← Complex.ofReal_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LR, L, arE, grE, vr, Complex.mul_re]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:846:65: warning: This simp argument is unused:
+  ← Complex.ofReal_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LI, L, aiE, giE, vi, Complex.mul_im]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:883:16: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hr, Real.norm_eq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:935:72: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:1022:11: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_pow, Complex.norm_real, Real.norm_eq_abs, sq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:621:6: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:621:27: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:621:40: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:630:71: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:637:6: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:705:6: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:756:7: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:756:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:756:39: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:759:7: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:763:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:769:8: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:621:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:621:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:621:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:630:71: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:637:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:705:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:756:7: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:756:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:756:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:759:7: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:763:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_0166887d412e44348ceaccb037cf5640/Candidate.lean:769:8: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
