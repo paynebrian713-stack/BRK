@@ -1,0 +1,318 @@
+{
+  "id": "lean_75dcb8c24325449d985a2fb804b6d47f",
+  "task_id": "lean_75dcb8c24325449d985a2fb804b6d47f",
+  "research": "NS_INTERACTION_DEV_V01",
+  "request": "recovery-20261207-NS129-physical-axis-B-20261208-v4-explore",
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "state": "exploration-compiled",
+  "current": false,
+  "current_attempt": "attempt_4a0e390c2e814464b1ffd1918fbc3d6f",
+  "candidate": {
+    "kind": "workspace_revision",
+    "mode": "explore",
+    "research_id": "NS_INTERACTION_DEV_V01",
+    "revision_hash": "8b1d5a10c9173640cb293b190d4060cc6e5babb019acc7baad2e3aa47543f582",
+    "workspace_id": "ws_2df0314e4fcf4c76974746359609de38"
+  },
+  "statement": "BRKWorkspace.candidate : BRKWorkspace.target (actual goal frozen by kernel inspection)",
+  "source_preview": "import FrozenBase\nnamespace BRKWorkspace\ntheorem candidate : BRKWorkspace.target := by\n  have quotient : (∀ G : SchwartzMap (ℝ×ℝ) ℝ,(∀ z : ℝ,G (0,z)=0) →\n  let P : ℝ×ℝ → ℝ := fun x => fderiv ℝ G x (1,0)\n  let Q : ℝ×ℝ → ℝ := fun x => if x.1=0 then P x else G x/(x.1:ℝ)\n  ContDiff ℝ (↑(⊤:ℕ∞)) Q ∧\n  (∀ r z : ℝ,Q (r,z)=∫ t in Set.Icc (0:ℝ) 1,P (t*r,z)) ∧\n  (∀ z : ℝ,Q (0,z)=P (0,z)) ∧\n  (∀ k : ℕ,∃ C : ℝ,0≤C ∧ ∀ x : ℝ×ℝ,‖x‖^k*‖Q x‖≤C)\n  ) := by\n   as_aux_lemma =>\n    classical\n    intro G ha\n    dsimp only\n    let P : SchwartzMap (ℝ×ℝ) ℝ :=\n     SchwartzMap.evalCLM ℝ (ℝ×ℝ) ℝ (1,0) (SchwartzMap.fderivCLM ℝ (ℝ×ℝ) ℝ G)\n    let Q : ℝ×ℝ → ℝ := fun x => if x.1=0 then P x else G x/(x.1:ℝ)\n    let I : ℝ×ℝ → ℝ := fun x => ∫ t in Set.Icc (0:ℝ) 1,P (t*x.1,x.2)\n    have drow (r z : ℝ) : HasDerivAt (fun s : ℝ => G (s,z)) (P (r,z)) r := by\n     have hp : HasDerivAt (fun s : ℝ => (s,z)) (1,0) r := (hasDerivAt_id r).prodMk (hasDerivAt_const r z)\n     exact G.differentiableAt.hasFDerivAt.comp_hasDerivAt r hp\n    have qi (r z : ℝ) : Q (r,z)=I (r,z) := by\n     by_cases hr : r=0\n     · subst r\n       simp [Q,I]\n     · have hi : r • I (r,z)=G (r,z) := by\n        have hh := intervalIntegral.integral_unitInterval_deriv_eq_sub (𝕜:=ℝ)\n         (f:=fun s : ℝ => G (s,z)) (f':=fun s : ℝ => P (s,z)) (z₀:=0) (z₁:=r)\n         (by fun_prop)\n         (fun t ht => by simpa only [zero_add,smul_eq_mul] using drow (t*r) z)\n        rw [intervalIntegral.integral_of_le (by norm_num : (0:ℝ)≤1),←MeasureTheory.integral_Icc_eq_integral_Ioc] at hh\n        simpa only [zero_add,smul_eq_mul,ha,sub_zero,add_zero] using hh\n       have hc : r*I (r,z)=G (r,z) := by simpa only [smul_eq_mul] using hi\n       have rn : r≠0 := hr\n       dsimp only [Q]\n       rw [if_neg hr]\n       exact (div_eq_iff rn).2 (by simpa only [mul_comm] using hc.symm)\n    have he : Q=I := funext (fun x => qi x.1 x.2)\n    have smoothI : ContDiff ℝ (↑(⊤:ℕ∞)) I := by\n     have sm : ContDiff ℝ (↑(⊤:ℕ∞)) (Function.uncurry (fun (x : ℝ×ℝ) (t : ℝ) => P (t*x.1,x",
+  "complete_evidence": "get_lean_attempts then read_lean_artifact",
+  "result": {
+    "acceptance_committed": false,
+    "acceptance_policy": "m5-linux-container-frozen-workspace-v1",
+    "acceptance_policy_id": "991f365cef211423c1d4d1a6f21281358d0646241e38c7eae8b4176fc1594381",
+    "actual_axiom_dependencies": null,
+    "attempt_id": "attempt_4a0e390c2e814464b1ffd1918fbc3d6f",
+    "consumer_binding_status": "not-established",
+    "context_cache_reused": true,
+    "cumulative_limits_enforced": false,
+    "debt_settlement": false,
+    "diagnostic_log": "candidate-build.log",
+    "diagnostics": [
+      {
+        "column": 11,
+        "file": "Candidate.lean",
+        "line": 37,
+        "message": "`if_neg` has been deprecated: Use `ite_eq_right` instead",
+        "severity": "warning"
+      },
+      {
+        "column": 12,
+        "file": "Candidate.lean",
+        "line": 81,
+        "message": "`if_neg` has been deprecated: Use `ite_eq_right` instead",
+        "severity": "warning"
+      },
+      {
+        "column": 18,
+        "file": "Candidate.lean",
+        "line": 147,
+        "message": "`if_neg` has been deprecated: Use `ite_eq_right` instead",
+        "severity": "warning"
+      },
+      {
+        "column": 28,
+        "file": "Candidate.lean",
+        "line": 147,
+        "message": "`if_neg` has been deprecated: Use `ite_eq_right` instead",
+        "severity": "warning"
+      },
+      {
+        "column": 7,
+        "file": "Candidate.lean",
+        "line": 205,
+        "message": "`if_neg` has been deprecated: Use `ite_eq_right` instead",
+        "severity": "warning"
+      },
+      {
+        "column": 25,
+        "file": "Candidate.lean",
+        "line": 88,
+        "message": "This simp argument is unused:",
+        "severity": "warning"
+      },
+      {
+        "column": 49,
+        "file": "Candidate.lean",
+        "line": 157,
+        "message": "This simp argument is unused:",
+        "severity": "warning"
+      },
+      {
+        "column": 100,
+        "file": "Candidate.lean",
+        "line": 191,
+        "message": "This simp argument is unused:",
+        "severity": "warning"
+      },
+      {
+        "column": 3,
+        "file": "Candidate.lean",
+        "line": 139,
+        "message": "Unused tactic linter: `change Q (r, z) = _` does not change the goal.",
+        "severity": "warning"
+      },
+      {
+        "column": 30,
+        "file": "Candidate.lean",
+        "line": 157,
+        "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+        "severity": "warning"
+      },
+      {
+        "column": 34,
+        "file": "Candidate.lean",
+        "line": 157,
+        "message": "Unused tactic linter: `try` can be removed.",
+        "severity": "warning"
+      },
+      {
+        "column": 90,
+        "file": "Candidate.lean",
+        "line": 182,
+        "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+        "severity": "warning"
+      },
+      {
+        "column": 33,
+        "file": "Candidate.lean",
+        "line": 191,
+        "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+        "severity": "warning"
+      },
+      {
+        "column": 37,
+        "file": "Candidate.lean",
+        "line": 191,
+        "message": "Unused tactic linter: `try` can be removed.",
+        "severity": "warning"
+      },
+      {
+        "column": 68,
+        "file": "Candidate.lean",
+        "line": 194,
+        "message": "Unused tactic linter: `<;>` can be replaced with `;`.",
+        "severity": "warning"
+      },
+      {
+        "column": 87,
+        "file": "Candidate.lean",
+        "line": 157,
+        "message": "this tactic is never executed",
+        "severity": "warning"
+      },
+      {
+        "column": 125,
+        "file": "Candidate.lean",
+        "line": 191,
+        "message": "this tactic is never executed",
+        "severity": "warning"
+      },
+      {
+        "column": 30,
+        "file": "Candidate.lean",
+        "line": 157,
+        "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "severity": "warning"
+      },
+      {
+        "column": 90,
+        "file": "Candidate.lean",
+        "line": 182,
+        "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "severity": "warning"
+      },
+      {
+        "column": 33,
+        "file": "Candidate.lean",
+        "line": 191,
+        "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "severity": "warning"
+      },
+      {
+        "column": 68,
+        "file": "Candidate.lean",
+        "line": 194,
+        "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "severity": "warning"
+      }
+    ],
+    "diagnostics_authority": "compiler stdout is untrusted diagnostic text; process exit/kernel inspection determine status",
+    "execution_mode": "continuous-research",
+    "execution_policy_fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+    "gateway_policy": "m5-linux-container-frozen-workspace-v1",
+    "generated_source_sha256": "7d6fb98ab53fa05362ac1d51b60dcf712f718e6d8420fbde45a5b878a938d558",
+    "is_mathematical_counterexample": false,
+    "isolation": "fresh Linux container per stage; readonly SDK and frozen imports; network disabled; cgroup memory/CPU and seccomp single-process restrictions; trusted wait4 measurements",
+    "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "mathematical_certificate": false,
+    "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "measured_completed_stage_user_cpu_seconds": 9.729845,
+    "measured_user_cpu_seconds": 9.729845,
+    "metrics_scope": "trusted measurements of completed isolated stages only; incomplete measurement is unknown and ledger charges full reservation; excludes container supervisor and broker CPU; cache hits exclude earlier construction",
+    "model_tokens": null,
+    "package_binding": {
+      "mode": "explore",
+      "revision_hash": "8b1d5a10c9173640cb293b190d4060cc6e5babb019acc7baad2e3aa47543f582",
+      "target_digest": "05de8b77ab6dd89931c5ff221d72aed0ac58c6616ae6bbb94b6ee83576db3a8d",
+      "underlying_package": null,
+      "workspace_id": "ws_2df0314e4fcf4c76974746359609de38"
+    },
+    "parent_cpu_seconds": null,
+    "policy": "m5-workspace-explore",
+    "research_applicability_identity": "f647f3c296e06d3693d14270b3f3a7ae81374648ba45e992328715fefe6efb2e",
+    "stages": [
+      {
+        "log_sha256": "f3ab2ae649b5d799c9f597dedba1e09806162725b8b37d83bc9e968f87547455",
+        "run": {
+          "child_attestation": {
+            "CapEff": "0000000000000000",
+            "Gid": "11134\t11134\t11134\t11134",
+            "NSpid": "7",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Uid": "55164\t55164\t55164\t55164"
+          },
+          "compiler_execution_policy": {
+            "command_option": "-DmaxHeartbeats=2000000",
+            "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+            "max_heartbeats": 2000000,
+            "os_limits_delegated_unchanged": true
+          },
+          "container_image": "sha256:0ed2e40901674f62c89b6d4b51a0e0b9ce29c831c7aa4d6f65198993d732d7f6",
+          "container_security": {
+            "child_capabilities": "none",
+            "cpus": 2,
+            "memory_mb": 8192,
+            "network": "none",
+            "no_new_privileges": true,
+            "pids_including_threads": 128,
+            "rootfs_readonly": true,
+            "untrusted_processes": 1
+          },
+          "cpu_limit_basis": "process total CPU (user plus kernel)",
+          "exit_code": 0,
+          "isolated_stage": "candidate-build",
+          "isolation": "linux-docker-seccomp-v1",
+          "kernel_cpu_seconds": 1.9677769999999999,
+          "measurement_complete": true,
+          "measurement_scope": "trusted wait4 child rusage; seccomp denies subprocess creation; threads included; container init and broker CPU excluded",
+          "peak_memory_bytes": 4462911488,
+          "resource_limited": false,
+          "timed_out": false,
+          "user_cpu_seconds": 9.729845,
+          "wall_seconds": 11.554607426995062,
+          "watchdog_violation": null
+        },
+        "stage": "candidate-build"
+      }
+    ],
+    "verification_wall_seconds": 14.051079308002954,
+    "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+  },
+  "binding": {
+    "budget_version": "analytic-budget-binding-not-established",
+    "context_version": "intuition-dev-01",
+    "package_binding": {
+      "mode": "explore",
+      "revision_hash": "8b1d5a10c9173640cb293b190d4060cc6e5babb019acc7baad2e3aa47543f582",
+      "target_digest": "05de8b77ab6dd89931c5ff221d72aed0ac58c6616ae6bbb94b6ee83576db3a8d",
+      "underlying_package": null,
+      "workspace_id": "ws_2df0314e4fcf4c76974746359609de38"
+    },
+    "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+  },
+  "debt_settlement": false,
+  "validity": {
+    "proof_record": "not-accepted",
+    "policy_recognition": "same-policy",
+    "package_and_target_current": true,
+    "context_current": true,
+    "evidence_integrity": false,
+    "consumer_binding": "not-established"
+  },
+  "verification_backend": "m5-linux",
+  "recovery": {
+    "mode": "recovery-branch",
+    "branch_id": "recovery-20261207-d689c165",
+    "request_prefix": "recovery-20261207-",
+    "history_complete": false,
+    "data_scope": "new-recovery-branch-only",
+    "snapshot": "snapshot-20261206T123013Z",
+    "snapshot_manifest_sha256": "deb12d42f8573b6391275c4eaa384408d4ca2e7ae0f2691b5fe2a6a230c3c0ac",
+    "baseline_workspaces": 134,
+    "baseline_tasks": 903,
+    "historical": false,
+    "original_service_history_restored": false,
+    "consequential_consumer_changes": "not-established",
+    "automatic_debt_settlement": false,
+    "lifetime_usage_complete": false,
+    "lifetime_charged_cpu": null,
+    "known_T_history_cpu_seconds": "182.633019",
+    "known_external_T_cpu_seconds": "31.340226",
+    "external_measurement_is_not_a_server_row": true,
+    "unknown_later_global_tail": true,
+    "old_measurement_incomplete": "retained in original ledger; not reset or completed",
+    "known_external_attempts": [
+      {
+        "research_id": "NS_INTERACTION_DEV_V01",
+        "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b",
+        "task_id": "lean_929d01c0735c467199bf3805715d7184",
+        "attempt_id": "attempt_52d0584885a5457589a70c85f6bd87c5",
+        "state": "unverified",
+        "charged_cpu": "31.340226",
+        "measurement_complete": true,
+        "provenance": "historical client export; not server row"
+      }
+    ],
+    "unknown_requests": [
+      {
+        "request_id": "NS129-source-trace-T-v4-save",
+        "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b",
+        "expected_parent": "4a7a682d2301903f91a85267e585b313f27f3583fd5b2726101146e5e5e81190",
+        "effect": "unknown"
+      }
+    ]
+  }
+}

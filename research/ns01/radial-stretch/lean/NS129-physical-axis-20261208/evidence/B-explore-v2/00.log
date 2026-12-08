@@ -1,0 +1,45 @@
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_c37f42be64254861985e805c807c7c41/Candidate.lean:37:11: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_c37f42be64254861985e805c807c7c41/Candidate.lean:81:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_c37f42be64254861985e805c807c7c41/Candidate.lean:147:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_c37f42be64254861985e805c807c7c41/Candidate.lean:147:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_c37f42be64254861985e805c807c7c41/Candidate.lean:156:4: error: Type mismatch: After simplification, term
+  HasDerivAt.scomp_of_eq 0 hd (HasDerivAt.neg (hasDerivAt_id 0))
+    (of_eq_true (Eq.trans (congrArg (Eq 0) neg_zero) (eq_self 0)))
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun r => U (r, z)) ∘ (-id)) (-A) 0
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun r => U (-r, z)) (-A) 0
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_c37f42be64254861985e805c807c7c41/Candidate.lean:190:36: error: `simp` made no progress
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_c37f42be64254861985e805c807c7c41/Candidate.lean:204:7: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_c37f42be64254861985e805c807c7c41/Candidate.lean:88:25: warning: This simp argument is unused:
+  Q
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_c37f42be64254861985e805c807c7c41/Candidate.lean:190:95: warning: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Real.cos_zero, Real.sin_zero, mul_one, mul_zero, dc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
