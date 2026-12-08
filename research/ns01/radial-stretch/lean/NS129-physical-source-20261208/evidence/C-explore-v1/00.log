@@ -1,0 +1,1022 @@
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_7cc500ebaea847b7b46643667e513850/Candidate.lean:37:11: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_7cc500ebaea847b7b46643667e513850/Candidate.lean:81:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_7cc500ebaea847b7b46643667e513850/Candidate.lean:114:33: error: Function expected at
+  u
+but this term has type
+  Type
+
+Note: Expected a function because this term is being applied to the argument
+  ((x.1, 0), x.2)
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_7cc500ebaea847b7b46643667e513850/Candidate.lean:117:11: error: Tactic `rcases` failed: `hs : u → u` is not an inductive datatype
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_7cc500ebaea847b7b46643667e513850/Candidate.lean:290:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_7cc500ebaea847b7b46643667e513850/Candidate.lean:436:9: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_7cc500ebaea847b7b46643667e513850/Candidate.lean:435:3: error: unsolved goals
+case neg
+quotient :
+  ∀ (G : SchwartzMap (ℝ × ℝ) ℝ),
+    (∀ (z : ℝ), G (0, z) = 0) →
+      let P := fun x => (fderiv ℝ (⇑G) x) (1, 0);
+      let Q := fun x => if x.1 = 0 then P x else G x / x.1;
+      ContDiff ℝ (↑⊤) Q ∧
+        (∀ (r z : ℝ), Q (r, z) = ∫ (t : ℝ) in Set.Icc 0 1, P (t * r, z)) ∧
+          (∀ (z : ℝ), Q (0, z) = P (0, z)) ∧ ∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖Q x‖ ≤ C
+fullB :
+  let Vec := (ℝ × ℝ) × ℝ;
+  ∀ (u : Vec → Vec),
+    (∃ su, ∀ (x : Vec), su x = u x) →
+      (∀ (a b z theta : ℝ),
+          u ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+            (((u ((a, b), z)).1.1 * Real.cos theta - (u ((a, b), z)).1.2 * Real.sin theta,
+                (u ((a, b), z)).1.1 * Real.sin theta + (u ((a, b), z)).1.2 * Real.cos theta),
+              (u ((a, b), z)).2)) →
+        let g := fun x => (u ((x.1, 0), x.2)).1.1;
+        let P := fun x => deriv (fun r => g (r, x.2)) x.1;
+        let U := fun x => if x.1 = 0 then P x else g x / x.1;
+        ∃ f v,
+          (∀ (x : ℝ × ℝ), f x = g x) ∧
+            (∀ (x : ℝ × ℝ), v x = U x) ∧
+              (∀ (r z : ℝ), U (r, z) = (fderiv ℝ (fun x => (u x).1.2) ((r, 0), z)) ((0, 1), 0)) ∧
+                (∀ (r z : ℝ), g (-r, z) = -g (r, z)) ∧
+                  (∀ (z : ℝ), g (0, z) = 0) ∧
+                    ContDiff ℝ (↑⊤) U ∧
+                      (∀ (r z : ℝ), U (r, z) = ∫ (t : ℝ) in Set.Icc 0 1, P (t * r, z)) ∧
+                        (∀ (z : ℝ), U (0, z) = deriv (fun r => g (r, z)) 0) ∧
+                          (∀ (r z : ℝ), U (-r, z) = U (r, z)) ∧
+                            (∀ (z : ℝ), (fderiv ℝ U (0, z)) (1, 0) = 0) ∧
+                              (∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖U x‖ ≤ C) ∧
+                                ∀ (k n : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖iteratedFDeriv ℝ n U x‖ ≤ C
+fullW :
+  ∀ (g : ℝ × ℝ → ℝ),
+    Continuous g →
+      (∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖g x‖ ≤ C) →
+        let m0 := MeasureTheory.volume.restrict (Set.Ioi 0);
+        let radial := m0.withDensity fun r => ENNReal.ofReal r;
+        let mu := radial.prod MeasureTheory.volume;
+        MeasureTheory.MemLp g 2 mu
+u : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ
+rot :
+  ∀ (a b z theta : ℝ),
+    u ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+      (((u ((a, b), z)).1.1 * Real.cos theta - (u ((a, b), z)).1.2 * Real.sin theta,
+          (u ((a, b), z)).1.1 * Real.sin theta + (u ((a, b), z)).1.2 * Real.cos theta),
+        (u ((a, b), z)).2)
+div :
+  ∀ (a b z : ℝ),
+    deriv (fun t => (u ((t, b), z)).1.1) a + deriv (fun t => (u ((a, t), z)).1.2) b +
+        deriv (fun t => (u ((a, b), t)).2) z =
+      0
+Vec : Type := (ℝ × ℝ) × ℝ
+g : ℝ × ℝ → ℝ := fun x => (u ((x.1, 0), x.2)).1.1
+U : ℝ × ℝ → ℝ := fun x => if x.1 = 0 then deriv (fun r => g (r, x.2)) 0 else g x / x.1
+R1 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ U x) (1, 0)
+R2 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ R1 x) (1, 0)
+Z1 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ U x) (0, 1)
+Z2 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ Z1 x) (0, 1)
+Q : ℝ × ℝ → ℝ := fun x => if x.1 = 0 then R2 x else R1 x / x.1
+HP : ℝ × ℝ → ℝ := fun x => R2 x + 3 * Q x + Z2 x
+OP : ℝ × ℝ → ℝ :=
+  fun x =>
+    if x.1 = 0 then 0 else (deriv (fun z => (u ((x.1, 0), z)).1.1) x.2 - deriv (fun r => (u ((r, 0), x.2)).2) x.1) / x.1
+OPz : ℝ × ℝ → ℝ := fun x => deriv (fun z => OP (x.1, z)) x.2
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+radial : MeasureTheory.Measure ℝ := m0.withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+f v : SchwartzMap (ℝ × ℝ) ℝ
+feq : ∀ (x : ℝ × ℝ), f x = (fun x => (u ((x.1, 0), x.2)).1.1) x
+veqB :
+  ∀ (x : ℝ × ℝ),
+    v x =
+      (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        x
+transB :
+  ∀ (r z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (r, z) =
+      (fderiv ℝ (fun x => (u x).1.2) ((r, 0), z)) ((0, 1), 0)
+odd : ∀ (r z : ℝ), (fun x => (u ((x.1, 0), x.2)).1.1) (-r, z) = -(fun x => (u ((x.1, 0), x.2)).1.1) (r, z)
+zero : ∀ (z : ℝ), (fun x => (u ((x.1, 0), x.2)).1.1) (0, z) = 0
+smoothUB :
+  ContDiff ℝ ↑⊤ fun x =>
+    if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+    else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1
+uint :
+  ∀ (r z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (r, z) =
+      ∫ (t : ℝ) in Set.Icc 0 1, (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) (t * r, z)
+uaxis :
+  ∀ (z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (0, z) =
+      deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, z)) 0
+ueven :
+  ∀ (r z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (-r, z) =
+      (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (r, z)
+axisB :
+  ∀ (z : ℝ),
+    (fderiv ℝ
+          (fun x =>
+            if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+            else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+          (0, z))
+        (1, 0) =
+      0
+rapidU :
+  ∀ (k : ℕ),
+    ∃ C,
+      0 ≤ C ∧
+        ∀ (x : ℝ × ℝ),
+          ‖x‖ ^ k *
+              ‖(fun x =>
+                    if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+                    else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+                  x‖ ≤
+            C
+decayU :
+  ∀ (k n : ℕ),
+    ∃ C,
+      0 ≤ C ∧
+        ∀ (x : ℝ × ℝ),
+          ‖x‖ ^ k *
+              ‖iteratedFDeriv ℝ n
+                  (fun x =>
+                    if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+                    else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+                  x‖ ≤
+            C
+UB : ℝ × ℝ → ℝ := fun x => if x.1 = 0 then deriv (fun r => g (r, x.2)) x.1 else g x / x.1
+ubeq : UB = U
+veq : ∀ (x : ℝ × ℝ), v x = U x
+transverse : ∀ (r z : ℝ), U (r, z) = (fderiv ℝ (fun x => (u x).1.2) ((r, 0), z)) ((0, 1), 0)
+vf : ⇑v = U
+axisR : ∀ (z : ℝ), R1 (0, z) = 0
+d : ℝ × ℝ → SchwartzMap (ℝ × ℝ) ℝ → SchwartzMap (ℝ × ℝ) ℝ :=
+  fun a F => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ a) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) F)
+vr : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) v
+vz : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) v
+vrr : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) vr
+vzz : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) vz
+vrEq : ⇑vr = R1
+vzEq : ⇑vz = Z1
+vrrEq : ⇑vrr = R2
+vzzEq : ⇑vzz = Z2
+rowR : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), HasDerivAt (fun t => F (t, z)) ((d (1, 0) F) (r, z)) r
+rowZ : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), HasDerivAt (fun t => F (r, t)) ((d (0, 1) F) (r, z)) z
+su : SchwartzMap ((ℝ × ℝ) × ℝ) ((ℝ × ℝ) × ℝ)
+hu : ∀ (x : (ℝ × ℝ) × ℝ), su x = u x
+L : ℝ × ℝ →L[ℝ] Vec := ((ContinuousLinearMap.fst ℝ ℝ ℝ).prod 0).prod (ContinuousLinearMap.snd ℝ ℝ ℝ)
+lnorm : ∀ (x : ℝ × ℝ), ‖L x‖ = ‖x‖
+growth : ∃ k C, ∀ (x : ℝ × ℝ), ‖x‖ ≤ C * (1 + ‖L x‖) ^ k
+h : SchwartzMap (ℝ × ℝ) ℝ :=
+  (SchwartzMap.postcompCLM (ContinuousLinearMap.snd ℝ (ℝ × ℝ) ℝ)) ((SchwartzMap.compCLM ℝ ⋯ growth) su)
+heq : ∀ (r z : ℝ), h (r, z) = (u ((r, 0), z)).2
+hrS : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) h
+hzS : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) h
+hrzS : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) hrS
+hzrS : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) hzS
+second : Vec →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ ∘SL ContinuousLinearMap.fst ℝ (ℝ × ℝ) ℝ
+s2 : SchwartzMap Vec ℝ := (SchwartzMap.postcompCLM second) su
+s2eq : ⇑s2 = fun x => (u x).1.2
+dy : ∀ (r z : ℝ), deriv (fun t => (u ((r, t), z)).1.2) 0 = U (r, z)
+r z : ℝ
+hr : ¬r = 0
+⊢ (u ((r, 0), z)).1.1 = g (r, z)
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_7cc500ebaea847b7b46643667e513850/Candidate.lean:440:75: error: unsolved goals
+case e'_9
+quotient :
+  ∀ (G : SchwartzMap (ℝ × ℝ) ℝ),
+    (∀ (z : ℝ), G (0, z) = 0) →
+      let P := fun x => (fderiv ℝ (⇑G) x) (1, 0);
+      let Q := fun x => if x.1 = 0 then P x else G x / x.1;
+      ContDiff ℝ (↑⊤) Q ∧
+        (∀ (r z : ℝ), Q (r, z) = ∫ (t : ℝ) in Set.Icc 0 1, P (t * r, z)) ∧
+          (∀ (z : ℝ), Q (0, z) = P (0, z)) ∧ ∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖Q x‖ ≤ C
+fullB :
+  let Vec := (ℝ × ℝ) × ℝ;
+  ∀ (u : Vec → Vec),
+    (∃ su, ∀ (x : Vec), su x = u x) →
+      (∀ (a b z theta : ℝ),
+          u ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+            (((u ((a, b), z)).1.1 * Real.cos theta - (u ((a, b), z)).1.2 * Real.sin theta,
+                (u ((a, b), z)).1.1 * Real.sin theta + (u ((a, b), z)).1.2 * Real.cos theta),
+              (u ((a, b), z)).2)) →
+        let g := fun x => (u ((x.1, 0), x.2)).1.1;
+        let P := fun x => deriv (fun r => g (r, x.2)) x.1;
+        let U := fun x => if x.1 = 0 then P x else g x / x.1;
+        ∃ f v,
+          (∀ (x : ℝ × ℝ), f x = g x) ∧
+            (∀ (x : ℝ × ℝ), v x = U x) ∧
+              (∀ (r z : ℝ), U (r, z) = (fderiv ℝ (fun x => (u x).1.2) ((r, 0), z)) ((0, 1), 0)) ∧
+                (∀ (r z : ℝ), g (-r, z) = -g (r, z)) ∧
+                  (∀ (z : ℝ), g (0, z) = 0) ∧
+                    ContDiff ℝ (↑⊤) U ∧
+                      (∀ (r z : ℝ), U (r, z) = ∫ (t : ℝ) in Set.Icc 0 1, P (t * r, z)) ∧
+                        (∀ (z : ℝ), U (0, z) = deriv (fun r => g (r, z)) 0) ∧
+                          (∀ (r z : ℝ), U (-r, z) = U (r, z)) ∧
+                            (∀ (z : ℝ), (fderiv ℝ U (0, z)) (1, 0) = 0) ∧
+                              (∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖U x‖ ≤ C) ∧
+                                ∀ (k n : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖iteratedFDeriv ℝ n U x‖ ≤ C
+fullW :
+  ∀ (g : ℝ × ℝ → ℝ),
+    Continuous g →
+      (∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖g x‖ ≤ C) →
+        let m0 := MeasureTheory.volume.restrict (Set.Ioi 0);
+        let radial := m0.withDensity fun r => ENNReal.ofReal r;
+        let mu := radial.prod MeasureTheory.volume;
+        MeasureTheory.MemLp g 2 mu
+u : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ
+rot :
+  ∀ (a b z theta : ℝ),
+    u ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+      (((u ((a, b), z)).1.1 * Real.cos theta - (u ((a, b), z)).1.2 * Real.sin theta,
+          (u ((a, b), z)).1.1 * Real.sin theta + (u ((a, b), z)).1.2 * Real.cos theta),
+        (u ((a, b), z)).2)
+div :
+  ∀ (a b z : ℝ),
+    deriv (fun t => (u ((t, b), z)).1.1) a + deriv (fun t => (u ((a, t), z)).1.2) b +
+        deriv (fun t => (u ((a, b), t)).2) z =
+      0
+Vec : Type := (ℝ × ℝ) × ℝ
+g : ℝ × ℝ → ℝ := fun x => (u ((x.1, 0), x.2)).1.1
+U : ℝ × ℝ → ℝ := fun x => if x.1 = 0 then deriv (fun r => g (r, x.2)) 0 else g x / x.1
+R1 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ U x) (1, 0)
+R2 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ R1 x) (1, 0)
+Z1 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ U x) (0, 1)
+Z2 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ Z1 x) (0, 1)
+Q : ℝ × ℝ → ℝ := fun x => if x.1 = 0 then R2 x else R1 x / x.1
+HP : ℝ × ℝ → ℝ := fun x => R2 x + 3 * Q x + Z2 x
+OP : ℝ × ℝ → ℝ :=
+  fun x =>
+    if x.1 = 0 then 0 else (deriv (fun z => (u ((x.1, 0), z)).1.1) x.2 - deriv (fun r => (u ((r, 0), x.2)).2) x.1) / x.1
+OPz : ℝ × ℝ → ℝ := fun x => deriv (fun z => OP (x.1, z)) x.2
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+radial : MeasureTheory.Measure ℝ := m0.withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+f v : SchwartzMap (ℝ × ℝ) ℝ
+feq : ∀ (x : ℝ × ℝ), f x = (fun x => (u ((x.1, 0), x.2)).1.1) x
+veqB :
+  ∀ (x : ℝ × ℝ),
+    v x =
+      (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        x
+transB :
+  ∀ (r z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (r, z) =
+      (fderiv ℝ (fun x => (u x).1.2) ((r, 0), z)) ((0, 1), 0)
+odd : ∀ (r z : ℝ), (fun x => (u ((x.1, 0), x.2)).1.1) (-r, z) = -(fun x => (u ((x.1, 0), x.2)).1.1) (r, z)
+zero : ∀ (z : ℝ), (fun x => (u ((x.1, 0), x.2)).1.1) (0, z) = 0
+smoothUB :
+  ContDiff ℝ ↑⊤ fun x =>
+    if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+    else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1
+uint :
+  ∀ (r z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (r, z) =
+      ∫ (t : ℝ) in Set.Icc 0 1, (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) (t * r, z)
+uaxis :
+  ∀ (z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (0, z) =
+      deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, z)) 0
+ueven :
+  ∀ (r z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (-r, z) =
+      (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (r, z)
+axisB :
+  ∀ (z : ℝ),
+    (fderiv ℝ
+          (fun x =>
+            if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+            else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+          (0, z))
+        (1, 0) =
+      0
+rapidU :
+  ∀ (k : ℕ),
+    ∃ C,
+      0 ≤ C ∧
+        ∀ (x : ℝ × ℝ),
+          ‖x‖ ^ k *
+              ‖(fun x =>
+                    if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+                    else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+                  x‖ ≤
+            C
+decayU :
+  ∀ (k n : ℕ),
+    ∃ C,
+      0 ≤ C ∧
+        ∀ (x : ℝ × ℝ),
+          ‖x‖ ^ k *
+              ‖iteratedFDeriv ℝ n
+                  (fun x =>
+                    if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+                    else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+                  x‖ ≤
+            C
+UB : ℝ × ℝ → ℝ := fun x => if x.1 = 0 then deriv (fun r => g (r, x.2)) x.1 else g x / x.1
+ubeq : UB = U
+veq : ∀ (x : ℝ × ℝ), v x = U x
+transverse : ∀ (r z : ℝ), U (r, z) = (fderiv ℝ (fun x => (u x).1.2) ((r, 0), z)) ((0, 1), 0)
+vf : ⇑v = U
+axisR : ∀ (z : ℝ), R1 (0, z) = 0
+d : ℝ × ℝ → SchwartzMap (ℝ × ℝ) ℝ → SchwartzMap (ℝ × ℝ) ℝ :=
+  fun a F => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ a) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) F)
+vr : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) v
+vz : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) v
+vrr : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) vr
+vzz : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) vz
+vrEq : ⇑vr = R1
+vzEq : ⇑vz = Z1
+vrrEq : ⇑vrr = R2
+vzzEq : ⇑vzz = Z2
+rowR : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), HasDerivAt (fun t => F (t, z)) ((d (1, 0) F) (r, z)) r
+rowZ : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), HasDerivAt (fun t => F (r, t)) ((d (0, 1) F) (r, z)) z
+su : SchwartzMap ((ℝ × ℝ) × ℝ) ((ℝ × ℝ) × ℝ)
+hu : ∀ (x : (ℝ × ℝ) × ℝ), su x = u x
+L : ℝ × ℝ →L[ℝ] Vec := ((ContinuousLinearMap.fst ℝ ℝ ℝ).prod 0).prod (ContinuousLinearMap.snd ℝ ℝ ℝ)
+lnorm : ∀ (x : ℝ × ℝ), ‖L x‖ = ‖x‖
+growth : ∃ k C, ∀ (x : ℝ × ℝ), ‖x‖ ≤ C * (1 + ‖L x‖) ^ k
+h : SchwartzMap (ℝ × ℝ) ℝ :=
+  (SchwartzMap.postcompCLM (ContinuousLinearMap.snd ℝ (ℝ × ℝ) ℝ)) ((SchwartzMap.compCLM ℝ ⋯ growth) su)
+heq : ∀ (r z : ℝ), h (r, z) = (u ((r, 0), z)).2
+hrS : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) h
+hzS : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) h
+hrzS : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) hrS
+hzrS : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) hzS
+second : Vec →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ ∘SL ContinuousLinearMap.fst ℝ (ℝ × ℝ) ℝ
+s2 : SchwartzMap Vec ℝ := (SchwartzMap.postcompCLM second) su
+s2eq : ⇑s2 = fun x => (u x).1.2
+dy : ∀ (r z : ℝ), deriv (fun t => (u ((r, t), z)).1.2) 0 = U (r, z)
+gm : ∀ (r z : ℝ), f (r, z) = r * v (r, z)
+r z : ℝ
+ef : (fun t => f (t, z)) = fun t => t * v (t, z)
+⊢ v (r, z) + r * vr (r, z) = v (r, z) + id r * (d (1, 0) v) (r, z)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_7cc500ebaea847b7b46643667e513850/Candidate.lean:460:92: error: unsolved goals
+case e'_9
+quotient :
+  ∀ (G : SchwartzMap (ℝ × ℝ) ℝ),
+    (∀ (z : ℝ), G (0, z) = 0) →
+      let P := fun x => (fderiv ℝ (⇑G) x) (1, 0);
+      let Q := fun x => if x.1 = 0 then P x else G x / x.1;
+      ContDiff ℝ (↑⊤) Q ∧
+        (∀ (r z : ℝ), Q (r, z) = ∫ (t : ℝ) in Set.Icc 0 1, P (t * r, z)) ∧
+          (∀ (z : ℝ), Q (0, z) = P (0, z)) ∧ ∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖Q x‖ ≤ C
+fullB :
+  let Vec := (ℝ × ℝ) × ℝ;
+  ∀ (u : Vec → Vec),
+    (∃ su, ∀ (x : Vec), su x = u x) →
+      (∀ (a b z theta : ℝ),
+          u ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+            (((u ((a, b), z)).1.1 * Real.cos theta - (u ((a, b), z)).1.2 * Real.sin theta,
+                (u ((a, b), z)).1.1 * Real.sin theta + (u ((a, b), z)).1.2 * Real.cos theta),
+              (u ((a, b), z)).2)) →
+        let g := fun x => (u ((x.1, 0), x.2)).1.1;
+        let P := fun x => deriv (fun r => g (r, x.2)) x.1;
+        let U := fun x => if x.1 = 0 then P x else g x / x.1;
+        ∃ f v,
+          (∀ (x : ℝ × ℝ), f x = g x) ∧
+            (∀ (x : ℝ × ℝ), v x = U x) ∧
+              (∀ (r z : ℝ), U (r, z) = (fderiv ℝ (fun x => (u x).1.2) ((r, 0), z)) ((0, 1), 0)) ∧
+                (∀ (r z : ℝ), g (-r, z) = -g (r, z)) ∧
+                  (∀ (z : ℝ), g (0, z) = 0) ∧
+                    ContDiff ℝ (↑⊤) U ∧
+                      (∀ (r z : ℝ), U (r, z) = ∫ (t : ℝ) in Set.Icc 0 1, P (t * r, z)) ∧
+                        (∀ (z : ℝ), U (0, z) = deriv (fun r => g (r, z)) 0) ∧
+                          (∀ (r z : ℝ), U (-r, z) = U (r, z)) ∧
+                            (∀ (z : ℝ), (fderiv ℝ U (0, z)) (1, 0) = 0) ∧
+                              (∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖U x‖ ≤ C) ∧
+                                ∀ (k n : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖iteratedFDeriv ℝ n U x‖ ≤ C
+fullW :
+  ∀ (g : ℝ × ℝ → ℝ),
+    Continuous g →
+      (∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖g x‖ ≤ C) →
+        let m0 := MeasureTheory.volume.restrict (Set.Ioi 0);
+        let radial := m0.withDensity fun r => ENNReal.ofReal r;
+        let mu := radial.prod MeasureTheory.volume;
+        MeasureTheory.MemLp g 2 mu
+u : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ
+rot :
+  ∀ (a b z theta : ℝ),
+    u ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+      (((u ((a, b), z)).1.1 * Real.cos theta - (u ((a, b), z)).1.2 * Real.sin theta,
+          (u ((a, b), z)).1.1 * Real.sin theta + (u ((a, b), z)).1.2 * Real.cos theta),
+        (u ((a, b), z)).2)
+div :
+  ∀ (a b z : ℝ),
+    deriv (fun t => (u ((t, b), z)).1.1) a + deriv (fun t => (u ((a, t), z)).1.2) b +
+        deriv (fun t => (u ((a, b), t)).2) z =
+      0
+Vec : Type := (ℝ × ℝ) × ℝ
+g : ℝ × ℝ → ℝ := fun x => (u ((x.1, 0), x.2)).1.1
+U : ℝ × ℝ → ℝ := fun x => if x.1 = 0 then deriv (fun r => g (r, x.2)) 0 else g x / x.1
+R1 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ U x) (1, 0)
+R2 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ R1 x) (1, 0)
+Z1 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ U x) (0, 1)
+Z2 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ Z1 x) (0, 1)
+Q : ℝ × ℝ → ℝ := fun x => if x.1 = 0 then R2 x else R1 x / x.1
+HP : ℝ × ℝ → ℝ := fun x => R2 x + 3 * Q x + Z2 x
+OP : ℝ × ℝ → ℝ :=
+  fun x =>
+    if x.1 = 0 then 0 else (deriv (fun z => (u ((x.1, 0), z)).1.1) x.2 - deriv (fun r => (u ((r, 0), x.2)).2) x.1) / x.1
+OPz : ℝ × ℝ → ℝ := fun x => deriv (fun z => OP (x.1, z)) x.2
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+radial : MeasureTheory.Measure ℝ := m0.withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+f v : SchwartzMap (ℝ × ℝ) ℝ
+feq : ∀ (x : ℝ × ℝ), f x = (fun x => (u ((x.1, 0), x.2)).1.1) x
+veqB :
+  ∀ (x : ℝ × ℝ),
+    v x =
+      (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        x
+transB :
+  ∀ (r z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (r, z) =
+      (fderiv ℝ (fun x => (u x).1.2) ((r, 0), z)) ((0, 1), 0)
+odd : ∀ (r z : ℝ), (fun x => (u ((x.1, 0), x.2)).1.1) (-r, z) = -(fun x => (u ((x.1, 0), x.2)).1.1) (r, z)
+zero : ∀ (z : ℝ), (fun x => (u ((x.1, 0), x.2)).1.1) (0, z) = 0
+smoothUB :
+  ContDiff ℝ ↑⊤ fun x =>
+    if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+    else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1
+uint :
+  ∀ (r z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (r, z) =
+      ∫ (t : ℝ) in Set.Icc 0 1, (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) (t * r, z)
+uaxis :
+  ∀ (z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (0, z) =
+      deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, z)) 0
+ueven :
+  ∀ (r z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (-r, z) =
+      (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (r, z)
+axisB :
+  ∀ (z : ℝ),
+    (fderiv ℝ
+          (fun x =>
+            if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+            else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+          (0, z))
+        (1, 0) =
+      0
+rapidU :
+  ∀ (k : ℕ),
+    ∃ C,
+      0 ≤ C ∧
+        ∀ (x : ℝ × ℝ),
+          ‖x‖ ^ k *
+              ‖(fun x =>
+                    if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+                    else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+                  x‖ ≤
+            C
+decayU :
+  ∀ (k n : ℕ),
+    ∃ C,
+      0 ≤ C ∧
+        ∀ (x : ℝ × ℝ),
+          ‖x‖ ^ k *
+              ‖iteratedFDeriv ℝ n
+                  (fun x =>
+                    if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+                    else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+                  x‖ ≤
+            C
+UB : ℝ × ℝ → ℝ := fun x => if x.1 = 0 then deriv (fun r => g (r, x.2)) x.1 else g x / x.1
+ubeq : UB = U
+veq : ∀ (x : ℝ × ℝ), v x = U x
+transverse : ∀ (r z : ℝ), U (r, z) = (fderiv ℝ (fun x => (u x).1.2) ((r, 0), z)) ((0, 1), 0)
+vf : ⇑v = U
+axisR : ∀ (z : ℝ), R1 (0, z) = 0
+d : ℝ × ℝ → SchwartzMap (ℝ × ℝ) ℝ → SchwartzMap (ℝ × ℝ) ℝ :=
+  fun a F => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ a) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) F)
+vr : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) v
+vz : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) v
+vrr : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) vr
+vzz : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) vz
+vrEq : ⇑vr = R1
+vzEq : ⇑vz = Z1
+vrrEq : ⇑vrr = R2
+vzzEq : ⇑vzz = Z2
+rowR : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), HasDerivAt (fun t => F (t, z)) ((d (1, 0) F) (r, z)) r
+rowZ : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), HasDerivAt (fun t => F (r, t)) ((d (0, 1) F) (r, z)) z
+su : SchwartzMap ((ℝ × ℝ) × ℝ) ((ℝ × ℝ) × ℝ)
+hu : ∀ (x : (ℝ × ℝ) × ℝ), su x = u x
+L : ℝ × ℝ →L[ℝ] Vec := ((ContinuousLinearMap.fst ℝ ℝ ℝ).prod 0).prod (ContinuousLinearMap.snd ℝ ℝ ℝ)
+lnorm : ∀ (x : ℝ × ℝ), ‖L x‖ = ‖x‖
+growth : ∃ k C, ∀ (x : ℝ × ℝ), ‖x‖ ≤ C * (1 + ‖L x‖) ^ k
+h : SchwartzMap (ℝ × ℝ) ℝ :=
+  (SchwartzMap.postcompCLM (ContinuousLinearMap.snd ℝ (ℝ × ℝ) ℝ)) ((SchwartzMap.compCLM ℝ ⋯ growth) su)
+heq : ∀ (r z : ℝ), h (r, z) = (u ((r, 0), z)).2
+hrS : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) h
+hzS : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) h
+hrzS : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) hrS
+hzrS : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) hzS
+second : Vec →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ ∘SL ContinuousLinearMap.fst ℝ (ℝ × ℝ) ℝ
+s2 : SchwartzMap Vec ℝ := (SchwartzMap.postcompCLM second) su
+s2eq : ⇑s2 = fun x => (u x).1.2
+dy : ∀ (r z : ℝ), deriv (fun t => (u ((r, t), z)).1.2) 0 = U (r, z)
+gm : ∀ (r z : ℝ), f (r, z) = r * v (r, z)
+gder : ∀ (r z : ℝ), (d (1, 0) f) (r, z) = v (r, z) + r * vr (r, z)
+hzEq : ∀ (r z : ℝ), hzS (r, z) = -2 * v (r, z) - r * vr (r, z)
+cyl : ∀ (r z : ℝ), deriv (fun t => (u ((r, 0), t)).2) z = -2 * U (r, z) - r * R1 (r, z)
+r z : ℝ
+ef : (fun t => hzS (t, z)) = fun t => -2 * v (t, z) - t * vr (t, z)
+⊢ -(vr (r, z) * 3) - r * vrr (r, z) = -vr (r, z) - (d (1, 0) v) (r, z) * 2 - id r * (d (1, 0) vr) (r, z)
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_7cc500ebaea847b7b46643667e513850/Candidate.lean:474:52: error: unsolved goals
+quotient :
+  ∀ (G : SchwartzMap (ℝ × ℝ) ℝ),
+    (∀ (z : ℝ), G (0, z) = 0) →
+      let P := fun x => (fderiv ℝ (⇑G) x) (1, 0);
+      let Q := fun x => if x.1 = 0 then P x else G x / x.1;
+      ContDiff ℝ (↑⊤) Q ∧
+        (∀ (r z : ℝ), Q (r, z) = ∫ (t : ℝ) in Set.Icc 0 1, P (t * r, z)) ∧
+          (∀ (z : ℝ), Q (0, z) = P (0, z)) ∧ ∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖Q x‖ ≤ C
+fullB :
+  let Vec := (ℝ × ℝ) × ℝ;
+  ∀ (u : Vec → Vec),
+    (∃ su, ∀ (x : Vec), su x = u x) →
+      (∀ (a b z theta : ℝ),
+          u ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+            (((u ((a, b), z)).1.1 * Real.cos theta - (u ((a, b), z)).1.2 * Real.sin theta,
+                (u ((a, b), z)).1.1 * Real.sin theta + (u ((a, b), z)).1.2 * Real.cos theta),
+              (u ((a, b), z)).2)) →
+        let g := fun x => (u ((x.1, 0), x.2)).1.1;
+        let P := fun x => deriv (fun r => g (r, x.2)) x.1;
+        let U := fun x => if x.1 = 0 then P x else g x / x.1;
+        ∃ f v,
+          (∀ (x : ℝ × ℝ), f x = g x) ∧
+            (∀ (x : ℝ × ℝ), v x = U x) ∧
+              (∀ (r z : ℝ), U (r, z) = (fderiv ℝ (fun x => (u x).1.2) ((r, 0), z)) ((0, 1), 0)) ∧
+                (∀ (r z : ℝ), g (-r, z) = -g (r, z)) ∧
+                  (∀ (z : ℝ), g (0, z) = 0) ∧
+                    ContDiff ℝ (↑⊤) U ∧
+                      (∀ (r z : ℝ), U (r, z) = ∫ (t : ℝ) in Set.Icc 0 1, P (t * r, z)) ∧
+                        (∀ (z : ℝ), U (0, z) = deriv (fun r => g (r, z)) 0) ∧
+                          (∀ (r z : ℝ), U (-r, z) = U (r, z)) ∧
+                            (∀ (z : ℝ), (fderiv ℝ U (0, z)) (1, 0) = 0) ∧
+                              (∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖U x‖ ≤ C) ∧
+                                ∀ (k n : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖iteratedFDeriv ℝ n U x‖ ≤ C
+fullW :
+  ∀ (g : ℝ × ℝ → ℝ),
+    Continuous g →
+      (∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖g x‖ ≤ C) →
+        let m0 := MeasureTheory.volume.restrict (Set.Ioi 0);
+        let radial := m0.withDensity fun r => ENNReal.ofReal r;
+        let mu := radial.prod MeasureTheory.volume;
+        MeasureTheory.MemLp g 2 mu
+u : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ
+rot :
+  ∀ (a b z theta : ℝ),
+    u ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+      (((u ((a, b), z)).1.1 * Real.cos theta - (u ((a, b), z)).1.2 * Real.sin theta,
+          (u ((a, b), z)).1.1 * Real.sin theta + (u ((a, b), z)).1.2 * Real.cos theta),
+        (u ((a, b), z)).2)
+div :
+  ∀ (a b z : ℝ),
+    deriv (fun t => (u ((t, b), z)).1.1) a + deriv (fun t => (u ((a, t), z)).1.2) b +
+        deriv (fun t => (u ((a, b), t)).2) z =
+      0
+Vec : Type := (ℝ × ℝ) × ℝ
+g : ℝ × ℝ → ℝ := fun x => (u ((x.1, 0), x.2)).1.1
+U : ℝ × ℝ → ℝ := fun x => if x.1 = 0 then deriv (fun r => g (r, x.2)) 0 else g x / x.1
+R1 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ U x) (1, 0)
+R2 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ R1 x) (1, 0)
+Z1 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ U x) (0, 1)
+Z2 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ Z1 x) (0, 1)
+Q : ℝ × ℝ → ℝ := fun x => if x.1 = 0 then R2 x else R1 x / x.1
+HP : ℝ × ℝ → ℝ := fun x => R2 x + 3 * Q x + Z2 x
+OP : ℝ × ℝ → ℝ :=
+  fun x =>
+    if x.1 = 0 then 0 else (deriv (fun z => (u ((x.1, 0), z)).1.1) x.2 - deriv (fun r => (u ((r, 0), x.2)).2) x.1) / x.1
+OPz : ℝ × ℝ → ℝ := fun x => deriv (fun z => OP (x.1, z)) x.2
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+radial : MeasureTheory.Measure ℝ := m0.withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+f v : SchwartzMap (ℝ × ℝ) ℝ
+feq : ∀ (x : ℝ × ℝ), f x = (fun x => (u ((x.1, 0), x.2)).1.1) x
+veqB :
+  ∀ (x : ℝ × ℝ),
+    v x =
+      (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        x
+transB :
+  ∀ (r z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (r, z) =
+      (fderiv ℝ (fun x => (u x).1.2) ((r, 0), z)) ((0, 1), 0)
+odd : ∀ (r z : ℝ), (fun x => (u ((x.1, 0), x.2)).1.1) (-r, z) = -(fun x => (u ((x.1, 0), x.2)).1.1) (r, z)
+zero : ∀ (z : ℝ), (fun x => (u ((x.1, 0), x.2)).1.1) (0, z) = 0
+smoothUB :
+  ContDiff ℝ ↑⊤ fun x =>
+    if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+    else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1
+uint :
+  ∀ (r z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (r, z) =
+      ∫ (t : ℝ) in Set.Icc 0 1, (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) (t * r, z)
+uaxis :
+  ∀ (z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (0, z) =
+      deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, z)) 0
+ueven :
+  ∀ (r z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (-r, z) =
+      (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (r, z)
+axisB :
+  ∀ (z : ℝ),
+    (fderiv ℝ
+          (fun x =>
+            if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+            else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+          (0, z))
+        (1, 0) =
+      0
+rapidU :
+  ∀ (k : ℕ),
+    ∃ C,
+      0 ≤ C ∧
+        ∀ (x : ℝ × ℝ),
+          ‖x‖ ^ k *
+              ‖(fun x =>
+                    if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+                    else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+                  x‖ ≤
+            C
+decayU :
+  ∀ (k n : ℕ),
+    ∃ C,
+      0 ≤ C ∧
+        ∀ (x : ℝ × ℝ),
+          ‖x‖ ^ k *
+              ‖iteratedFDeriv ℝ n
+                  (fun x =>
+                    if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+                    else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+                  x‖ ≤
+            C
+UB : ℝ × ℝ → ℝ := fun x => if x.1 = 0 then deriv (fun r => g (r, x.2)) x.1 else g x / x.1
+ubeq : UB = U
+veq : ∀ (x : ℝ × ℝ), v x = U x
+transverse : ∀ (r z : ℝ), U (r, z) = (fderiv ℝ (fun x => (u x).1.2) ((r, 0), z)) ((0, 1), 0)
+vf : ⇑v = U
+axisR : ∀ (z : ℝ), R1 (0, z) = 0
+d : ℝ × ℝ → SchwartzMap (ℝ × ℝ) ℝ → SchwartzMap (ℝ × ℝ) ℝ :=
+  fun a F => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ a) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) F)
+vr : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) v
+vz : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) v
+vrr : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) vr
+vzz : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) vz
+vrEq : ⇑vr = R1
+vzEq : ⇑vz = Z1
+vrrEq : ⇑vrr = R2
+vzzEq : ⇑vzz = Z2
+rowR : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), HasDerivAt (fun t => F (t, z)) ((d (1, 0) F) (r, z)) r
+rowZ : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), HasDerivAt (fun t => F (r, t)) ((d (0, 1) F) (r, z)) z
+su : SchwartzMap ((ℝ × ℝ) × ℝ) ((ℝ × ℝ) × ℝ)
+hu : ∀ (x : (ℝ × ℝ) × ℝ), su x = u x
+L : ℝ × ℝ →L[ℝ] Vec := ((ContinuousLinearMap.fst ℝ ℝ ℝ).prod 0).prod (ContinuousLinearMap.snd ℝ ℝ ℝ)
+lnorm : ∀ (x : ℝ × ℝ), ‖L x‖ = ‖x‖
+growth : ∃ k C, ∀ (x : ℝ × ℝ), ‖x‖ ≤ C * (1 + ‖L x‖) ^ k
+h : SchwartzMap (ℝ × ℝ) ℝ :=
+  (SchwartzMap.postcompCLM (ContinuousLinearMap.snd ℝ (ℝ × ℝ) ℝ)) ((SchwartzMap.compCLM ℝ ⋯ growth) su)
+heq : ∀ (r z : ℝ), h (r, z) = (u ((r, 0), z)).2
+hrS : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) h
+hzS : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) h
+hrzS : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) hrS
+hzrS : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) hzS
+second : Vec →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ ∘SL ContinuousLinearMap.fst ℝ (ℝ × ℝ) ℝ
+s2 : SchwartzMap Vec ℝ := (SchwartzMap.postcompCLM second) su
+s2eq : ⇑s2 = fun x => (u x).1.2
+dy : ∀ (r z : ℝ), deriv (fun t => (u ((r, t), z)).1.2) 0 = U (r, z)
+gm : ∀ (r z : ℝ), f (r, z) = r * v (r, z)
+gder : ∀ (r z : ℝ), (d (1, 0) f) (r, z) = v (r, z) + r * vr (r, z)
+hzEq : ∀ (r z : ℝ), hzS (r, z) = -2 * v (r, z) - r * vr (r, z)
+cyl : ∀ (r z : ℝ), deriv (fun t => (u ((r, 0), t)).2) z = -2 * U (r, z) - r * R1 (r, z)
+hzrEq : ∀ (r z : ℝ), hzrS (r, z) = -3 * vr (r, z) - r * vrr (r, z)
+evalSecond :
+  ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (a b x : ℝ × ℝ),
+    (fderiv ℝ (fun y => (fderiv ℝ (⇑F) y) a) x) b = ((fderiv ℝ (fderiv ℝ ⇑F) x) b) a
+F : SchwartzMap (ℝ × ℝ) ℝ
+x : ℝ × ℝ
+⊢ IsRCLikeNormedField ℝ
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_7cc500ebaea847b7b46643667e513850/Candidate.lean:487:7: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_7cc500ebaea847b7b46643667e513850/Candidate.lean:500:7: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_7cc500ebaea847b7b46643667e513850/Candidate.lean:497:62: error: unsolved goals
+quotient :
+  ∀ (G : SchwartzMap (ℝ × ℝ) ℝ),
+    (∀ (z : ℝ), G (0, z) = 0) →
+      let P := fun x => (fderiv ℝ (⇑G) x) (1, 0);
+      let Q := fun x => if x.1 = 0 then P x else G x / x.1;
+      ContDiff ℝ (↑⊤) Q ∧
+        (∀ (r z : ℝ), Q (r, z) = ∫ (t : ℝ) in Set.Icc 0 1, P (t * r, z)) ∧
+          (∀ (z : ℝ), Q (0, z) = P (0, z)) ∧ ∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖Q x‖ ≤ C
+fullB :
+  let Vec := (ℝ × ℝ) × ℝ;
+  ∀ (u : Vec → Vec),
+    (∃ su, ∀ (x : Vec), su x = u x) →
+      (∀ (a b z theta : ℝ),
+          u ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+            (((u ((a, b), z)).1.1 * Real.cos theta - (u ((a, b), z)).1.2 * Real.sin theta,
+                (u ((a, b), z)).1.1 * Real.sin theta + (u ((a, b), z)).1.2 * Real.cos theta),
+              (u ((a, b), z)).2)) →
+        let g := fun x => (u ((x.1, 0), x.2)).1.1;
+        let P := fun x => deriv (fun r => g (r, x.2)) x.1;
+        let U := fun x => if x.1 = 0 then P x else g x / x.1;
+        ∃ f v,
+          (∀ (x : ℝ × ℝ), f x = g x) ∧
+            (∀ (x : ℝ × ℝ), v x = U x) ∧
+              (∀ (r z : ℝ), U (r, z) = (fderiv ℝ (fun x => (u x).1.2) ((r, 0), z)) ((0, 1), 0)) ∧
+                (∀ (r z : ℝ), g (-r, z) = -g (r, z)) ∧
+                  (∀ (z : ℝ), g (0, z) = 0) ∧
+                    ContDiff ℝ (↑⊤) U ∧
+                      (∀ (r z : ℝ), U (r, z) = ∫ (t : ℝ) in Set.Icc 0 1, P (t * r, z)) ∧
+                        (∀ (z : ℝ), U (0, z) = deriv (fun r => g (r, z)) 0) ∧
+                          (∀ (r z : ℝ), U (-r, z) = U (r, z)) ∧
+                            (∀ (z : ℝ), (fderiv ℝ U (0, z)) (1, 0) = 0) ∧
+                              (∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖U x‖ ≤ C) ∧
+                                ∀ (k n : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖iteratedFDeriv ℝ n U x‖ ≤ C
+fullW :
+  ∀ (g : ℝ × ℝ → ℝ),
+    Continuous g →
+      (∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖g x‖ ≤ C) →
+        let m0 := MeasureTheory.volume.restrict (Set.Ioi 0);
+        let radial := m0.withDensity fun r => ENNReal.ofReal r;
+        let mu := radial.prod MeasureTheory.volume;
+        MeasureTheory.MemLp g 2 mu
+u : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ
+rot :
+  ∀ (a b z theta : ℝ),
+    u ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+      (((u ((a, b), z)).1.1 * Real.cos theta - (u ((a, b), z)).1.2 * Real.sin theta,
+          (u ((a, b), z)).1.1 * Real.sin theta + (u ((a, b), z)).1.2 * Real.cos theta),
+        (u ((a, b), z)).2)
+div :
+  ∀ (a b z : ℝ),
+    deriv (fun t => (u ((t, b), z)).1.1) a + deriv (fun t => (u ((a, t), z)).1.2) b +
+        deriv (fun t => (u ((a, b), t)).2) z =
+      0
+Vec : Type := (ℝ × ℝ) × ℝ
+g : ℝ × ℝ → ℝ := fun x => (u ((x.1, 0), x.2)).1.1
+U : ℝ × ℝ → ℝ := fun x => if x.1 = 0 then deriv (fun r => g (r, x.2)) 0 else g x / x.1
+R1 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ U x) (1, 0)
+R2 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ R1 x) (1, 0)
+Z1 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ U x) (0, 1)
+Z2 : ℝ × ℝ → ℝ := fun x => (fderiv ℝ Z1 x) (0, 1)
+Q : ℝ × ℝ → ℝ := fun x => if x.1 = 0 then R2 x else R1 x / x.1
+HP : ℝ × ℝ → ℝ := fun x => R2 x + 3 * Q x + Z2 x
+OP : ℝ × ℝ → ℝ :=
+  fun x =>
+    if x.1 = 0 then 0 else (deriv (fun z => (u ((x.1, 0), z)).1.1) x.2 - deriv (fun r => (u ((r, 0), x.2)).2) x.1) / x.1
+OPz : ℝ × ℝ → ℝ := fun x => deriv (fun z => OP (x.1, z)) x.2
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+radial : MeasureTheory.Measure ℝ := m0.withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+f v : SchwartzMap (ℝ × ℝ) ℝ
+feq : ∀ (x : ℝ × ℝ), f x = (fun x => (u ((x.1, 0), x.2)).1.1) x
+veqB :
+  ∀ (x : ℝ × ℝ),
+    v x =
+      (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        x
+transB :
+  ∀ (r z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (r, z) =
+      (fderiv ℝ (fun x => (u x).1.2) ((r, 0), z)) ((0, 1), 0)
+odd : ∀ (r z : ℝ), (fun x => (u ((x.1, 0), x.2)).1.1) (-r, z) = -(fun x => (u ((x.1, 0), x.2)).1.1) (r, z)
+zero : ∀ (z : ℝ), (fun x => (u ((x.1, 0), x.2)).1.1) (0, z) = 0
+smoothUB :
+  ContDiff ℝ ↑⊤ fun x =>
+    if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+    else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1
+uint :
+  ∀ (r z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (r, z) =
+      ∫ (t : ℝ) in Set.Icc 0 1, (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) (t * r, z)
+uaxis :
+  ∀ (z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (0, z) =
+      deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, z)) 0
+ueven :
+  ∀ (r z : ℝ),
+    (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (-r, z) =
+      (fun x =>
+          if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+          else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+        (r, z)
+axisB :
+  ∀ (z : ℝ),
+    (fderiv ℝ
+          (fun x =>
+            if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+            else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+          (0, z))
+        (1, 0) =
+      0
+rapidU :
+  ∀ (k : ℕ),
+    ∃ C,
+      0 ≤ C ∧
+        ∀ (x : ℝ × ℝ),
+          ‖x‖ ^ k *
+              ‖(fun x =>
+                    if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+                    else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+                  x‖ ≤
+            C
+decayU :
+  ∀ (k n : ℕ),
+    ∃ C,
+      0 ≤ C ∧
+        ∀ (x : ℝ × ℝ),
+          ‖x‖ ^ k *
+              ‖iteratedFDeriv ℝ n
+                  (fun x =>
+                    if x.1 = 0 then (fun x => deriv (fun r => (fun x => (u ((x.1, 0), x.2)).1.1) (r, x.2)) x.1) x
+                    else (fun x => (u ((x.1, 0), x.2)).1.1) x / x.1)
+                  x‖ ≤
+            C
+UB : ℝ × ℝ → ℝ := fun x => if x.1 = 0 then deriv (fun r => g (r, x.2)) x.1 else g x / x.1
+ubeq : UB = U
+veq : ∀ (x : ℝ × ℝ), v x = U x
+transverse : ∀ (r z : ℝ), U (r, z) = (fderiv ℝ (fun x => (u x).1.2) ((r, 0), z)) ((0, 1), 0)
+vf : ⇑v = U
+axisR : ∀ (z : ℝ), R1 (0, z) = 0
+d : ℝ × ℝ → SchwartzMap (ℝ × ℝ) ℝ → SchwartzMap (ℝ × ℝ) ℝ :=
+  fun a F => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ a) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) F)
+vr : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) v
+vz : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) v
+vrr : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) vr
+vzz : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) vz
+vrEq : ⇑vr = R1
+vzEq : ⇑vz = Z1
+vrrEq : ⇑vrr = R2
+vzzEq : ⇑vzz = Z2
+rowR : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), HasDerivAt (fun t => F (t, z)) ((d (1, 0) F) (r, z)) r
+rowZ : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), HasDerivAt (fun t => F (r, t)) ((d (0, 1) F) (r, z)) z
+su : SchwartzMap ((ℝ × ℝ) × ℝ) ((ℝ × ℝ) × ℝ)
+hu : ∀ (x : (ℝ × ℝ) × ℝ), su x = u x
+L : ℝ × ℝ →L[ℝ] Vec := ((ContinuousLinearMap.fst ℝ ℝ ℝ).prod 0).prod (ContinuousLinearMap.snd ℝ ℝ ℝ)
+lnorm : ∀ (x : ℝ × ℝ), ‖L x‖ = ‖x‖
+growth : ∃ k C, ∀ (x : ℝ × ℝ), ‖x‖ ≤ C * (1 + ‖L x‖) ^ k
+h : SchwartzMap (ℝ × ℝ) ℝ :=
+  (SchwartzMap.postcompCLM (ContinuousLinearMap.snd ℝ (ℝ × ℝ) ℝ)) ((SchwartzMap.compCLM ℝ ⋯ growth) su)
+heq : ∀ (r z : ℝ), h (r, z) = (u ((r, 0), z)).2
+hrS : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) h
+hzS : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) h
+hrzS : SchwartzMap (ℝ × ℝ) ℝ := d (0, 1) hrS
+hzrS : SchwartzMap (ℝ × ℝ) ℝ := d (1, 0) hzS
+second : Vec →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ ∘SL ContinuousLinearMap.fst ℝ (ℝ × ℝ) ℝ
+s2 : SchwartzMap Vec ℝ := (SchwartzMap.postcompCLM second) su
+s2eq : ⇑s2 = fun x => (u x).1.2
+dy : ∀ (r z : ℝ), deriv (fun t => (u ((r, t), z)).1.2) 0 = U (r, z)
+gm : ∀ (r z : ℝ), f (r, z) = r * v (r, z)
+gder : ∀ (r z : ℝ), (d (1, 0) f) (r, z) = v (r, z) + r * vr (r, z)
+hzEq : ∀ (r z : ℝ), hzS (r, z) = -2 * v (r, z) - r * vr (r, z)
+cyl : ∀ (r z : ℝ), deriv (fun t => (u ((r, 0), t)).2) z = -2 * U (r, z) - r * R1 (r, z)
+hzrEq : ∀ (r z : ℝ), hzrS (r, z) = -3 * vr (r, z) - r * vrr (r, z)
+evalSecond :
+  ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (a b x : ℝ × ℝ),
+    (fderiv ℝ (fun y => (fderiv ℝ (⇑F) y) a) x) b = ((fderiv ℝ (fderiv ℝ ⇑F) x) b) a
+mixed : ∀ (F : SchwartzMap (ℝ × ℝ) ℝ) (x : ℝ × ℝ), (d (0, 1) (d (1, 0) F)) x = (d (1, 0) (d (0, 1) F)) x
+hrzEq : ∀ (r z : ℝ), hrzS (r, z) = -3 * vr (r, z) - r * vrr (r, z)
+gz : ∀ (r z : ℝ), (d (0, 1) f) (r, z) = r * vz (r, z)
+opEq : ∀ (r z : ℝ), r ≠ 0 → OP (r, z) = vz (r, z) - hrS (r, z) / r
+opzEq : ∀ (r z : ℝ), r ≠ 0 → OPz (r, z) = vzz (r, z) - hrzS (r, z) / r
+r : ℝ
+hr : 0 < r
+z : ℝ
+⊢ vrr (r, z) + vr (r, z) * r⁻¹ * 3 + vzz (r, z) = vrr (r, z) * r * r⁻¹ + vr (r, z) * r⁻¹ * 3 + vzz (r, z)
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_7cc500ebaea847b7b46643667e513850/Candidate.lean:518:38: error(lean.invalidField): Invalid field `const_mul`: The environment does not contain `Exists.const_mul`, so it is not possible to project the field `const_mul` from an expression
+  smoothQ
+of type
+  ∃ p, HasFTaylorSeriesUpTo (↑⊤) (fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑vr) x) (1, 0)) x else vr x / x.1) p
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_7cc500ebaea847b7b46643667e513850/Candidate.lean:530:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_7cc500ebaea847b7b46643667e513850/Candidate.lean:88:25: warning: This simp argument is unused:
+  Q
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

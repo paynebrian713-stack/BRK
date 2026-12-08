@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Shanghai",
+  "source_main": "e0e3be52fac0eb1923ab891c975b65db8355fed2",
+  "research_id": "NS_INTERACTION_DEV_V01",
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "workspace": "ws_9f4df3f3833f44dfbb70d39b52bff693",
+  "target_term_bytes": 2175,
+  "target_term_sha256": "fd288e5c58fbae92cfb9fb188b1c753527c49d33e05888566d97574bc02c5ce8",
+  "imports": [
+    "Mathlib.Analysis.Distribution.SchwartzSpace.Fourier",
+    "Mathlib.Analysis.Calculus.ParametricIntegral",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+    "Mathlib.Tactic",
+    "Mathlib.MeasureTheory.Measure.WithDensity",
+    "Mathlib.MeasureTheory.Integral.Prod",
+    "Mathlib.Analysis.Calculus.FDeriv.Symmetric",
+    "Mathlib.Analysis.Calculus.FDeriv.CompCLM"
+  ],
+  "versions": [
+    {
+      "name": "C-v1",
+      "revision_hash": "2f5871b254b1f29d0d141f3495f4bd78cf648a5453dd23524cdb767ad515be32",
+      "parent": null,
+      "source_path": "C-v1-proof-body.txt",
+      "source_bytes": 30062,
+      "source_sha256": "05e86a42473a341fd7c89b740d2eec334e6455eeb1852ac8a6dba4adf654fbee",
+      "explore_task_id": "lean_779159948a1d4fd0b03d9a2f0656b41a"
+    },
+    {
+      "name": "C-v2",
+      "revision_hash": "4bbddc6130b2b30cca393e1633feb808bea15b3a220b8353cbc16ab9af44e144",
+      "parent": "2f5871b254b1f29d0d141f3495f4bd78cf648a5453dd23524cdb767ad515be32",
+      "source_path": "C-v2-proof-body.txt",
+      "source_bytes": 30261,
+      "source_sha256": "12baa8660de35e76b24b99c6e456c9687dd8dfa707a801f36ba2400594bd8d45",
+      "explore_task_id": "lean_83e79849b19543e2b50ebd504ad39c3b"
+    },
+    {
+      "name": "C-v3",
+      "revision_hash": "196efe486c5cd9202c543718bad6fec7311a51594a21ff391c17f265ffdff176",
+      "parent": "4bbddc6130b2b30cca393e1633feb808bea15b3a220b8353cbc16ab9af44e144",
+      "source_path": "C-v3-proof-body.txt",
+      "source_bytes": 30265,
+      "source_sha256": "a92ffe1317be71662326f1647246fa7e1fa923f716240263b12efd0702bcfbc8",
+      "explore_task_id": "lean_2da0b903cd5a4ac0b936ec0c93a989f0"
+    }
+  ],
+  "tasks": [
+    {
+      "name": "preparation",
+      "id": "lean_fe724eae7a994aca8587d7eabac2114c",
+      "state": "goal-prepared",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "30.308463",
+      "measurement_complete": true,
+      "artifacts": 15
+    },
+    {
+      "name": "C-explore-v1",
+      "id": "lean_779159948a1d4fd0b03d9a2f0656b41a",
+      "state": "unverified",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "13.980734",
+      "measurement_complete": true,
+      "artifacts": 1
+    },
+    {
+      "name": "C-explore-v2",
+      "id": "lean_83e79849b19543e2b50ebd504ad39c3b",
+      "state": "unverified",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "12.711469",
+      "measurement_complete": true,
+      "artifacts": 1
+    },
+    {
+      "name": "C-explore-v3",
+      "id": "lean_2da0b903cd5a4ac0b936ec0c93a989f0",
+      "state": "exploration-compiled",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "16.158294",
+      "measurement_complete": true,
+      "artifacts": 1
+    },
+    {
+      "name": "C-formal-v3",
+      "id": "lean_4d295b71d6064fdcb40afb8a6183ccd4",
+      "state": "verified-lemma",
+      "current_at_readback": true,
+      "charged_user_cpu_seconds": "39.958956",
+      "measurement_complete": true,
+      "artifacts": 12
+    }
+  ],
+  "this_module_user_cpu_seconds": "113.117916",
+  "acceptance": {
+    "actual_axiom_dependencies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+    "package_binding": {
+      "mode": "formal",
+      "revision_hash": "196efe486c5cd9202c543718bad6fec7311a51594a21ff391c17f265ffdff176",
+      "target_digest": "14b0a104d46a7a44404a09b44ed5923e7e0626ba64ab7b2911dfb6ebc1b0d214",
+      "underlying_package": null,
+      "workspace_id": "ws_9f4df3f3833f44dfbb70d39b52bff693"
+    },
+    "proposition_identity": "fdf39155f31f7182dbf2f56f2d90ff5eec02aa9d60da07b722753f071094206d",
+    "frozen_definition_identity": "7b2ffa852e67f50359c0419e68bdf9cae18358c70f56af48d64b7b95c9ce88c9",
+    "proof_build_identity": "7d5b863f6a39356091693a54b34334a07c30f063fec8c29520b538de1b7f3f1c",
+    "acceptance_evidence_identity": "0183570771cb5c5670ff7590331926d605363e8fc0ffa34931e89df7b07e146d",
+    "target_bundle_digest": "14b0a104d46a7a44404a09b44ed5923e7e0626ba64ab7b2911dfb6ebc1b0d214",
+    "generated_source_sha256": "2699a639fc4768ed24aee0fa84bb488a43346dc1a07c66ab1c3d8b71573546fc",
+    "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+    "task_id": "lean_4d295b71d6064fdcb40afb8a6183ccd4",
+    "state": "verified-lemma",
+    "current_at_readback": true,
+    "evidence_dir": "evidence/C-formal-v3",
+    "five_stages_exit_zero": true
+  },
+  "new_production_payments": 0,
+  "consumer_binding": "not-established",
+  "lifetime_cost": null,
+  "old_history": "incomplete and retained; previous measured charges not reset",
+  "execution_policy": {
+    "mode": "continuous-research",
+    "fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+    "cumulative_limits_enforced": false,
+    "unlimited_sentinel": null,
+    "lifetime_tasks": null,
+    "workspaces": null,
+    "revisions_per_workspace": null,
+    "active_queue": 16,
+    "worker_concurrency": 1,
+    "automatic_retries": false,
+    "usage_accounting": "retained; never reset"
+  },
+  "compiler_execution_policy": {
+    "mode": "candidate-command-heartbeats-v1",
+    "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+    "candidate_max_heartbeats": 2000000,
+    "applied_stage": "candidate-build",
+    "kernel_rechecks_modified": false,
+    "os_limits_modified": false,
+    "proof_verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+  },
+  "binary_artifacts": "hashes retained; not downloaded",
+  "cpu_precision": "six displayed decimals; raw stages retained",
+  "external_peer_review": false,
+  "remaining": [
+    "complexification and same-field T composition",
+    "full P02/W log upper bound/three minimax chain",
+    "dynamic Xi/Pc/Hall"
+  ]
+}
