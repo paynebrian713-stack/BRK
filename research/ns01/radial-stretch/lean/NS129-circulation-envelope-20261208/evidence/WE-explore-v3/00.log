@@ -1,0 +1,39 @@
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_e9cd19246c864da9a5d8e68b0c9bc408/Candidate.lean:40:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_e9cd19246c864da9a5d8e68b0c9bc408/Candidate.lean:163:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_e9cd19246c864da9a5d8e68b0c9bc408/Candidate.lean:168:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_e9cd19246c864da9a5d8e68b0c9bc408/Candidate.lean:247:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_e9cd19246c864da9a5d8e68b0c9bc408/Candidate.lean:262:87: error: Application type mismatch: The argument
+  MeasureTheory.volume
+has type
+  MeasureTheory.Measure ?m.6447
+of sort `Type ?u.2772` but is expected to have type
+  ∀ᵐ (x : ?m.6441) ∂?m.6444, ?m.6446 x
+of sort `Prop` in the application
+  MeasureTheory.Measure.dense_of_ae MeasureTheory.volume
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_e9cd19246c864da9a5d8e68b0c9bc408/Candidate.lean:131:102: warning: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Real.cos_zero, Real.sin_zero, mul_one, mul_zero, dc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

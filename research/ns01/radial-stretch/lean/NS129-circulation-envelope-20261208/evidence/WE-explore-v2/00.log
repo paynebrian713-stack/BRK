@@ -1,0 +1,362 @@
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:40:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:163:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:168:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:223:67: error: `fun_prop` was unable to prove `Function.HasTemperateGrowth fun x => x.1 ^ 2`
+
+Issues:
+  No theorems found for `Prod.fst` in order to prove `Function.HasTemperateGrowth fun x => x.1`
+  No theorems found for `Prod.fst` in order to prove `Function.HasTemperateGrowth fun self => self.1`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:246:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:261:53: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.dense_of_ae`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:281:6: error: linarith failed to find a contradiction
+weightedL2 :
+  ∀ (g : ℝ × ℝ → ℝ),
+    Continuous g →
+      (∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖g x‖ ≤ C) →
+        let m0 := MeasureTheory.volume.restrict (Set.Ioi 0);
+        let radial := m0.withDensity fun r => ENNReal.ofReal r;
+        let mu := radial.prod MeasureTheory.volume;
+        MeasureTheory.MemLp g 2 mu
+physicalF :
+  let Vec := (ℝ × ℝ) × ℝ;
+  ∀ (u : Vec → Vec),
+    (∃ su, ∀ (x : Vec), su x = u x) →
+      (∀ (a b z theta : ℝ),
+          u ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+            (((u ((a, b), z)).1.1 * Real.cos theta - (u ((a, b), z)).1.2 * Real.sin theta,
+                (u ((a, b), z)).1.1 * Real.sin theta + (u ((a, b), z)).1.2 * Real.cos theta),
+              (u ((a, b), z)).2)) →
+        let F := fun x =>
+          if x.1 = 0 then (deriv (fun t => (u ((t, 0), x.2)).1.2) 0 - deriv (fun t => (u ((0, t), x.2)).1.1) 0) / 2
+          else (u ((x.1, 0), x.2)).1.2 / x.1;
+        ∃ f, ∀ (x : ℝ × ℝ), f x = F x
+sf : SchwartzMap (ℝ × ℝ) ℝ
+F : ℝ × ℝ → ℝ := ⇑sf
+J : ℝ × ℝ → ℝ := fun x => -deriv (fun z => F (x.1, z)) x.2
+Gamma : ℝ × ℝ → ℝ := fun x => x.1 ^ 2 * F x
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+radial : MeasureTheory.Measure ℝ := m0.withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+W : ℝ → ℝ := fun r => sSup (Set.range fun z => |r ^ 2 * F (r, z)|)
+M : ℝ := (MeasureTheory.eLpNorm Gamma ⊤ mu).toReal
+nF : ℝ := (MeasureTheory.eLpNorm F 2 mu).toReal
+nJ : ℝ := (MeasureTheory.eLpNorm J 2 mu).toReal
+lam : ℝ := √(nF * nJ)
+eps K : ℝ
+heps : 0 < eps
+heps1 : eps ≤ 1
+hK : 1 < K
+hM :
+  (MeasureTheory.eLpNorm (fun x => x.1 ^ 2 * sf x) ⊤
+        (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+          MeasureTheory.volume)).toReal ≤
+    eps
+hLam :
+  √((MeasureTheory.eLpNorm (⇑sf) 2
+            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+              MeasureTheory.volume)).toReal *
+        (MeasureTheory.eLpNorm (fun x => -deriv (fun z => sf (x.1, z)) x.2) 2
+            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+              MeasureTheory.volume)).toReal) ≤
+    eps * K
+dz : SchwartzMap (ℝ × ℝ) ℝ := (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (0, 1)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) sf)
+rowD : ∀ (r z : ℝ), deriv (fun w => F (r, w)) z = dz (r, z)
+jEq : J = fun x => -dz x
+cF : Continuous F
+cJ : Continuous J
+rapid : ∀ (f : SchwartzMap (ℝ × ℝ) ℝ) (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖f x‖ ≤ C
+hF : MeasureTheory.MemLp F 2 mu
+hdz : MeasureTheory.MemLp (⇑dz) 2 mu
+hJ : MeasureTheory.MemLp J 2 mu
+hgrowth : Function.HasTemperateGrowth fun x => x.1 ^ 2
+gs : SchwartzMap (ℝ × ℝ) ℝ := (SchwartzMap.smulLeftCLM ℝ fun x => x.1 ^ 2) sf
+gsEq : ∀ (x : ℝ × ℝ), gs x = Gamma x
+gfn : ⇑gs = Gamma
+cG : Continuous Gamma
+hG : MeasureTheory.MemLp Gamma ⊤ mu
+C : ℝ := (SchwartzMap.seminorm ℝ 0 0) gs
+boundG : ∀ (r z : ℝ), |r ^ 2 * F (r, z)| ≤ C
+bdd : ∀ (r : ℝ), BddAbove (Set.range fun z => |r ^ 2 * F (r, z)|)
+lower : LowerSemicontinuous W
+measW : Measurable W
+pointW : ∀ (r z : ℝ), |r ^ 2 * F (r, z)| ≤ W r
+nonnegW : ∀ (r : ℝ), 0 ≤ W r
+zeroW : W 0 = 0
+this : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal id
+pos0 : ∀ᵐ (r : ℝ) ∂m0, 0 < r
+posRad : ∀ᵐ (r : ℝ) ∂radial, 0 < r
+gAE : ∀ᵐ (x : ℝ × ℝ) ∂mu, |Gamma x| ≤ M
+rowsAE : ∀ᵐ (r : ℝ) ∂radial, ∀ᵐ (z : ℝ), |Gamma (r, z)| ≤ M
+capRad : ∀ᵐ (r : ℝ) ∂radial, W r ≤ M
+capM : ∀ᵐ (r : ℝ) ∂m0, W r ≤ M
+P : ℝ × ℝ → ℝ := fun x => ‖F x‖ * ‖J x‖
+cP : Continuous P
+pNN : ∀ (x : ℝ × ℝ), 0 ≤ P x
+dom : MeasureTheory.Integrable (fun x => 1 / 2 * ((fun x => ‖F x‖ ^ 2) + fun x => ‖J x‖ ^ 2) x) mu
+x : ℝ × ℝ
+a✝ : 1 / 2 * ((fun x => ‖F x‖ ^ 2) + fun x => ‖J x‖ ^ 2) x < ‖F x‖ * ‖J x‖
+⊢ False
+failed
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:290:41: error: No goals to be solved
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:293:41: error: No goals to be solved
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:294:57: error: unsolved goals
+weightedL2 :
+  ∀ (g : ℝ × ℝ → ℝ),
+    Continuous g →
+      (∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖g x‖ ≤ C) →
+        let m0 := MeasureTheory.volume.restrict (Set.Ioi 0);
+        let radial := m0.withDensity fun r => ENNReal.ofReal r;
+        let mu := radial.prod MeasureTheory.volume;
+        MeasureTheory.MemLp g 2 mu
+physicalF :
+  let Vec := (ℝ × ℝ) × ℝ;
+  ∀ (u : Vec → Vec),
+    (∃ su, ∀ (x : Vec), su x = u x) →
+      (∀ (a b z theta : ℝ),
+          u ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+            (((u ((a, b), z)).1.1 * Real.cos theta - (u ((a, b), z)).1.2 * Real.sin theta,
+                (u ((a, b), z)).1.1 * Real.sin theta + (u ((a, b), z)).1.2 * Real.cos theta),
+              (u ((a, b), z)).2)) →
+        let F := fun x =>
+          if x.1 = 0 then (deriv (fun t => (u ((t, 0), x.2)).1.2) 0 - deriv (fun t => (u ((0, t), x.2)).1.1) 0) / 2
+          else (u ((x.1, 0), x.2)).1.2 / x.1;
+        ∃ f, ∀ (x : ℝ × ℝ), f x = F x
+sf : SchwartzMap (ℝ × ℝ) ℝ
+F : ℝ × ℝ → ℝ := ⇑sf
+J : ℝ × ℝ → ℝ := fun x => -deriv (fun z => F (x.1, z)) x.2
+Gamma : ℝ × ℝ → ℝ := fun x => x.1 ^ 2 * F x
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+radial : MeasureTheory.Measure ℝ := m0.withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+W : ℝ → ℝ := fun r => sSup (Set.range fun z => |r ^ 2 * F (r, z)|)
+M : ℝ := (MeasureTheory.eLpNorm Gamma ⊤ mu).toReal
+nF : ℝ := (MeasureTheory.eLpNorm F 2 mu).toReal
+nJ : ℝ := (MeasureTheory.eLpNorm J 2 mu).toReal
+lam : ℝ := √(nF * nJ)
+eps K : ℝ
+heps : 0 < eps
+heps1 : eps ≤ 1
+hK : 1 < K
+hM :
+  (MeasureTheory.eLpNorm (fun x => x.1 ^ 2 * sf x) ⊤
+        (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+          MeasureTheory.volume)).toReal ≤
+    eps
+hLam :
+  √((MeasureTheory.eLpNorm (⇑sf) 2
+            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+              MeasureTheory.volume)).toReal *
+        (MeasureTheory.eLpNorm (fun x => -deriv (fun z => sf (x.1, z)) x.2) 2
+            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+              MeasureTheory.volume)).toReal) ≤
+    eps * K
+dz : SchwartzMap (ℝ × ℝ) ℝ := (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (0, 1)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) sf)
+rowD : ∀ (r z : ℝ), deriv (fun w => F (r, w)) z = dz (r, z)
+jEq : J = fun x => -dz x
+cF : Continuous F
+cJ : Continuous J
+rapid : ∀ (f : SchwartzMap (ℝ × ℝ) ℝ) (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖f x‖ ≤ C
+hF : MeasureTheory.MemLp F 2 mu
+hdz : MeasureTheory.MemLp (⇑dz) 2 mu
+hJ : MeasureTheory.MemLp J 2 mu
+hgrowth : Function.HasTemperateGrowth fun x => x.1 ^ 2
+gs : SchwartzMap (ℝ × ℝ) ℝ := (SchwartzMap.smulLeftCLM ℝ fun x => x.1 ^ 2) sf
+gsEq : ∀ (x : ℝ × ℝ), gs x = Gamma x
+gfn : ⇑gs = Gamma
+cG : Continuous Gamma
+hG : MeasureTheory.MemLp Gamma ⊤ mu
+C : ℝ := (SchwartzMap.seminorm ℝ 0 0) gs
+boundG : ∀ (r z : ℝ), |r ^ 2 * F (r, z)| ≤ C
+bdd : ∀ (r : ℝ), BddAbove (Set.range fun z => |r ^ 2 * F (r, z)|)
+lower : LowerSemicontinuous W
+measW : Measurable W
+pointW : ∀ (r z : ℝ), |r ^ 2 * F (r, z)| ≤ W r
+nonnegW : ∀ (r : ℝ), 0 ≤ W r
+zeroW : W 0 = 0
+this : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal id
+pos0 : ∀ᵐ (r : ℝ) ∂m0, 0 < r
+posRad : ∀ᵐ (r : ℝ) ∂radial, 0 < r
+gAE : ∀ᵐ (x : ℝ × ℝ) ∂mu, |Gamma x| ≤ M
+rowsAE : ∀ᵐ (r : ℝ) ∂radial, ∀ᵐ (z : ℝ), |Gamma (r, z)| ≤ M
+capRad : ∀ᵐ (r : ℝ) ∂radial, W r ≤ M
+capM : ∀ᵐ (r : ℝ) ∂m0, W r ≤ M
+P : ℝ × ℝ → ℝ := fun x => ‖F x‖ * ‖J x‖
+cP : Continuous P
+pNN : ∀ (x : ℝ × ℝ), 0 ≤ P x
+iP : MeasureTheory.Integrable P mu
+fLp : ↥(MeasureTheory.Lp ℝ 2 mu) := MeasureTheory.MemLp.toLp (fun x => ‖F x‖) ⋯
+jLp : ↥(MeasureTheory.Lp ℝ 2 mu) := MeasureTheory.MemLp.toLp (fun x => ‖J x‖) ⋯
+enF : MeasureTheory.eLpNorm (fun x => ‖F x‖) 2 mu = MeasureTheory.eLpNorm F 2 mu
+enJ : MeasureTheory.eLpNorm (fun x => ‖J x‖) 2 mu = MeasureTheory.eLpNorm J 2 mu
+nfLp : ‖fLp‖ = nF
+njLp : ‖jLp‖ = nJ
+x : ℝ × ℝ
+hx : ↑↑(MeasureTheory.MemLp.toLp (fun x => ‖F x‖) ⋯) x = ‖F x‖
+hy : ↑↑(MeasureTheory.MemLp.toLp (fun x => ‖J x‖) ⋯) x = ‖J x‖
+⊢ ↑↑jLp x * ↑↑fLp x = |F x| * |J x|
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:341:43: error: No goals to be solved
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:355:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |?a * ?b|
+in the target expression
+  (fun z => |r ^ 2 * F (r, z)|) z ≤ r ^ 2 * √(B r)
+
+weightedL2 :
+  ∀ (g : ℝ × ℝ → ℝ),
+    Continuous g →
+      (∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖g x‖ ≤ C) →
+        let m0 := MeasureTheory.volume.restrict (Set.Ioi 0);
+        let radial := m0.withDensity fun r => ENNReal.ofReal r;
+        let mu := radial.prod MeasureTheory.volume;
+        MeasureTheory.MemLp g 2 mu
+physicalF :
+  let Vec := (ℝ × ℝ) × ℝ;
+  ∀ (u : Vec → Vec),
+    (∃ su, ∀ (x : Vec), su x = u x) →
+      (∀ (a b z theta : ℝ),
+          u ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+            (((u ((a, b), z)).1.1 * Real.cos theta - (u ((a, b), z)).1.2 * Real.sin theta,
+                (u ((a, b), z)).1.1 * Real.sin theta + (u ((a, b), z)).1.2 * Real.cos theta),
+              (u ((a, b), z)).2)) →
+        let F := fun x =>
+          if x.1 = 0 then (deriv (fun t => (u ((t, 0), x.2)).1.2) 0 - deriv (fun t => (u ((0, t), x.2)).1.1) 0) / 2
+          else (u ((x.1, 0), x.2)).1.2 / x.1;
+        ∃ f, ∀ (x : ℝ × ℝ), f x = F x
+sf : SchwartzMap (ℝ × ℝ) ℝ
+F : ℝ × ℝ → ℝ := ⇑sf
+J : ℝ × ℝ → ℝ := fun x => -deriv (fun z => F (x.1, z)) x.2
+Gamma : ℝ × ℝ → ℝ := fun x => x.1 ^ 2 * F x
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+radial : MeasureTheory.Measure ℝ := m0.withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+W : ℝ → ℝ := fun r => sSup (Set.range fun z => |r ^ 2 * F (r, z)|)
+M : ℝ := (MeasureTheory.eLpNorm Gamma ⊤ mu).toReal
+nF : ℝ := (MeasureTheory.eLpNorm F 2 mu).toReal
+nJ : ℝ := (MeasureTheory.eLpNorm J 2 mu).toReal
+lam : ℝ := √(nF * nJ)
+eps K : ℝ
+heps : 0 < eps
+heps1 : eps ≤ 1
+hK : 1 < K
+hM :
+  (MeasureTheory.eLpNorm (fun x => x.1 ^ 2 * sf x) ⊤
+        (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+          MeasureTheory.volume)).toReal ≤
+    eps
+hLam :
+  √((MeasureTheory.eLpNorm (⇑sf) 2
+            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+              MeasureTheory.volume)).toReal *
+        (MeasureTheory.eLpNorm (fun x => -deriv (fun z => sf (x.1, z)) x.2) 2
+            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+              MeasureTheory.volume)).toReal) ≤
+    eps * K
+dz : SchwartzMap (ℝ × ℝ) ℝ := (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (0, 1)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) sf)
+rowD : ∀ (r z : ℝ), deriv (fun w => F (r, w)) z = dz (r, z)
+jEq : J = fun x => -dz x
+cF : Continuous F
+cJ : Continuous J
+rapid : ∀ (f : SchwartzMap (ℝ × ℝ) ℝ) (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖f x‖ ≤ C
+hF : MeasureTheory.MemLp F 2 mu
+hdz : MeasureTheory.MemLp (⇑dz) 2 mu
+hJ : MeasureTheory.MemLp J 2 mu
+hgrowth : Function.HasTemperateGrowth fun x => x.1 ^ 2
+gs : SchwartzMap (ℝ × ℝ) ℝ := (SchwartzMap.smulLeftCLM ℝ fun x => x.1 ^ 2) sf
+gsEq : ∀ (x : ℝ × ℝ), gs x = Gamma x
+gfn : ⇑gs = Gamma
+cG : Continuous Gamma
+hG : MeasureTheory.MemLp Gamma ⊤ mu
+C : ℝ := (SchwartzMap.seminorm ℝ 0 0) gs
+boundG : ∀ (r z : ℝ), |r ^ 2 * F (r, z)| ≤ C
+bdd : ∀ (r : ℝ), BddAbove (Set.range fun z => |r ^ 2 * F (r, z)|)
+lower : LowerSemicontinuous W
+measW : Measurable W
+pointW : ∀ (r z : ℝ), |r ^ 2 * F (r, z)| ≤ W r
+nonnegW : ∀ (r : ℝ), 0 ≤ W r
+zeroW : W 0 = 0
+this : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal id
+pos0 : ∀ᵐ (r : ℝ) ∂m0, 0 < r
+posRad : ∀ᵐ (r : ℝ) ∂radial, 0 < r
+gAE : ∀ᵐ (x : ℝ × ℝ) ∂mu, |Gamma x| ≤ M
+rowsAE : ∀ᵐ (r : ℝ) ∂radial, ∀ᵐ (z : ℝ), |Gamma (r, z)| ≤ M
+capRad : ∀ᵐ (r : ℝ) ∂radial, W r ≤ M
+capM : ∀ᵐ (r : ℝ) ∂m0, W r ≤ M
+P : ℝ × ℝ → ℝ := fun x => ‖F x‖ * ‖J x‖
+cP : Continuous P
+pNN : ∀ (x : ℝ × ℝ), 0 ≤ P x
+iP : MeasureTheory.Integrable P mu
+fLp : ↥(MeasureTheory.Lp ℝ 2 mu) := MeasureTheory.MemLp.toLp (fun x => ‖F x‖) ⋯
+jLp : ↥(MeasureTheory.Lp ℝ 2 mu) := MeasureTheory.MemLp.toLp (fun x => ‖J x‖) ⋯
+enF : MeasureTheory.eLpNorm (fun x => ‖F x‖) 2 mu = MeasureTheory.eLpNorm F 2 mu
+enJ : MeasureTheory.eLpNorm (fun x => ‖J x‖) 2 mu = MeasureTheory.eLpNorm J 2 mu
+nfLp : ‖fLp‖ = nF
+njLp : ‖jLp‖ = nJ
+innerP : inner ℝ fLp jLp = ∫ (x : ℝ × ℝ), P x ∂mu
+prodBound : ∫ (x : ℝ × ℝ), P x ∂mu ≤ nF * nJ
+sliceGrowth : ∀ (r : ℝ), Function.HasTemperateGrowth fun z => (r, z)
+sliceBound : ∀ (r : ℝ), ∃ k C, ∀ (z : ℝ), ‖z‖ ≤ C * (1 + ‖(r, z)‖) ^ k
+rows : ℝ → SchwartzMap ℝ ℝ := fun r => (SchwartzMap.compCLM ℝ ⋯ ⋯) sf
+rowEq : ∀ (r z : ℝ), (rows r) z = F (r, z)
+rowFn : ∀ (r : ℝ), ⇑(rows r) = fun z => F (r, z)
+rowDer : ∀ (r z : ℝ), deriv (⇑(rows r)) z = -J (r, z)
+B : ℝ → ℝ := fun r => 2 * ∫ (z : ℝ), P (r, z)
+bNN : ∀ (r : ℝ), 0 ≤ B r
+pointFTC : ∀ (r z : ℝ), |F (r, z)| ^ 2 ≤ B r
+r : ℝ
+hz : ∀ (z : ℝ), |F (r, z)| ≤ √(B r)
+z : ℝ
+⊢ (fun z => |r ^ 2 * F (r, z)|) z ≤ r ^ 2 * √(B r)
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:362:43: error: numerals are data in Lean, but the expected type is a proposition
+  Measurable ?m.8824 : Prop
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:362:69: error: numerals are data in Lean, but the expected type is a proposition
+  Measurable fun r => 4 : Prop
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:400:41: error: numerals are data in Lean, but the expected type is a proposition
+  Measurable ?m.9439 : Prop
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:441:16: error(lean.unknownIdentifier): Unknown constant `intervalIntegral.integral_inv_of_pos`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:463:11: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_union`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:467:5: error: Type mismatch: After simplification, term
+  hh
+ has type
+  K⁻¹ * lam ≤ eps
+but is expected to have type
+  K⁻¹ * 1 * lam ≤ eps
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:131:102: warning: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Real.cos_zero, Real.sin_zero, mul_one, mul_zero, dc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:298:11: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hy, P]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4bdeb019e33a4a45b81146a95dd7f668/Candidate.lean:298:14: warning: This simp argument is unused:
+  hy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hx, P]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

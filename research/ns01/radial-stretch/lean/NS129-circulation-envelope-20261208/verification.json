@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Shanghai",
+  "source_main": "5f28730d56e1cb976419d2b3e57fe0e090424316",
+  "research_id": "NS_INTERACTION_DEV_V01",
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "workspace": "ws_6bc54a289f554e29bbbae48a2b6a12c0",
+  "target_term_bytes": 2102,
+  "target_term_sha256": "0a93de1ccd1adc3ebb0a3871d55a4e67cbe8a4ac8f2b3b578153a8908adf535f",
+  "imports": [
+    "Mathlib.Analysis.Distribution.SchwartzSpace.Fourier",
+    "Mathlib.Analysis.Calculus.ParametricIntegral",
+    "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+    "Mathlib.MeasureTheory.Measure.WithDensity",
+    "Mathlib.Topology.Semicontinuity.Basic",
+    "Mathlib.MeasureTheory.Measure.OpenPos",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Tactic"
+  ],
+  "versions": [
+    {
+      "name": "WE-v1",
+      "revision_hash": "b573fef4465f6e691af787e9bdf82397cdd98bde78643b8f1406f817a7f745a1",
+      "parent": null,
+      "source_path": "WE-v1-proof-body.txt",
+      "source_bytes": 10677,
+      "source_sha256": "4dd2c3903afc40f832de6a6d4ccd33e4dbe16fb39a7d51172a90f417c3ba6226",
+      "explore_task_id": "lean_b2770032471a40d9b745ef6bf11d5344",
+      "diagnostic_only": true,
+      "formal_eligible": false
+    },
+    {
+      "name": "WE-v2",
+      "revision_hash": "a95a6ce4572bec7328e79bf76ba06016869cf53e6dc06e769a07f49b058c2d98",
+      "parent": "b573fef4465f6e691af787e9bdf82397cdd98bde78643b8f1406f817a7f745a1",
+      "source_path": "WE-v2-proof-body.txt",
+      "source_bytes": 31599,
+      "source_sha256": "cf6be01a17217c8751bba5782f0b78d473597f9e7ec1ca84565f9203d8ede664",
+      "explore_task_id": "lean_e427600936d949e0954f13559c387d0b",
+      "diagnostic_only": false,
+      "formal_eligible": true
+    },
+    {
+      "name": "WE-v3",
+      "revision_hash": "c90d7e8a712796d55a2d6b9fb53655fb7ea6084b3dbed435c1b1d952567c7ae1",
+      "parent": "a95a6ce4572bec7328e79bf76ba06016869cf53e6dc06e769a07f49b058c2d98",
+      "source_path": "WE-v3-proof-body.txt",
+      "source_bytes": 31852,
+      "source_sha256": "6796ab89ba6d2210828c6eee5a3f35ac7da45b649568b1c6b7d4e00379d3de35",
+      "explore_task_id": "lean_639af55438b94aa0944c0f17725a6821",
+      "diagnostic_only": false,
+      "formal_eligible": true
+    },
+    {
+      "name": "WE-v4",
+      "revision_hash": "77bcbfb4a39855bb6ace5fc75938f2433af47ef950e9f4358235532f0958e4e3",
+      "parent": "c90d7e8a712796d55a2d6b9fb53655fb7ea6084b3dbed435c1b1d952567c7ae1",
+      "source_path": "WE-v4-proof-body.txt",
+      "source_bytes": 31831,
+      "source_sha256": "3c07673f1b706b3bf00b5224dac2d2d6c2d2d79f6f421d448821b0069affb229",
+      "explore_task_id": "lean_4f67dad0da724cb8b5162cfd121aec5b",
+      "diagnostic_only": false,
+      "formal_eligible": true
+    }
+  ],
+  "tasks": [
+    {
+      "name": "preparation",
+      "id": "lean_e0abfa089f834803af2144f9c99c34ff",
+      "state": "goal-prepared",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "31.535362",
+      "measurement_complete": true,
+      "artifacts": 15
+    },
+    {
+      "name": "WE-explore-v1",
+      "id": "lean_b2770032471a40d9b745ef6bf11d5344",
+      "state": "unverified",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "8.368842",
+      "measurement_complete": true,
+      "artifacts": 6
+    },
+    {
+      "name": "WE-explore-v2",
+      "id": "lean_e427600936d949e0954f13559c387d0b",
+      "state": "unverified",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "18.258295",
+      "measurement_complete": true,
+      "artifacts": 6
+    },
+    {
+      "name": "WE-explore-v3",
+      "id": "lean_639af55438b94aa0944c0f17725a6821",
+      "state": "unverified",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "17.137711",
+      "measurement_complete": true,
+      "artifacts": 6
+    },
+    {
+      "name": "WE-explore-v4",
+      "id": "lean_4f67dad0da724cb8b5162cfd121aec5b",
+      "state": "exploration-compiled",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "17.666654",
+      "measurement_complete": true,
+      "artifacts": 6
+    },
+    {
+      "name": "WE-formal-v4",
+      "id": "lean_728622a196b442be9f157479fe76de53",
+      "state": "verified-lemma",
+      "current_at_readback": true,
+      "charged_user_cpu_seconds": "40.156611",
+      "measurement_complete": true,
+      "artifacts": 12
+    }
+  ],
+  "this_module_user_cpu_seconds": "133.123475",
+  "acceptance": {
+    "actual_axiom_dependencies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+    "package_binding": {
+      "mode": "formal",
+      "revision_hash": "77bcbfb4a39855bb6ace5fc75938f2433af47ef950e9f4358235532f0958e4e3",
+      "target_digest": "0d74fcdf72feb1f6347925b3bdc157de7a59a3b0e89d7a925c5979d017fba64b",
+      "underlying_package": null,
+      "workspace_id": "ws_6bc54a289f554e29bbbae48a2b6a12c0"
+    },
+    "proposition_identity": "25ad4ce2430119e41438e43537ef1dad90cdf8ebe7916b5cdec4eaa7f23e5cb5",
+    "frozen_definition_identity": "3680e6ded3104311cc45f197c6cdd9b16116e5966b591a84d29d00074a52b7c5",
+    "proof_build_identity": "9e068ef117985adc8f1a78fa970406bcc020b6db841b77a91cbd5697a0ff6a5c",
+    "acceptance_evidence_identity": "83f2283988141f50d5be521f0753eef91649b06782c20ada8b996d1f8dc9be59",
+    "target_bundle_digest": "0d74fcdf72feb1f6347925b3bdc157de7a59a3b0e89d7a925c5979d017fba64b",
+    "generated_source_sha256": "78e80b148fd544334e1420845bdf77a2c3349d69f2fa16b390acd13701f33912",
+    "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+    "task_id": "lean_728622a196b442be9f157479fe76de53",
+    "state": "verified-lemma",
+    "current_at_readback": true,
+    "evidence_dir": "evidence/WE-formal-v4",
+    "five_stages_exit_zero": true
+  },
+  "predecessors": {
+    "RQ": {
+      "task_id": "lean_e04b2207b2644a8380b9e722923e9f9c",
+      "state": "verified-lemma",
+      "current_at_readback": true,
+      "target_bundle_digest": "8ff4de561be4cf9d6e39a26841e49fd358735fcb5f3d0d705d65ad9d5bf18ac9",
+      "package_binding": {
+        "mode": "formal",
+        "revision_hash": "ea9a0c2a6bba0b9dc2e2e3ece9d066b81be7b42116397a58202e37f039960d9b",
+        "target_digest": "8ff4de561be4cf9d6e39a26841e49fd358735fcb5f3d0d705d65ad9d5bf18ac9",
+        "underlying_package": null,
+        "workspace_id": "ws_a36aaa943d50492cb2ecb6e3ff8b1f53"
+      }
+    }
+  },
+  "new_production_payments": 0,
+  "consumer_binding": "not-established",
+  "lifetime_cost": null,
+  "old_history": "incomplete and retained; previous measured charges not reset",
+  "execution_policy": {
+    "mode": "continuous-research",
+    "fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+    "cumulative_limits_enforced": false,
+    "unlimited_sentinel": null,
+    "lifetime_tasks": null,
+    "workspaces": null,
+    "revisions_per_workspace": null,
+    "active_queue": 16,
+    "worker_concurrency": 1,
+    "automatic_retries": false,
+    "usage_accounting": "retained; never reset"
+  },
+  "compiler_execution_policy": {
+    "mode": "candidate-command-heartbeats-v1",
+    "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+    "candidate_max_heartbeats": 2000000,
+    "applied_stage": "candidate-build",
+    "kernel_rechecks_modified": false,
+    "os_limits_modified": false,
+    "proof_verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+  },
+  "binary_artifacts": "hashes retained; not downloaded",
+  "cpu_precision": "six displayed decimals; raw stages retained",
+  "external_peer_review": false,
+  "physical_field_Lean_reconstruction": true,
+  "previous_trace_composition_single_module": false,
+  "physical_envelope_evidence": "actual Cartesian field, actual u_theta/r axis construction, weighted L2, actual original sSup and eLpNorm infinity, signed axial FTC, product Cauchy-Schwarz, radial weighted integration and original epsilon/K split; no W or norm-output premise",
+  "remaining": [
+    "single-module actual-field trace reconstruction",
+    "full P02 upper bound and original three minimax chain",
+    "dynamic Xi/Pc/Hall"
+  ]
+}

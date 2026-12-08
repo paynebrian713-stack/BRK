@@ -1,0 +1,73 @@
+{
+  "status": "passed",
+  "method": "retrospective SymPy exact identities and mpmath quadrature; not external independent review",
+  "physical_family": "u=(-y H,x H,0), H=A exp(-a(x^2+y^2)-b(z-z0-c(x^2+y^2))^2), a,b>0",
+  "joint_Schwartz_reason": "the Cartesian derivatives are polynomials times H; ar^2+b(z-z0-cr^2)^2 controls every polynomial along every escaping sequence",
+  "axis_and_divergence": "symbolically checked",
+  "FTC": "J=-F_z; integral_z^infinity FJ=F(r,z)^2/2, including negative A and tails crossing the axial maximum",
+  "exact_norms": {
+    "nF_squared": "sqrt(2)*sqrt(pi)*A**2/(8*a*sqrt(b))",
+    "nJ_squared": "sqrt(2)*sqrt(pi)*A**2*sqrt(b)/(8*a)",
+    "lambda_squared": "sqrt(2)*sqrt(pi)*A**2/(8*a)",
+    "global_W_integral": "A**2/(4*a)",
+    "truncated_W_integral": "A**2*(-2*a + exp(2*a) - 1)*exp(-2*a)/(8*a**2)"
+  },
+  "scaling": {
+    "F": "s^2 F(sr,sz)",
+    "J": "s^3 J(sr,sz)",
+    "nF_squared": "s",
+    "nJ_squared": "s^3",
+    "lambda_squared": "s^2",
+    "M": "invariant",
+    "global_W_integral": "s^2",
+    "truncated_W_integral": "upper radius becomes s, so it is not invariant"
+  },
+  "cases": [
+    {
+      "A": "1.0",
+      "a": "1.0",
+      "b": "1.0",
+      "shear_c": "0.0",
+      "z0": "0.0",
+      "global_W_integral": "0.25",
+      "truncated_W_integral": "0.0742492687862702405397501893853183487221381703",
+      "M": "0.367879441171442321595523770161460867445811131",
+      "FTC_signed_tail_checks": 9
+    },
+    {
+      "A": "-2.0",
+      "a": "0.699999999999999955591079014993738383054733276",
+      "b": "3.0",
+      "shear_c": "0.400000000000000022204460492503130808472633362",
+      "z0": "-1.0",
+      "global_W_integral": "1.4285714285714286620590224183801314985829439",
+      "truncated_W_integral": "0.416497231163412731092426676608119160084664306",
+      "M": "1.05108411763269241409794152695455127356839596",
+      "FTC_signed_tail_checks": 9
+    },
+    {
+      "A": "0.0",
+      "a": "2.0",
+      "b": "0.299999999999999988897769753748434595763683319",
+      "shear_c": "-0.200000000000000011102230246251565404236316681",
+      "z0": "2.0",
+      "global_W_integral": "0.0",
+      "truncated_W_integral": "0.0",
+      "M": "0.0",
+      "FTC_signed_tail_checks": 9
+    }
+  ],
+  "eps_K_example": {
+    "epsilon": "0.367879441171442321595523770161460867445811131",
+    "K": "2.0",
+    "lambda": "0.559757567460123814271059899885222838476702615",
+    "low_integral": "0.0112755013038812330742875871891536649796403496",
+    "high_integral": "0.0629737674823890074654626021961646837424978207",
+    "claimed_log_budget": "0.364477836478965100973527440015433004996786898"
+  },
+  "limitations": [
+    "examples do not certify arbitrary fields",
+    "pure swirl may fail unused positive-D assumptions of original X; only the new sublemma is tested",
+    "no minimax, Fourier phase, dynamic Xi, Hall or NS regularity result is inferred"
+  ]
+}
