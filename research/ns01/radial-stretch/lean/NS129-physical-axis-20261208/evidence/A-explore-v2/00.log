@@ -1,0 +1,94 @@
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_b90f72dbe25b4669a6649c1da08b0d99/Candidate.lean:37:11: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_b90f72dbe25b4669a6649c1da08b0d99/Candidate.lean:81:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_b90f72dbe25b4669a6649c1da08b0d99/Candidate.lean:140:7: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑f) x) (1, 0)) x else f x / x.1) (?r, ?z)
+in the target expression
+  Q (r, z) = ∫ (t : ℝ) in Set.Icc 0 1, P (t * r, z)
+
+quotient :
+  ∀ (G : SchwartzMap (ℝ × ℝ) ℝ),
+    (∀ (z : ℝ), G (0, z) = 0) →
+      let P := fun x => (fderiv ℝ (⇑G) x) (1, 0);
+      let Q := fun x => if x.1 = 0 then P x else G x / x.1;
+      ContDiff ℝ (↑⊤) Q ∧
+        (∀ (r z : ℝ), Q (r, z) = ∫ (t : ℝ) in Set.Icc 0 1, P (t * r, z)) ∧
+          (∀ (z : ℝ), Q (0, z) = P (0, z)) ∧ ∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖Q x‖ ≤ C
+u : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ
+rot :
+  ∀ (a b z theta : ℝ),
+    u ((a * Real.cos theta - b * Real.sin theta, a * Real.sin theta + b * Real.cos theta), z) =
+      (((u ((a, b), z)).1.1 * Real.cos theta - (u ((a, b), z)).1.2 * Real.sin theta,
+          (u ((a, b), z)).1.1 * Real.sin theta + (u ((a, b), z)).1.2 * Real.cos theta),
+        (u ((a, b), z)).2)
+Vec : Type := (ℝ × ℝ) × ℝ
+g : ℝ × ℝ → ℝ := fun x => (u ((x.1, 0), x.2)).1.1
+P : ℝ × ℝ → ℝ := fun x => deriv (fun r => g (r, x.2)) x.1
+U : ℝ × ℝ → ℝ := fun x => if x.1 = 0 then P x else g x / x.1
+su : SchwartzMap ((ℝ × ℝ) × ℝ) ((ℝ × ℝ) × ℝ)
+hu : ∀ (x : (ℝ × ℝ) × ℝ), su x = u x
+L : ℝ × ℝ →L[ℝ] Vec := ((ContinuousLinearMap.fst ℝ ℝ ℝ).prod 0).prod (ContinuousLinearMap.snd ℝ ℝ ℝ)
+lnorm : ∀ (x : ℝ × ℝ), ‖L x‖ = ‖x‖
+growth : ∃ k C, ∀ (x : ℝ × ℝ), ‖x‖ ≤ C * (1 + ‖L x‖) ^ k
+first : Vec →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ ℝ ∘SL ContinuousLinearMap.fst ℝ (ℝ × ℝ) ℝ
+f : SchwartzMap (ℝ × ℝ) ℝ := (SchwartzMap.postcompCLM first) ((SchwartzMap.compCLM ℝ ⋯ growth) su)
+feq : ∀ (x : ℝ × ℝ), f x = g x
+odd : ∀ (r z : ℝ), g (-r, z) = -g (r, z)
+zero : ∀ (z : ℝ), g (0, z) = 0
+fzero : ∀ (z : ℝ), f (0, z) = 0
+derivEq : ∀ (x : ℝ × ℝ), (fderiv ℝ (⇑f) x) (1, 0) = P x
+Q : ℝ × ℝ → ℝ := fun x => if x.1 = 0 then (fderiv ℝ (⇑f) x) (1, 0) else f x / x.1
+uq : U = Q
+smoothQ : ContDiff ℝ ↑⊤ fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑f) x) (1, 0)) x else f x / x.1
+qint :
+  ∀ (r z : ℝ),
+    (fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑f) x) (1, 0)) x else f x / x.1) (r, z) =
+      ∫ (t : ℝ) in Set.Icc 0 1, (fun x => (fderiv ℝ (⇑f) x) (1, 0)) (t * r, z)
+qaxis :
+  ∀ (z : ℝ),
+    (fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑f) x) (1, 0)) x else f x / x.1) (0, z) =
+      (fun x => (fderiv ℝ (⇑f) x) (1, 0)) (0, z)
+rapidQ :
+  ∀ (k : ℕ),
+    ∃ C,
+      0 ≤ C ∧
+        ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖(fun x => if x.1 = 0 then (fun x => (fderiv ℝ (⇑f) x) (1, 0)) x else f x / x.1) x‖ ≤ C
+smoothU : ContDiff ℝ (↑⊤) U
+r z : ℝ
+⊢ Q (r, z) = ∫ (t : ℝ) in Set.Icc 0 1, P (t * r, z)
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_b90f72dbe25b4669a6649c1da08b0d99/Candidate.lean:148:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_b90f72dbe25b4669a6649c1da08b0d99/Candidate.lean:148:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_b90f72dbe25b4669a6649c1da08b0d99/Candidate.lean:149:11: error(lean.unknownIdentifier): Unknown identifier `neg_div_neg`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_b90f72dbe25b4669a6649c1da08b0d99/Candidate.lean:155:27: error(lean.invalidField): Invalid field `differentiableAt`: The environment does not contain `Function.differentiableAt`, so it is not possible to project the field `differentiableAt` from an expression
+  ContDiff.differentiable smoothU
+of type `↑⊤ ≠ 0 → Differentiable ℝ U`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_b90f72dbe25b4669a6649c1da08b0d99/Candidate.lean:157:54: error: Application type mismatch: The argument
+  HasDerivAt.neg (hasDerivAt_id 0)
+has type
+  HasDerivAt (-id) (-1) 0
+but is expected to have type
+  HasDerivAt Real.ofCauchy ?m.2577 0
+in the application
+  HasDerivAt.comp 0 hd (HasDerivAt.neg (hasDerivAt_id 0))
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_b90f72dbe25b4669a6649c1da08b0d99/Candidate.lean:157:44: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NontriviallyNormedField (CauSeq.Completion.Cauchy abs)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_b90f72dbe25b4669a6649c1da08b0d99/Candidate.lean:88:25: warning: This simp argument is unused:
+  Q
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
