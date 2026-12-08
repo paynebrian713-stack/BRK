@@ -1,0 +1,145 @@
+{
+  "method": "manual analytic reasoning plus exact symbolic identities and one actual Cartesian Schwartz example; not independent peer review",
+  "sympy_version": "1.14.0",
+  "count": 26,
+  "checks": [
+    {
+      "name": "unchanged original C statement and all three physical inputs",
+      "passed": true,
+      "detail": "fd288e5c58fbae92cfb9fb188b1c753527c49d33e05888566d97574bc02c5ce8"
+    },
+    {
+      "name": "new result includes actual energy equality and both norm estimates",
+      "passed": true,
+      "detail": "No norm estimate is supplied as an input; physical source and ordinary quotient are actual defined functions."
+    },
+    {
+      "name": "same original physical measure",
+      "passed": true,
+      "detail": "r dr dz on positive radii, no angular 2*pi"
+    },
+    {
+      "name": "ordinary and classical quotient transported only a.e.",
+      "passed": true,
+      "detail": "Axis values remain distinct; weighted measure has no axis atom."
+    },
+    {
+      "name": "pointwise energy expansion",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "radial primitive derivative",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "axial integration-by-parts primitive",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "radial primitive after mixed derivative",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "positive sign of axis source",
+      "passed": true,
+      "detail": "First z integration gives minus; radial FTC gives minus one half times the axis square; together yield plus two."
+    },
+    {
+      "name": "actual Cartesian divergence",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "full rotation first component",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "full rotation second component",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "full rotation axial component",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "same actual quotient",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "zero radial axis derivative",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "same original source sign",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "classical quotient differs on axis",
+      "passed": true,
+      "detail": "-4*z*exp(-z**2); ordinary zero-axis division is 0"
+    },
+    {
+      "name": "exact quotient norm square",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "exact A norm square",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "exact source norm square",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "exact axis norm square",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "energy equality in one actual field",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "radial cross integral including both endpoints",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "axial cross integral and positive axis term",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "nonvacuous sqrt8 budget",
+      "passed": true,
+      "detail": "59*sqrt(2)*sqrt(pi)/8"
+    },
+    {
+      "name": "physical scaling on all four square terms",
+      "passed": true,
+      "detail": "u_lambda=lambda*u(lambda*x): Q,A,OPz scale as lambda^4; weighted norm squares as lambda^5; axis Uz scales as lambda^3 and its dz norm square as lambda^5."
+    }
+  ],
+  "frozen_target_sha256": "5b832a37c5db635e91f6fbc96293089c69ae523b499379d1052a4fa8d50065b6",
+  "example_squares": {
+    "Q": "sqrt(2)*sqrt(pi)/2",
+    "A": "35*sqrt(2)*sqrt(pi)/8",
+    "OPz": "91*sqrt(2)*sqrt(pi)/8",
+    "axis_Uz": "3*sqrt(2)*sqrt(pi)/2"
+  },
+  "scope": "same static actual field and original weighted measure; no Fourier, trace bound, phase recovery, energy-uniform minimax or dynamic Xi conclusion imported"
+}
