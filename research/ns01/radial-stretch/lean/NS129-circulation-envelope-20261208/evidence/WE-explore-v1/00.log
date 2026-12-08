@@ -1,0 +1,29 @@
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_e9e6c80d00f6412c98e1254091585d1e/Candidate.lean:40:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_e9e6c80d00f6412c98e1254091585d1e/Candidate.lean:156:5: error: Type mismatch: After simplification, term
+  h
+ has type
+  deriv (fun t => (u ((0, t), z)).1.1) 0 = deriv (fun t => -(u ((t, 0), z)).1.2) 0
+but is expected to have type
+  deriv (fun t => (u ((0, t), z)).1.1) 0 = -deriv (fun t => (u ((t, 0), z)).1.2) 0
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_e9e6c80d00f6412c98e1254091585d1e/Candidate.lean:163:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_e9e6c80d00f6412c98e1254091585d1e/Candidate.lean:168:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_e9e6c80d00f6412c98e1254091585d1e/Candidate.lean:131:102: warning: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Real.cos_zero, Real.sin_zero, mul_one, mul_zero, dc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
