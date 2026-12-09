@@ -1,0 +1,442 @@
+{
+  "passed": false,
+  "model_API_calls": 0,
+  "actual_HTTP_MCP": true,
+  "actual_Lean": true,
+  "checks": [
+    {
+      "name": "33 original tools with 5 write capabilities",
+      "passed": true
+    },
+    {
+      "name": "local prefix and preview guidance discoverable",
+      "passed": true
+    },
+    {
+      "name": "actual reviewed Windows policy and no host fallback",
+      "passed": true
+    },
+    {
+      "name": "preview 2 advisory only",
+      "passed": true
+    },
+    {
+      "name": "preview 3 advisory only",
+      "passed": true
+    }
+  ],
+  "calls": [
+    {
+      "number": 1,
+      "tool": "get_research_state",
+      "expected_error": null,
+      "is_error": false,
+      "passed": true
+    },
+    {
+      "number": 2,
+      "tool": "get_record",
+      "expected_error": null,
+      "is_error": false,
+      "passed": true
+    },
+    {
+      "number": 3,
+      "tool": "get_frontier",
+      "expected_error": null,
+      "is_error": false,
+      "passed": true
+    },
+    {
+      "number": 4,
+      "tool": "get_workspace_capabilities",
+      "expected_error": null,
+      "is_error": false,
+      "passed": true
+    },
+    {
+      "number": 5,
+      "tool": "get_record",
+      "expected_error": null,
+      "is_error": false,
+      "passed": true
+    },
+    {
+      "number": 6,
+      "tool": "get_record",
+      "expected_error": null,
+      "is_error": false,
+      "passed": true
+    },
+    {
+      "number": 7,
+      "tool": "get_record",
+      "expected_error": "invalid preview record ID",
+      "is_error": true,
+      "passed": true
+    },
+    {
+      "number": 8,
+      "tool": "get_record",
+      "expected_error": "field",
+      "is_error": true,
+      "passed": false
+    }
+  ],
+  "NS_state_before": {
+    "research_id": "NS_INTERACTION_DEV_V01",
+    "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+    "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+    "revision": 1,
+    "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported",
+    "target": "consumer-control",
+    "external_assumptions": [],
+    "debts": [
+      {
+        "goal": "ActualConsumerInteractionEstimate",
+        "history": false,
+        "name": "consumer-control",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      },
+      {
+        "goal": "CommutatorControl",
+        "history": false,
+        "name": "commutator",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      },
+      {
+        "goal": "NonDuplicatedJointPayment",
+        "history": false,
+        "name": "joint-budget",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      },
+      {
+        "goal": "UniformScaleBound",
+        "history": false,
+        "name": "scale-uniformity",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      },
+      {
+        "goal": "TypedAnalyticCertificateBinding",
+        "history": false,
+        "name": "formal-binding",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      }
+    ],
+    "consumers": [],
+    "payments": [],
+    "budget": {},
+    "verified_results": [],
+    "candidate_count": 19,
+    "source_record": "contract",
+    "verified_results_limit": 20,
+    "compression_audit": "not-formally-verified",
+    "excluded_routes": [],
+    "excluded_routes_note": "failed proof attempts are not mathematical counterexamples",
+    "current_scope": "preserved-snapshot-only; full original history is unavailable",
+    "recovery": {
+      "mode": "recovery-branch",
+      "branch_id": "recovery-local-20261209-windows",
+      "request_prefix": "recovery-local-20261209-",
+      "history_complete": false,
+      "data_scope": "historical-snapshot-only",
+      "snapshot": "snapshot-20261207T092849Z",
+      "snapshot_manifest_sha256": "efddeee6f9d74a1c1cfd2f470c5d361dd0fafba0da24f9e85998c2e7cd6aaf27",
+      "baseline_workspaces": 136,
+      "baseline_tasks": 910,
+      "historical": true,
+      "original_service_history_restored": false,
+      "consequential_consumer_changes": "not-established",
+      "automatic_debt_settlement": false,
+      "lifetime_usage_complete": false,
+      "lifetime_charged_cpu": null,
+      "known_T_history_cpu_seconds": "182.633019",
+      "known_external_T_cpu_seconds": "31.340226",
+      "external_measurement_is_not_a_server_row": true,
+      "unknown_later_global_tail": true,
+      "old_measurement_incomplete": "retained in original ledger; not reset or completed",
+      "known_external_attempts": [
+        {
+          "research_id": "NS_INTERACTION_DEV_V01",
+          "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b",
+          "task_id": "lean_929d01c0735c467199bf3805715d7184",
+          "attempt_id": "attempt_52d0584885a5457589a70c85f6bd87c5",
+          "state": "unverified",
+          "charged_cpu": "31.340226",
+          "measurement_complete": true,
+          "provenance": "historical client export; not server row"
+        }
+      ],
+      "unknown_requests": [
+        {
+          "request_id": "NS129-source-trace-T-v4-save",
+          "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b",
+          "expected_parent": "4a7a682d2301903f91a85267e585b313f27f3583fd5b2726101146e5e5e81190",
+          "effect": "unknown"
+        }
+      ],
+      "backend": "local-windows",
+      "platform_migration": "Linux historical snapshot -> original Windows AppContainer verifier; no acceptance inherited",
+      "all_historical_artifacts_locally_restored": false,
+      "missing_local_artifacts": "unavailable locally; not a claim of archive corruption",
+      "historical_acceptance_inherited": false
+    }
+  },
+  "NS_contract_before": {
+    "id": "NS_INTERACTION_DEV_V01",
+    "contract_key": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+    "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+    "snapshot": {
+      "contract": {
+        "budget_version": "analytic-budget-binding-not-established",
+        "context_version": "intuition-dev-01",
+        "debts": [
+          {
+            "goal": "ActualConsumerInteractionEstimate",
+            "history": false,
+            "name": "consumer-control",
+            "recoveries": []
+          },
+          {
+            "goal": "CommutatorControl",
+            "history": false,
+            "name": "commutator",
+            "recoveries": []
+          },
+          {
+            "goal": "NonDuplicatedJointPayment",
+            "history": false,
+            "name": "joint-budget",
+            "recoveries": []
+          },
+          {
+            "goal": "UniformScaleBound",
+            "history": false,
+            "name": "scale-uniformity",
+            "recoveries": []
+          },
+          {
+            "goal": "TypedAnalyticCertificateBinding",
+            "history": false,
+            "name": "formal-binding",
+            "recoveries": []
+          }
+        ],
+        "external": [],
+        "histories": {
+          "predicates": [],
+          "rows": []
+        },
+        "payments": [],
+        "recoveries": [],
+        "research": "Consumer-relative high-low interaction development",
+        "resources": {},
+        "root": "consumer-control",
+        "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+      },
+      "events": [
+        {
+          "hash": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+          "kind": "freeze",
+          "payload": {
+            "budget_version": "analytic-budget-binding-not-established",
+            "context_version": "intuition-dev-01",
+            "debts": [
+              {
+                "goal": "ActualConsumerInteractionEstimate",
+                "history": false,
+                "name": "consumer-control",
+                "recoveries": []
+              },
+              {
+                "goal": "CommutatorControl",
+                "history": false,
+                "name": "commutator",
+                "recoveries": []
+              },
+              {
+                "goal": "NonDuplicatedJointPayment",
+                "history": false,
+                "name": "joint-budget",
+                "recoveries": []
+              },
+              {
+                "goal": "UniformScaleBound",
+                "history": false,
+                "name": "scale-uniformity",
+                "recoveries": []
+              },
+              {
+                "goal": "TypedAnalyticCertificateBinding",
+                "history": false,
+                "name": "formal-binding",
+                "recoveries": []
+              }
+            ],
+            "external": [],
+            "histories": {
+              "predicates": [],
+              "rows": []
+            },
+            "payments": [],
+            "recoveries": [],
+            "research": "Consumer-relative high-low interaction development",
+            "resources": {},
+            "root": "consumer-control",
+            "scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported"
+          },
+          "previous": null,
+          "sequence": 0
+        }
+      ],
+      "evidence": [],
+      "revoked": []
+    },
+    "revision": 1,
+    "current_scope": "preserved-snapshot-only; full original history is unavailable",
+    "recovery": {
+      "mode": "recovery-branch",
+      "branch_id": "recovery-local-20261209-windows",
+      "request_prefix": "recovery-local-20261209-",
+      "history_complete": false,
+      "data_scope": "historical-snapshot-only",
+      "snapshot": "snapshot-20261207T092849Z",
+      "snapshot_manifest_sha256": "efddeee6f9d74a1c1cfd2f470c5d361dd0fafba0da24f9e85998c2e7cd6aaf27",
+      "baseline_workspaces": 136,
+      "baseline_tasks": 910,
+      "historical": true,
+      "original_service_history_restored": false,
+      "consequential_consumer_changes": "not-established",
+      "automatic_debt_settlement": false,
+      "lifetime_usage_complete": false,
+      "lifetime_charged_cpu": null,
+      "known_T_history_cpu_seconds": "182.633019",
+      "known_external_T_cpu_seconds": "31.340226",
+      "external_measurement_is_not_a_server_row": true,
+      "unknown_later_global_tail": true,
+      "old_measurement_incomplete": "retained in original ledger; not reset or completed",
+      "known_external_attempts": [
+        {
+          "research_id": "NS_INTERACTION_DEV_V01",
+          "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b",
+          "task_id": "lean_929d01c0735c467199bf3805715d7184",
+          "attempt_id": "attempt_52d0584885a5457589a70c85f6bd87c5",
+          "state": "unverified",
+          "charged_cpu": "31.340226",
+          "measurement_complete": true,
+          "provenance": "historical client export; not server row"
+        }
+      ],
+      "unknown_requests": [
+        {
+          "request_id": "NS129-source-trace-T-v4-save",
+          "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b",
+          "expected_parent": "4a7a682d2301903f91a85267e585b313f27f3583fd5b2726101146e5e5e81190",
+          "effect": "unknown"
+        }
+      ],
+      "backend": "local-windows",
+      "platform_migration": "Linux historical snapshot -> original Windows AppContainer verifier; no acceptance inherited",
+      "all_historical_artifacts_locally_restored": false,
+      "missing_local_artifacts": "unavailable locally; not a claim of archive corruption",
+      "historical_acceptance_inherited": false
+    }
+  },
+  "NS_frontier_before": {
+    "research_id": "NS_INTERACTION_DEV_V01",
+    "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+    "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+    "target": "consumer-control",
+    "debts": [
+      {
+        "goal": "ActualConsumerInteractionEstimate",
+        "history": false,
+        "name": "consumer-control",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      },
+      {
+        "goal": "CommutatorControl",
+        "history": false,
+        "name": "commutator",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      },
+      {
+        "goal": "NonDuplicatedJointPayment",
+        "history": false,
+        "name": "joint-budget",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      },
+      {
+        "goal": "UniformScaleBound",
+        "history": false,
+        "name": "scale-uniformity",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      },
+      {
+        "goal": "TypedAnalyticCertificateBinding",
+        "history": false,
+        "name": "formal-binding",
+        "recoveries": [],
+        "status": "not-individually-certified"
+      }
+    ],
+    "verified_results": [],
+    "current_scope": "preserved-snapshot-only; full original history is unavailable",
+    "recovery": {
+      "mode": "recovery-branch",
+      "branch_id": "recovery-local-20261209-windows",
+      "request_prefix": "recovery-local-20261209-",
+      "history_complete": false,
+      "data_scope": "historical-snapshot-only",
+      "snapshot": "snapshot-20261207T092849Z",
+      "snapshot_manifest_sha256": "efddeee6f9d74a1c1cfd2f470c5d361dd0fafba0da24f9e85998c2e7cd6aaf27",
+      "baseline_workspaces": 136,
+      "baseline_tasks": 910,
+      "historical": true,
+      "original_service_history_restored": false,
+      "consequential_consumer_changes": "not-established",
+      "automatic_debt_settlement": false,
+      "lifetime_usage_complete": false,
+      "lifetime_charged_cpu": null,
+      "known_T_history_cpu_seconds": "182.633019",
+      "known_external_T_cpu_seconds": "31.340226",
+      "external_measurement_is_not_a_server_row": true,
+      "unknown_later_global_tail": true,
+      "old_measurement_incomplete": "retained in original ledger; not reset or completed",
+      "known_external_attempts": [
+        {
+          "research_id": "NS_INTERACTION_DEV_V01",
+          "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b",
+          "task_id": "lean_929d01c0735c467199bf3805715d7184",
+          "attempt_id": "attempt_52d0584885a5457589a70c85f6bd87c5",
+          "state": "unverified",
+          "charged_cpu": "31.340226",
+          "measurement_complete": true,
+          "provenance": "historical client export; not server row"
+        }
+      ],
+      "unknown_requests": [
+        {
+          "request_id": "NS129-source-trace-T-v4-save",
+          "workspace_id": "ws_bedaf9ceea7c405785b0fd680506ab3b",
+          "expected_parent": "4a7a682d2301903f91a85267e585b313f27f3583fd5b2726101146e5e5e81190",
+          "effect": "unknown"
+        }
+      ],
+      "backend": "local-windows",
+      "platform_migration": "Linux historical snapshot -> original Windows AppContainer verifier; no acceptance inherited",
+      "all_historical_artifacts_locally_restored": false,
+      "missing_local_artifacts": "unavailable locally; not a claim of archive corruption",
+      "historical_acceptance_inherited": false
+    }
+  }
+}

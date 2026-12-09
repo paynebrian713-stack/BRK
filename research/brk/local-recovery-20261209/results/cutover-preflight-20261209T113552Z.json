@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-09T11:35:52.826791+00:00",
+  "local_health": {
+    "ready": true,
+    "backend": "local-windows",
+    "url": "http://127.0.0.1:18763/mcp",
+    "tools": 33,
+    "branch_id": "recovery-local-20261209-windows",
+    "history_complete": false,
+    "baseline_workspaces": 136,
+    "baseline_tasks": 910,
+    "all_historical_artifacts_restored": false,
+    "fingerprint": "79db2a2c18e419176db2f4b09806b35162f8f4192ebd0e205b6e91709d66d6f5",
+    "acceptance_policy_id": "01d7580231884c041b49b11997bc0357a897f73634b9ea6f9a621e49decbdb20",
+    "execution_policy_fingerprint": "0fd4f92a6faea8b6ddbf8a5568d9ba4f40eb00413b9339ea375426e8a2cdf578",
+    "compiler_policy_fingerprint": "032088dc21e9f501cd01ac7aeace52214326169673bb9efa532c78862c1ec082",
+    "writes_frozen": false,
+    "pid": 33444
+  },
+  "online_switch_performed": false,
+  "local_writes_frozen": false,
+  "secrets_in_output": false,
+  "reservation": {
+    "at": "2026-12-09T11:35:55.125Z",
+    "http_status": 200,
+    "id": "223a857c-2227-4ad1-a608-7fa4c32d5f48",
+    "start_at": "2026-12-10T17:00:00Z",
+    "expires_at": "2026-12-10T21:00:00Z",
+    "approved": false,
+    "cloud_service_deployed": false
+  },
+  "next_action": "Reservation not approved; keep local service online and do not change its address",
+  "cutover_blockers": [
+    "No restored and independently accepted CloudLab service is registered",
+    "No completed transfer and reconciliation of new local writes"
+  ],
+  "scheduled_check_is_not_automatic_migration": true
+}
