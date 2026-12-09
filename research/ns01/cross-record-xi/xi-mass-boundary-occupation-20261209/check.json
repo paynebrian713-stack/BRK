@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-09",
+  "classification": "retrospective exact auxiliary checks; not an NS realization",
+  "base_main": "77d062953434e60ffe5249c773c20cb49f703293",
+  "passed": true,
+  "named_checks": 30,
+  "exact_case_counts": {
+    "affine_paths": 12,
+    "polynomial_occupation_identities": 60,
+    "old_interval_and_atom_comparisons": 72
+  },
+  "stall_model": {
+    "receiver_interval": "[0,1]",
+    "old_source_atom": "-1/2",
+    "occupation_atom": "3/4",
+    "mass_weighted_atom": "9/(8K)",
+    "model_type": "positive C1 self-consistent scalar mass clock; not NS"
+  },
+  "checks": [
+    {
+      "name": "mass-clock derivative has K*B/(2V) coefficient",
+      "passed": true
+    },
+    {
+      "name": "mass-clock derivative has K^2*B/(2d) coefficient",
+      "passed": true
+    },
+    {
+      "name": "old mass-clock integral is derivative of 2sqrt(Q/B)",
+      "passed": true
+    },
+    {
+      "name": "self-consistent Q'=N on both pieces",
+      "passed": true
+    },
+    {
+      "name": "mass profile is continuous at seam",
+      "passed": true
+    },
+    {
+      "name": "mass profile has matching first derivative at seam",
+      "passed": true
+    },
+    {
+      "name": "cumulative Q is continuous at seam",
+      "passed": true
+    },
+    {
+      "name": "mass profile integrates to its own B",
+      "passed": true
+    },
+    {
+      "name": "Q endpoints and strict positivity of mass",
+      "passed": true
+    },
+    {
+      "name": "initial lag square uses same B and Q",
+      "passed": true
+    },
+    {
+      "name": "late lag square gives exact old-time stall",
+      "passed": true
+    },
+    {
+      "name": "initial lag joins linear stalled lag with cubic deficit",
+      "passed": true
+    },
+    {
+      "name": "strict initial retreat polynomial identity",
+      "passed": true
+    },
+    {
+      "name": "initial retreat has positive P' and positive residual factor",
+      "passed": true
+    },
+    {
+      "name": "stalled occupation atom is exactly 3/4",
+      "passed": true
+    },
+    {
+      "name": "receiver-mass weighting retains a positive stalled atom",
+      "passed": true
+    },
+    {
+      "name": "oriented occupation balance on 60 exact polynomial/path pairs",
+      "passed": true
+    },
+    {
+      "name": "old-set domination with 72 exact intervals including atoms",
+      "passed": true
+    },
+    {
+      "name": "actual-subset inequality keeps full receiver-band age measure",
+      "passed": true
+    },
+    {
+      "name": "old occupation comparison is not a pointwise dt<=dd claim",
+      "passed": true
+    },
+    {
+      "name": "freezing receiver dependence produces a false occupation identity",
+      "passed": true
+    },
+    {
+      "name": "time-dependent primitive needs its extra receiver derivative",
+      "passed": true
+    },
+    {
+      "name": "five-dimensional Omega norm is physical meridional vorticity norm",
+      "passed": true
+    },
+    {
+      "name": "left Abel endpoint keeps original minus J sign",
+      "passed": true
+    },
+    {
+      "name": "source trace coefficient equals critical receiver mass times 2^-gap",
+      "passed": true
+    },
+    {
+      "name": "time-translated clock preserves the same square-root mass definition",
+      "passed": true
+    },
+    {
+      "name": "small absolute B does not force small critical stall duration",
+      "passed": true
+    },
+    {
+      "name": "moving source trace has physical length scaling",
+      "passed": true
+    },
+    {
+      "name": "actual receiver exposure has opposite length scaling",
+      "passed": true
+    },
+    {
+      "name": "Cauchy edge work and source critical coefficient are scale invariant",
+      "passed": true
+    }
+  ],
+  "limits": [
+    "No NS solution or actual-gate counterexample is constructed by the scalar tests.",
+    "PDE smoothing, full enstrophy energy, finite overlap and Tonelli trace proof are analytic dependencies.",
+    "No bound is supplied for critical receiver masses or actual adjoint exposures.",
+    "No original Pc/256+C, late-row kappa bound or continuation theorem is certified.",
+    "Not peer review, originality verification or a Lean certificate."
+  ]
+}
