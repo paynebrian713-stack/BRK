@@ -1,0 +1,143 @@
+{
+  "task": "xi-dynamic-abel-gate-edges-20261209",
+  "classification": "retrospective exact auxiliary checks; continuum NS proof in README.md",
+  "passed": true,
+  "named_check_count": 24,
+  "checks": [
+    {
+      "name": "full meridional momentum implies D_b Omega=G0",
+      "passed": true
+    },
+    {
+      "name": "actual-source endpoint derivative has original minus sign",
+      "passed": true
+    },
+    {
+      "name": "finite generator is not constant commuting evolution",
+      "passed": true
+    },
+    {
+      "name": "tail record jump is an extra (1-x) moment",
+      "passed": true
+    },
+    {
+      "name": "full jump coefficient",
+      "passed": true
+    },
+    {
+      "name": "unmasked tail trace integral",
+      "passed": true
+    },
+    {
+      "name": "unmasked full trace",
+      "passed": true
+    },
+    {
+      "name": "hard gap mask is not necessarily positive",
+      "passed": true
+    },
+    {
+      "name": "exact row telescoping and tail Schur bound",
+      "passed": true
+    },
+    {
+      "name": "gate starts and stops keep active-side coefficient",
+      "passed": true
+    },
+    {
+      "name": "weighted Abel decomposition with holes and merged records",
+      "passed": true
+    },
+    {
+      "name": "gate boundary omission changes the original signed readout",
+      "passed": true
+    },
+    {
+      "name": "interior coefficient sign cannot be reversed",
+      "passed": true
+    },
+    {
+      "name": "record cut uses the left birth-band trace",
+      "passed": true
+    },
+    {
+      "name": "received sum preserves changing gate and signed total",
+      "passed": true
+    },
+    {
+      "name": "edge weight remains distinct from compact interior weight",
+      "passed": true
+    },
+    {
+      "name": "Omega endpoint norm physical scale",
+      "passed": true
+    },
+    {
+      "name": "physical record trace weight scale",
+      "passed": true
+    },
+    {
+      "name": "physical dissipation time scale",
+      "passed": true
+    },
+    {
+      "name": "cut endpoint-source norm scale",
+      "passed": true
+    },
+    {
+      "name": "integrated cut receiver norm scale",
+      "passed": true
+    },
+    {
+      "name": "interior source-receiver product scale",
+      "passed": true
+    },
+    {
+      "name": "actual endpoint readout scale",
+      "passed": true
+    },
+    {
+      "name": "received endpoint work scale",
+      "passed": true
+    }
+  ],
+  "cases": {
+    "row_telescope": 180,
+    "gate_jump": 36,
+    "endpoint_decomposition": 315
+  },
+  "finite_algebra_diagnostics": {
+    "boundary_omission": {
+      "lower_cut": "0",
+      "pattern": 1,
+      "n": 7,
+      "c": "0",
+      "original": "2853/28",
+      "edges": "853/7",
+      "interior": "-559/28"
+    },
+    "wrong_cut_trace": {
+      "correct_birth_gap_at_cut": 3,
+      "wrong_gap": 2
+    },
+    "these_are_NS_histories": false
+  },
+  "analytic_estimates": {
+    "shared_record_kernel_full": "1/(g*(g+1))",
+    "shared_tail_kernel": "integral_c^1 (1-x)*x^(g-1) dx",
+    "tail_Schur_upper": "(1-c^J)/J <= 1-c",
+    "unmasked_tail_trace": "log(2/(1+c))",
+    "weighted_actual_endpoint_trace": "sum M_j^-2*||Omega(tau_j)||_5^2 <= C*integral D"
+  },
+  "scope": {
+    "main_consumer": "original full time group theta=1",
+    "arbitrary_measurable_theta_boundary_control_proved": false,
+    "actual_NS_numerical_simulation": false,
+    "moving_gate_edges_paid": false,
+    "propagated_endpoint_norm_product_uniformly_paid": false,
+    "original_Pc_target_settled": false,
+    "new_Lean_receipt": false,
+    "independent_peer_review": false,
+    "novelty_confirmed": false
+  }
+}
