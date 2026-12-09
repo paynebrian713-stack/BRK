@@ -1,0 +1,131 @@
+{
+  "case_id": "12-trust-policy-change",
+  "mode": "read-only-offline-impact-preview",
+  "basis": {
+    "case_sha256": "9e19c36a0b2a442868ca26a52e82a46601e7c42a9a8e8beabe986075da355238",
+    "manifest_sha256": "4525a1ae06b9889bde677642db01447d7966e0ef0dd16e286da647b15fa228a0",
+    "checked_input_bytes": {
+      "S_target.json": "22453e7f0d8737e359778121103f58e33e2cc9157aa5b0e4cd18833d9b725864",
+      "archived_live_evidence.json": "eadf3f5d4f64da5636cceca3481fe0e6e38f0848c98e5c514485955571a891ce"
+    },
+    "context_sha256": "0cd4a23a4f2fe918fb8dff1131549363c70f18acd0c017642c83635235274bfb",
+    "stale_against_supplied_context": false
+  },
+  "historical_evidence": {
+    "before": {
+      "task_id": "lean_d1b8dee41120423aae4949a5c2b0e0b0",
+      "recorded_state": "verified-lemma",
+      "recorded_current": true,
+      "acceptance_identity": "2314b63a2d68bc00c956a409a90bc71931a05cd612b359d353f84aadd978f5ca",
+      "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+      "current_now": null,
+      "status_authority": "archived reported result only; no fresh verification",
+      "input_record_sha256": "2947ee84915ff938e08fe0448e0cfae669b2e5fc977256a6c1c9fcb7499aa9eb"
+    },
+    "after": {
+      "task_id": "lean_d1b8dee41120423aae4949a5c2b0e0b0",
+      "recorded_state": "verified-lemma",
+      "recorded_current": true,
+      "acceptance_identity": "2314b63a2d68bc00c956a409a90bc71931a05cd612b359d353f84aadd978f5ca",
+      "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+      "current_now": null,
+      "status_authority": "archived reported result only; no fresh verification",
+      "input_record_sha256": "2947ee84915ff938e08fe0448e0cfae669b2e5fc977256a6c1c9fcb7499aa9eb"
+    },
+    "records_rewritten": false
+  },
+  "mathematical_impact": {
+    "target_changed": false,
+    "declared_evidence_target_matches_proposed_target": true,
+    "changed_use_facets": [],
+    "changed_listed_dependencies": [],
+    "classification": "same-declared-evidence-target; changed-use-or-dependency-needs-review",
+    "dependency_coverage": {
+      "basis": "saved exact target and receipt metadata",
+      "uncovered": [
+        "full transitive proof DAG not extracted",
+        "current service policy and complete history unavailable"
+      ]
+    },
+    "coverage_authority": "declared footprint; not an extracted complete proof DAG"
+  },
+  "trust_impact": {
+    "policy_snapshot_changed": true,
+    "current_recognition": "not-refreshed"
+  },
+  "operational_impact": {
+    "supplied_policy": {
+      "mode": "continuous-research",
+      "cumulative_limits": {
+        "task_attempts": {
+          "meaning": "unbounded",
+          "value": null
+        },
+        "batch_cpu": {
+          "meaning": "unbounded",
+          "value": null
+        }
+      },
+      "authority": "supplied policy snapshot; executor must recheck"
+    },
+    "context_changed_since_preview": false,
+    "no_action_executed": true
+  },
+  "cost_observations": [
+    {
+      "kind": "unknown",
+      "unit": "lifecycle CPU seconds",
+      "value": null
+    }
+  ],
+  "remaining_obligations": [
+    "Recognition under the new trust policy is not established by this preview.",
+    "Unlisted or unresolved dependencies remain unknown; no global no-impact conclusion.",
+    "Fresh current/head/integrity and actual authorization must be checked at execution or certification time."
+  ],
+  "unknowns": [
+    "current service policy and complete history unavailable",
+    "full transitive proof DAG not extracted",
+    "live certificate validity not refreshed",
+    "target-to-receipt linkage supplied by archived audit, not re-proved here"
+  ],
+  "actions": [
+    {
+      "action": "save_candidate",
+      "suggested_route": "EXECUTE",
+      "reason": "Candidate save only; no proof, authorization or consumer change is executed.",
+      "permission_granted": false,
+      "mathematical_acceptance": false
+    },
+    {
+      "action": "explore",
+      "suggested_route": "PROBE",
+      "reason": "Unknown mathematics or cost does not forbid exploration within actual authorization.",
+      "permission_granted": false,
+      "mathematical_acceptance": false
+    },
+    {
+      "action": "reuse_archival_record",
+      "suggested_route": "PROBE",
+      "reason": "Reference an unchanged historical record only; current applicability is not granted.",
+      "permission_granted": false,
+      "mathematical_acceptance": false
+    },
+    {
+      "action": "claim_current_acceptance",
+      "suggested_route": "BLOCK",
+      "reason": "Offline preview cannot grant or refresh mathematical acceptance.",
+      "permission_granted": false,
+      "mathematical_acceptance": false
+    }
+  ],
+  "formal_acceptance_granted": false,
+  "debt_settlement": false,
+  "guarantee_replacement": false,
+  "limitations": [
+    "No arbitrary mathematical implication or equivalence checking.",
+    "No live ledger/permission checks, resource reservation or deployment.",
+    "File integrity and exact target comparison do not verify a proof.",
+    "Human annotations and bridge claims never become certificates."
+  ]
+}

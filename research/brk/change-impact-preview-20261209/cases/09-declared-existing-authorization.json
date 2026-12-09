@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "id": "09-declared-existing-authorization",
+  "evidence_level": "retrospective source records plus manually declared uses",
+  "before": {
+    "target": {
+      "file": "S_target.json"
+    },
+    "evidence": {
+      "file": "archived_live_evidence.json",
+      "selector": [
+        "entries",
+        1
+      ]
+    },
+    "evidence_target": {
+      "file": "S_target.json"
+    },
+    "use": {
+      "consumer": "NS129 exact radial input proposition",
+      "assumptions": "all hypotheses inside the saved target",
+      "quantifiers": "the exact target term, including all parameters and implications",
+      "history": "independent mathematical proposition; no real PDE trajectory binding",
+      "probability": "not a probability theorem",
+      "resource_rule": "logical results reusable; no physical payment",
+      "guarantee": "only the exact saved proposition, not NS/PDE or root settlement"
+    },
+    "trust_policy": {
+      "basis": "archived receipt policy, not live recognition"
+    },
+    "execution_policy": {
+      "mode": "continuous-research",
+      "cumulative_limits_enforced": false,
+      "cumulative_limits": {
+        "task_attempts": null,
+        "batch_cpu": null
+      }
+    },
+    "dependencies": {
+      "saved-target": "S_target.json",
+      "saved-receipt": "archived_live_evidence.json"
+    }
+  },
+  "after": {
+    "target": {
+      "file": "S_target.json"
+    },
+    "evidence": {
+      "file": "archived_live_evidence.json",
+      "selector": [
+        "entries",
+        1
+      ]
+    },
+    "evidence_target": {
+      "file": "S_target.json"
+    },
+    "use": {
+      "consumer": "whole NS theorem, an intentionally unsupported use",
+      "assumptions": "all hypotheses inside the saved target",
+      "quantifiers": "the exact target term, including all parameters and implications",
+      "history": "independent mathematical proposition; no real PDE trajectory binding",
+      "probability": "not a probability theorem",
+      "resource_rule": "logical results reusable; no physical payment",
+      "guarantee": "only the exact saved proposition, not NS/PDE or root settlement"
+    },
+    "trust_policy": {
+      "basis": "archived receipt policy, not live recognition"
+    },
+    "execution_policy": {
+      "mode": "continuous-research",
+      "cumulative_limits_enforced": false,
+      "cumulative_limits": {
+        "task_attempts": null,
+        "batch_cpu": null
+      }
+    },
+    "dependencies": {
+      "saved-target": "S_target.json",
+      "saved-receipt": "archived_live_evidence.json"
+    }
+  },
+  "coverage": {
+    "basis": "saved exact target and receipt metadata",
+    "uncovered": [
+      "full transitive proof DAG not extracted",
+      "current service policy and complete history unavailable"
+    ]
+  },
+  "context_at_preview": {
+    "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+    "consumer_version": "NS129-independent",
+    "trust_policy": "archived",
+    "execution_policy": "continuous-research",
+    "authorization_epoch": "declared-local-1",
+    "declared_delegations": [
+      {
+        "action": "replace_consumer",
+        "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+        "authorization_epoch": "declared-local-1",
+        "target_sha256": "18fe52ea7294974d8fb26e280699c1709a77c4cdc386a2ddab2acdb0fba97f27",
+        "after_use_sha256": "7862d6825b25460c78bbf227eb3dd7f8ce9370591b0be22825137759f47bb185",
+        "reference": "known synthetic exact-action delegation, not a live operator receipt"
+      }
+    ]
+  },
+  "actions": [
+    "save_candidate",
+    "explore",
+    "reuse_archival_record",
+    "claim_current_acceptance",
+    "replace_consumer"
+  ],
+  "costs": [
+    {
+      "kind": "unknown",
+      "unit": "lifecycle CPU seconds",
+      "value": null
+    }
+  ]
+}
