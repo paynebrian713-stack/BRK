@@ -20,7 +20,7 @@ for entry in source['files']:
     if 'git_blob' in entry:
         header=('blob '+str(len(raw))+'\0').encode()
         assert hashlib.sha1(header+raw).hexdigest()==entry['git_blob'],entry['file']
-for name in ('README.md','REPORT.md'):
+for name in ('README.md','REPORT.md','PARSER-HARDENING.md'):
     for link in re.findall(r'\]\(([^)]+)\)',(root/name).read_text(encoding='utf-8')):
         if '://' not in link and not link.startswith('#'):
             assert (root/link.split('#')[0]).exists(),link
@@ -43,5 +43,14 @@ assert not old['mathematical_impact']['declared_evidence_target_matches_proposed
 assert new['mathematical_impact']['declared_evidence_target_matches_proposed_target']
 assert new['historical_evidence']['after']['recorded_current'] is True
 assert summary['new_Lean_runs']==0 and summary['model_API_calls']==0 and summary['live_ledger_writes']==0
+revision=read('parser-hardening/summary.json')
+assert revision['passed'] and revision['input_files_unchanged'] and revision['input_files_hash_checked']==51
+assert len(revision['CLI_runs'])==17
+assert 'Ran 36 tests' in (root/'results/parser-hardening/tests.stderr.log').read_text(encoding='utf-8')
+assert read('parser-hardening/before-fix.json')['before_fix_accepts_overflow'] is True
+comparison=read('parser-hardening/outputs-compare.json')
+assert comparison['all_byte_identical'] and comparison['normal_CLI_outputs_compared']==17
+for row in comparison['files']:
+    assert hashlib.sha256((root/'results'/row['file']).read_bytes()).hexdigest()==row['sha256']
 print(json.dumps({'package_files_checked':len(actual),'source_Git_blobs_checked':sum('git_blob' in x for x in source['files']),
                   'saved_results_consistent':True,'new_Lean_runs':0,'debt_settlement':False}))

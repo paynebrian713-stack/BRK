@@ -6,6 +6,7 @@ purpose/dependency annotations are caller declarations, not inferred mathematics
 import argparse
 import hashlib
 import json
+import math
 from fractions import Fraction
 from pathlib import Path
 
@@ -49,8 +50,19 @@ def json_value(raw):
     def constant(value):
         raise Invalid('non-finite JSON number: ' + value)
 
+    def integer(value):
+        require(len(value) <= 128, 'JSON integer exceeds preview size bound')
+        return int(value)
+
+    def floating(value):
+        require(len(value) <= 128, 'JSON number exceeds preview size bound')
+        number = float(value)
+        require(math.isfinite(number), 'non-finite JSON numeric result')
+        return number
+
     try:
-        return json.loads(raw, object_pairs_hook=pairs, parse_constant=constant)
+        return json.loads(raw, object_pairs_hook=pairs, parse_constant=constant,
+                          parse_int=integer, parse_float=floating)
     except (ValueError, UnicodeDecodeError, RecursionError) as exc:
         raise Invalid('invalid JSON: ' + str(exc)) from exc
 

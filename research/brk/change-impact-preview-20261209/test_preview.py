@@ -218,6 +218,10 @@ class PreviewBoundaries(unittest.TestCase):
         value = case(); value['version'] = True
         with self.assertRaisesRegex(p.Invalid, 'unsupported preview'):run(value)
 
+    def test_numeric_overflow_and_oversized_integer_are_rejected(self):
+        for raw in (b'{"x":1e999}', b'{"x":-1e999}', b'{"x":'+b'9'*129+b'}'):
+            with self.subTest(raw=raw), self.assertRaises(p.Invalid):p.json_value(raw)
+
     def test_nonobject_manifest_is_rejected_without_interpreting_it(self):
         with tempfile.TemporaryDirectory() as temp:
             temp = Path(temp); (temp/'source-manifest.json').write_bytes(b'[]')

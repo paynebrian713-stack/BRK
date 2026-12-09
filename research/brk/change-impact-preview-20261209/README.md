@@ -1,5 +1,7 @@
 # BRK 只读变更影响预览 v0.1
 
+发布前修订 v0.1.1：数值解析边界已补强，最终36项测试及17次CLI通过；初次35项记录原样保留。见 [修订验收](PARSER-HARDENING.md)。
+
 2026-12-09。接续债务取消、维护、更新成本设计审核。**本交付是可实际运行的离线预览器，不是新证明内核、权限执行器或已部署的 MCP 接口。**
 
 它回答：在给定的输入快照、已列依赖和显式用途说明下，哪些目标／用途／信任条件改变了，继续探索、引用旧记录、改变消费者或宣称当前验收分别缺什么依据。历史验收记录保持原样。
@@ -20,7 +22,7 @@ python research/brk/change-impact-preview-20261209/verify_package.py
 
 默认 `--root` 为脚本所在目录。显式 `--root` 可读取另一份同格式的独立输入包；`--case`、`--context` 路径必须位于该 root 下。CLI 只读输入并输出 stdout；需要保存时，由调用者将 stdout 重定向到输入包外的新文件。它不执行所列动作，也不把 `suggested_route` 当作授权回执。
 
-例如，旧 S 用于联合目标的实际输出见 [Markdown 预览](results/old-evidence.md)。完整实际验收见 [REPORT.md](REPORT.md)。
+例如，旧 S 用于联合目标的实际输出见 [Markdown 预览](results/old-evidence.md)。初次实际验收见 [REPORT.md](REPORT.md)，发布前修订及最终验收见 [PARSER-HARDENING.md](PARSER-HARDENING.md)。
 
 ## 第一个真实变化
 
