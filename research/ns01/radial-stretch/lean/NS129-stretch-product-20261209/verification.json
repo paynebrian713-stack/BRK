@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "source_main": "085fc26b196c0de3429de570729a8d8d786608c5",
+  "research_id": "NS_INTERACTION_DEV_V01",
+  "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+  "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+  "workspace": "ws_3cb43968d8434313ae17bf72867d5606",
+  "target_term_bytes": 2657,
+  "target_term_sha256": "314bc1f9a8e60f9bc91f868c838156a01dd7f69d5aeeee6eb7f54fc7c953cf37",
+  "imports": [
+    "Mathlib.Analysis.Distribution.SchwartzSpace.Fourier",
+    "Mathlib.Analysis.Calculus.ParametricIntegral",
+    "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+    "Mathlib.MeasureTheory.Measure.WithDensity",
+    "Mathlib.Topology.Semicontinuity.Basic",
+    "Mathlib.MeasureTheory.Measure.OpenPos",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Tactic"
+  ],
+  "versions": [
+    {
+      "name": "SP-v1",
+      "revision_hash": "0835b058c53a8b34335bc5d9665d9b8cff5b9eee7dea0a79deded15a333f7875",
+      "parent": null,
+      "source_path": "SP-v1-proof-body.txt",
+      "source_bytes": 39758,
+      "source_sha256": "88b3af1aa39dbe0f8d5efad47f2df61d9ad8f60b992374eca0be28c848668bd5",
+      "explore_task_id": "lean_a02e238b348d4b06890121a23c774b35",
+      "diagnostic_only": false,
+      "formal_eligible": true
+    },
+    {
+      "name": "SP-v2",
+      "revision_hash": "42330f6a9492a4c9bec9d3c79cbb6bac4a3644aa58480a08489a8ee945929add",
+      "parent": "0835b058c53a8b34335bc5d9665d9b8cff5b9eee7dea0a79deded15a333f7875",
+      "source_path": "SP-v2-proof-body.txt",
+      "source_bytes": 39986,
+      "source_sha256": "5013ff0cfc9bcde78e3a7a6a91782e3be0a5340485f8e393c7bffd04940787c5",
+      "explore_task_id": "lean_f260cbae825940eaa5473c0d2cf8ca1e",
+      "diagnostic_only": false,
+      "formal_eligible": true
+    }
+  ],
+  "tasks": [
+    {
+      "name": "preparation",
+      "id": "lean_8897dd53e46c4eaa83bdbc9de0403efb",
+      "state": "goal-prepared",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "30.606310",
+      "measurement_complete": true,
+      "artifacts": 15
+    },
+    {
+      "name": "SP-explore-v1",
+      "id": "lean_a02e238b348d4b06890121a23c774b35",
+      "state": "unverified",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "22.839787",
+      "measurement_complete": true,
+      "artifacts": 6
+    },
+    {
+      "name": "SP-explore-v2",
+      "id": "lean_f260cbae825940eaa5473c0d2cf8ca1e",
+      "state": "exploration-compiled",
+      "current_at_readback": false,
+      "charged_user_cpu_seconds": "22.282095",
+      "measurement_complete": true,
+      "artifacts": 6
+    },
+    {
+      "name": "SP-formal-v2",
+      "id": "lean_f0a5cf63ff604a5e92839b2533bdafed",
+      "state": "verified-lemma",
+      "current_at_readback": true,
+      "charged_user_cpu_seconds": "45.412149",
+      "measurement_complete": true,
+      "artifacts": 12
+    }
+  ],
+  "this_module_user_cpu_seconds": "121.140341",
+  "acceptance": {
+    "actual_axiom_dependencies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+    "package_binding": {
+      "mode": "formal",
+      "revision_hash": "42330f6a9492a4c9bec9d3c79cbb6bac4a3644aa58480a08489a8ee945929add",
+      "target_digest": "11d38aff454bbca773f6acad6a2efeb142e7b310fea5cab18bffd918a83d9ff7",
+      "underlying_package": null,
+      "workspace_id": "ws_3cb43968d8434313ae17bf72867d5606"
+    },
+    "proposition_identity": "7af3aa3335ba704c172cb5521e158d4e630288d7b7466579730da61e13182329",
+    "frozen_definition_identity": "4348c8a9f76dd6ab07c24a069f7dcf7c07cf460d4b0d5652c252f73b5cc0f743",
+    "proof_build_identity": "0cb58440bea9ce84b7d906e6d9eac8e7dbff7433d95a1a265cc7e422b09469d7",
+    "acceptance_evidence_identity": "12ccd37b6a75e4ce4cc1b8e52b3bff4b78ecae9dd984fff7073cc596080da5e4",
+    "target_bundle_digest": "11d38aff454bbca773f6acad6a2efeb142e7b310fea5cab18bffd918a83d9ff7",
+    "generated_source_sha256": "9e85ed0e0f7f9a8087e19191c6f1d6302303e2b6eb725519a16ffee60e4cffa4",
+    "verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256",
+    "task_id": "lean_f0a5cf63ff604a5e92839b2533bdafed",
+    "state": "verified-lemma",
+    "current_at_readback": true,
+    "evidence_dir": "evidence/SP-formal-v2",
+    "five_stages_exit_zero": true
+  },
+  "predecessors": {
+    "WE": {
+      "task_id": "lean_728622a196b442be9f157479fe76de53",
+      "state": "verified-lemma",
+      "current_at_readback": true,
+      "target_bundle_digest": "0d74fcdf72feb1f6347925b3bdc157de7a59a3b0e89d7a925c5979d017fba64b",
+      "package_binding": {
+        "mode": "formal",
+        "revision_hash": "77bcbfb4a39855bb6ace5fc75938f2433af47ef950e9f4358235532f0958e4e3",
+        "target_digest": "0d74fcdf72feb1f6347925b3bdc157de7a59a3b0e89d7a925c5979d017fba64b",
+        "underlying_package": null,
+        "workspace_id": "ws_6bc54a289f554e29bbbae48a2b6a12c0"
+      }
+    },
+    "RQ": {
+      "task_id": "lean_e04b2207b2644a8380b9e722923e9f9c",
+      "state": "verified-lemma",
+      "current_at_readback": true,
+      "target_bundle_digest": "8ff4de561be4cf9d6e39a26841e49fd358735fcb5f3d0d705d65ad9d5bf18ac9",
+      "package_binding": {
+        "mode": "formal",
+        "revision_hash": "ea9a0c2a6bba0b9dc2e2e3ece9d066b81be7b42116397a58202e37f039960d9b",
+        "target_digest": "8ff4de561be4cf9d6e39a26841e49fd358735fcb5f3d0d705d65ad9d5bf18ac9",
+        "underlying_package": null,
+        "workspace_id": "ws_a36aaa943d50492cb2ecb6e3ff8b1f53"
+      }
+    },
+    "PT": {
+      "task_id": "lean_0542ffdfd11c473e89aab92ad77a43f1",
+      "state": "verified-lemma",
+      "current_at_readback": true,
+      "target_bundle_digest": "cc4cae62a453cd02ed212f0065f4951d5c29ebe2af6255e6f06686ff76bc04eb",
+      "package_binding": {
+        "mode": "formal",
+        "revision_hash": "786102c20ca399eddb2f19c044a4706f0a06fc7ee6a1126114a3de932e66447f",
+        "target_digest": "cc4cae62a453cd02ed212f0065f4951d5c29ebe2af6255e6f06686ff76bc04eb",
+        "underlying_package": null,
+        "workspace_id": "ws_504086e724ba4cc6b6282838baf70408"
+      }
+    }
+  },
+  "conditional_inputs": [
+    "same actual joint real Schwartz F,U; original J,Jr,Jz,Ur,V,q definitions",
+    "original positive-half radial support r<=1/2, epsilon/K conditions, actual M/lambda",
+    "q belongs to original L2(mu) and n2(q)<=O/sqrt8",
+    "each actual V row is L2 and its norm<=c*O for all r>0",
+    "O and c are finite nonnegative real control quantities; O not automatically identified with original Omega_z norm"
+  ],
+  "reproved_inputs": [
+    "actual F,J,Jr,Jz memberships",
+    "actual original Gamma infinity norm finite and W measurable",
+    "original W FTC and logarithmic integral budgets",
+    "actual p1 and p2 Schwartz representations and L2 memberships",
+    "actual integrability of both signed T terms and the original difference"
+  ],
+  "WE_source_replay": "weightedL2 and envelopeCore actually recompiled from pinned accepted WE source; physicalF helper not imported because this conditional target starts at F,U Schwartz",
+  "new_production_payments": 0,
+  "consumer_binding": "not-established",
+  "lifetime_cost": null,
+  "old_history": "incomplete and retained; previous measured charges not reset",
+  "execution_policy": {
+    "mode": "continuous-research",
+    "fingerprint": "04bca636edb36278f7748a9480826e5349ad2e2f512cfd6fdeacf85b253b6250",
+    "cumulative_limits_enforced": false,
+    "unlimited_sentinel": null,
+    "lifetime_tasks": null,
+    "workspaces": null,
+    "revisions_per_workspace": null,
+    "active_queue": 16,
+    "worker_concurrency": 1,
+    "automatic_retries": false,
+    "usage_accounting": "retained; never reset"
+  },
+  "compiler_execution_policy": {
+    "mode": "candidate-command-heartbeats-v1",
+    "fingerprint": "2a76e9856b45e6fdf07dc5ed566467e52c1ba508b205614f31cf074c17fee0f6",
+    "candidate_max_heartbeats": 2000000,
+    "applied_stage": "candidate-build",
+    "kernel_rechecks_modified": false,
+    "os_limits_modified": false,
+    "proof_verifier_fingerprint": "59d26762d47874d37361928f7ffd61ba7753fa1138efa104a34abdada76d4256"
+  },
+  "binary_artifacts": "hashes retained; not downloaded",
+  "cpu_precision": "six displayed decimals; raw stages retained",
+  "external_peer_review": false,
+  "original_Cartesian_P02_certified": false,
+  "previous_trace_composition_single_module": false,
+  "remaining": [
+    "same original Cartesian F/U/source identification and all conditional inputs",
+    "single-module original-field trace reconstruction",
+    "full original-field P02 and three minimax formal composition",
+    "dynamic Xi/Pc/Hall"
+  ]
+}
