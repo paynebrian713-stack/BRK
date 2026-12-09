@@ -1,0 +1,432 @@
+{
+  "passed": true,
+  "real_client": true,
+  "synthetic_control_plane_and_MCP_peer": true,
+  "Lean_run": false,
+  "production_tunnel_used": false,
+  "shim": false,
+  "gap_statuses": [
+    409,
+    409,
+    409
+  ],
+  "checks": [
+    {
+      "name": "real binary reached only local queue",
+      "passed": true
+    },
+    {
+      "name": "uninitialized calls rejected even with shim",
+      "passed": true
+    },
+    {
+      "name": "initialize success 0",
+      "passed": true
+    },
+    {
+      "name": "handshake-gap behavior 0",
+      "passed": true
+    },
+    {
+      "name": "expected error originates at actual tunnel guard 0",
+      "passed": true
+    },
+    {
+      "name": "late notification acknowledged 0",
+      "passed": true
+    },
+    {
+      "name": "initialized call succeeds 0",
+      "passed": true
+    },
+    {
+      "name": "initialize success 1",
+      "passed": true
+    },
+    {
+      "name": "handshake-gap behavior 1",
+      "passed": true
+    },
+    {
+      "name": "expected error originates at actual tunnel guard 1",
+      "passed": true
+    },
+    {
+      "name": "late notification acknowledged 1",
+      "passed": true
+    },
+    {
+      "name": "initialized call succeeds 1",
+      "passed": true
+    },
+    {
+      "name": "initialize success 2",
+      "passed": true
+    },
+    {
+      "name": "handshake-gap behavior 2",
+      "passed": true
+    },
+    {
+      "name": "expected error originates at actual tunnel guard 2",
+      "passed": true
+    },
+    {
+      "name": "late notification acknowledged 2",
+      "passed": true
+    },
+    {
+      "name": "initialized call succeeds 2",
+      "passed": true
+    },
+    {
+      "name": "late notifications never duplicated at child",
+      "passed": true
+    },
+    {
+      "name": "guard-rejected operations never reach child",
+      "passed": true
+    }
+  ],
+  "events": [
+    {
+      "method": "tools/call",
+      "rpc_id": "before-init",
+      "response": {
+        "request_id": "case_26709e80ff8048bfacdeaf8b68659b3b",
+        "channel": "main",
+        "resp_json": {
+          "error": {
+            "code": -32002,
+            "data": {
+              "error_type": "mcp_initialization_required",
+              "origin": "tunnel-client"
+            },
+            "message": "MCP server is not initialized; send initialize and notifications/initialized before operational requests"
+          },
+          "id": "before-init",
+          "jsonrpc": "2.0"
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 409,
+        "resp_type": "jsonrpc_response"
+      }
+    },
+    {
+      "method": "initialize",
+      "rpc_id": "init-0",
+      "response": {
+        "request_id": "case_4fed4e33321042438756163952ec2286",
+        "channel": "main",
+        "resp_json": {
+          "jsonrpc": "2.0",
+          "id": "init-0",
+          "result": {
+            "protocolVersion": "2025-11-25",
+            "capabilities": {
+              "tools": {}
+            },
+            "serverInfo": {
+              "name": "synthetic-lifecycle-peer",
+              "version": "1"
+            }
+          }
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 200,
+        "resp_type": "jsonrpc_response",
+        "resp_timing": {
+          "version": 1,
+          "transport": "stdio",
+          "target_elapsed_us": 45998
+        }
+      }
+    },
+    {
+      "method": "tools/call",
+      "rpc_id": "gap-0",
+      "response": {
+        "request_id": "case_9e617b71677d492c89d25036096e9169",
+        "channel": "main",
+        "resp_json": {
+          "error": {
+            "code": -32002,
+            "data": {
+              "error_type": "mcp_initialization_required",
+              "origin": "tunnel-client"
+            },
+            "message": "MCP server is not initialized; send initialize and notifications/initialized before operational requests"
+          },
+          "id": "gap-0",
+          "jsonrpc": "2.0"
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 409,
+        "resp_type": "jsonrpc_response"
+      }
+    },
+    {
+      "method": "notifications/initialized",
+      "rpc_id": null,
+      "response": {
+        "request_id": "case_6d9974de1ba74baa9aa08a58d5bcc98a",
+        "channel": "main",
+        "resp_code": 200,
+        "resp_type": "notify_ack"
+      }
+    },
+    {
+      "method": "tools/call",
+      "rpc_id": "after-0",
+      "response": {
+        "request_id": "case_c77b639dcc26454090a10b028ec1c875",
+        "channel": "main",
+        "resp_json": {
+          "jsonrpc": "2.0",
+          "id": "after-0",
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "synthetic transport reply"
+              }
+            ],
+            "isError": false
+          }
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 200,
+        "resp_type": "jsonrpc_response",
+        "resp_timing": {
+          "version": 1,
+          "transport": "stdio",
+          "target_elapsed_us": 1025
+        }
+      }
+    },
+    {
+      "method": "initialize",
+      "rpc_id": "init-1",
+      "response": {
+        "request_id": "case_b9e336f1a2784862ba6e05c89de35a98",
+        "channel": "main",
+        "resp_json": {
+          "jsonrpc": "2.0",
+          "id": "init-1",
+          "result": {
+            "protocolVersion": "2025-11-25",
+            "capabilities": {
+              "tools": {}
+            },
+            "serverInfo": {
+              "name": "synthetic-lifecycle-peer",
+              "version": "1"
+            }
+          }
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 200,
+        "resp_type": "jsonrpc_response",
+        "resp_timing": {
+          "version": 1,
+          "transport": "stdio",
+          "target_elapsed_us": 1067
+        }
+      }
+    },
+    {
+      "method": "tools/call",
+      "rpc_id": "gap-1",
+      "response": {
+        "request_id": "case_34ffed41436d42518b704f30b5d5273f",
+        "channel": "main",
+        "resp_json": {
+          "error": {
+            "code": -32002,
+            "data": {
+              "error_type": "mcp_initialization_required",
+              "origin": "tunnel-client"
+            },
+            "message": "MCP server is not initialized; send initialize and notifications/initialized before operational requests"
+          },
+          "id": "gap-1",
+          "jsonrpc": "2.0"
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 409,
+        "resp_type": "jsonrpc_response"
+      }
+    },
+    {
+      "method": "notifications/initialized",
+      "rpc_id": null,
+      "response": {
+        "request_id": "case_db14081376af49ddb59bc0b5bfc8dbb3",
+        "channel": "main",
+        "resp_code": 200,
+        "resp_type": "notify_ack"
+      }
+    },
+    {
+      "method": "tools/call",
+      "rpc_id": "after-1",
+      "response": {
+        "request_id": "case_567eb852a340485e9db843128d8802ce",
+        "channel": "main",
+        "resp_json": {
+          "jsonrpc": "2.0",
+          "id": "after-1",
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "synthetic transport reply"
+              }
+            ],
+            "isError": false
+          }
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 200,
+        "resp_type": "jsonrpc_response",
+        "resp_timing": {
+          "version": 1,
+          "transport": "stdio",
+          "target_elapsed_us": 1118
+        }
+      }
+    },
+    {
+      "method": "initialize",
+      "rpc_id": "init-2",
+      "response": {
+        "request_id": "case_166192c66c374c09b2f8b0ff7e2d348d",
+        "channel": "main",
+        "resp_json": {
+          "jsonrpc": "2.0",
+          "id": "init-2",
+          "result": {
+            "protocolVersion": "2025-11-25",
+            "capabilities": {
+              "tools": {}
+            },
+            "serverInfo": {
+              "name": "synthetic-lifecycle-peer",
+              "version": "1"
+            }
+          }
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 200,
+        "resp_type": "jsonrpc_response",
+        "resp_timing": {
+          "version": 1,
+          "transport": "stdio",
+          "target_elapsed_us": 1072
+        }
+      }
+    },
+    {
+      "method": "tools/call",
+      "rpc_id": "gap-2",
+      "response": {
+        "request_id": "case_9f6cda8d5d504d5bb1fc3a1eb99da88d",
+        "channel": "main",
+        "resp_json": {
+          "error": {
+            "code": -32002,
+            "data": {
+              "error_type": "mcp_initialization_required",
+              "origin": "tunnel-client"
+            },
+            "message": "MCP server is not initialized; send initialize and notifications/initialized before operational requests"
+          },
+          "id": "gap-2",
+          "jsonrpc": "2.0"
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 409,
+        "resp_type": "jsonrpc_response"
+      }
+    },
+    {
+      "method": "notifications/initialized",
+      "rpc_id": null,
+      "response": {
+        "request_id": "case_9cfba1bacf5a49c9a65a2febd7faf66b",
+        "channel": "main",
+        "resp_code": 200,
+        "resp_type": "notify_ack"
+      }
+    },
+    {
+      "method": "tools/call",
+      "rpc_id": "after-2",
+      "response": {
+        "request_id": "case_1f25f05fa8d047358375c5014d07b18c",
+        "channel": "main",
+        "resp_json": {
+          "jsonrpc": "2.0",
+          "id": "after-2",
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "synthetic transport reply"
+              }
+            ],
+            "isError": false
+          }
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 200,
+        "resp_type": "jsonrpc_response",
+        "resp_timing": {
+          "version": 1,
+          "transport": "stdio",
+          "target_elapsed_us": 505
+        }
+      }
+    }
+  ]
+}

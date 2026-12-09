@@ -1,0 +1,438 @@
+{
+  "passed": true,
+  "real_client": true,
+  "synthetic_control_plane_and_MCP_peer": true,
+  "Lean_run": false,
+  "production_tunnel_used": false,
+  "shim": true,
+  "gap_statuses": [
+    200,
+    200,
+    200
+  ],
+  "checks": [
+    {
+      "name": "real binary reached only local queue",
+      "passed": true
+    },
+    {
+      "name": "uninitialized calls rejected even with shim",
+      "passed": true
+    },
+    {
+      "name": "initialize success 0",
+      "passed": true
+    },
+    {
+      "name": "handshake-gap behavior 0",
+      "passed": true
+    },
+    {
+      "name": "late notification acknowledged 0",
+      "passed": true
+    },
+    {
+      "name": "initialized call succeeds 0",
+      "passed": true
+    },
+    {
+      "name": "initialize success 1",
+      "passed": true
+    },
+    {
+      "name": "handshake-gap behavior 1",
+      "passed": true
+    },
+    {
+      "name": "late notification acknowledged 1",
+      "passed": true
+    },
+    {
+      "name": "initialized call succeeds 1",
+      "passed": true
+    },
+    {
+      "name": "initialize success 2",
+      "passed": true
+    },
+    {
+      "name": "handshake-gap behavior 2",
+      "passed": true
+    },
+    {
+      "name": "late notification acknowledged 2",
+      "passed": true
+    },
+    {
+      "name": "initialized call succeeds 2",
+      "passed": true
+    },
+    {
+      "name": "late notifications never duplicated at child",
+      "passed": true
+    },
+    {
+      "name": "guard-rejected operations never reach child",
+      "passed": true
+    }
+  ],
+  "events": [
+    {
+      "method": "tools/call",
+      "rpc_id": "before-init",
+      "response": {
+        "request_id": "case_3ebe6edb3f6340219c1bb83f96798f36",
+        "channel": "main",
+        "resp_json": {
+          "error": {
+            "code": -32002,
+            "data": {
+              "error_type": "mcp_initialization_required",
+              "origin": "tunnel-client"
+            },
+            "message": "MCP server is not initialized; send initialize and notifications/initialized before operational requests"
+          },
+          "id": "before-init",
+          "jsonrpc": "2.0"
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 409,
+        "resp_type": "jsonrpc_response"
+      }
+    },
+    {
+      "method": "initialize",
+      "rpc_id": "init-0",
+      "response": {
+        "request_id": "case_060df071641947778b4c07ff7c18573d",
+        "channel": "main",
+        "resp_json": {
+          "jsonrpc": "2.0",
+          "id": "init-0",
+          "result": {
+            "protocolVersion": "2025-11-25",
+            "capabilities": {
+              "tools": {}
+            },
+            "serverInfo": {
+              "name": "synthetic-lifecycle-peer",
+              "version": "1"
+            }
+          }
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 200,
+        "resp_type": "jsonrpc_response",
+        "resp_timing": {
+          "version": 1,
+          "transport": "stdio",
+          "target_elapsed_us": 47717
+        }
+      }
+    },
+    {
+      "method": "tools/call",
+      "rpc_id": "gap-0",
+      "response": {
+        "request_id": "case_47fd302a41ad406bae0a3c7ab4a77235",
+        "channel": "main",
+        "resp_json": {
+          "jsonrpc": "2.0",
+          "id": "gap-0",
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "synthetic transport reply"
+              }
+            ],
+            "isError": false
+          }
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 200,
+        "resp_type": "jsonrpc_response",
+        "resp_timing": {
+          "version": 1,
+          "transport": "stdio",
+          "target_elapsed_us": 543
+        }
+      }
+    },
+    {
+      "method": "notifications/initialized",
+      "rpc_id": null,
+      "response": {
+        "request_id": "case_7fff1012e75b45dc9a691e879ff21930",
+        "channel": "main",
+        "resp_code": 200,
+        "resp_type": "notify_ack"
+      }
+    },
+    {
+      "method": "tools/call",
+      "rpc_id": "after-0",
+      "response": {
+        "request_id": "case_9817d0c50ab244d6b26e73dc6c0a0554",
+        "channel": "main",
+        "resp_json": {
+          "jsonrpc": "2.0",
+          "id": "after-0",
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "synthetic transport reply"
+              }
+            ],
+            "isError": false
+          }
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 200,
+        "resp_type": "jsonrpc_response",
+        "resp_timing": {
+          "version": 1,
+          "transport": "stdio",
+          "target_elapsed_us": 532
+        }
+      }
+    },
+    {
+      "method": "initialize",
+      "rpc_id": "init-1",
+      "response": {
+        "request_id": "case_a8bd1ce5735b4fa5a62cdad3ab4d775b",
+        "channel": "main",
+        "resp_json": {
+          "jsonrpc": "2.0",
+          "id": "init-1",
+          "result": {
+            "protocolVersion": "2025-11-25",
+            "capabilities": {
+              "tools": {}
+            },
+            "serverInfo": {
+              "name": "synthetic-lifecycle-peer",
+              "version": "1"
+            }
+          }
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 200,
+        "resp_type": "jsonrpc_response",
+        "resp_timing": {
+          "version": 1,
+          "transport": "stdio",
+          "target_elapsed_us": 1131
+        }
+      }
+    },
+    {
+      "method": "tools/call",
+      "rpc_id": "gap-1",
+      "response": {
+        "request_id": "case_9bbda2d698ea455bbbe375136687fc58",
+        "channel": "main",
+        "resp_json": {
+          "jsonrpc": "2.0",
+          "id": "gap-1",
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "synthetic transport reply"
+              }
+            ],
+            "isError": false
+          }
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 200,
+        "resp_type": "jsonrpc_response",
+        "resp_timing": {
+          "version": 1,
+          "transport": "stdio",
+          "target_elapsed_us": 578
+        }
+      }
+    },
+    {
+      "method": "notifications/initialized",
+      "rpc_id": null,
+      "response": {
+        "request_id": "case_c1deca87f33d4042be0b7c82acdb67b2",
+        "channel": "main",
+        "resp_code": 200,
+        "resp_type": "notify_ack"
+      }
+    },
+    {
+      "method": "tools/call",
+      "rpc_id": "after-1",
+      "response": {
+        "request_id": "case_8148d25742c843618fe9dd85aeabad0c",
+        "channel": "main",
+        "resp_json": {
+          "jsonrpc": "2.0",
+          "id": "after-1",
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "synthetic transport reply"
+              }
+            ],
+            "isError": false
+          }
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 200,
+        "resp_type": "jsonrpc_response",
+        "resp_timing": {
+          "version": 1,
+          "transport": "stdio",
+          "target_elapsed_us": 546
+        }
+      }
+    },
+    {
+      "method": "initialize",
+      "rpc_id": "init-2",
+      "response": {
+        "request_id": "case_ec2ffaa46f934e259909100f411042bf",
+        "channel": "main",
+        "resp_json": {
+          "jsonrpc": "2.0",
+          "id": "init-2",
+          "result": {
+            "protocolVersion": "2025-11-25",
+            "capabilities": {
+              "tools": {}
+            },
+            "serverInfo": {
+              "name": "synthetic-lifecycle-peer",
+              "version": "1"
+            }
+          }
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 200,
+        "resp_type": "jsonrpc_response",
+        "resp_timing": {
+          "version": 1,
+          "transport": "stdio",
+          "target_elapsed_us": 793
+        }
+      }
+    },
+    {
+      "method": "tools/call",
+      "rpc_id": "gap-2",
+      "response": {
+        "request_id": "case_bb8969c4c16c4406b378057182452bce",
+        "channel": "main",
+        "resp_json": {
+          "jsonrpc": "2.0",
+          "id": "gap-2",
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "synthetic transport reply"
+              }
+            ],
+            "isError": false
+          }
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 200,
+        "resp_type": "jsonrpc_response",
+        "resp_timing": {
+          "version": 1,
+          "transport": "stdio",
+          "target_elapsed_us": 27802
+        }
+      }
+    },
+    {
+      "method": "notifications/initialized",
+      "rpc_id": null,
+      "response": {
+        "request_id": "case_0c1109b687264b5094f04cc5e076a388",
+        "channel": "main",
+        "resp_code": 200,
+        "resp_type": "notify_ack"
+      }
+    },
+    {
+      "method": "tools/call",
+      "rpc_id": "after-2",
+      "response": {
+        "request_id": "case_94269d2a716c48bbaab9000b65a745ac",
+        "channel": "main",
+        "resp_json": {
+          "jsonrpc": "2.0",
+          "id": "after-2",
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "synthetic transport reply"
+              }
+            ],
+            "isError": false
+          }
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 200,
+        "resp_type": "jsonrpc_response",
+        "resp_timing": {
+          "version": 1,
+          "transport": "stdio",
+          "target_elapsed_us": 524
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "read_only_smoke_passed": true,
+  "concurrency_stability_passed": false,
+  "available_tool_count": 33,
+  "tested_interface_count": 13,
+  "actual_plugin_calls": 24,
+  "normal_responses": 21,
+  "expected_rejections": 2,
+  "transient_initialization_409": 1,
+  "retry_succeeded": true,
+  "new_Lean_runs": 0,
+  "writes_performed": 0,
+  "databases_changed": false,
+  "backend": "local-windows",
+  "branch_id": "recovery-local-20261209-windows",
+  "current_formal_task": "lean_845f840b91714164a67680fee7751274",
+  "new_mathematical_debt_settlement": false,
+  "checks": [
+    {
+      "check": "24 actual plugin calls, 13 interfaces",
+      "passed": true
+    },
+    {
+      "check": "two expected refusals",
+      "passed": true
+    },
+    {
+      "check": "one retained initialization 409, later formal read succeeds",
+      "passed": true
+    },
+    {
+      "check": "NS state/head/contract/frontier preserved",
+      "passed": true
+    },
+    {
+      "check": "current local backend and original Windows policy",
+      "passed": true
+    },
+    {
+      "check": "accepted receipt still current and actual axioms empty",
+      "passed": true
+    },
+    {
+      "check": "sorryAx remains rejected",
+      "passed": true
+    },
+    {
+      "check": "Linux historical certificate not promoted",
+      "passed": true
+    },
+    {
+      "check": "preview does not grant acceptance catalog",
+      "passed": true
+    },
+    {
+      "check": "preview does not grant acceptance 2",
+      "passed": true
+    },
+    {
+      "check": "preview does not grant acceptance 3",
+      "passed": true
+    },
+    {
+      "check": "actual five accepted stages retain zero exit codes",
+      "passed": true
+    },
+    {
+      "check": "artifact bytes match page/full/index hashes Candidate.lean",
+      "passed": true
+    },
+    {
+      "check": "artifact bytes match page/full/index hashes trusted-artifact-kernel-recheck.log",
+      "passed": true
+    },
+    {
+      "check": "artifact bytes match page/full/index hashes FrozenBase.lean",
+      "passed": true
+    },
+    {
+      "check": "three databases and recovery metadata byte-identical",
+      "passed": true
+    },
+    {
+      "check": "task/workspace/revision counts unchanged, no worker queued",
+      "passed": true
+    }
+  ]
+}

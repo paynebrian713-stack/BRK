@@ -1,0 +1,146 @@
+{
+  "error": "late notification acknowledged 0",
+  "checks": [
+    {
+      "name": "real binary reached only local queue",
+      "passed": true
+    },
+    {
+      "name": "uninitialized calls rejected even with shim",
+      "passed": true
+    },
+    {
+      "name": "initialize success 0",
+      "passed": true
+    },
+    {
+      "name": "handshake-gap behavior 0",
+      "passed": true
+    },
+    {
+      "name": "expected error originates at actual tunnel guard 0",
+      "passed": true
+    },
+    {
+      "name": "late notification acknowledged 0",
+      "passed": false
+    }
+  ],
+  "events": [
+    {
+      "method": "tools/call",
+      "rpc_id": "before-init",
+      "response": {
+        "request_id": "case_105426750000000",
+        "channel": "main",
+        "resp_json": {
+          "error": {
+            "code": -32002,
+            "data": {
+              "error_type": "mcp_initialization_required",
+              "origin": "tunnel-client"
+            },
+            "message": "MCP server is not initialized; send initialize and notifications/initialized before operational requests"
+          },
+          "id": "before-init",
+          "jsonrpc": "2.0"
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 409,
+        "resp_type": "jsonrpc_response"
+      }
+    },
+    {
+      "method": "initialize",
+      "rpc_id": "init-0",
+      "response": {
+        "request_id": "case_105426781000000",
+        "channel": "main",
+        "resp_json": {
+          "jsonrpc": "2.0",
+          "id": "init-0",
+          "result": {
+            "protocolVersion": "2025-11-25",
+            "capabilities": {
+              "tools": {}
+            },
+            "serverInfo": {
+              "name": "synthetic-lifecycle-peer",
+              "version": "1"
+            }
+          }
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 200,
+        "resp_type": "jsonrpc_response",
+        "resp_timing": {
+          "version": 1,
+          "transport": "stdio",
+          "target_elapsed_us": 44510
+        }
+      }
+    },
+    {
+      "method": "tools/call",
+      "rpc_id": "gap-0",
+      "response": {
+        "request_id": "case_105426828000000",
+        "channel": "main",
+        "resp_json": {
+          "error": {
+            "code": -32002,
+            "data": {
+              "error_type": "mcp_initialization_required",
+              "origin": "tunnel-client"
+            },
+            "message": "MCP server is not initialized; send initialize and notifications/initialized before operational requests"
+          },
+          "id": "gap-0",
+          "jsonrpc": "2.0"
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 409,
+        "resp_type": "jsonrpc_response"
+      }
+    },
+    {
+      "method": "notifications/initialized",
+      "rpc_id": null,
+      "response": {
+        "request_id": "case_105426828000000",
+        "channel": "main",
+        "resp_json": {
+          "error": {
+            "code": -32002,
+            "data": {
+              "error_type": "mcp_initialization_required",
+              "origin": "tunnel-client"
+            },
+            "message": "MCP server is not initialized; send initialize and notifications/initialized before operational requests"
+          },
+          "id": "gap-0",
+          "jsonrpc": "2.0"
+        },
+        "resp_headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "resp_code": 409,
+        "resp_type": "jsonrpc_response"
+      }
+    }
+  ]
+}
