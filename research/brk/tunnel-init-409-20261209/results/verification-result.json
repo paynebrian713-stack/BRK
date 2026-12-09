@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "real_client_fixture": {
+    "passed": true,
+    "real_tunnel_binary": true,
+    "synthetic_peer": true,
+    "model_API_calls": 0,
+    "Lean_run": false,
+    "production_service_changed": false,
+    "shim_off_statuses": [
+      409,
+      409,
+      409
+    ],
+    "shim_on_statuses": [
+      200,
+      200,
+      200
+    ]
+  },
+  "cloud_parallel_calls": 18,
+  "cloud_expected_rejections": 2,
+  "cloud_unexpected_errors": 0,
+  "remote_write_calls": 0,
+  "new_Lean_runs": 0,
+  "broker_pid": 33444,
+  "proof_policy_unchanged": true,
+  "databases_and_scope_unchanged": true,
+  "fixed_client_version": "0.0.21+714f2d67844b660af25754f1d19b0360b346b13b",
+  "shim_enabled": true,
+  "checks": [
+    {
+      "check": "three real cloud waves, six parallel reads each, zero errors",
+      "passed": true
+    },
+    {
+      "check": "two invalid read requests still rejected",
+      "passed": true
+    },
+    {
+      "check": "head and unresolved NS obligations preserved, wave 1",
+      "passed": true
+    },
+    {
+      "check": "existing exact formal certificate remains current, wave 1",
+      "passed": true
+    },
+    {
+      "check": "Windows policy and preview boundaries preserved, wave 1",
+      "passed": true
+    },
+    {
+      "check": "head and unresolved NS obligations preserved, wave 2",
+      "passed": true
+    },
+    {
+      "check": "existing exact formal certificate remains current, wave 2",
+      "passed": true
+    },
+    {
+      "check": "Windows policy and preview boundaries preserved, wave 2",
+      "passed": true
+    },
+    {
+      "check": "head and unresolved NS obligations preserved, wave 3",
+      "passed": true
+    },
+    {
+      "check": "existing exact formal certificate remains current, wave 3",
+      "passed": true
+    },
+    {
+      "check": "Windows policy and preview boundaries preserved, wave 3",
+      "passed": true
+    },
+    {
+      "check": "all three DBs and recovery scope byte-identical to pre-repair",
+      "passed": true
+    },
+    {
+      "check": "task/attempt/stage/workspace/revision counts unchanged",
+      "passed": true
+    },
+    {
+      "check": "rebuild generator reproduces the exact deployed repair",
+      "passed": true
+    },
+    {
+      "check": "only tunnel changed, broker and proof policy retained",
+      "passed": true
+    }
+  ]
+}

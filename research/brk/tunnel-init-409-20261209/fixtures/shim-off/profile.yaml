@@ -1,0 +1,16 @@
+config_version: 1
+control_plane:
+  base_url: "http://127.0.0.1:58981"
+  tunnel_id: "tunnel_0123456789abcdef0123456789abcdef"
+  api_key: "env:BRK_INIT_TEST_KEY"
+health:
+  listen_addr: "127.0.0.1:0"
+admin_ui:
+  open_browser: false
+log:
+  level: warn
+mcp:
+  stdio_send_initialized_notification: false
+  commands:
+    - channel: main
+      command: "C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_preview_mcp_20261209\\test-env\\Scripts\\python.exe C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_tunnel_init_409_20261209\\synthetic_stdio.py C:\\Users\\lvtao\\Documents\\Codex\\2026-11-27\\referenced-chatgpt-conversation-this-is-an\\outputs\\brk_tunnel_init_409_20261209\\shim-off\\peer-input.jsonl"
