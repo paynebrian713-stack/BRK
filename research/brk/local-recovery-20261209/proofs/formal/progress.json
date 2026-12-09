@@ -1,0 +1,168 @@
+[
+  {
+    "stage": "candidate-build",
+    "run": {
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 3.7955287999939173,
+      "user_cpu_seconds": 1.171875,
+      "kernel_cpu_seconds": 2.40625,
+      "peak_private_commit_bytes": 2236923904,
+      "peak_working_set_bytes": 870588416,
+      "memory_limit_mb": 8192,
+      "cpu_seconds_limit": 60,
+      "resource_limited": false,
+      "process_limit": 1,
+      "job_limits_enforced": true,
+      "disk_watchdog_triggered": false,
+      "disk_watchdog_reason": null,
+      "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+      "isolation": {
+        "is_appcontainer": true,
+        "appcontainer_sid": "S-1-15-2-2883816000-2763508175-3701956212-3871972630-398553660-2967630248-1352223670",
+        "integrity_rid": 4096,
+        "capabilities": [
+          "S-1-15-3-1024-1471683505-889374062-2286060400-3192118721-2540652047-3183665990-2242677342-3306918144"
+        ],
+        "network_capabilities": []
+      },
+      "profile": "brk.m5.b8b4f9cdbff44074b9e548f240a25e96",
+      "isolated_stage": "candidate-build",
+      "compiler_execution_policy": {
+        "fingerprint": "032088dc21e9f501cd01ac7aeace52214326169673bb9efa532c78862c1ec082",
+        "max_heartbeats": 2000000,
+        "command_option": "-DmaxHeartbeats=2000000",
+        "os_limits_delegated_unchanged": true
+      }
+    },
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "stage": "candidate-kernel-recheck",
+    "run": {
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 15.281892500002868,
+      "user_cpu_seconds": 1.546875,
+      "kernel_cpu_seconds": 12.0625,
+      "peak_private_commit_bytes": 2196230144,
+      "peak_working_set_bytes": 691363840,
+      "memory_limit_mb": 8192,
+      "cpu_seconds_limit": 60,
+      "resource_limited": false,
+      "process_limit": 1,
+      "job_limits_enforced": true,
+      "disk_watchdog_triggered": false,
+      "disk_watchdog_reason": null,
+      "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+      "isolation": {
+        "is_appcontainer": true,
+        "appcontainer_sid": "S-1-15-2-668827107-376648597-817165444-3780535231-3405114556-4125452102-1738023362",
+        "integrity_rid": 4096,
+        "capabilities": [
+          "S-1-15-3-1024-1471683505-889374062-2286060400-3192118721-2540652047-3183665990-2242677342-3306918144"
+        ],
+        "network_capabilities": []
+      },
+      "profile": "brk.m5.413944049d044f3d97bb65a937c3cdec",
+      "isolated_stage": "candidate-kernel-recheck"
+    },
+    "log_sha256": "c0413d922d71625f4235f08c7186a5ab4b2dc46d0a3396c4dcd8dd64b450c399"
+  },
+  {
+    "stage": "candidate-data-extract-untrusted",
+    "run": {
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 10.759731799989822,
+      "user_cpu_seconds": 4.484375,
+      "kernel_cpu_seconds": 6.078125,
+      "peak_private_commit_bytes": 2253692928,
+      "peak_working_set_bytes": 907702272,
+      "memory_limit_mb": 8192,
+      "cpu_seconds_limit": 60,
+      "resource_limited": false,
+      "process_limit": 1,
+      "job_limits_enforced": true,
+      "disk_watchdog_triggered": false,
+      "disk_watchdog_reason": null,
+      "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+      "isolation": {
+        "is_appcontainer": true,
+        "appcontainer_sid": "S-1-15-2-3313312752-3827576832-1934934367-3694710851-383613196-3978433417-3185124955",
+        "integrity_rid": 4096,
+        "capabilities": [
+          "S-1-15-3-1024-1471683505-889374062-2286060400-3192118721-2540652047-3183665990-2242677342-3306918144"
+        ],
+        "network_capabilities": []
+      },
+      "profile": "brk.m5.d39ca730572446f59d63540824a7a780",
+      "isolated_stage": "candidate-data-extract-untrusted"
+    },
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "stage": "independent-environment-audit",
+    "run": {
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 22.258464200000162,
+      "user_cpu_seconds": 7.8125,
+      "kernel_cpu_seconds": 12.859375,
+      "peak_private_commit_bytes": 4377030656,
+      "peak_working_set_bytes": 3024162816,
+      "memory_limit_mb": 8192,
+      "cpu_seconds_limit": 60,
+      "resource_limited": false,
+      "process_limit": 1,
+      "job_limits_enforced": true,
+      "disk_watchdog_triggered": false,
+      "disk_watchdog_reason": null,
+      "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+      "isolation": {
+        "is_appcontainer": true,
+        "appcontainer_sid": "S-1-15-2-2584735964-4083116922-4061589760-777673137-359579102-3136815190-199572677",
+        "integrity_rid": 4096,
+        "capabilities": [
+          "S-1-15-3-1024-1471683505-889374062-2286060400-3192118721-2540652047-3183665990-2242677342-3306918144"
+        ],
+        "network_capabilities": []
+      },
+      "profile": "brk.m5.e5c905e3d5004136aabcdfc7d4976985",
+      "isolated_stage": "independent-environment-audit"
+    },
+    "log_sha256": "4a6d4012ddc520f1baf0fc53a5d7e610f3e7ad9f95b374890caed8d7890a74dc"
+  },
+  {
+    "stage": "trusted-artifact-kernel-recheck",
+    "run": {
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 11.925018199995975,
+      "user_cpu_seconds": 1.328125,
+      "kernel_cpu_seconds": 9.96875,
+      "peak_private_commit_bytes": 2196738048,
+      "peak_working_set_bytes": 691343360,
+      "memory_limit_mb": 8192,
+      "cpu_seconds_limit": 60,
+      "resource_limited": false,
+      "process_limit": 1,
+      "job_limits_enforced": true,
+      "disk_watchdog_triggered": false,
+      "disk_watchdog_reason": null,
+      "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+      "isolation": {
+        "is_appcontainer": true,
+        "appcontainer_sid": "S-1-15-2-3427964156-1607398433-3476125383-917275206-2509320058-1607541941-1955838042",
+        "integrity_rid": 4096,
+        "capabilities": [
+          "S-1-15-3-1024-1471683505-889374062-2286060400-3192118721-2540652047-3183665990-2242677342-3306918144"
+        ],
+        "network_capabilities": []
+      },
+      "profile": "brk.m5.913ea88372dc4d9b99120aaa14c4b3a0",
+      "isolated_stage": "trusted-artifact-kernel-recheck"
+    },
+    "log_sha256": "9a7750960c62ed56e94bb5c3b9dd2a7aa3b78e23e642a6de3faa39a622a08c38"
+  }
+]

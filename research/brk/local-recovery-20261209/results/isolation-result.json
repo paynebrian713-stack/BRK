@@ -1,0 +1,46 @@
+{
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 5.354062400001567,
+  "user_cpu_seconds": 0.046875,
+  "kernel_cpu_seconds": 0.03125,
+  "peak_private_commit_bytes": 18853888,
+  "peak_working_set_bytes": 24231936,
+  "memory_limit_mb": 512,
+  "cpu_seconds_limit": 10,
+  "resource_limited": false,
+  "process_limit": 1,
+  "job_limits_enforced": true,
+  "disk_watchdog_triggered": false,
+  "disk_watchdog_reason": null,
+  "disk_limit_scope": "128MiB/2048 entries plus 4MiB log; 100ms parent watchdog, not a kernel filesystem quota",
+  "isolation": {
+    "is_appcontainer": true,
+    "appcontainer_sid": "S-1-15-2-3322828666-611550390-1306491000-34497102-742027364-9526113-2602472882",
+    "integrity_rid": 4096,
+    "capabilities": [
+      "S-1-15-3-1024-894035632-3878149482-187210769-2996951051-2494554290-4135713978-662223061-4004356216"
+    ],
+    "network_capabilities": []
+  },
+  "profile": "brk.m5.01b7f9c8ce304e5c8d1f9e19aeead503",
+  "observed": [
+    "private_read=DENIED",
+    "private_write=DENIED",
+    "readonly_read=OK",
+    "readonly_write=DENIED",
+    "readonly_acl=DENIED",
+    "workspace_write=OK",
+    "secret_environment=ABSENT",
+    "parent_memory=DENIED",
+    "network=NO_CONNECTION_TIMEOUT",
+    "child_process=DENIED"
+  ],
+  "passed": true,
+  "tested_runner_sha256": "8b005d908d4f87ec8897de9e9f82b38e4ec8499c26cac29eb1cc0dc4a13f611a",
+  "tested_probe_sha256": "0f0a283fbfeda4b11cc6ff98d61e40238094b491f55a801aa28768e7e8976aa7",
+  "host_loopback_control_connected": true,
+  "container_connection_received": false,
+  "network_probe_scope": "5-second paired loopback test; timeout is not an explicit access-denied errno; network policy also checked by actual token",
+  "synthetic_canaries_only": true
+}
