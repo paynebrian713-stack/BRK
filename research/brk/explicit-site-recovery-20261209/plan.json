@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "purpose": "Bounded platform diagnosis and controlled recovery; no mathematical experiment",
+  "hypothesis": "An explicit aggregate and hardware allocation without the redundant raw-node routable-IP extension may avoid the observed pre-aggregate failure; root cause remains unknown.",
+  "profile_name": "brk-utah-d710-1209",
+  "experiment_name": "brk-fix-1209",
+  "project": "NYU-NetSec",
+  "aggregate": "urn:publicid:IDN+emulab.net+authority+cm",
+  "hardware": "d710",
+  "node_count": 1,
+  "initial_lease_hours": 4,
+  "script_sha256": "b3ac59ce0e2e5de031b918ba1f43ec3dc37a79643222904fe9330c2483178e14",
+  "minimum_admission": {
+    "cpus": 4,
+    "memory_bytes": 10737418240,
+    "free_bytes": 26843545600,
+    "ubuntu": "24.04",
+    "cgroup_v2": true
+  },
+  "original_profile_unchanged": true,
+  "no_candidate_code_or_startup_service": true,
+  "max_new_profile_POSTs": 1,
+  "max_new_experiment_POSTs": 1,
+  "no_automatic_resource_retry": true,
+  "proof_versions_and_limits_unchanged": true,
+  "original_backups_read_only": true,
+  "not_claimed": [
+    "Same hardware capacity as old 64-core node",
+    "Actual provisioning or recovery before observed",
+    "Root cause isolated by a two-variable allocation variant"
+  ]
+}
