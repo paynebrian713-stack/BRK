@@ -1,0 +1,682 @@
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4f7606369be54900a1c15ceb0eb91fc1/Candidate.lean:40:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4f7606369be54900a1c15ceb0eb91fc1/Candidate.lean:159:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4f7606369be54900a1c15ceb0eb91fc1/Candidate.lean:524:21: error: No goals to be solved
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4f7606369be54900a1c15ceb0eb91fc1/Candidate.lean:541:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4f7606369be54900a1c15ceb0eb91fc1/Candidate.lean:572:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  sf (r, z)
+in the target expression
+  r * F (r, z) * V (r, z) = 0
+
+weightedL2 :
+  ∀ (g : ℝ × ℝ → ℝ),
+    Continuous g →
+      (∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖g x‖ ≤ C) →
+        let m0 := MeasureTheory.volume.restrict (Set.Ioi 0);
+        let radial := m0.withDensity fun r => ENNReal.ofReal r;
+        let mu := radial.prod MeasureTheory.volume;
+        MeasureTheory.MemLp g 2 mu
+envelopeCore :
+  ∀ (sf : SchwartzMap (ℝ × ℝ) ℝ),
+    let F := ⇑sf;
+    let J := fun x => -deriv (fun z => F (x.1, z)) x.2;
+    let Gamma := fun x => x.1 ^ 2 * F x;
+    let m0 := MeasureTheory.volume.restrict (Set.Ioi 0);
+    let radial := m0.withDensity fun r => ENNReal.ofReal r;
+    let mu := radial.prod MeasureTheory.volume;
+    let W := fun r => sSup (Set.range fun z => |r ^ 2 * F (r, z)|);
+    let M := (MeasureTheory.eLpNorm Gamma ⊤ mu).toReal;
+    let nF := (MeasureTheory.eLpNorm F 2 mu).toReal;
+    let nJ := (MeasureTheory.eLpNorm J 2 mu).toReal;
+    let lam := √(nF * nJ);
+    ∀ (eps K : ℝ),
+      0 < eps →
+        eps ≤ 1 →
+          1 < K →
+            M ≤ eps →
+              lam ≤ eps * K →
+                MeasureTheory.MemLp F 2 mu ∧
+                  MeasureTheory.MemLp J 2 mu ∧
+                    MeasureTheory.MemLp Gamma ⊤ mu ∧
+                      (∀ (r : ℝ), BddAbove (Set.range fun z => |r ^ 2 * F (r, z)|)) ∧
+                        LowerSemicontinuous W ∧
+                          Measurable W ∧
+                            (∀ (r : ℝ), 0 ≤ W r) ∧
+                              W 0 = 0 ∧
+                                (∀ (r z : ℝ), |r ^ 2 * F (r, z)| ≤ W r) ∧
+                                  (∀ᵐ (r : ℝ) ∂m0, W r ≤ M) ∧
+                                    MeasureTheory.Integrable (fun r => W r ^ 2 / r ^ 3) m0 ∧
+                                      ∫ (r : ℝ), W r ^ 2 / r ^ 3 ∂m0 ≤ 2 * nF * nJ ∧
+                                        ∫ (r : ℝ), W r ^ 2 / r ^ 3 ∂m0 ≤ 2 * lam ^ 2 ∧
+                                          MeasureTheory.IntegrableOn (fun r => W r ^ 2 / r) (Set.Ioc 0 1)
+                                              MeasureTheory.volume ∧
+                                            ∫ (r : ℝ) in Set.Ioc 0 1, W r ^ 2 / r ≤ eps ^ 2 * (2 + Real.log K)
+sf su : SchwartzMap (ℝ × ℝ) ℝ
+F : ℝ × ℝ → ℝ := ⇑sf
+U : ℝ × ℝ → ℝ := ⇑su
+J : ℝ × ℝ → ℝ := fun x => -deriv (fun z => F (x.1, z)) x.2
+Jr : ℝ × ℝ → ℝ := fun x => deriv (fun r => J (r, x.2)) x.1
+Jz : ℝ × ℝ → ℝ := fun x => deriv (fun z => J (x.1, z)) x.2
+Ur : ℝ × ℝ → ℝ := fun x => deriv (fun r => U (r, x.2)) x.1
+V : ℝ × ℝ → ℝ := fun x => deriv (fun z => U (x.1, z)) x.2
+q : ℝ × ℝ → ℝ := fun x => Ur x / x.1
+Gamma : ℝ × ℝ → ℝ := fun x => x.1 ^ 2 * F x
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+radial : MeasureTheory.Measure ℝ := m0.withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+W : ℝ → ℝ := fun r => sSup (Set.range fun z => |r ^ 2 * F (r, z)|)
+M : ℝ := (MeasureTheory.eLpNorm Gamma ⊤ mu).toReal
+n2 : (ℝ × ℝ → ℝ) → ℝ := fun f => (MeasureTheory.eLpNorm f 2 mu).toReal
+lam : ℝ := √(n2 F * n2 J)
+p1 : ℝ × ℝ → ℝ := fun x => x.1 * F x * Ur x
+p2 : ℝ × ℝ → ℝ := fun x => x.1 * F x * V x
+T1 : ℝ := ∫ (x : ℝ × ℝ), p1 x * Jz x ∂mu
+T2 : ℝ := ∫ (x : ℝ × ℝ), p2 x * Jr x ∂mu
+T : ℝ := ∫ (x : ℝ × ℝ), x.1 * F x * (Jz x * Ur x - Jr x * V x) ∂mu
+eps K O c : ℝ
+heps : 0 < eps
+heps1 : eps ≤ 1
+hK : 1 < K
+hO : 0 ≤ O
+hc : 0 ≤ c
+hsupp : ∀ (x : ℝ × ℝ), 1 / 2 < x.1 → sf x = 0
+hM :
+  (MeasureTheory.eLpNorm (fun x => x.1 ^ 2 * sf x) ⊤
+        (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+          MeasureTheory.volume)).toReal ≤
+    eps
+hLam :
+  √((MeasureTheory.eLpNorm (⇑sf) 2
+            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+              MeasureTheory.volume)).toReal *
+        (MeasureTheory.eLpNorm (fun x => -deriv (fun z => sf (x.1, z)) x.2) 2
+            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+              MeasureTheory.volume)).toReal) ≤
+    eps * K
+hq :
+  MeasureTheory.MemLp (fun x => deriv (fun r => su (r, x.2)) x.1 / x.1) 2
+    (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+bq :
+  (MeasureTheory.eLpNorm (fun x => deriv (fun r => su (r, x.2)) x.1 / x.1) 2
+        (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+          MeasureTheory.volume)).toReal ≤
+    O / √8
+ht :
+  ∀ (r : ℝ),
+    0 < r →
+      MeasureTheory.MemLp (fun z => deriv (fun z => su (r, z)) z) 2 MeasureTheory.volume ∧
+        (MeasureTheory.eLpNorm (fun z => deriv (fun z => su (r, z)) z) 2 MeasureTheory.volume).toReal ≤ c * O
+hF :
+  MeasureTheory.MemLp (⇑sf) 2
+    (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+hJ :
+  MeasureTheory.MemLp (fun x => -deriv (fun z => sf (x.1, z)) x.2) 2
+    (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+hG :
+  MeasureTheory.MemLp (fun x => x.1 ^ 2 * sf x) ⊤
+    (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+bdd : ∀ (r : ℝ), BddAbove (Set.range fun z => |r ^ 2 * sf (r, z)|)
+lower : LowerSemicontinuous fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)
+mW : Measurable fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)
+nonW : ∀ (r : ℝ), 0 ≤ (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r
+zeroW : (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) 0 = 0
+pointW : ∀ (r z : ℝ), |r ^ 2 * sf (r, z)| ≤ (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r
+capM :
+  ∀ᵐ (r : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioi 0),
+    (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r ≤
+      (MeasureTheory.eLpNorm (fun x => x.1 ^ 2 * sf x) ⊤
+          (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+            MeasureTheory.volume)).toReal
+ig0 :
+  MeasureTheory.Integrable (fun r => (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r ^ 2 / r ^ 3)
+    (MeasureTheory.volume.restrict (Set.Ioi 0))
+bglobal :
+  ∫ (r : ℝ) in Set.Ioi 0, (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r ^ 2 / r ^ 3 ∂MeasureTheory.volume ≤
+    2 *
+        (MeasureTheory.eLpNorm (⇑sf) 2
+            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+              MeasureTheory.volume)).toReal *
+      (MeasureTheory.eLpNorm (fun x => -deriv (fun z => sf (x.1, z)) x.2) 2
+          (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+            MeasureTheory.volume)).toReal
+bglobalLam :
+  ∫ (r : ℝ) in Set.Ioi 0, (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r ^ 2 / r ^ 3 ∂MeasureTheory.volume ≤
+    2 *
+      √((MeasureTheory.eLpNorm (⇑sf) 2
+                (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                  MeasureTheory.volume)).toReal *
+            (MeasureTheory.eLpNorm (fun x => -deriv (fun z => sf (x.1, z)) x.2) 2
+                (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                  MeasureTheory.volume)).toReal) ^
+        2
+iW :
+  MeasureTheory.IntegrableOn (fun r => (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r ^ 2 / r) (Set.Ioc 0 1)
+    MeasureTheory.volume
+bW :
+  ∫ (r : ℝ) in Set.Ioc 0 1, (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r ^ 2 / r ≤
+    eps ^ 2 * (2 + Real.log K)
+partR : SchwartzMap (ℝ × ℝ) ℝ → SchwartzMap (ℝ × ℝ) ℝ :=
+  fun f => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (1, 0)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) f)
+partZ : SchwartzMap (ℝ × ℝ) ℝ → SchwartzMap (ℝ × ℝ) ℝ :=
+  fun f => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (0, 1)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) f)
+rDer : ∀ (f : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), deriv (fun t => f (t, z)) r = (partR f) (r, z)
+zDer : ∀ (f : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), deriv (fun t => f (r, t)) z = (partZ f) (r, z)
+js : SchwartzMap (ℝ × ℝ) ℝ := -partZ sf
+jfn : ⇑js = J
+jrfn : ⇑(partR js) = Jr
+jzfn : ⇑(partZ js) = Jz
+urfn : ⇑(partR su) = Ur
+vfn : ⇑(partZ su) = V
+rapid : ∀ (f : SchwartzMap (ℝ × ℝ) ℝ) (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖f x‖ ≤ C
+wL2 : ∀ (f : SchwartzMap (ℝ × ℝ) ℝ), MeasureTheory.MemLp (⇑f) 2 mu
+hJr : MeasureTheory.MemLp Jr 2 mu
+hJz : MeasureTheory.MemLp Jz 2 mu
+growR : Function.HasTemperateGrowth fun x => x.1
+rf : SchwartzMap (ℝ × ℝ) ℝ := (SchwartzMap.smulLeftCLM ℝ fun x => x.1) sf
+rfEq : ∀ (x : ℝ × ℝ), rf x = x.1 * F x
+s1 : SchwartzMap (ℝ × ℝ) ℝ := ((SchwartzMap.pairing (ContinuousLinearMap.mul ℝ ℝ)) rf) (partR su)
+s2 : SchwartzMap (ℝ × ℝ) ℝ := ((SchwartzMap.pairing (ContinuousLinearMap.mul ℝ ℝ)) rf) (partZ su)
+s1fn : ⇑s1 = p1
+s2fn : ⇑s2 = p2
+h1 : MeasureTheory.MemLp p1 2 mu
+h2 : MeasureTheory.MemLp p2 2 mu
+normSq :
+  ∀ {α : Type} [inst : MeasurableSpace α] (ν : MeasureTheory.Measure α) (f : α → ℝ),
+    MeasureTheory.MemLp f 2 ν → (MeasureTheory.eLpNorm f 2 ν).toReal ^ 2 = ∫ (x : α), f x ^ 2 ∂ν
+nNN : ∀ (f : ℝ × ℝ → ℝ), 0 ≤ n2 f
+cs :
+  ∀ (a b : ℝ × ℝ → ℝ),
+    MeasureTheory.MemLp a 2 mu →
+      MeasureTheory.MemLp b 2 mu →
+        MeasureTheory.Integrable (fun x => a x * b x) mu ∧ |∫ (x : ℝ × ℝ), a x * b x ∂mu| ≤ n2 a * n2 b
+gAE : ∀ᵐ (x : ℝ × ℝ) ∂mu, |Gamma x| ≤ eps
+p1eq : ∀ (x : ℝ × ℝ), p1 x = Gamma x * q x
+firstSq : ∫ (x : ℝ × ℝ), p1 x ^ 2 ∂mu ≤ eps ^ 2 * ∫ (x : ℝ × ℝ), q x ^ 2 ∂mu
+firstNorm : n2 p1 ≤ eps * n2 q
+b1 : n2 p1 ≤ eps * O / √8
+this : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal id
+pos0 : ∀ᵐ (r : ℝ) ∂m0, 0 < r
+sliceGrowth : ∀ (r : ℝ), Function.HasTemperateGrowth fun z => (r, z)
+sliceBound : ∀ (r : ℝ), ∃ k C, ∀ (z : ℝ), ‖z‖ ≤ C * (1 + ‖(r, z)‖) ^ k
+row2 : ∀ (r : ℝ), MeasureTheory.MemLp (fun z => p2 (r, z)) 2 MeasureTheory.volume
+S : ℝ → ℝ := fun r => ∫ (z : ℝ), p2 (r, z) ^ 2
+G : ℝ → ℝ := fun r => r * S r
+iS : MeasureTheory.Integrable S radial
+gEq : (fun r => (ENNReal.ofReal r).toReal • S r) =ᵐ[m0] G
+iG : MeasureTheory.Integrable G m0
+p2Integral : ∫ (x : ℝ × ℝ), p2 x ^ 2 ∂mu = ∫ (r : ℝ), G r ∂m0
+r : ℝ
+hr : 1 < r
+z : ℝ
+⊢ r * F (r, z) * V (r, z) = 0
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4f7606369be54900a1c15ceb0eb91fc1/Candidate.lean:634:3: error: linarith failed to find a contradiction
+weightedL2 :
+  ∀ (g : ℝ × ℝ → ℝ),
+    Continuous g →
+      (∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖g x‖ ≤ C) →
+        let m0 := MeasureTheory.volume.restrict (Set.Ioi 0);
+        let radial := m0.withDensity fun r => ENNReal.ofReal r;
+        let mu := radial.prod MeasureTheory.volume;
+        MeasureTheory.MemLp g 2 mu
+envelopeCore :
+  ∀ (sf : SchwartzMap (ℝ × ℝ) ℝ),
+    let F := ⇑sf;
+    let J := fun x => -deriv (fun z => F (x.1, z)) x.2;
+    let Gamma := fun x => x.1 ^ 2 * F x;
+    let m0 := MeasureTheory.volume.restrict (Set.Ioi 0);
+    let radial := m0.withDensity fun r => ENNReal.ofReal r;
+    let mu := radial.prod MeasureTheory.volume;
+    let W := fun r => sSup (Set.range fun z => |r ^ 2 * F (r, z)|);
+    let M := (MeasureTheory.eLpNorm Gamma ⊤ mu).toReal;
+    let nF := (MeasureTheory.eLpNorm F 2 mu).toReal;
+    let nJ := (MeasureTheory.eLpNorm J 2 mu).toReal;
+    let lam := √(nF * nJ);
+    ∀ (eps K : ℝ),
+      0 < eps →
+        eps ≤ 1 →
+          1 < K →
+            M ≤ eps →
+              lam ≤ eps * K →
+                MeasureTheory.MemLp F 2 mu ∧
+                  MeasureTheory.MemLp J 2 mu ∧
+                    MeasureTheory.MemLp Gamma ⊤ mu ∧
+                      (∀ (r : ℝ), BddAbove (Set.range fun z => |r ^ 2 * F (r, z)|)) ∧
+                        LowerSemicontinuous W ∧
+                          Measurable W ∧
+                            (∀ (r : ℝ), 0 ≤ W r) ∧
+                              W 0 = 0 ∧
+                                (∀ (r z : ℝ), |r ^ 2 * F (r, z)| ≤ W r) ∧
+                                  (∀ᵐ (r : ℝ) ∂m0, W r ≤ M) ∧
+                                    MeasureTheory.Integrable (fun r => W r ^ 2 / r ^ 3) m0 ∧
+                                      ∫ (r : ℝ), W r ^ 2 / r ^ 3 ∂m0 ≤ 2 * nF * nJ ∧
+                                        ∫ (r : ℝ), W r ^ 2 / r ^ 3 ∂m0 ≤ 2 * lam ^ 2 ∧
+                                          MeasureTheory.IntegrableOn (fun r => W r ^ 2 / r) (Set.Ioc 0 1)
+                                              MeasureTheory.volume ∧
+                                            ∫ (r : ℝ) in Set.Ioc 0 1, W r ^ 2 / r ≤ eps ^ 2 * (2 + Real.log K)
+sf su : SchwartzMap (ℝ × ℝ) ℝ
+F : ℝ × ℝ → ℝ := ⇑sf
+U : ℝ × ℝ → ℝ := ⇑su
+J : ℝ × ℝ → ℝ := fun x => -deriv (fun z => F (x.1, z)) x.2
+Jr : ℝ × ℝ → ℝ := fun x => deriv (fun r => J (r, x.2)) x.1
+Jz : ℝ × ℝ → ℝ := fun x => deriv (fun z => J (x.1, z)) x.2
+Ur : ℝ × ℝ → ℝ := fun x => deriv (fun r => U (r, x.2)) x.1
+V : ℝ × ℝ → ℝ := fun x => deriv (fun z => U (x.1, z)) x.2
+q : ℝ × ℝ → ℝ := fun x => Ur x / x.1
+Gamma : ℝ × ℝ → ℝ := fun x => x.1 ^ 2 * F x
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+radial : MeasureTheory.Measure ℝ := m0.withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+W : ℝ → ℝ := fun r => sSup (Set.range fun z => |r ^ 2 * F (r, z)|)
+M : ℝ := (MeasureTheory.eLpNorm Gamma ⊤ mu).toReal
+n2 : (ℝ × ℝ → ℝ) → ℝ := fun f => (MeasureTheory.eLpNorm f 2 mu).toReal
+lam : ℝ := √(n2 F * n2 J)
+p1 : ℝ × ℝ → ℝ := fun x => x.1 * F x * Ur x
+p2 : ℝ × ℝ → ℝ := fun x => x.1 * F x * V x
+T1 : ℝ := ∫ (x : ℝ × ℝ), p1 x * Jz x ∂mu
+T2 : ℝ := ∫ (x : ℝ × ℝ), p2 x * Jr x ∂mu
+T : ℝ := ∫ (x : ℝ × ℝ), x.1 * F x * (Jz x * Ur x - Jr x * V x) ∂mu
+eps K O c : ℝ
+heps : 0 < eps
+heps1 : eps ≤ 1
+hK : 1 < K
+hO : 0 ≤ O
+hc : 0 ≤ c
+hsupp : ∀ (x : ℝ × ℝ), 1 / 2 < x.1 → sf x = 0
+hM :
+  (MeasureTheory.eLpNorm (fun x => x.1 ^ 2 * sf x) ⊤
+        (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+          MeasureTheory.volume)).toReal ≤
+    eps
+hLam :
+  √((MeasureTheory.eLpNorm (⇑sf) 2
+            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+              MeasureTheory.volume)).toReal *
+        (MeasureTheory.eLpNorm (fun x => -deriv (fun z => sf (x.1, z)) x.2) 2
+            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+              MeasureTheory.volume)).toReal) ≤
+    eps * K
+hq :
+  MeasureTheory.MemLp (fun x => deriv (fun r => su (r, x.2)) x.1 / x.1) 2
+    (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+bq :
+  (MeasureTheory.eLpNorm (fun x => deriv (fun r => su (r, x.2)) x.1 / x.1) 2
+        (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+          MeasureTheory.volume)).toReal ≤
+    O / √8
+ht :
+  ∀ (r : ℝ),
+    0 < r →
+      MeasureTheory.MemLp (fun z => deriv (fun z => su (r, z)) z) 2 MeasureTheory.volume ∧
+        (MeasureTheory.eLpNorm (fun z => deriv (fun z => su (r, z)) z) 2 MeasureTheory.volume).toReal ≤ c * O
+hF :
+  MeasureTheory.MemLp (⇑sf) 2
+    (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+hJ :
+  MeasureTheory.MemLp (fun x => -deriv (fun z => sf (x.1, z)) x.2) 2
+    (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+hG :
+  MeasureTheory.MemLp (fun x => x.1 ^ 2 * sf x) ⊤
+    (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+bdd : ∀ (r : ℝ), BddAbove (Set.range fun z => |r ^ 2 * sf (r, z)|)
+lower : LowerSemicontinuous fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)
+mW : Measurable fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)
+nonW : ∀ (r : ℝ), 0 ≤ (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r
+zeroW : (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) 0 = 0
+pointW : ∀ (r z : ℝ), |r ^ 2 * sf (r, z)| ≤ (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r
+capM :
+  ∀ᵐ (r : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioi 0),
+    (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r ≤
+      (MeasureTheory.eLpNorm (fun x => x.1 ^ 2 * sf x) ⊤
+          (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+            MeasureTheory.volume)).toReal
+ig0 :
+  MeasureTheory.Integrable (fun r => (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r ^ 2 / r ^ 3)
+    (MeasureTheory.volume.restrict (Set.Ioi 0))
+bglobal :
+  ∫ (r : ℝ) in Set.Ioi 0, (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r ^ 2 / r ^ 3 ∂MeasureTheory.volume ≤
+    2 *
+        (MeasureTheory.eLpNorm (⇑sf) 2
+            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+              MeasureTheory.volume)).toReal *
+      (MeasureTheory.eLpNorm (fun x => -deriv (fun z => sf (x.1, z)) x.2) 2
+          (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+            MeasureTheory.volume)).toReal
+bglobalLam :
+  ∫ (r : ℝ) in Set.Ioi 0, (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r ^ 2 / r ^ 3 ∂MeasureTheory.volume ≤
+    2 *
+      √((MeasureTheory.eLpNorm (⇑sf) 2
+                (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                  MeasureTheory.volume)).toReal *
+            (MeasureTheory.eLpNorm (fun x => -deriv (fun z => sf (x.1, z)) x.2) 2
+                (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                  MeasureTheory.volume)).toReal) ^
+        2
+iW :
+  MeasureTheory.IntegrableOn (fun r => (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r ^ 2 / r) (Set.Ioc 0 1)
+    MeasureTheory.volume
+bW :
+  ∫ (r : ℝ) in Set.Ioc 0 1, (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r ^ 2 / r ≤
+    eps ^ 2 * (2 + Real.log K)
+partR : SchwartzMap (ℝ × ℝ) ℝ → SchwartzMap (ℝ × ℝ) ℝ :=
+  fun f => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (1, 0)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) f)
+partZ : SchwartzMap (ℝ × ℝ) ℝ → SchwartzMap (ℝ × ℝ) ℝ :=
+  fun f => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (0, 1)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) f)
+rDer : ∀ (f : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), deriv (fun t => f (t, z)) r = (partR f) (r, z)
+zDer : ∀ (f : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), deriv (fun t => f (r, t)) z = (partZ f) (r, z)
+js : SchwartzMap (ℝ × ℝ) ℝ := -partZ sf
+jfn : ⇑js = J
+jrfn : ⇑(partR js) = Jr
+jzfn : ⇑(partZ js) = Jz
+urfn : ⇑(partR su) = Ur
+vfn : ⇑(partZ su) = V
+rapid : ∀ (f : SchwartzMap (ℝ × ℝ) ℝ) (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖f x‖ ≤ C
+wL2 : ∀ (f : SchwartzMap (ℝ × ℝ) ℝ), MeasureTheory.MemLp (⇑f) 2 mu
+hJr : MeasureTheory.MemLp Jr 2 mu
+hJz : MeasureTheory.MemLp Jz 2 mu
+growR : Function.HasTemperateGrowth fun x => x.1
+rf : SchwartzMap (ℝ × ℝ) ℝ := (SchwartzMap.smulLeftCLM ℝ fun x => x.1) sf
+rfEq : ∀ (x : ℝ × ℝ), rf x = x.1 * F x
+s1 : SchwartzMap (ℝ × ℝ) ℝ := ((SchwartzMap.pairing (ContinuousLinearMap.mul ℝ ℝ)) rf) (partR su)
+s2 : SchwartzMap (ℝ × ℝ) ℝ := ((SchwartzMap.pairing (ContinuousLinearMap.mul ℝ ℝ)) rf) (partZ su)
+s1fn : ⇑s1 = p1
+s2fn : ⇑s2 = p2
+h1 : MeasureTheory.MemLp p1 2 mu
+h2 : MeasureTheory.MemLp p2 2 mu
+normSq :
+  ∀ {α : Type} [inst : MeasurableSpace α] (ν : MeasureTheory.Measure α) (f : α → ℝ),
+    MeasureTheory.MemLp f 2 ν → (MeasureTheory.eLpNorm f 2 ν).toReal ^ 2 = ∫ (x : α), f x ^ 2 ∂ν
+nNN : ∀ (f : ℝ × ℝ → ℝ), 0 ≤ n2 f
+cs :
+  ∀ (a b : ℝ × ℝ → ℝ),
+    MeasureTheory.MemLp a 2 mu →
+      MeasureTheory.MemLp b 2 mu →
+        MeasureTheory.Integrable (fun x => a x * b x) mu ∧ |∫ (x : ℝ × ℝ), a x * b x ∂mu| ≤ n2 a * n2 b
+gAE : ∀ᵐ (x : ℝ × ℝ) ∂mu, |Gamma x| ≤ eps
+p1eq : ∀ (x : ℝ × ℝ), p1 x = Gamma x * q x
+firstSq : ∫ (x : ℝ × ℝ), p1 x ^ 2 ∂mu ≤ eps ^ 2 * ∫ (x : ℝ × ℝ), q x ^ 2 ∂mu
+firstNorm : n2 p1 ≤ eps * n2 q
+b1 : n2 p1 ≤ eps * O / √8
+this : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal id
+pos0 : ∀ᵐ (r : ℝ) ∂m0, 0 < r
+sliceGrowth : ∀ (r : ℝ), Function.HasTemperateGrowth fun z => (r, z)
+sliceBound : ∀ (r : ℝ), ∃ k C, ∀ (z : ℝ), ‖z‖ ≤ C * (1 + ‖(r, z)‖) ^ k
+row2 : ∀ (r : ℝ), MeasureTheory.MemLp (fun z => p2 (r, z)) 2 MeasureTheory.volume
+S : ℝ → ℝ := fun r => ∫ (z : ℝ), p2 (r, z) ^ 2
+G : ℝ → ℝ := fun r => r * S r
+iS : MeasureTheory.Integrable S radial
+gEq : (fun r => (ENNReal.ofReal r).toReal • S r) =ᵐ[m0] G
+iG : MeasureTheory.Integrable G m0
+p2Integral : ∫ (x : ℝ × ℝ), p2 x ^ 2 ∂mu = ∫ (r : ℝ), G r ∂m0
+vanishG : ∀ (r : ℝ), 1 < r → G r = 0
+lowSub : Set.Ioc 0 1 ⊆ Set.Ioi 0
+restrictEq : m0.restrict (Set.Ioc 0 1) = MeasureTheory.volume.restrict (Set.Ioc 0 1)
+iGOn : MeasureTheory.IntegrableOn G (Set.Ioi 0) MeasureTheory.volume
+iCut : MeasureTheory.IntegrableOn G (Set.Ioc 0 1) MeasureTheory.volume
+cutEq : ∫ (r : ℝ), G r ∂m0 = ∫ (r : ℝ) in Set.Ioc 0 1, G r
+gBound : ∀ r ∈ Set.Ioc 0 1, G r ≤ (c * O) ^ 2 * (W r ^ 2 / r)
+totalSq : ∫ (x : ℝ × ℝ), p2 x ^ 2 ∂mu ≤ (c * O) ^ 2 * eps ^ 2 * (2 + Real.log K)
+lpos : 0 ≤ 2 + Real.log K
+b2 : n2 p2 ≤ eps * c * O * √(2 + Real.log K)
+i1 : MeasureTheory.Integrable (fun x => p1 x * Jz x) mu
+bt1 : |∫ (x : ℝ × ℝ), p1 x * Jz x ∂mu| ≤ n2 p1 * n2 Jz
+i2 : MeasureTheory.Integrable (fun x => p2 x * Jr x) mu
+bt2 : |∫ (x : ℝ × ℝ), p2 x * Jr x ∂mu| ≤ n2 p2 * n2 Jr
+intFn : (fun x => x.1 * F x * (Jz x * Ur x - Jr x * V x)) = fun x => p1 x * Jz x - p2 x * Jr x
+iT : MeasureTheory.Integrable (fun x => x.1 * F x * (Jz x * Ur x - Jr x * V x)) mu
+splitT : T = T1 - T2
+bT1 : |T1| ≤ eps * O / √8 * n2 Jz
+bT2 : |T2| ≤ eps * c * O * √(2 + Real.log K) * n2 Jr
+hh : ∀ (c : ℝ), |T1 - c| ≤ |T1 - T2| + |T2 - c|
+a✝ : eps * O * (n2 Jz / √8 + c * √(2 + Real.log K) * n2 Jr) < |T1 - T2|
+⊢ False
+failed
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4f7606369be54900a1c15ceb0eb91fc1/Candidate.lean:640:3: error: linarith failed to find a contradiction
+weightedL2 :
+  ∀ (g : ℝ × ℝ → ℝ),
+    Continuous g →
+      (∀ (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖g x‖ ≤ C) →
+        let m0 := MeasureTheory.volume.restrict (Set.Ioi 0);
+        let radial := m0.withDensity fun r => ENNReal.ofReal r;
+        let mu := radial.prod MeasureTheory.volume;
+        MeasureTheory.MemLp g 2 mu
+envelopeCore :
+  ∀ (sf : SchwartzMap (ℝ × ℝ) ℝ),
+    let F := ⇑sf;
+    let J := fun x => -deriv (fun z => F (x.1, z)) x.2;
+    let Gamma := fun x => x.1 ^ 2 * F x;
+    let m0 := MeasureTheory.volume.restrict (Set.Ioi 0);
+    let radial := m0.withDensity fun r => ENNReal.ofReal r;
+    let mu := radial.prod MeasureTheory.volume;
+    let W := fun r => sSup (Set.range fun z => |r ^ 2 * F (r, z)|);
+    let M := (MeasureTheory.eLpNorm Gamma ⊤ mu).toReal;
+    let nF := (MeasureTheory.eLpNorm F 2 mu).toReal;
+    let nJ := (MeasureTheory.eLpNorm J 2 mu).toReal;
+    let lam := √(nF * nJ);
+    ∀ (eps K : ℝ),
+      0 < eps →
+        eps ≤ 1 →
+          1 < K →
+            M ≤ eps →
+              lam ≤ eps * K →
+                MeasureTheory.MemLp F 2 mu ∧
+                  MeasureTheory.MemLp J 2 mu ∧
+                    MeasureTheory.MemLp Gamma ⊤ mu ∧
+                      (∀ (r : ℝ), BddAbove (Set.range fun z => |r ^ 2 * F (r, z)|)) ∧
+                        LowerSemicontinuous W ∧
+                          Measurable W ∧
+                            (∀ (r : ℝ), 0 ≤ W r) ∧
+                              W 0 = 0 ∧
+                                (∀ (r z : ℝ), |r ^ 2 * F (r, z)| ≤ W r) ∧
+                                  (∀ᵐ (r : ℝ) ∂m0, W r ≤ M) ∧
+                                    MeasureTheory.Integrable (fun r => W r ^ 2 / r ^ 3) m0 ∧
+                                      ∫ (r : ℝ), W r ^ 2 / r ^ 3 ∂m0 ≤ 2 * nF * nJ ∧
+                                        ∫ (r : ℝ), W r ^ 2 / r ^ 3 ∂m0 ≤ 2 * lam ^ 2 ∧
+                                          MeasureTheory.IntegrableOn (fun r => W r ^ 2 / r) (Set.Ioc 0 1)
+                                              MeasureTheory.volume ∧
+                                            ∫ (r : ℝ) in Set.Ioc 0 1, W r ^ 2 / r ≤ eps ^ 2 * (2 + Real.log K)
+sf su : SchwartzMap (ℝ × ℝ) ℝ
+F : ℝ × ℝ → ℝ := ⇑sf
+U : ℝ × ℝ → ℝ := ⇑su
+J : ℝ × ℝ → ℝ := fun x => -deriv (fun z => F (x.1, z)) x.2
+Jr : ℝ × ℝ → ℝ := fun x => deriv (fun r => J (r, x.2)) x.1
+Jz : ℝ × ℝ → ℝ := fun x => deriv (fun z => J (x.1, z)) x.2
+Ur : ℝ × ℝ → ℝ := fun x => deriv (fun r => U (r, x.2)) x.1
+V : ℝ × ℝ → ℝ := fun x => deriv (fun z => U (x.1, z)) x.2
+q : ℝ × ℝ → ℝ := fun x => Ur x / x.1
+Gamma : ℝ × ℝ → ℝ := fun x => x.1 ^ 2 * F x
+m0 : MeasureTheory.Measure ℝ := MeasureTheory.volume.restrict (Set.Ioi 0)
+radial : MeasureTheory.Measure ℝ := m0.withDensity fun r => ENNReal.ofReal r
+mu : MeasureTheory.Measure (ℝ × ℝ) := radial.prod MeasureTheory.volume
+W : ℝ → ℝ := fun r => sSup (Set.range fun z => |r ^ 2 * F (r, z)|)
+M : ℝ := (MeasureTheory.eLpNorm Gamma ⊤ mu).toReal
+n2 : (ℝ × ℝ → ℝ) → ℝ := fun f => (MeasureTheory.eLpNorm f 2 mu).toReal
+lam : ℝ := √(n2 F * n2 J)
+p1 : ℝ × ℝ → ℝ := fun x => x.1 * F x * Ur x
+p2 : ℝ × ℝ → ℝ := fun x => x.1 * F x * V x
+T1 : ℝ := ∫ (x : ℝ × ℝ), p1 x * Jz x ∂mu
+T2 : ℝ := ∫ (x : ℝ × ℝ), p2 x * Jr x ∂mu
+T : ℝ := ∫ (x : ℝ × ℝ), x.1 * F x * (Jz x * Ur x - Jr x * V x) ∂mu
+eps K O c : ℝ
+heps : 0 < eps
+heps1 : eps ≤ 1
+hK : 1 < K
+hO : 0 ≤ O
+hc : 0 ≤ c
+hsupp : ∀ (x : ℝ × ℝ), 1 / 2 < x.1 → sf x = 0
+hM :
+  (MeasureTheory.eLpNorm (fun x => x.1 ^ 2 * sf x) ⊤
+        (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+          MeasureTheory.volume)).toReal ≤
+    eps
+hLam :
+  √((MeasureTheory.eLpNorm (⇑sf) 2
+            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+              MeasureTheory.volume)).toReal *
+        (MeasureTheory.eLpNorm (fun x => -deriv (fun z => sf (x.1, z)) x.2) 2
+            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+              MeasureTheory.volume)).toReal) ≤
+    eps * K
+hq :
+  MeasureTheory.MemLp (fun x => deriv (fun r => su (r, x.2)) x.1 / x.1) 2
+    (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+bq :
+  (MeasureTheory.eLpNorm (fun x => deriv (fun r => su (r, x.2)) x.1 / x.1) 2
+        (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+          MeasureTheory.volume)).toReal ≤
+    O / √8
+ht :
+  ∀ (r : ℝ),
+    0 < r →
+      MeasureTheory.MemLp (fun z => deriv (fun z => su (r, z)) z) 2 MeasureTheory.volume ∧
+        (MeasureTheory.eLpNorm (fun z => deriv (fun z => su (r, z)) z) 2 MeasureTheory.volume).toReal ≤ c * O
+hF :
+  MeasureTheory.MemLp (⇑sf) 2
+    (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+hJ :
+  MeasureTheory.MemLp (fun x => -deriv (fun z => sf (x.1, z)) x.2) 2
+    (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+hG :
+  MeasureTheory.MemLp (fun x => x.1 ^ 2 * sf x) ⊤
+    (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod MeasureTheory.volume)
+bdd : ∀ (r : ℝ), BddAbove (Set.range fun z => |r ^ 2 * sf (r, z)|)
+lower : LowerSemicontinuous fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)
+mW : Measurable fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)
+nonW : ∀ (r : ℝ), 0 ≤ (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r
+zeroW : (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) 0 = 0
+pointW : ∀ (r z : ℝ), |r ^ 2 * sf (r, z)| ≤ (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r
+capM :
+  ∀ᵐ (r : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioi 0),
+    (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r ≤
+      (MeasureTheory.eLpNorm (fun x => x.1 ^ 2 * sf x) ⊤
+          (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+            MeasureTheory.volume)).toReal
+ig0 :
+  MeasureTheory.Integrable (fun r => (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r ^ 2 / r ^ 3)
+    (MeasureTheory.volume.restrict (Set.Ioi 0))
+bglobal :
+  ∫ (r : ℝ) in Set.Ioi 0, (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r ^ 2 / r ^ 3 ∂MeasureTheory.volume ≤
+    2 *
+        (MeasureTheory.eLpNorm (⇑sf) 2
+            (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+              MeasureTheory.volume)).toReal *
+      (MeasureTheory.eLpNorm (fun x => -deriv (fun z => sf (x.1, z)) x.2) 2
+          (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+            MeasureTheory.volume)).toReal
+bglobalLam :
+  ∫ (r : ℝ) in Set.Ioi 0, (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r ^ 2 / r ^ 3 ∂MeasureTheory.volume ≤
+    2 *
+      √((MeasureTheory.eLpNorm (⇑sf) 2
+                (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                  MeasureTheory.volume)).toReal *
+            (MeasureTheory.eLpNorm (fun x => -deriv (fun z => sf (x.1, z)) x.2) 2
+                (((MeasureTheory.volume.restrict (Set.Ioi 0)).withDensity fun r => ENNReal.ofReal r).prod
+                  MeasureTheory.volume)).toReal) ^
+        2
+iW :
+  MeasureTheory.IntegrableOn (fun r => (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r ^ 2 / r) (Set.Ioc 0 1)
+    MeasureTheory.volume
+bW :
+  ∫ (r : ℝ) in Set.Ioc 0 1, (fun r => sSup (Set.range fun z => |r ^ 2 * sf (r, z)|)) r ^ 2 / r ≤
+    eps ^ 2 * (2 + Real.log K)
+partR : SchwartzMap (ℝ × ℝ) ℝ → SchwartzMap (ℝ × ℝ) ℝ :=
+  fun f => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (1, 0)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) f)
+partZ : SchwartzMap (ℝ × ℝ) ℝ → SchwartzMap (ℝ × ℝ) ℝ :=
+  fun f => (SchwartzMap.evalCLM ℝ (ℝ × ℝ) ℝ (0, 1)) ((SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℝ) f)
+rDer : ∀ (f : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), deriv (fun t => f (t, z)) r = (partR f) (r, z)
+zDer : ∀ (f : SchwartzMap (ℝ × ℝ) ℝ) (r z : ℝ), deriv (fun t => f (r, t)) z = (partZ f) (r, z)
+js : SchwartzMap (ℝ × ℝ) ℝ := -partZ sf
+jfn : ⇑js = J
+jrfn : ⇑(partR js) = Jr
+jzfn : ⇑(partZ js) = Jz
+urfn : ⇑(partR su) = Ur
+vfn : ⇑(partZ su) = V
+rapid : ∀ (f : SchwartzMap (ℝ × ℝ) ℝ) (k : ℕ), ∃ C, 0 ≤ C ∧ ∀ (x : ℝ × ℝ), ‖x‖ ^ k * ‖f x‖ ≤ C
+wL2 : ∀ (f : SchwartzMap (ℝ × ℝ) ℝ), MeasureTheory.MemLp (⇑f) 2 mu
+hJr : MeasureTheory.MemLp Jr 2 mu
+hJz : MeasureTheory.MemLp Jz 2 mu
+growR : Function.HasTemperateGrowth fun x => x.1
+rf : SchwartzMap (ℝ × ℝ) ℝ := (SchwartzMap.smulLeftCLM ℝ fun x => x.1) sf
+rfEq : ∀ (x : ℝ × ℝ), rf x = x.1 * F x
+s1 : SchwartzMap (ℝ × ℝ) ℝ := ((SchwartzMap.pairing (ContinuousLinearMap.mul ℝ ℝ)) rf) (partR su)
+s2 : SchwartzMap (ℝ × ℝ) ℝ := ((SchwartzMap.pairing (ContinuousLinearMap.mul ℝ ℝ)) rf) (partZ su)
+s1fn : ⇑s1 = p1
+s2fn : ⇑s2 = p2
+h1 : MeasureTheory.MemLp p1 2 mu
+h2 : MeasureTheory.MemLp p2 2 mu
+normSq :
+  ∀ {α : Type} [inst : MeasurableSpace α] (ν : MeasureTheory.Measure α) (f : α → ℝ),
+    MeasureTheory.MemLp f 2 ν → (MeasureTheory.eLpNorm f 2 ν).toReal ^ 2 = ∫ (x : α), f x ^ 2 ∂ν
+nNN : ∀ (f : ℝ × ℝ → ℝ), 0 ≤ n2 f
+cs :
+  ∀ (a b : ℝ × ℝ → ℝ),
+    MeasureTheory.MemLp a 2 mu →
+      MeasureTheory.MemLp b 2 mu →
+        MeasureTheory.Integrable (fun x => a x * b x) mu ∧ |∫ (x : ℝ × ℝ), a x * b x ∂mu| ≤ n2 a * n2 b
+gAE : ∀ᵐ (x : ℝ × ℝ) ∂mu, |Gamma x| ≤ eps
+p1eq : ∀ (x : ℝ × ℝ), p1 x = Gamma x * q x
+firstSq : ∫ (x : ℝ × ℝ), p1 x ^ 2 ∂mu ≤ eps ^ 2 * ∫ (x : ℝ × ℝ), q x ^ 2 ∂mu
+firstNorm : n2 p1 ≤ eps * n2 q
+b1 : n2 p1 ≤ eps * O / √8
+this : MeasureTheory.SigmaFinite radial := MeasureTheory.SigmaFinite.withDensity_ofReal id
+pos0 : ∀ᵐ (r : ℝ) ∂m0, 0 < r
+sliceGrowth : ∀ (r : ℝ), Function.HasTemperateGrowth fun z => (r, z)
+sliceBound : ∀ (r : ℝ), ∃ k C, ∀ (z : ℝ), ‖z‖ ≤ C * (1 + ‖(r, z)‖) ^ k
+row2 : ∀ (r : ℝ), MeasureTheory.MemLp (fun z => p2 (r, z)) 2 MeasureTheory.volume
+S : ℝ → ℝ := fun r => ∫ (z : ℝ), p2 (r, z) ^ 2
+G : ℝ → ℝ := fun r => r * S r
+iS : MeasureTheory.Integrable S radial
+gEq : (fun r => (ENNReal.ofReal r).toReal • S r) =ᵐ[m0] G
+iG : MeasureTheory.Integrable G m0
+p2Integral : ∫ (x : ℝ × ℝ), p2 x ^ 2 ∂mu = ∫ (r : ℝ), G r ∂m0
+vanishG : ∀ (r : ℝ), 1 < r → G r = 0
+lowSub : Set.Ioc 0 1 ⊆ Set.Ioi 0
+restrictEq : m0.restrict (Set.Ioc 0 1) = MeasureTheory.volume.restrict (Set.Ioc 0 1)
+iGOn : MeasureTheory.IntegrableOn G (Set.Ioi 0) MeasureTheory.volume
+iCut : MeasureTheory.IntegrableOn G (Set.Ioc 0 1) MeasureTheory.volume
+cutEq : ∫ (r : ℝ), G r ∂m0 = ∫ (r : ℝ) in Set.Ioc 0 1, G r
+gBound : ∀ r ∈ Set.Ioc 0 1, G r ≤ (c * O) ^ 2 * (W r ^ 2 / r)
+totalSq : ∫ (x : ℝ × ℝ), p2 x ^ 2 ∂mu ≤ (c * O) ^ 2 * eps ^ 2 * (2 + Real.log K)
+lpos : 0 ≤ 2 + Real.log K
+b2 : n2 p2 ≤ eps * c * O * √(2 + Real.log K)
+i1 : MeasureTheory.Integrable (fun x => p1 x * Jz x) mu
+bt1 : |∫ (x : ℝ × ℝ), p1 x * Jz x ∂mu| ≤ n2 p1 * n2 Jz
+i2 : MeasureTheory.Integrable (fun x => p2 x * Jr x) mu
+bt2 : |∫ (x : ℝ × ℝ), p2 x * Jr x ∂mu| ≤ n2 p2 * n2 Jr
+intFn : (fun x => x.1 * F x * (Jz x * Ur x - Jr x * V x)) = fun x => p1 x * Jz x - p2 x * Jr x
+iT : MeasureTheory.Integrable (fun x => x.1 * F x * (Jz x * Ur x - Jr x * V x)) mu
+splitT : T = T1 - T2
+bT1 : |T1| ≤ eps * O / √8 * n2 Jz
+bT2 : |T2| ≤ eps * c * O * √(2 + Real.log K) * n2 Jr
+bT : |T| ≤ eps * O * (n2 Jz / √8 + 1 / √2 * √(2 + Real.log K) * n2 Jr)
+ce : c = 1 / √2
+se : √((2 + Real.log K) / 2) = √(2 + Real.log K) / √2
+a✝ : eps * (√(2 + Real.log K) / √2 * n2 Jr + n2 Jz / √8) * O < |T|
+⊢ False
+failed
+/local/brk/experiments/platform-recovery-20261207/branch-data/artifacts/attempt_4f7606369be54900a1c15ceb0eb91fc1/Candidate.lean:486:14: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hx, Real.norm_eq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
