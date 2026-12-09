@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "base_main": "d1def609095e320cef87eda70e65a9d130be2916",
+  "inputs": {
+    "files": [
+      {
+        "name": "M23_v1.6_中文冻结候选.pdf",
+        "bytes": 922768,
+        "sha256": "dc87e16125863a53a6976b8d54be078f125642b9641a747edf7ffb7db3699e0a"
+      },
+      {
+        "name": "M23_v1.6_冻结与复现报告.md",
+        "bytes": 2745,
+        "sha256": "3fcd2af145c71deecbcb6b5a4c347044f278fc6fa83f9b46f95906843a4aeff7"
+      },
+      {
+        "name": "已粘贴的文本.txt",
+        "bytes": 13029,
+        "sha256": "fd6c2b792589c82454783804ccdee08c8c930a091b56d90402e84be42eafce24"
+      }
+    ],
+    "pdf_pages": 21,
+    "attachments": [
+      {
+        "name": "M23_v1.6_reproducibility.zip",
+        "bytes": 391785,
+        "sha256": "c986244871a15d9b47de020e4c8adfdbabfa7935e4b1da2013d82c42d590487c",
+        "files": 69
+      }
+    ]
+  },
+  "input_access": "User-provided local Chinese PDF, freeze report, and pasted handoff advice. No full private PDF, ZIP, manuscript text, or chat copied to Git. The four linked library handoff files were not separately obtained.",
+  "reproduction": {
+    "date": "2026-12-09",
+    "timezone": "Asia/Shanghai",
+    "manifest_files_verified": 68,
+    "offline_commands": [
+      {
+        "command": "reproduce",
+        "exit_code": 0,
+        "raw_bytes_equal": false,
+        "equal_after_CRLF_to_LF": true,
+        "actual_sha256": "f993503aa430701387bdf1624cbcbbfb1b851be67065f4447de9f0523df28d49",
+        "archive_sha256": "b8d10be4965049d1381b3110505ec8089bdcd3dd094c498bcd7be215583d9da9"
+      },
+      {
+        "command": "revision_check",
+        "exit_code": 0,
+        "raw_bytes_equal": false,
+        "equal_after_CRLF_to_LF": true,
+        "actual_sha256": "56760e229badf753eb6badd6295cef67c8ccf2664bf573999b17fb941a738a5a",
+        "archive_sha256": "724cb10140b5fcfe453e6bab0279515b055388d56e13f5493d255599432e873b"
+      },
+      {
+        "command": "stage2_check",
+        "exit_code": 0,
+        "raw_bytes_equal": false,
+        "equal_after_CRLF_to_LF": true,
+        "actual_sha256": "b71b86b50e3a5aa9cb7091a236ce1f9e83ed7b118670cc0e29d2e77abf980263",
+        "archive_sha256": "5a36cf0a96025abe3b9fbe5eafb0952bbd10793450f6e96c8c69a5775625490c"
+      },
+      {
+        "command": "stage3_check",
+        "exit_code": 0,
+        "raw_bytes_equal": false,
+        "equal_after_CRLF_to_LF": true,
+        "actual_sha256": "a0a6aac26218aafc10096127934d234529978bbcc5f201091091b2979c9585c0",
+        "archive_sha256": "e6c478c038878e219d959cf5ac7dcbddc23bf1a2807af83ae5c0a0c1541eafdb"
+      },
+      {
+        "command": "fieldcheck",
+        "exit_code": 0,
+        "raw_bytes_equal": false,
+        "equal_after_CRLF_to_LF": true,
+        "actual_sha256": "e9f1afc5876329edbd7ab062022ac7573a352a2eebc8c85de2a91724f54b030e",
+        "archive_sha256": "962771de55ac61d78c5da0623d6f3805bf4835683db0c04687def8d87149cc9d"
+      },
+      {
+        "command": "stage4_check",
+        "exit_code": 0,
+        "raw_bytes_equal": false,
+        "equal_after_CRLF_to_LF": true,
+        "actual_sha256": "daceaf4804bf7f295cc879516ca7a089a8872986a80a4b2888a2c95204a2ddcc",
+        "archive_sha256": "62ed4f5c43e820000e56df0350027300d7c144f6c8c3b4efab2b47d0035e97c2"
+      },
+      {
+        "command": "stage5_check",
+        "exit_code": 0,
+        "raw_bytes_equal": false,
+        "equal_after_CRLF_to_LF": true,
+        "actual_sha256": "36b837bc6bb899ac42395eed8e8249254dc0de9a494b874bcf56e7d645f0068b",
+        "archive_sha256": "0ab2d69d9a10f98dc12daa3464569ca8855713978130e4ab0183ed2fbc15d64a"
+      },
+      {
+        "command": "holdout",
+        "exit_code": 0,
+        "raw_bytes_equal": false,
+        "equal_after_CRLF_to_LF": true,
+        "actual_sha256": "46498563667b02311824ab11576594ec5854d94960a54767d36eaf71a316c1f1",
+        "archive_sha256": "63ba2e22e86f8a367a0edac8d2216d182c8b8663ffdbc9529033fe257bade59a"
+      }
+    ],
+    "all_normalized_outputs_equal": true,
+    "network_modes_invoked": false,
+    "source_reenumeration_performed": false,
+    "full_paper_Lean_certification": false,
+    "runner_observation": "run_checks.py prints output differs without forcing a failure; this review separately asserts normalized equality for all eight results",
+    "evidence_level": "AI-assisted local rerun and source/proof review, not external independent replication or peer review"
+  },
+  "research": {
+    "id": "NS_INTERACTION_DEV_V01",
+    "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+    "contract": "4a3ce246aadf243db2764871c13eeb5270b4f9b2570a8d9ab810668382586bf5",
+    "production_scope": "Normalized periodic smooth instantaneous fields; no global NS theorem or original NS history imported",
+    "production_payments": 0,
+    "production_verified_results": 0,
+    "original_service_history_restored": false,
+    "lifetime_charged_cpu": null
+  },
+  "checked_existing_certificates": [
+    {
+      "id": "lean_728622a196b442be9f157479fe76de53",
+      "state": "verified-lemma",
+      "current_at_review": true,
+      "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+      "actual_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "lean_e04b2207b2644a8380b9e722923e9f9c",
+      "state": "verified-lemma",
+      "current_at_review": true,
+      "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+      "actual_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "lean_0542ffdfd11c473e89aab92ad77a43f1",
+      "state": "verified-lemma",
+      "current_at_review": true,
+      "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+      "actual_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "lean_5302f32bb2ba456d977da889fc923ed3",
+      "state": "verified-lemma",
+      "current_at_review": true,
+      "formal_scope": "independent proposed mathematical proposition only; no existing consumer/debt replacement",
+      "actual_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "new_Lean_tasks": 0,
+  "new_mathematical_settlements": 0,
+  "review_status": "internal AI-assisted source review, conditional algebra and local offline rerun; not external peer review or originality determination"
+}
