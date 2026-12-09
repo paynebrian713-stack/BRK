@@ -1,0 +1,8 @@
+{
+  "imports": [
+    "Mathlib.Analysis.InnerProductSpace.Basic",
+    "Mathlib.Tactic.Ring"
+  ],
+  "kind": "lean_goal",
+  "term": "∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x o a b q c : E),\n  inner ℝ x c = 0 → inner ℝ o a = 0 →\n  ‖o + (a + b) + q + c‖ ^ 2 - ‖x + (o + (a + b) + q + c)‖ ^ 2 =\n    ‖o‖ ^ 2 + ‖a + b‖ ^ 2 +\n      2 * inner ℝ (o + (a + b)) q + ‖q‖ ^ 2 - ‖x + (o + (a + b) + q)‖ ^ 2"
+}
