@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "id": "14-per-round-is-not-finite-total",
+  "evidence_level": "retrospective source records plus manually declared uses",
+  "before": {
+    "target": {
+      "file": "S_target.json"
+    },
+    "evidence": {
+      "file": "archived_live_evidence.json",
+      "selector": [
+        "entries",
+        1
+      ]
+    },
+    "evidence_target": {
+      "file": "S_target.json"
+    },
+    "use": {
+      "consumer": "NS129 exact radial input proposition",
+      "assumptions": "all hypotheses inside the saved target",
+      "quantifiers": "the exact target term, including all parameters and implications",
+      "history": "independent mathematical proposition; no real PDE trajectory binding",
+      "probability": "not a probability theorem",
+      "resource_rule": "logical results reusable; no physical payment",
+      "guarantee": {
+        "kind": "per_round_cost",
+        "horizon": "each finite round"
+      }
+    },
+    "trust_policy": {
+      "basis": "archived receipt policy, not live recognition"
+    },
+    "execution_policy": {
+      "mode": "continuous-research",
+      "cumulative_limits_enforced": false,
+      "cumulative_limits": {
+        "task_attempts": null,
+        "batch_cpu": null
+      }
+    },
+    "dependencies": {
+      "saved-target": "S_target.json",
+      "saved-receipt": "archived_live_evidence.json"
+    }
+  },
+  "after": {
+    "target": {
+      "file": "S_target.json"
+    },
+    "evidence": {
+      "file": "archived_live_evidence.json",
+      "selector": [
+        "entries",
+        1
+      ]
+    },
+    "evidence_target": {
+      "file": "S_target.json"
+    },
+    "use": {
+      "consumer": "NS129 exact radial input proposition",
+      "assumptions": "all hypotheses inside the saved target",
+      "quantifiers": "the exact target term, including all parameters and implications",
+      "history": "independent mathematical proposition; no real PDE trajectory binding",
+      "probability": "not a probability theorem",
+      "resource_rule": "logical results reusable; no physical payment",
+      "guarantee": {
+        "kind": "finite_lifecycle_cost",
+        "horizon": "infinite"
+      }
+    },
+    "trust_policy": {
+      "basis": "archived receipt policy, not live recognition"
+    },
+    "execution_policy": {
+      "mode": "continuous-research",
+      "cumulative_limits_enforced": false,
+      "cumulative_limits": {
+        "task_attempts": null,
+        "batch_cpu": null
+      }
+    },
+    "dependencies": {
+      "saved-target": "S_target.json",
+      "saved-receipt": "archived_live_evidence.json"
+    }
+  },
+  "coverage": {
+    "basis": "saved exact target and receipt metadata",
+    "uncovered": [
+      "full transitive proof DAG not extracted",
+      "current service policy and complete history unavailable"
+    ]
+  },
+  "context_at_preview": {
+    "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+    "consumer_version": "NS129-independent",
+    "trust_policy": "archived",
+    "execution_policy": "continuous-research",
+    "authorization_epoch": "declared-local-1",
+    "declared_delegations": []
+  },
+  "actions": [
+    "save_candidate",
+    "explore",
+    "reuse_archival_record",
+    "claim_current_acceptance"
+  ],
+  "costs": [
+    {
+      "kind": "upper_bound",
+      "value": "1",
+      "unit": "resource units per round",
+      "basis": "known synthetic one-unit-per-round model; not a lifecycle bound"
+    }
+  ]
+}
