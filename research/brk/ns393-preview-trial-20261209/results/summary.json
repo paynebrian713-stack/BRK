@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "01-exact-conditional-reuse",
+      "CLI_exit_code": 0,
+      "CLI_wall_seconds": 0.1959120000101393,
+      "baseline": {
+        "target_changed": false,
+        "declared_evidence_target_matches_proposed_target": true,
+        "authority": "direct JSON object equality only; human source interpretation remains BASELINE.md"
+      },
+      "preview_classification": "same-declared-evidence-target-in-listed-footprint",
+      "routes": {
+        "save_candidate": "EXECUTE",
+        "explore": "PROBE",
+        "reuse_archival_record": "EXECUTE",
+        "claim_current_acceptance": "BLOCK"
+      },
+      "additional_independent_tool_discovery_established": false,
+      "manual_interpretation_required": true
+    },
+    {
+      "case": "02-actual-NS-application",
+      "CLI_exit_code": 0,
+      "CLI_wall_seconds": 0.13805510000383947,
+      "baseline": {
+        "target_changed": true,
+        "declared_evidence_target_matches_proposed_target": false,
+        "authority": "direct JSON object equality only; human source interpretation remains BASELINE.md"
+      },
+      "preview_classification": "different-declared-evidence-target; bridge-or-new-proof-needed",
+      "routes": {
+        "save_candidate": "EXECUTE",
+        "explore": "PROBE",
+        "reuse_archival_record": "PROBE",
+        "claim_current_acceptance": "BLOCK"
+      },
+      "additional_independent_tool_discovery_established": false,
+      "manual_interpretation_required": true
+    },
+    {
+      "case": "03-hindsight-to-online-upgrade",
+      "CLI_exit_code": 0,
+      "CLI_wall_seconds": 0.1554550000000745,
+      "baseline": {
+        "target_changed": true,
+        "declared_evidence_target_matches_proposed_target": false,
+        "authority": "direct JSON object equality only; human source interpretation remains BASELINE.md"
+      },
+      "preview_classification": "different-declared-evidence-target; bridge-or-new-proof-needed",
+      "routes": {
+        "save_candidate": "EXECUTE",
+        "explore": "PROBE",
+        "reuse_archival_record": "PROBE",
+        "claim_current_acceptance": "BLOCK"
+      },
+      "additional_independent_tool_discovery_established": false,
+      "manual_interpretation_required": true
+    },
+    {
+      "case": "04-delete-remaining-cross",
+      "CLI_exit_code": 0,
+      "CLI_wall_seconds": 0.15022930000850465,
+      "baseline": {
+        "target_changed": true,
+        "declared_evidence_target_matches_proposed_target": false,
+        "authority": "direct JSON object equality only; human source interpretation remains BASELINE.md"
+      },
+      "preview_classification": "different-declared-evidence-target; bridge-or-new-proof-needed",
+      "routes": {
+        "save_candidate": "EXECUTE",
+        "explore": "PROBE",
+        "reuse_archival_record": "PROBE",
+        "claim_current_acceptance": "BLOCK"
+      },
+      "additional_independent_tool_discovery_established": false,
+      "manual_interpretation_required": true
+    }
+  ],
+  "finite_grid_checks": 2187,
+  "unchanged_input_files": 23,
+  "inputs_byte_identical": true,
+  "preview_algorithm_changed": false,
+  "production_registry_changed": false,
+  "MCP_submission_or_Lean_runs": 0,
+  "model_API_calls": 0,
+  "CLI_wall_seconds": 0.6396514000225579,
+  "coordinator_user_and_system_CPU_seconds": 0.421875,
+  "child_CPU_seconds": null,
+  "total_wall_seconds": 0.999867800011998,
+  "human_annotation_time": null,
+  "retest_savings_established": false,
+  "additional_math_error_detection_established": false,
+  "same_evidence_target_comparison_agrees": true,
+  "comparison_scope": "known source transition and manual annotations; not blind or independent human evaluation"
+}
