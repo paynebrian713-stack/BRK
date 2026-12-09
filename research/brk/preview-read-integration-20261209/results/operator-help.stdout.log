@@ -1,0 +1,14 @@
+usage: mount_preview.py [-h] --base-broker BASE_BROKER
+                        --expected-broker-sha256 EXPECTED_BROKER_SHA256
+                        --bundle BUNDLE
+
+Operator entry point: attach the read adapter without rewriting the base
+broker. Only reviewed host code is loaded. This command is not exposed as an
+MCP tool. The base broker still performs its original data, history, policy
+and OS checks.
+
+options:
+  -h, --help            show this help message and exit
+  --base-broker BASE_BROKER
+  --expected-broker-sha256 EXPECTED_BROKER_SHA256
+  --bundle BUNDLE
