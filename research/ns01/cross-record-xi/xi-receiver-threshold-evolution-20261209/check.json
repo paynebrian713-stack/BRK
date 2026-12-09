@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-09",
+  "base_main": "1c927fc8a54f4b99e84e98f1e30d73e00ece2029",
+  "classification": "retrospective symbolic checks and non-interval diagnostics",
+  "passed": true,
+  "named_checks": 38,
+  "strict_analytic_margins": {
+    "R_half": "beta > (3*pi/160)*L^2*k^4",
+    "R_two": "beta < -(99*pi/100)*L^2*k^4",
+    "both_complete_work": "W(0,t)=-(S/2)t^2+o(t^2), S>0"
+  },
+  "checks": [
+    {
+      "name": "actual swirl equation gives D_b F=-2UF",
+      "passed": true
+    },
+    {
+      "name": "actual squared swirl gives both dissipation and compression",
+      "passed": true
+    },
+    {
+      "name": "actual quartic receiver has no hard-threshold measure",
+      "passed": true
+    },
+    {
+      "name": "normalized quartic receiver retains both compensation terms",
+      "passed": true
+    },
+    {
+      "name": "smooth convex chain has minus beta'' times spatial gradient square",
+      "passed": true
+    },
+    {
+      "name": "extra two-over-r drift has no additional convex defect",
+      "passed": true
+    },
+    {
+      "name": "receiver axial derivative retains true drift commutator",
+      "passed": true
+    },
+    {
+      "name": "Delta5 physical-measure adjoint is Lminus1",
+      "passed": true
+    },
+    {
+      "name": "Newton source velocity is physically divergence free",
+      "passed": true
+    },
+    {
+      "name": "Newton source velocity has exactly normalized vorticity AP",
+      "passed": true
+    },
+    {
+      "name": "readout spatial integration-by-parts keeps minus radial velocity",
+      "passed": true
+    },
+    {
+      "name": "negative receiver defect enters J derivative with plus vr",
+      "passed": true
+    },
+    {
+      "name": "Cartesian Gaussian pure-swirl initial field is divergence free",
+      "passed": true
+    },
+    {
+      "name": "Cartesian angular velocity equals the actual Gaussian F",
+      "passed": true
+    },
+    {
+      "name": "actual Gaussian NS initial quartic moment obeys V4'=-4D4",
+      "passed": true
+    },
+    {
+      "name": "Gaussian Newton radial ODE rho C'=Q-5C",
+      "passed": true
+    },
+    {
+      "name": "radial l=1 Poisson ODE gives the original axial source",
+      "passed": true
+    },
+    {
+      "name": "physical Gaussian Poisson formula retains the width L factor",
+      "passed": true
+    },
+    {
+      "name": "radial flux identity for complete signed work",
+      "passed": true
+    },
+    {
+      "name": "Gaussian high-side derivative gives complete negative-work coefficient",
+      "passed": true
+    },
+    {
+      "name": "physical angular coefficient integral sin squared",
+      "passed": true
+    },
+    {
+      "name": "physical angular coefficient integral sin squared cos squared",
+      "passed": true
+    },
+    {
+      "name": "coarea threshold coefficient is pi/2 times Q-C",
+      "passed": true
+    },
+    {
+      "name": "complete physical pairing has the correct L^4 factor",
+      "passed": true
+    },
+    {
+      "name": "negative-case exponential lower bound is exact and exceeds 160",
+      "passed": true
+    },
+    {
+      "name": "negative threshold bracket has strict rational margin",
+      "passed": true
+    },
+    {
+      "name": "negative threshold coefficient margin is minus 99/100",
+      "passed": true
+    },
+    {
+      "name": "positive threshold coefficient margin is 3/160",
+      "passed": true
+    },
+    {
+      "name": "inner-unit-ball lower mass at R=2 has denominator 160",
+      "passed": true
+    },
+    {
+      "name": "any-radius upper bound on normalized Gaussian mass is 1/5",
+      "passed": true
+    },
+    {
+      "name": "complete endpoint state sum commutes with signed receiver trace",
+      "passed": true
+    },
+    {
+      "name": "original instantaneous work density has degree two",
+      "passed": true
+    },
+    {
+      "name": "interface receiver-derivative term has degree four",
+      "passed": true
+    },
+    {
+      "name": "strict beta margins scale as degree six",
+      "passed": true
+    },
+    {
+      "name": "complete short-time coefficient S has degree four",
+      "passed": true
+    },
+    {
+      "name": "time-integrated original work is critical but Theta integral is not",
+      "passed": true
+    },
+    {
+      "name": "diagnostic raw and integrated complete work agree at R=0.5",
+      "passed": true
+    },
+    {
+      "name": "diagnostic raw and integrated complete work agree at R=2.0",
+      "passed": true
+    }
+  ],
+  "diagnostics": [
+    {
+      "R": "0.5",
+      "beta_over_pi_L2_k4": "0.02399817487727050021648518",
+      "S_at_k1_L1": "0.001190108898574144540158492",
+      "raw_vs_integrated_abs_error": "1.7106e-49",
+      "status": "non-interval quadrature; strict signs use analytic rational margins"
+    },
+    {
+      "R": "2.0",
+      "beta_over_pi_L2_k4": "-78.96500317625094426710819",
+      "S_at_k1_L1": "77620.43995631389255566914",
+      "raw_vs_integrated_abs_error": "0.0",
+      "status": "non-interval quadrature; strict signs use analytic rational margins"
+    }
+  ],
+  "limits": [
+    "No NS numerical simulation or formal PDE certificate.",
+    "Local NS existence, strong continuity and regular-level persistence remain analytic dependencies.",
+    "The two signs belong to two parent solutions, each with its own actual source history.",
+    "The short-history calibration is ungated; original peak gate can be empty.",
+    "No original Pc share, whole-gate estimate, first-singular exclusion or Hall family is paid.",
+    "Not independent peer review, originality confirmation or a Lean certificate."
+  ]
+}
