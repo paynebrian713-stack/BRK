@@ -1,0 +1,319 @@
+{
+  "status": "passed",
+  "checks_passed": 270,
+  "scope": "internal symbolic exact-moment and finite numerical audit; no Lean execution or publication",
+  "actual_family": "G=-(1+kappa*(x²+y²)*z²)*exp(-(x²+y²)-z²); u=(x G_z,y G_z,-2G-xG_x-yG_y)",
+  "U": "(2z+2*kappa*r²*z*(z²-1))*exp(-r²-z²)",
+  "Schwartz_axis_and_rotation": "actual vector components are polynomial times the Cartesian Gaussian; G depends only on x²+y²,z, so full axial rotation equivariance; Ur(0,z)=0",
+  "measure": "mu=1_(r>0)*r dr dz; unweighted nu=1_(r>0)dr dz for FTC cross products; no 2*pi",
+  "exact_formulas_div_I": {
+    "HP_squared": "(1149*kappa**2 - 280*kappa + 2912)/128",
+    "B_squared": "(7*kappa**2 + 4*kappa + 16)/8",
+    "A_squared": "(925*kappa**2 - 536*kappa + 1120)/128",
+    "Uzz_squared": "15*(39*kappa**2 - 40*kappa + 32)/128",
+    "q_squared": "(7*kappa**2 + 8*kappa + 32)/32",
+    "Urz_squared": "3*(19*kappa**2 + 32)/64",
+    "axis_Uz_squared": "3",
+    "trace_polynomial_R": "3*(19*R**4*kappa**2 - 24*R**2*kappa + 16)/16",
+    "tail_source_product_polynomial_R": "3*(19*R**4*kappa**2 - 24*R**2*kappa + 16)/32"
+  },
+  "identities": [
+    "integral B*Uzz dmu = integral Urz² dmu",
+    "||A||²=||B||²+||Uzz||²+2||Urz||²",
+    "||HP||²=||B||²+||Uzz||²+2||Urz||²+8||q||²+2||Uz(0)||²",
+    "for all R>=0: ||Uz(R,.)||²=+2 integral_{rho>R} Uzz*Ur d rho dz=+2 integral_{rho>R} Uzz*q dmu"
+  ],
+  "general_bound": "f(R)<=2||Uzz||*||q||; 2f(R)<=4ab<=a²+4b²<=||HP||²; thus old 1/sqrt2 norm trace without Fourier",
+  "stronger_optional_bound": "sqrt8*f(R)<=a²+8b²<=||HP||²; not the previously proved factor-3 square bound and not an optimality claim",
+  "all_radius_domain": "R>=0, including zero; negative radii not asserted by this positive-measure argument",
+  "axis_and_infinity": "retain positive RQ axis term; r*Urz*Uz boundary in Bochner identity vanishes at r=0 by smoothness and at infinity by Schwartz decay",
+  "complex_extension": "replace products by real parts of the appropriate conjugate products; proposed original-field route only needs real functions",
+  "scaling": "u_s=s*u(sx): U_s=s²U(sr,sz), all squared energy terms and axial row squared trace scale s^5",
+  "cases": [
+    {
+      "kappa": "0",
+      "HP_squared_div_I": "91/4",
+      "B_squared_div_I": "2",
+      "Uzz_squared_div_I": "15/4",
+      "q_squared_div_I": "1",
+      "Urz_squared_div_I": "3/2",
+      "axis_Uz_squared_div_I": "3",
+      "q_classic_axis_polynomial_factor": "-4*z",
+      "actual_source_norm_squared": "28.5128966239276307149793301147256397529544742",
+      "traces": [
+        {
+          "r": "0.0",
+          "row_square_norm": "3.75994241194650075362364792721656787951048011"
+        },
+        {
+          "r": "0.1",
+          "row_square_norm": "3.68549056389976165660490520183064395540019167"
+        },
+        {
+          "r": "0.3",
+          "row_square_norm": "3.14056789332076172097028484024471854686265529"
+        },
+        {
+          "r": "1.0",
+          "row_square_norm": "0.508852871274132355808448376476433535696548898"
+        },
+        {
+          "r": "2.0",
+          "row_square_norm": "0.00126132016227368186633643406654355657501511773"
+        },
+        {
+          "r": "4.0",
+          "row_square_norm": "0.0000000000000476165331599509361706811572011476307127920559"
+        }
+      ]
+    },
+    {
+      "kappa": "1",
+      "HP_squared_div_I": "3781/128",
+      "B_squared_div_I": "27/8",
+      "Uzz_squared_div_I": "465/128",
+      "q_squared_div_I": "47/32",
+      "Urz_squared_div_I": "153/64",
+      "axis_Uz_squared_div_I": "3",
+      "q_classic_axis_polynomial_factor": "4*z*(z**2 - 2)",
+      "actual_source_norm_squared": "37.0217246342961441391953458666818832094508471",
+      "traces": [
+        {
+          "r": "0.0",
+          "row_square_norm": "3.75994241194650075362364792721656787951048011"
+        },
+        {
+          "r": "0.1",
+          "row_square_norm": "3.63064585744572832845255345629590168503889256"
+        },
+        {
+          "r": "0.3",
+          "row_square_norm": "2.74679956514633796544287931411878542955883199"
+        },
+        {
+          "r": "1.0",
+          "row_square_norm": "0.349836349000965994618308258827548055791377367"
+        },
+        {
+          "r": "2.0",
+          "row_square_norm": "0.0176584822718315461287100769316097920502116483"
+        },
+        {
+          "r": "4.0",
+          "row_square_norm": "0.0000000000133802458179462130639614051735224842302945677"
+        }
+      ]
+    },
+    {
+      "kappa": "-1",
+      "HP_squared_div_I": "4341/128",
+      "B_squared_div_I": "19/8",
+      "Uzz_squared_div_I": "1665/128",
+      "q_squared_div_I": "31/32",
+      "Urz_squared_div_I": "153/64",
+      "axis_Uz_squared_div_I": "3",
+      "q_classic_axis_polynomial_factor": "-4*z**3",
+      "actual_source_norm_squared": "42.5049739850514577382298324272060447004036306",
+      "traces": [
+        {
+          "r": "0.0",
+          "row_square_norm": "3.75994241194650075362364792721656787951048011"
+        },
+        {
+          "r": "0.1",
+          "row_square_norm": "3.74121057436272117815070061235082100370089832"
+        },
+        {
+          "r": "0.3",
+          "row_square_norm": "3.59475289634294363010485622098485943721174892"
+        },
+        {
+          "r": "1.0",
+          "row_square_norm": "1.87639496282336306204365338825684866288102406"
+        },
+        {
+          "r": "2.0",
+          "row_square_norm": "0.0327943242191157285247472857301324709503930611"
+        },
+        {
+          "r": "4.0",
+          "row_square_norm": "0.0000000000156658394096238580001541007191775705045085864"
+        }
+      ]
+    },
+    {
+      "kappa": "4",
+      "HP_squared_div_I": "1261/8",
+      "B_squared_div_I": "18",
+      "Uzz_squared_div_I": "465/8",
+      "q_squared_div_I": "11/2",
+      "Urz_squared_div_I": "63/4",
+      "axis_Uz_squared_div_I": "3",
+      "q_classic_axis_polynomial_factor": "4*z*(4*z**2 - 5)",
+      "actual_source_norm_squared": "197.553640894355727096642501509170504002613142",
+      "traces": [
+        {
+          "r": "0.0",
+          "row_square_norm": "3.75994241194650075362364792721656787951048011"
+        },
+        {
+          "r": "0.1",
+          "row_square_norm": "3.47136356213718550435616020960428354159144053"
+        },
+        {
+          "r": "0.3",
+          "row_square_norm": "1.92799462970961562050365786342623271591898408"
+        },
+        {
+          "r": "1.0",
+          "row_square_norm": "7.12394019783785298131827727067006949975168457"
+        },
+        {
+          "r": "2.0",
+          "row_square_norm": "0.354430965598904604440537972698739397579248083"
+        },
+        {
+          "r": "4.0",
+          "row_square_norm": "0.000000000227083246639806014597978438692273050869305315"
+        },
+        {
+          "r": "0.43175063260951072481081962901904368678543595",
+          "row_square_norm": "1.40306738158183369022268545913986450288944273"
+        },
+        {
+          "r": "1.06272332473014716486803688385313555660479831",
+          "row_square_norm": "7.25109579437689482231608139736661208316405576"
+        }
+      ]
+    },
+    {
+      "kappa": "-4",
+      "HP_squared_div_I": "1401/8",
+      "B_squared_div_I": "14",
+      "Uzz_squared_div_I": "765/8",
+      "q_squared_div_I": "7/2",
+      "Urz_squared_div_I": "63/4",
+      "axis_Uz_squared_div_I": "3",
+      "q_classic_axis_polynomial_factor": "-4*z*(4*z**2 - 3)",
+      "actual_source_norm_squared": "219.486638297376981492780447751267149966424276",
+      "traces": [
+        {
+          "r": "0.0",
+          "row_square_norm": "3.75994241194650075362364792721656787951048011"
+        },
+        {
+          "r": "0.1",
+          "row_square_norm": "3.91362242980515690314874883382396081623946353"
+        },
+        {
+          "r": "0.3",
+          "row_square_norm": "5.3198079544960382791515654908905287465306518"
+        },
+        {
+          "r": "1.0",
+          "row_square_norm": "13.2301746531274412510196577883872719281102713"
+        },
+        {
+          "r": "2.0",
+          "row_square_norm": "0.414974333388041334024686807892830113179973734"
+        },
+        {
+          "r": "4.0",
+          "row_square_norm": "0.000000000236225621006516594342749220874893395966161389"
+        },
+        {
+          "r": "0.901993010638822685513218856474460417638839332",
+          "row_square_norm": "13.6362481036893311004846501785099811209235741"
+        }
+      ]
+    },
+    {
+      "kappa": "8",
+      "HP_squared_div_I": "2319/4",
+      "B_squared_div_I": "62",
+      "Uzz_squared_div_I": "1035/4",
+      "q_squared_div_I": "17",
+      "Urz_squared_div_I": "117/2",
+      "axis_Uz_squared_div_I": "3",
+      "q_classic_axis_polynomial_factor": "4*z*(8*z**2 - 9)",
+      "actual_source_norm_squared": "726.608871108661270637769961934601742715400281",
+      "traces": [
+        {
+          "r": "0.0",
+          "row_square_norm": "3.75994241194650075362364792721656787951048011"
+        },
+        {
+          "r": "0.1",
+          "row_square_norm": "3.27124142451742844640251385714487957481321012"
+        },
+        {
+          "r": "0.3",
+          "row_square_norm": "1.68208816366259997775168456043507125369963817"
+        },
+        {
+          "r": "1.0",
+          "row_square_norm": "33.0754366328186031275491444709681798202756783"
+        },
+        {
+          "r": "2.0",
+          "row_square_norm": "1.47448326969793410174729142378941763619267263"
+        },
+        {
+          "r": "4.0",
+          "row_square_norm": "0.000000000917332511326454785328172493480109105681938957"
+        },
+        {
+          "r": "0.2931232004682639179724384507020324161767899",
+          "row_square_norm": "1.67817284107269653602289364597685927381719615"
+        },
+        {
+          "r": "1.03536154370796833588601191381335366828512726",
+          "row_square_norm": "33.2545518707314298642946453616076331916702664"
+        }
+      ]
+    },
+    {
+      "kappa": "1/3",
+      "HP_squared_div_I": "8839/384",
+      "B_squared_div_I": "163/72",
+      "Uzz_squared_div_I": "345/128",
+      "q_squared_div_I": "319/288",
+      "Urz_squared_div_I": "307/192",
+      "axis_Uz_squared_div_I": "3",
+      "q_classic_axis_polynomial_factor": "4*z*(z - 2)*(z + 2)/3",
+      "actual_source_norm_squared": "28.8490720305513195844439444693292044157926508",
+      "traces": [
+        {
+          "r": "0.0",
+          "row_square_norm": "3.75994241194650075362364792721656787951048011"
+        },
+        {
+          "r": "0.1",
+          "row_square_norm": "3.66711173908075874795484976832068155661982446"
+        },
+        {
+          "r": "0.3",
+          "row_square_norm": "3.00259882005731400761590901435671775520079526"
+        },
+        {
+          "r": "1.0",
+          "row_square_norm": "0.321566745041291974851172237912190637141569095"
+        },
+        {
+          "r": "2.0",
+          "row_square_norm": "0.00140146684697075762926270451838172952779457526"
+        },
+        {
+          "r": "4.0",
+          "row_square_norm": "0.00000000000127506494350535284634823987616406433353143172"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "examples do not replace proof for all fields",
+    "current proof audit is not a new Lean certificate",
+    "no full original-field P02/minimax/dynamic Xi/Hall/NS result",
+    "Gaussian only occurs in diagnostic actual-field examples"
+  ]
+}
