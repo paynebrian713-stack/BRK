@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "BRK_tools": {
+    "refresh_succeeded": false,
+    "error": "McpServerError: Session terminated",
+    "error_code": "INVALID_ARGUMENT",
+    "json_rpc_error_code": 32600,
+    "new_current_status_established": false
+  },
+  "former_recovery_instance": {
+    "id": "d689c165-9135-4f4b-a303-e066bd0affaf",
+    "recorded_lease_expires_utc": "2026-12-09T05:55:37Z",
+    "readback_utc": "2026-12-09T07:21:22Z",
+    "experiment_http_status": 404,
+    "node_http_status": 404,
+    "active_project_list_original_matches": 0
+  },
+  "latest_persistent_branch_backup": {
+    "branch_id": "recovery-20261207-d689c165",
+    "snapshot": "snapshot-20261207T092849Z",
+    "manifest_sha256": "efddeee6f9d74a1c1cfd2f470c5d361dd0fafba0da24f9e85998c2e7cd6aaf27",
+    "snapshot_directory_count": 36,
+    "newer_or_incomplete_snapshots_observed": 0,
+    "tasks_db_sha256": "29914e068626925b4c9e071ea17652d44517028f9b5aff43cc3ba52a1f9daced",
+    "tasks_db_bytes": 88064000,
+    "database_integrity": "ok",
+    "query_method": "verified gzip bytes copied only to a temporary private SQLite mode=ro file on project store; original backup unchanged",
+    "m3_tasks": 900,
+    "m5_workspaces": 136,
+    "m5_revisions": 615,
+    "late_task_row_counts": {
+      "lean_f0a5cf63ff604a5e92839b2533bdafed": 0,
+      "lean_728622a196b442be9f157479fe76de53": 0,
+      "lean_e04b2207b2644a8380b9e722923e9f9c": 0,
+      "lean_0542ffdfd11c473e89aab92ad77a43f1": 0,
+      "lean_5302f32bb2ba456d977da889fc923ed3": 0
+    },
+    "history_complete": false,
+    "original_service_history_restored": false,
+    "later_server_tail": "missing from available backup; client/Git exports are separate historical evidence, not recreated server rows"
+  },
+  "attempted_recovery": {
+    "response": {
+      "http_status": 201,
+      "ok": true,
+      "id": "19dae941-cb7c-4bf0-8d12-d4feca255e9b",
+      "status": "created",
+      "expires_at": "2026-12-09T11:27:00Z"
+    },
+    "error": null,
+    "reconciliation": {
+      "matches": [
+        {
+          "id": "19dae941-cb7c-4bf0-8d12-d4feca255e9b",
+          "name": "brk-diag-1209",
+          "status": "created",
+          "expires_at": "2026-12-09T11:27:00Z"
+        }
+      ],
+      "unrelated_experiments_untouched": true
+    },
+    "one_POST_only": true,
+    "lease_hours_requested": 4,
+    "authorization_until": "2026-12-21T05:53:23.000Z",
+    "SDK_or_policy_changes": false,
+    "history_cutover": false
+  },
+  "provider_failure": {
+    "observed_at_utc": [
+      "2026-12-09T07:28:39Z",
+      "2026-12-09T07:31:03Z"
+    ],
+    "experiment_http_status": 200,
+    "experiment_status": "failed",
+    "node0_http_status": 404,
+    "manifest_http_status": 200,
+    "manifest_empty": true,
+    "provider_startup_log_http_status": 404,
+    "normal_start": {
+      "time": "2026-12-09T07:32:03.997Z",
+      "one_POST_only": true,
+      "http_status": 404,
+      "ok": false,
+      "response_fields": [
+        "error",
+        "errors",
+        "code"
+      ],
+      "error": "'node0' is not a node in this experiment",
+      "message": null
+    }
+  },
+  "boundaries": {
+    "resource_authorization_until_utc": "2026-12-21T05:53:23.000Z",
+    "max_concurrent_BRK_nodes": 1,
+    "requested_lease_hours": 4,
+    "second_allocation": false,
+    "SDK_changes": false,
+    "verifier_or_limit_changes": false,
+    "forced_operations": false,
+    "third_party_messages": false,
+    "SDK_or_broker_started": false,
+    "Lean_executed": false,
+    "new_Lean_tasks": 0,
+    "private_credentials_in_this_summary": false,
+    "new_resource_cost": null,
+    "unknown_cost_is_not_zero": true
+  },
+  "recovery_complete": false,
+  "formal_service_available": false,
+  "cleanup": {
+    "time": "2026-12-09T07:33:19.432Z",
+    "id": "19dae941-cb7c-4bf0-8d12-d4feca255e9b",
+    "one_normal_DELETE_only": true,
+    "delete": {
+      "http_status": 204,
+      "ok": true,
+      "response_bytes": 0
+    },
+    "readback_http": 404,
+    "active_list_http": 200,
+    "active_list_same_id_count": 0,
+    "unrelated_resources_untouched": true,
+    "old_recovery_instance_untouched": true
+  }
+}
