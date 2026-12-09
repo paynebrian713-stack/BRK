@@ -1,0 +1,94 @@
+{
+  "history_complete": false,
+  "production_or_tunnel_restored": false,
+  "original_versions_changed": false,
+  "allocation_attempts": [
+    {
+      "allocation": {
+        "response": {
+          "http_status": 201,
+          "ok": true,
+          "id": "eb3c4c79-27b0-4889-b141-6cfae6f2b6d8",
+          "status": "created",
+          "expires_at": "2026-12-09T13:14:32Z",
+          "error": null
+        },
+        "error": null,
+        "reconciliation": {
+          "matches": [
+            {
+              "id": "eb3c4c79-27b0-4889-b141-6cfae6f2b6d8",
+              "name": "brk-prev-1209",
+              "status": "created",
+              "expires_at": "2026-12-09T13:14:32Z"
+            }
+          ],
+          "unrelated_experiments_untouched": true
+        },
+        "one_POST_only": true,
+        "lease_hours_requested": 4,
+        "authorization_expires": "2026-12-21T05:53:23.000Z"
+      },
+      "cleanup": {
+        "id": "eb3c4c79-27b0-4889-b141-6cfae6f2b6d8",
+        "at": "2026-12-09T09:21:52.289Z",
+        "observed_status": "failed",
+        "node_status": 404,
+        "manifest": {},
+        "reason": "Failed before any node was assigned; preserve allocation records locally, then permit one replacement within standing authorization.",
+        "response": {
+          "status": 204,
+          "ok": true
+        },
+        "post_get_status": 404,
+        "no_second_allocation_yet": true
+      }
+    },
+    {
+      "allocation": {
+        "response": {
+          "http_status": 201,
+          "ok": true,
+          "id": "81e9c1e7-2552-4149-9047-cd84c58271cb",
+          "status": "created",
+          "expires_at": "2026-12-09T13:22:25Z",
+          "error": null
+        },
+        "error": null,
+        "reconciliation": {
+          "matches": [
+            {
+              "id": "81e9c1e7-2552-4149-9047-cd84c58271cb",
+              "name": "brk-prev-1209b",
+              "status": "created",
+              "expires_at": "2026-12-09T13:22:25Z"
+            }
+          ],
+          "unrelated_experiments_untouched": true
+        },
+        "one_POST_only": true,
+        "lease_hours_requested": 4,
+        "authorization_expires": "2026-12-21T05:53:23.000Z"
+      },
+      "cleanup": {
+        "id": "81e9c1e7-2552-4149-9047-cd84c58271cb",
+        "at": "2026-12-09T09:37:57.751Z",
+        "observed_status": "failed",
+        "node_status": 404,
+        "manifest": {},
+        "reason": "Failed before any node was assigned; preserve allocation records locally, then permit one replacement within standing authorization.",
+        "response": {
+          "status": 204,
+          "ok": true
+        },
+        "post_get_status": 404,
+        "no_second_allocation_yet": true
+      }
+    }
+  ],
+  "after": {
+    "read_only": true,
+    "observed_at": "2026-12-09T09:42:56.010Z",
+    "BRK": []
+  }
+}

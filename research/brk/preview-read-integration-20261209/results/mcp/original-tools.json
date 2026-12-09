@@ -1,0 +1,1413 @@
+[
+  {
+    "name": "get_research_state",
+    "title": null,
+    "description": "Compact current state with explicit evidence levels and exact source references.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id"
+      ],
+      "title": "get_research_stateArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_frontier",
+    "title": null,
+    "description": "Root acceptance and non-individually-certified obligations; no guessed proof completion.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id"
+      ],
+      "title": "get_frontierArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "find_related_debts",
+    "title": null,
+    "description": "Textual search only. Similarity does not establish debt equivalence or transport.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "query": {
+          "title": "Query",
+          "type": "string"
+        },
+        "after": {
+          "default": 0,
+          "title": "After",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 20,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "research_id",
+        "query"
+      ],
+      "title": "find_related_debtsArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_counterexamples",
+    "title": null,
+    "description": "Candidate counterexamples with scopes. Not automatically verified or globally excluding a route.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "after": {
+          "default": 0,
+          "title": "After",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 20,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "research_id"
+      ],
+      "title": "get_counterexamplesArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_record",
+    "title": null,
+    "description": "Retrieve exact contract/snapshot, candidate or verification record. No filesystem path access.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "record_type": {
+          "title": "Record Type",
+          "type": "string"
+        },
+        "record_id": {
+          "default": 0,
+          "title": "Record Id",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "research_id",
+        "record_type"
+      ],
+      "title": "get_recordArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_verification",
+    "title": null,
+    "description": "Poll an asynchronous real-Lean job; current validity is recalculated against the live head.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "job_id": {
+          "title": "Job Id",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "research_id",
+        "job_id"
+      ],
+      "title": "get_verificationArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_effective_evidence",
+    "title": null,
+    "description": "Original submission plus dynamically derived current/historical certificate links.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "candidate_id": {
+          "title": "Candidate Id",
+          "type": "integer"
+        },
+        "contract_head": {
+          "title": "Contract Head",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id",
+        "candidate_id",
+        "contract_head"
+      ],
+      "title": "get_effective_evidenceArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_consumer_audit",
+    "title": null,
+    "description": "Separate exact fidelity, certified finite recovery, threshold, coverage and future history.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "consumer_id": {
+          "title": "Consumer Id",
+          "type": "integer"
+        },
+        "contract_head": {
+          "title": "Contract Head",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id",
+        "consumer_id",
+        "contract_head"
+      ],
+      "title": "get_consumer_auditArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_abstraction_contract",
+    "title": null,
+    "description": "Exact finite abstraction specification and explicit missing original-object coverage.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "consumer_id": {
+          "title": "Consumer Id",
+          "type": "integer"
+        },
+        "contract_head": {
+          "title": "Contract Head",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id",
+        "consumer_id",
+        "contract_head"
+      ],
+      "title": "get_abstraction_contractArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_recovery_obligations",
+    "title": null,
+    "description": "Open coverage/history obligations for extending beyond the frozen finite contract.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "contract_head": {
+          "title": "Contract Head",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id",
+        "contract_head"
+      ],
+      "title": "get_recovery_obligationsArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_debt_relations",
+    "title": null,
+    "description": "Lean transport receipts and recomputed SCCs with bidirectional certificate paths; SCCs never settle debts.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "debt_id": {
+          "title": "Debt Id",
+          "type": "string"
+        },
+        "contract_head": {
+          "title": "Contract Head",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id",
+        "debt_id",
+        "contract_head"
+      ],
+      "title": "get_debt_relationsArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_history_compatibility",
+    "title": null,
+    "description": "Finite-model history level, distinct from real dynamics and infinite histories.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "contract_head": {
+          "title": "Contract Head",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id",
+        "contract_head"
+      ],
+      "title": "get_history_compatibilityArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_budget_dependencies",
+    "title": null,
+    "description": "Fixed additive slots; not general PDE energy-bound or measure-sharing certificates.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "contract_head": {
+          "title": "Contract Head",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id",
+        "contract_head"
+      ],
+      "title": "get_budget_dependenciesArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_research_delta",
+    "title": null,
+    "description": "Reported research changes versus current core facts. Claims and certificate acceptance remain separate.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "contract_head": {
+          "title": "Contract Head",
+          "type": "string"
+        },
+        "branch_id": {
+          "default": "",
+          "title": "Branch Id",
+          "type": "string"
+        },
+        "window": {
+          "default": 5,
+          "title": "Window",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "research_id",
+        "contract_head"
+      ],
+      "title": "get_research_deltaArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_branch_trajectory",
+    "title": null,
+    "description": "Append-only reported branch steps, current core facts and reversible branch status.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "contract_head": {
+          "title": "Contract Head",
+          "type": "string"
+        },
+        "branch_id": {
+          "title": "Branch Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id",
+        "contract_head",
+        "branch_id"
+      ],
+      "title": "get_branch_trajectoryArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "detect_stagnation",
+    "title": null,
+    "description": "Soft trajectory observations with source steps; never proves equivalence, impossibility or low mathematical value.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "contract_head": {
+          "title": "Contract Head",
+          "type": "string"
+        },
+        "branch_id": {
+          "default": "",
+          "title": "Branch Id",
+          "type": "string"
+        },
+        "window": {
+          "default": 5,
+          "title": "Window",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "research_id",
+        "contract_head"
+      ],
+      "title": "detect_stagnationArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_research_value",
+    "title": null,
+    "description": "Previously recorded model assessments, not automatic scores. Missing assessment stays unknown.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "contract_head": {
+          "title": "Contract Head",
+          "type": "string"
+        },
+        "branch_id": {
+          "default": "",
+          "title": "Branch Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id",
+        "contract_head"
+      ],
+      "title": "get_research_valueArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "suggest_research_actions",
+    "title": null,
+    "description": "Bounded advisory allocations over recorded model actions; no model call, execution, write or mathematical deletion.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "contract_head": {
+          "title": "Contract Head",
+          "type": "string"
+        },
+        "token_budget": {
+          "default": 1000,
+          "title": "Token Budget",
+          "type": "integer"
+        },
+        "branch_id": {
+          "default": "",
+          "title": "Branch Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id",
+        "contract_head"
+      ],
+      "title": "suggest_research_actionsArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_recommendation_history",
+    "title": null,
+    "description": "Original assessments and recorded later outcomes; neither self-reported progress nor preference becomes a theorem.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "contract_head": {
+          "title": "Contract Head",
+          "type": "string"
+        },
+        "branch_id": {
+          "default": "",
+          "title": "Branch Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id",
+        "contract_head"
+      ],
+      "title": "get_recommendation_historyArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "submit_lean_task",
+    "title": null,
+    "description": "Idempotently queue reviewed package/closed AST. Request ID recovers a lost response.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "expected_head": {
+          "title": "Expected Head",
+          "type": "string"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "candidate": {
+          "additionalProperties": true,
+          "title": "Candidate",
+          "type": "object"
+        },
+        "research_step": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Research Step"
+        }
+      },
+      "required": [
+        "research_id",
+        "expected_head",
+        "request_id",
+        "candidate"
+      ],
+      "title": "submit_lean_taskArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_lean_task",
+    "title": null,
+    "description": "Read bounded task summary and actual current validity. Full evidence is paginated.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id",
+        "task_id"
+      ],
+      "title": "get_lean_taskArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "find_lean_tasks",
+    "title": null,
+    "description": "Discover tasks by request, package, theorem, research step, head or state.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Request Id"
+        },
+        "package_digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Package Digest"
+        },
+        "declaration": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Declaration"
+        },
+        "research_step": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Research Step"
+        },
+        "state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "State"
+        },
+        "head": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Head"
+        },
+        "limit": {
+          "default": 20,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cursor"
+        }
+      },
+      "required": [
+        "research_id"
+      ],
+      "title": "find_lean_tasksArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_lean_attempts",
+    "title": null,
+    "description": "Read durable attempts, stage measurements and artifact IDs. Incomplete cost is not zero.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "limit": {
+          "default": 5,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cursor"
+        }
+      },
+      "required": [
+        "research_id",
+        "task_id"
+      ],
+      "title": "get_lean_attemptsArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "read_lean_artifact",
+    "title": null,
+    "description": "Read one immutable hash-checked byte page. No arbitrary file paths. Decode base64 after reassembly.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "attempt_id": {
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "artifact_id": {
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cursor"
+        }
+      },
+      "required": [
+        "research_id",
+        "task_id",
+        "attempt_id",
+        "artifact_id"
+      ],
+      "title": "read_lean_artifactArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "retry_lean_task",
+    "title": null,
+    "description": "Explicit idempotent retry of unchanged failed/interrupted task, within cumulative execution budget.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "expected_head": {
+          "title": "Expected Head",
+          "type": "string"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id",
+        "task_id",
+        "expected_head",
+        "request_id"
+      ],
+      "title": "retry_lean_taskArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_lean_execution_budget",
+    "title": null,
+    "description": "Read task/batch measured or conservatively charged execution costs; distinct from mathematics budget.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id",
+        "task_id"
+      ],
+      "title": "get_lean_execution_budgetArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_lean_capabilities",
+    "title": null,
+    "description": "Read actual M5 policy and registered proof packages; exploration never certifies.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id"
+      ],
+      "title": "get_lean_capabilitiesArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_workspace_capabilities",
+    "title": null,
+    "description": "Read actual M5 isolation, source limits and exploration/formal distinction.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id"
+      ],
+      "title": "get_workspace_capabilitiesArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "create_lean_workspace",
+    "title": null,
+    "description": "Propose immutable goal and queue isolated kernel preparation; not proof or consumer replacement.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "expected_head": {
+          "title": "Expected Head",
+          "type": "string"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "target": {
+          "additionalProperties": true,
+          "title": "Target",
+          "type": "object"
+        }
+      },
+      "required": [
+        "research_id",
+        "expected_head",
+        "request_id",
+        "target"
+      ],
+      "title": "create_lean_workspaceArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_lean_workspace",
+    "title": null,
+    "description": "Restore frozen goal and recent immutable proof revisions without writing research state.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "workspace_id": {
+          "title": "Workspace Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id",
+        "workspace_id"
+      ],
+      "title": "get_lean_workspaceArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "save_lean_revision",
+    "title": null,
+    "description": "Save bounded source as a new CAS revision. Saving never executes or certifies code.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "workspace_id": {
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "expected_head": {
+          "title": "Expected Head",
+          "type": "string"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "expected_parent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Parent"
+        },
+        "format": {
+          "default": "proof_body",
+          "title": "Format",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id",
+        "workspace_id",
+        "expected_head",
+        "request_id",
+        "source"
+      ],
+      "title": "save_lean_revisionArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "get_lean_revision",
+    "title": null,
+    "description": "Read exact bounded candidate source; no arbitrary filesystem paths.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "workspace_id": {
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "revision_hash": {
+          "title": "Revision Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id",
+        "workspace_id",
+        "revision_hash"
+      ],
+      "title": "get_lean_revisionArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  {
+    "name": "run_lean_revision",
+    "title": null,
+    "description": "Explicit isolated explore or fresh formal acceptance of one immutable revision.",
+    "inputSchema": {
+      "properties": {
+        "research_id": {
+          "title": "Research Id",
+          "type": "string"
+        },
+        "workspace_id": {
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "expected_head": {
+          "title": "Expected Head",
+          "type": "string"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "revision_hash": {
+          "title": "Revision Hash",
+          "type": "string"
+        },
+        "mode": {
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "research_id",
+        "workspace_id",
+        "expected_head",
+        "request_id",
+        "revision_hash",
+        "mode"
+      ],
+      "title": "run_lean_revisionArguments",
+      "type": "object"
+    },
+    "outputSchema": null,
+    "icons": null,
+    "annotations": {
+      "title": null,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  }
+]
