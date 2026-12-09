@@ -1,0 +1,193 @@
+{
+  "passed": true,
+  "symbolic_and_named_checks": {
+    "coarea_harmonic_weight": true,
+    "endpoint_defect": true,
+    "radial_identity_boundary_term": true,
+    "trace_optimization": true,
+    "fixed_weight_evolution_coefficient": true,
+    "fixed_weight_growth_bound": true,
+    "unit_radius_boundary_is_kept": true,
+    "all_rational_groups_passed": true,
+    "all_numerical_coarea_passed": true
+  },
+  "exact_rational_counts": {
+    "endpoint_rational": 1500,
+    "gate_equivalence": 2000,
+    "piecewise_support": 252,
+    "physical_weights": 252,
+    "time_intersection": 6000,
+    "time_corridor": 1000
+  },
+  "exact_rational_total": 11004,
+  "coarea_numeric_dps": 70,
+  "coarea_numeric_cases": [
+    {
+      "parameters": [
+        4,
+        1,
+        2,
+        1,
+        1,
+        0,
+        2
+      ],
+      "empty": false,
+      "lhs": "15.3920595923984406668947",
+      "rhs": "15.3920595923984406668947",
+      "relative_error": "0.0"
+    },
+    {
+      "parameters": [
+        4,
+        1,
+        2,
+        1,
+        1,
+        0.3,
+        2
+      ],
+      "empty": false,
+      "lhs": "14.919205051721028989255",
+      "rhs": "14.919205051721028989255",
+      "relative_error": "0.0"
+    },
+    {
+      "parameters": [
+        5,
+        1,
+        1,
+        2,
+        0.5,
+        0.7,
+        16
+      ],
+      "empty": false,
+      "lhs": "10.0894703908281989181944",
+      "rhs": "10.0894703908281989181944",
+      "relative_error": "0.0"
+    },
+    {
+      "parameters": [
+        5,
+        1,
+        1,
+        2,
+        0.5,
+        -0.7,
+        16
+      ],
+      "empty": false,
+      "lhs": "10.0894703908281989181944",
+      "rhs": "10.0894703908281989181944",
+      "relative_error": "0.0"
+    },
+    {
+      "parameters": [
+        3,
+        1,
+        3,
+        1,
+        2,
+        0.9,
+        0.5
+      ],
+      "empty": false,
+      "lhs": "10.0986502966453673488388",
+      "rhs": "10.0986502966453673488388",
+      "relative_error": "0.0"
+    },
+    {
+      "parameters": [
+        3,
+        1,
+        3,
+        1,
+        2,
+        0,
+        0.5
+      ],
+      "empty": false,
+      "lhs": "13.477476096017822769852",
+      "rhs": "13.477476096017822769852",
+      "relative_error": "0.0"
+    },
+    {
+      "parameters": [
+        4,
+        1,
+        1,
+        1,
+        0.25,
+        0.4,
+        10000
+      ],
+      "empty": false,
+      "lhs": "0.022151238523509750874115",
+      "rhs": "0.022151238523509750874115",
+      "relative_error": "0.0"
+    },
+    {
+      "parameters": [
+        4,
+        1,
+        1,
+        1,
+        0.25,
+        0.4,
+        0.1
+      ],
+      "empty": true,
+      "lhs": "0",
+      "rhs": "0",
+      "relative_error": "0"
+    },
+    {
+      "parameters": [
+        2,
+        1,
+        0.5,
+        4,
+        0.25,
+        0.6,
+        200
+      ],
+      "empty": false,
+      "lhs": "0.765547412997377479147917",
+      "rhs": "0.765547412997377479147917",
+      "relative_error": "0.0"
+    },
+    {
+      "parameters": [
+        2,
+        1,
+        0.5,
+        4,
+        0.25,
+        0,
+        200
+      ],
+      "empty": false,
+      "lhs": "0.853936614705825963452318",
+      "rhs": "0.853936614705825963452318",
+      "relative_error": "9.0556791e-72"
+    },
+    {
+      "parameters": [
+        4,
+        1,
+        2,
+        1,
+        1,
+        0.3,
+        2
+      ],
+      "signed_weight": true,
+      "empty": false,
+      "lhs": "-0.147830379232926620347398",
+      "rhs": "-0.147830379232926620347398",
+      "relative_error": "0.0"
+    }
+  ],
+  "scope": "Auxiliary checks only. Numeric quadrature is not an interval certificate. No actual NS history or original budget closure is certified."
+}
