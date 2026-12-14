@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-14",
+  "timezone": "Asia/Shanghai",
+  "before_restart": {
+    "local_health": null,
+    "matching_broker_and_tunnel_processes": 0,
+    "remote_probe": "MCP SSE probe returned 429; unavailable",
+    "exit_cause": "not established"
+  },
+  "after_restart": {
+    "calls": 10,
+    "normal": 8,
+    "expected_rejections": 2,
+    "unexpected_errors": 0,
+    "retries": 0,
+    "parallel_calls": 6,
+    "actual_connected_plugin": true,
+    "branch_id": "recovery-local-20261209-windows",
+    "tools": 33,
+    "policy": "m5-appcontainer-frozen-workspace-v1",
+    "proof_verifier_fingerprint": "79db2a2c18e419176db2f4b09806b35162f8f4192ebd0e205b6e91709d66d6f5",
+    "isolation_available": true,
+    "no_host_fallback": true,
+    "head": "945c0429521d99cc33b9e1b22ea51b3ea9e52d7ba4ad25ea9816d952790feda9",
+    "revision": 1,
+    "candidate_count": 19,
+    "uncertified_core_obligations": 5,
+    "requests": [
+      {
+        "name": "state",
+        "elapsed_ms": 3158
+      },
+      {
+        "name": "contract",
+        "elapsed_ms": 5120
+      },
+      {
+        "name": "frontier",
+        "elapsed_ms": 5218
+      },
+      {
+        "name": "ns393",
+        "elapsed_ms": 5303
+      },
+      {
+        "name": "demo",
+        "elapsed_ms": 4833
+      },
+      {
+        "name": "preview",
+        "elapsed_ms": 4833
+      }
+    ],
+    "receipts": [
+      {
+        "task_id": "lean_11fb4594ec5847c1beb5e6567932dfdc",
+        "state": "verified-lemma",
+        "current": true,
+        "actual_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "evidence_identity": "91799e88a5fbd1d03511963b9958693a85072c2b61a1b989ab304ea4a27bb924",
+        "debt_settlement": false
+      },
+      {
+        "task_id": "lean_845f840b91714164a67680fee7751274",
+        "state": "verified-lemma",
+        "current": true,
+        "actual_axioms": [],
+        "evidence_identity": "b7d9fc7bc795555cdb79a92e8f2402fcca51ad03852e47691a6ed3358787e81e",
+        "debt_settlement": false
+      }
+    ],
+    "historical_receipt": {
+      "task_id": "lean_c5b83269d2734aa09d46637e1ce2a1a6",
+      "state": "historical-verified-lemma",
+      "current": false
+    },
+    "preview_registry_sha256": "3632a48255cf6ae8f0131b50c7e9a8021f965a0eef7baa4c52f568a504e12591",
+    "expected_rejection_messages": [
+      "Error executing tool get_record: preview record not registered for this research",
+      "Error executing tool get_record: unknown record type; filesystem paths are not accepted"
+    ]
+  },
+  "service_code_changed": false,
+  "new_Lean_tasks": 0,
+  "model_API_calls": 0,
+  "cloud_cutover_performed": false,
+  "history_complete": false
+}
