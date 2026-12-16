@@ -1,0 +1,73 @@
+{
+  "conditional_bound": [
+    {
+      "r": "0",
+      "a": "1",
+      "eps": "1/2",
+      "b": "1/4",
+      "p": "1/2",
+      "gram": true,
+      "cap": true,
+      "lhs": "-1/2",
+      "rhs": "-1/2",
+      "bound": true
+    },
+    {
+      "r": "0",
+      "a": "1",
+      "eps": "1/2",
+      "b": "1",
+      "p": "1",
+      "gram": true,
+      "cap": false,
+      "lhs": "0",
+      "rhs": "-1/2",
+      "bound": false
+    },
+    {
+      "r": "0",
+      "a": "1",
+      "eps": "1/2",
+      "b": "1/4",
+      "p": "1",
+      "gram": false,
+      "cap": true,
+      "lhs": "0",
+      "rhs": "-1/2",
+      "bound": false
+    }
+  ],
+  "strict_joint_share": [
+    {
+      "shares": [
+        "1/4",
+        "1/4",
+        "3/8"
+      ],
+      "total": "7/8",
+      "positive_remainder": true
+    },
+    {
+      "shares": [
+        "1/4",
+        "1/4",
+        "1/2"
+      ],
+      "total": "1",
+      "positive_remainder": false
+    },
+    {
+      "shares": [
+        "1/4",
+        "1/4",
+        "5/8"
+      ],
+      "total": "9/8",
+      "positive_remainder": false
+    }
+  ],
+  "scope": "retrospective rational examples only",
+  "live_verifier_called": false,
+  "consumer_binding": "not-established",
+  "debt_settlement": false
+}
