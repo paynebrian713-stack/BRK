@@ -1,0 +1,106 @@
+{
+  "artifact_date_asia_shanghai": "2026-12-22",
+  "baseline_main": "310ba7979865535f86c293d4a04d6f40628219cf",
+  "evidence": "exact auxiliary symbolic and rational checks; not a PDE or Lean certificate",
+  "python": "3.11.0",
+  "sympy": "1.14.0",
+  "script_sha256": "f8a1a81f221a36d92c17e39363ea119b9c4075c478c48acc4d688bb45b57c3cd",
+  "passed": true,
+  "check_count": 9,
+  "checks": [
+    {
+      "name": "physical_axis_energy",
+      "passed": true,
+      "details": {
+        "I": "9*sqrt(2)*sqrt(pi)/32",
+        "Z": "91*sqrt(2)*sqrt(pi)/32",
+        "axis": "sqrt(2)*sqrt(pi)/8",
+        "scope": "signed Gaussian Q tests the linear identity, not a high-swirl NS witness"
+      }
+    },
+    {
+      "name": "physical_nonselfadjoint_gap",
+      "passed": true,
+      "details": {
+        "gap": "-sqrt(2)*sqrt(pi)/2",
+        "nonzero": true
+      }
+    },
+    {
+      "name": "explicit_heat_and_contraction",
+      "passed": true,
+      "details": {
+        "squared_norm": "91*sqrt(2)*sqrt(pi)/(32*a**(13/2))"
+      }
+    },
+    {
+      "name": "semigroup_quadratic_identity",
+      "passed": true,
+      "details": {
+        "potential_source_correlation": "sqrt(pi)*(a + 7/2)/(a*(a + 1)**(7/2))",
+        "source_source_correlation": "7*sqrt(pi)*(5*a + 2*(a + 1)**2)/(a**2*(a + 1)**(9/2))",
+        "identity": "4*dJ/da=-correlation; a=1+4s"
+      }
+    },
+    {
+      "name": "sharp_quadratic_constant",
+      "passed": true,
+      "details": {
+        "limit": "1/2",
+        "scope": "abstract scalar contraction test, not NS dynamics"
+      }
+    },
+    {
+      "name": "residual_window_integral",
+      "passed": true,
+      "details": {
+        "identity": "d**3*(B**2*N**2 + B*L*N + L**2)/3"
+      }
+    },
+    {
+      "name": "explicit_duration_54_cases",
+      "passed": true,
+      "details": {
+        "exact_cases": 54,
+        "includes_zero_a_D": true
+      }
+    },
+    {
+      "name": "ns_scaling",
+      "passed": true,
+      "details": {
+        "Q": "4",
+        "f": "5",
+        "Z": "7",
+        "I": "5",
+        "Q_6over5": "3/2",
+        "R": "3/2",
+        "L_D": "9/2",
+        "B_D": "1",
+        "a_D": "6",
+        "d": "-2",
+        "root": "-1"
+      }
+    },
+    {
+      "name": "repeated_reception_and_inherited_field",
+      "passed": true,
+      "details": {
+        "direct_signed_sum": "-35/3",
+        "aggregated_signed_sum": "-35/3",
+        "max_weight": "20",
+        "inherited_decomposition": {
+          "rest": "8",
+          "recent": "2"
+        },
+        "negative_recent_does_not_force_negative_total": true
+      }
+    }
+  ],
+  "not_established": [
+    "uniform newborn duration relative to h_n",
+    "upper bound on the aggregate rest field and uncovered production",
+    "the normalized all-prefix upper bound in equation (18)",
+    "full quartic strict 1/8, Xi budget, continuation bridge, or Hall"
+  ]
+}
